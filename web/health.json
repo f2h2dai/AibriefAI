@@ -1,19 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-11-28T23:24:27Z",
+  "generated_at": "2026-11-29T19:38:09Z",
   "signals": 12,
-  "approved": 12,
+  "approved": 11,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 6,
-    "groq": 4,
-    "rule-based": 2
+    "gemini": 0,
+    "groq": 11,
+    "rule-based": 1
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 1.62,
+  "max_source_age_days": 2.23,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "agents": [
@@ -60,67 +60,67 @@
   ],
   "events": [
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-11-21\" --json --max 20 --full-text exited 0. Parsed 11 X records."
+      "message": "twitter search \"\\\"AI targeting\\\" OR \\\"algorithmic targeting\\\" OR \\\"autonomous weapons\\\" OR \\\"military AI\\\" since:2026-11-22\" --json --max 20 --full-text exited 0. Parsed 15 X records."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-11-21\" --json --max 20 --full-text exited 0. Parsed 9 X records."
+      "message": "twitter search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-11-22\" --json --max 20 --full-text exited 0. Parsed 8 X records."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
+      "level": "info",
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-11-22\" --json --max 20 --full-text exited 0. Parsed 13 X records."
+    },
+    {
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
       "agent": "XInfluencerAgent",
       "message": "Collected 20 X influencer signals."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "warning",
       "agent": "GeminiRouter",
-      "message": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. "
+      "message": "Gemini TimeoutError: The read operation timed out"
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 998)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 751)"
     },
     {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-11-28T23:24:27Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 656)"
-    },
-    {
-      "time": "2026-11-28T23:24:27Z",
+      "time": "2026-11-29T19:38:09Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "NotificationAgent",
+      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": false,
-  "notification_sent": false,
-  "notification_reason": "not morning run"
+  "notification_enabled": true,
+  "notification_sent": true,
+  "notification_reason": "sent"
 }
