@@ -1,32 +1,29 @@
 {
-  "generated_at": "2026-11-29T23:43:54Z",
+  "generated_at": "2026-12-01T00:30:28Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.3333,
-  "primary_source_link_rate": 1.0,
+  "source_failure_rate": 0.0,
+  "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-11-29T23:43:54Z",
+  "latest_successful_run": "2026-12-01T00:30:28Z",
   "highest_ranked_signal": {
-    "id": "github-009",
-    "title": "gadievron/raptor",
-    "action_score": 80.25,
-    "url": "https://github.com/gadievron/raptor"
+    "id": "github-010",
+    "title": "artezzy969-eth/u-hamsyh-one-line-tech-roast-9db19b54",
+    "action_score": 75.5,
+    "url": "https://github.com/artezzy969-eth/u-hamsyh-one-line-tech-roast-9db19b54"
   },
   "source_contribution": {
-    "github": 7,
-    "twitter": 5
+    "github": 5,
+    "google-news": 1,
+    "twitter": 5,
+    "hackernews": 1
   },
-  "failed_sources": [
-    {
-      "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 799)"
-    }
-  ],
-  "runtime_seconds": 43.506,
+  "failed_sources": [],
+  "runtime_seconds": 36.463,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -86,7 +83,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-11-29T23:43:54Z",
+    "planned_at": "2026-12-01T00:30:28Z",
     "production_threshold": 70.0
   }
 }
