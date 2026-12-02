@@ -1,36 +1,33 @@
 {
-  "generated_at": "2026-12-02T09:36:15Z",
+  "generated_at": "2026-12-02T14:54:35Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.5,
+  "source_failure_rate": 0.25,
   "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-02T09:36:15Z",
+  "latest_successful_run": "2026-12-02T14:54:35Z",
   "highest_ranked_signal": {
-    "id": "twitter-024",
-    "title": "@aprajitanefes: 🔴 | AI companies work with the military Sam Altman, OpenAI. CEO. Former president of Y Combinator. Investor in Worldcoin, the iris scanning ",
+    "id": "twitter-034",
+    "title": "@ThreatAndTrade: The most advanced AI-enhanced military technology currently combines high-performance air platforms with autonomy software that can navigate",
     "action_score": 82.5,
-    "url": "https://x.com/aprajitanefes/status/2128056938990821455"
+    "url": "https://x.com/ThreatAndTrade/status/2128125445145022644"
   },
   "source_contribution": {
     "twitter": 5,
-    "github": 7
+    "arxiv": 3,
+    "github": 4
   },
   "failed_sources": [
     {
-      "source": "AcademicAgent",
-      "reason": "HTTP Error 403: Forbidden"
-    },
-    {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 966)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1036)"
     }
   ],
-  "runtime_seconds": 112.539,
+  "runtime_seconds": 44.828,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -90,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-02T09:36:15Z",
+    "planned_at": "2026-12-02T14:54:35Z",
     "production_threshold": 70.0
   }
 }
