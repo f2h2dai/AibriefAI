@@ -1,34 +1,36 @@
 {
-  "generated_at": "2026-12-01T08:21:15Z",
+  "generated_at": "2026-12-02T09:36:15Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.2,
-  "primary_source_link_rate": 0.9167,
+  "source_failure_rate": 0.5,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-01T08:21:15Z",
+  "latest_successful_run": "2026-12-02T09:36:15Z",
   "highest_ranked_signal": {
-    "id": "arxiv-019",
-    "title": "In Search of Machine Normativity: Towards an Approach to Study Normativity in Large Language Models",
-    "action_score": 81.75,
-    "url": "https://arxiv.org/abs/2611.41836v1"
+    "id": "twitter-024",
+    "title": "@aprajitanefes: 🔴 | AI companies work with the military Sam Altman, OpenAI. CEO. Former president of Y Combinator. Investor in Worldcoin, the iris scanning ",
+    "action_score": 82.5,
+    "url": "https://x.com/aprajitanefes/status/2128056938990821455"
   },
   "source_contribution": {
-    "arxiv": 4,
-    "github": 2,
-    "google-news": 1,
-    "twitter": 5
+    "twitter": 5,
+    "github": 7
   },
   "failed_sources": [
     {
+      "source": "AcademicAgent",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 922)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 966)"
     }
   ],
-  "runtime_seconds": 57.204,
+  "runtime_seconds": 112.539,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -88,7 +90,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-01T08:21:15Z",
+    "planned_at": "2026-12-02T09:36:15Z",
     "production_threshold": 70.0
   }
 }

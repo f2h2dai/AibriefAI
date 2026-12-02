@@ -1,19 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-01T08:21:15Z",
+  "generated_at": "2026-12-02T09:36:15Z",
   "signals": 12,
   "approved": 12,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 3,
-    "groq": 7,
+    "gemini": 4,
+    "groq": 6,
     "rule-based": 2
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.86,
+  "max_source_age_days": 0.88,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "agents": [
@@ -60,67 +60,67 @@
   ],
   "events": [
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "info",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"AI targeting\\\" OR \\\"algorithmic targeting\\\" OR \\\"autonomous weapons\\\" OR \\\"military AI\\\" since:2026-11-24\" --json --max 20 --full-text exited 0. Parsed 14 X records."
+      "message": "twitter search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-11-25\" --json --max 20 --full-text exited 0. Parsed 5 X records."
     },
     {
-      "time": "2026-12-01T08:21:15Z",
-      "level": "info",
-      "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-11-24\" --json --max 20 --full-text exited 0. Parsed 10 X records."
-    },
-    {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "info",
       "agent": "XInfluencerAgent",
       "message": "Collected 20 X influencer signals."
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "warning",
       "agent": "GeminiRouter",
       "message": "Gemini TimeoutError: The read operation timed out"
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 922)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 966)"
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 761)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 774)"
     },
     {
-      "time": "2026-12-01T08:21:15Z",
+      "time": "2026-12-02T09:36:15Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2026-12-02T09:36:15Z",
+      "level": "info",
+      "agent": "NotificationAgent",
+      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": false,
-  "notification_sent": false,
-  "notification_reason": "not morning run"
+  "notification_enabled": true,
+  "notification_sent": true,
+  "notification_reason": "sent"
 }
