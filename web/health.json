@@ -1,19 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-03T13:59:21Z",
+  "generated_at": "2026-12-03T19:20:03Z",
   "signals": 12,
   "approved": 12,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 0,
-    "groq": 5,
-    "rule-based": 7
+    "gemini": 4,
+    "groq": 8,
+    "rule-based": 0
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.9,
+  "max_source_age_days": 0.84,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "agents": [
@@ -60,67 +60,67 @@
   ],
   "events": [
     {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"(from:BreakingDefense OR from:TheWarZoneWire OR from:bellingcat OR from:IISS_org OR from:RUSI_org OR from:CSIS OR from:Maxar OR from:BlackSky_Inc OR from:planet OR from:PalantirTech) (\\\"AI\\\" OR \\\"Grok\\\" OR \\\"Project Maven\\\" OR \\\"autonomous\\\" OR \\\"targeting\\\" OR \\\"geospatial\\\" OR \\\"sa"
     },
     {
-      "time": "2026-12-03T13:59:21Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1086)"
-    },
-    {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"(outage OR \\\"service disruption\\\" OR degraded OR unavailable) (cloud OR network OR telecom OR DNS OR routing) since:2026-11-26\" --json --max 20 --full-text exited 0. Parsed 17 X records."
     },
     {
-      "time": "2026-12-03T13:59:21Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 816)"
-    },
-    {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"(\\\"ground stop\\\" OR \\\"system outage\\\" OR cancellations OR delays) (FAA OR airline OR airport OR aviation) since:2026-11-26\" --json --max 20 --full-text exited 0. Parsed 20 X records."
     },
     {
-      "time": "2026-12-03T13:59:21Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1244)"
-    },
-    {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"\\\"Grok Gov\\\" OR \\\"Grok Gov Model\\\" OR \\\"Project Maven\\\" OR \\\"Pentagon AI\\\" OR \\\"DoD AI\\\" since:2026-11-26\" --json --max 20 --full-text exited 0. Parsed 6 X records."
     },
     {
-      "time": "2026-12-03T13:59:21Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1112)"
-    },
-    {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"\\\"AI targeting\\\" OR \\\"algorithmic targeting\\\" OR \\\"autonomous weapons\\\" OR \\\"military AI\\\" since:2026-11-26\" --json --max 20 --full-text exited 0. Parsed 16 X records."
     },
     {
-      "time": "2026-12-03T13:59:21Z",
+      "time": "2026-12-03T19:20:03Z",
       "level": "info",
-      "agent": "NotificationAgent",
-      "message": "Morning ntfy notification sent."
+      "agent": "XInfluencerAgent",
+      "message": "twitter search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-11-26\" --json --max 20 --full-text exited 0. Parsed 15 X records."
+    },
+    {
+      "time": "2026-12-03T19:20:03Z",
+      "level": "info",
+      "agent": "XInfluencerAgent",
+      "message": "Collected 20 X influencer signals."
+    },
+    {
+      "time": "2026-12-03T19:20:03Z",
+      "level": "info",
+      "agent": "NewsAgent",
+      "message": "Collected 9 early public-news signals."
+    },
+    {
+      "time": "2026-12-03T19:20:03Z",
+      "level": "warning",
+      "agent": "AgentReachConnector",
+      "message": "Agent-Reach returned no optional social results."
+    },
+    {
+      "time": "2026-12-03T19:20:03Z",
+      "level": "warning",
+      "agent": "GeminiRouter",
+      "message": "Gemini TimeoutError: The read operation timed out"
     }
   ],
-  "notification_enabled": true,
-  "notification_sent": true,
-  "notification_reason": "sent"
+  "notification_enabled": false,
+  "notification_sent": false,
+  "notification_reason": "not morning run"
 }
