@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:58:45Z",
+  "generated_at": "2026-12-05T00:39:36Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.9167,
+  "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-04T19:58:45Z",
+  "latest_successful_run": "2026-12-05T00:39:36Z",
   "highest_ranked_signal": {
-    "id": "github-006",
-    "title": "zonzonbk88/bitcoin-ai-agents-one-line",
-    "action_score": 75.5,
-    "url": "https://github.com/zonzonbk88/bitcoin-ai-agents-one-line"
+    "id": "github-008",
+    "title": "AChWorks/telyx",
+    "action_score": 74.0,
+    "url": "https://github.com/AChWorks/telyx"
   },
   "source_contribution": {
-    "github": 6,
-    "google-news": 1,
-    "twitter": 5
+    "google-news": 2,
+    "github": 8,
+    "hackernews": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1245)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1344)"
     }
   ],
-  "runtime_seconds": 49.926,
+  "runtime_seconds": 49.086,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -62,7 +62,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 5,
+    "public_x_signals": 0,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-04T19:58:45Z",
+    "planned_at": "2026-12-05T00:39:36Z",
     "production_threshold": 70.0
   }
 }
