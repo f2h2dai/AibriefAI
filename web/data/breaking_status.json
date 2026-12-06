@@ -3,6 +3,48 @@
   "cadence_minutes": 15,
   "feed": [
     {
+      "claim_key": "fcc51a4e3f2b85c31fa1510f4d58cf10bd4564871868fa77780ab2fb9c7716f4",
+      "confidence": 0,
+      "event_time": "2026-12-06T10:40:38Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-06T10:40:38Z",
+          "independence_group": null,
+          "observation_time": "2026-12-06T10:52:09Z",
+          "original_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBbWMtMTRqMkg1T0RuTkVTYVptam45RjBvcFowV2pJQ3g3bmx5RG94QmpWR0wxYzZvQlAwOHFNaEwwWWpTSkU1em96NFlJQkJmVnlqTllpNDJIaFZ5Yk55VzRLZ08tdUQ1YmZWVVlXTnd3Vms",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBbWMtMTRqMkg1T0RuTkVTYVptam45RjBvcFowV2pJQ3g3bmx5RG94QmpWR0wxYzZvQlAwOHFNaEwwWWpTSkU1em96NFlJQkJmVnlqTllpNDJIaFZ5Yk55VzRLZ08tdUQ1YmZWVVlXTnd3Vms"
+      ],
+      "freshness": "fresh",
+      "id": "story-859ec357c1e0f1dad616bdac",
+      "observed_at": "2026-12-06T10:52:09Z",
+      "reason": "FAA Issues New Ground Stop for Some Denver-Bound Flights Due to Low Visibility - Avi-Go Avi-Go",
+      "relevance_score": 15.0,
+      "saudi_relevant": false,
+      "score": 15.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-06T10:52:09Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-06T10:40:38Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBbWMtMTRqMkg1T0RuTkVTYVptam45RjBvcFowV2pJQ3g3bmx5RG94QmpWR0wxYzZvQlAwOHFNaEwwWWpTSkU1em96NFlJQkJmVnlqTllpNDJIaFZ5Yk55VzRLZ08tdUQ1YmZWVVlXTnd3Vms",
+      "status": "x-intel",
+      "title": "FAA Issues New Ground Stop for Some Denver-Bound Flights Due to Low Visibility - Avi-Go",
+      "webswarm_evidence_terms": [],
+      "webswarm_mode": "",
+      "webswarm_node": ""
+    },
+    {
       "claim_key": "6e9e13a7bf656ce366d3dafdad7de8bef658237a354fa0a3e3cc2f0b0ad77d0a",
       "confidence": 0,
       "event_time": "2026-12-01T14:49:00Z",
@@ -2089,51 +2131,6 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "f248ae560aaf443bfc796ecbd2f82d749ebb9f8a4ca48879c9431fbca27b7584",
-      "confidence": 0,
-      "event_time": "2026-12-03T08:37:19Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-03T08:37:19Z",
-          "independence_group": null,
-          "observation_time": "2026-12-04T07:23:17Z",
-          "original_url": "https://x.com/i/status/2128408225263620315",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/ICRC_LawPolicy/status/2128408225263620315"
-      ],
-      "freshness": "fresh",
-      "id": "story-424b40f2aaa401e962b5626b",
-      "observed_at": "2026-12-04T07:23:17Z",
-      "reason": "AI-powered #autonomousweapons risk discriminatory and unlawful targeting, putting human lives and dignity at stake. States must negotiate a legally binding treaty, including a ban on anti-personnel systems. Full post \u2192 https://t.co/LIHi0weU55 #StopKillerRobots https://t.co/CyLNtb",
-      "relevance_score": 70.0,
-      "saudi_relevant": false,
-      "score": 60,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-04T07:23:17Z",
-      "source": "x",
-      "source_published_at": "2026-12-03T08:37:19Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/ICRC_LawPolicy/status/2128408225263620315",
-      "status": "x-intel",
-      "title": "AI-powered #autonomousweapons risk discriminatory and unlawful targeting, putting human lives and dignity at stake. States must negotiate a legally binding trea",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
       "claim_key": "bcbf02180b905d366d7d2119335e302e5cd8b947e92382b7bf7f0f5a0afbb1f9",
       "confidence": 0,
       "event_time": "2026-12-04T03:47:42Z",
@@ -2802,13 +2799,13 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-05T13:34:14Z",
+    "alerted_at": "2026-12-06T10:52:09Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV1drWW0zSGZJeHBldWFscHR1djhFTUpPMG9wd2s1elR4bXktOEhKVWxabUh4N01KOGJxQXRQQ1BIeDg1bHpLaGRWZk9fd2pYU1JwWGNBelBKc0laSDNldnBDV1VKZU5BVF9xSE9oRGp4b01hcHJlaENfTFZjdmZ4ek1qZEdHQUlrRDFHaGdSbllwREdPX3ItcTR0YTFmVzBackN6ZGZpcEdPU293dUtv",
-    "title": "Power outage affects early morning operations at Twin Cities airport - MPR News"
+    "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBbWMtMTRqMkg1T0RuTkVTYVptam45RjBvcFowV2pJQ3g3bmx5RG94QmpWR0wxYzZvQlAwOHFNaEwwWWpTSkU1em96NFlJQkJmVnlqTllpNDJIaFZ5Yk55VzRLZ08tdUQ1YmZWVVlXTnd3Vms",
+    "title": "FAA Issues New Ground Stop for Some Denver-Bound Flights Due to Low Visibility - Avi-Go"
   },
   "last_run": {
-    "alerted_now": 0,
+    "alerted_now": 1,
     "clustered": 8,
     "collected": 9,
     "corroborated_count": 0,
@@ -2816,15 +2813,15 @@
     "initial_source_counts": {
       "google-news": 9
     },
-    "initial_x_relevant": 5,
+    "initial_x_relevant": 6,
     "news_fallback_collected": 0,
     "overflow_pending": 0,
     "pending_now": 0,
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 13.679,
-      "projected_minutes_per_30d": 656.61,
+      "measured_seconds": 16.437,
+      "projected_minutes_per_30d": 788.99,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -2838,7 +2835,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 4,
+    "stage1_survivors": 5,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -2862,11 +2859,11 @@
       "twitter_cookie_present": true
     },
     "x_collector_status": "healthy",
-    "x_intel_published": 0
+    "x_intel_published": 1
   },
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-06T02:35:50Z",
+  "updated_at": "2026-12-06T10:52:09Z",
   "version": 1
 }
