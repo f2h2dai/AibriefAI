@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:53:36Z",
+  "generated_at": "2026-12-08T05:59:08Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-08T00:53:36Z",
+  "latest_successful_run": "2026-12-08T05:59:08Z",
   "highest_ranked_signal": {
-    "id": "github-005",
-    "title": "Muhsafsla3/why-every-variable-is-now-data2-20261208",
-    "action_score": 75.5,
-    "url": "https://github.com/Muhsafsla3/why-every-variable-is-now-data2-20261208"
+    "id": "arxiv-011",
+    "title": "Prism: Agent-Collaborative Hybrid Cost Model Design for AI Accelerators",
+    "action_score": 79.25,
+    "url": "https://arxiv.org/abs/2612.10324v1"
   },
   "source_contribution": {
-    "github": 8,
     "google-news": 2,
-    "hackernews": 2
+    "github": 8,
+    "arxiv": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1029)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 943)"
     }
   ],
-  "runtime_seconds": 46.896,
+  "runtime_seconds": 32.513,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-08T00:53:36Z",
+    "planned_at": "2026-12-08T05:59:08Z",
     "production_threshold": 70.0
   }
 }
