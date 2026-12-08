@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:59:08Z",
+  "generated_at": "2026-12-08T22:41:56Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.8333,
+  "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-08T05:59:08Z",
+  "latest_successful_run": "2026-12-08T22:41:56Z",
   "highest_ranked_signal": {
-    "id": "arxiv-011",
-    "title": "Prism: Agent-Collaborative Hybrid Cost Model Design for AI Accelerators",
-    "action_score": 79.25,
-    "url": "https://arxiv.org/abs/2612.10324v1"
+    "id": "github-010",
+    "title": "Strategic-Automation/violin",
+    "action_score": 76.0,
+    "url": "https://github.com/Strategic-Automation/violin"
   },
   "source_contribution": {
-    "google-news": 2,
     "github": 8,
-    "arxiv": 2
+    "hackernews": 3,
+    "google-news": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 943)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 797)"
     }
   ],
-  "runtime_seconds": 32.513,
+  "runtime_seconds": 76.974,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-08T05:59:08Z",
+    "planned_at": "2026-12-08T22:41:56Z",
     "production_threshold": 70.0
   }
 }
