@@ -1,33 +1,28 @@
 {
-  "generated_at": "2026-12-08T22:41:56Z",
+  "generated_at": "2026-12-09T03:17:41Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "source_failure_rate": 0.0,
+  "primary_source_link_rate": 0.9167,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-08T22:41:56Z",
+  "latest_successful_run": "2026-12-09T03:17:41Z",
   "highest_ranked_signal": {
-    "id": "github-010",
-    "title": "Strategic-Automation/violin",
-    "action_score": 76.0,
-    "url": "https://github.com/Strategic-Automation/violin"
+    "id": "arxiv-017",
+    "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+    "action_score": 81.75,
+    "url": "https://arxiv.org/abs/2612.12838v1"
   },
   "source_contribution": {
-    "github": 8,
-    "hackernews": 3,
+    "arxiv": 6,
+    "github": 5,
     "google-news": 1
   },
-  "failed_sources": [
-    {
-      "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 797)"
-    }
-  ],
-  "runtime_seconds": 76.974,
+  "failed_sources": [],
+  "runtime_seconds": 59.024,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +82,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-08T22:41:56Z",
+    "planned_at": "2026-12-09T03:17:41Z",
     "production_threshold": 70.0
   }
 }
