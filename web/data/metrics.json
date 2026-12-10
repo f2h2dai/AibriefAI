@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T01:51:00Z",
+  "generated_at": "2026-12-10T07:21:50Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "primary_source_link_rate": 0.9167,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-10T01:51:00Z",
+  "latest_successful_run": "2026-12-10T07:21:50Z",
   "highest_ranked_signal": {
-    "id": "github-009",
-    "title": "mahdii99/DealHunter",
-    "action_score": 76.75,
-    "url": "https://github.com/mahdii99/DealHunter"
+    "id": "arxiv-014",
+    "title": "Learning to Reason over Long-Horizon Personal Visual Data",
+    "action_score": 80.5,
+    "url": "https://arxiv.org/abs/2612.15482v1"
   },
   "source_contribution": {
-    "github": 8,
-    "google-news": 3,
-    "hackernews": 1
+    "arxiv": 4,
+    "github": 7,
+    "google-news": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1188)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1279)"
     }
   ],
-  "runtime_seconds": 40.368,
+  "runtime_seconds": 86.565,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-10T01:51:00Z",
+    "planned_at": "2026-12-10T07:21:50Z",
     "production_threshold": 70.0
   }
 }
