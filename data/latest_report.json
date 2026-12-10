@@ -1,146 +1,146 @@
 {
   "project": "AIbrief",
-  "generated_at": "2026-12-09T03:17:41Z",
+  "generated_at": "2026-12-10T01:51:00Z",
   "signals": 12,
-  "approved": 12,
-  "held": 0,
-  "errors": 0,
+  "approved": 11,
+  "held": 1,
+  "errors": 1,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 8,
+    "gemini": 7,
     "groq": 4,
-    "rule-based": 0
+    "rule-based": 1
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.75,
+  "max_source_age_days": 0.98,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "events": [
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"\\\"MizarVision\\\" OR \\\"AI-tagged satellite\\\" OR \\\"geospatial intelligence\\\" OR \\\"military assets\\\" since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "bird search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-12-02\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
+      "message": "twitter search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-03\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "opencli twitter search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"\\\"Operation Epic Fury\\\" OR \\\"Grok missiles\\\" OR \\\"2,000 targets\\\" OR \\\"96 hours\\\" since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "bird search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-02\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
+      "message": "twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-03\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object "
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "opencli twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"\\\"الذكاء الاصطناعي\\\" عسكري OR \\\"غروك\\\" البنتاغون OR \\\"ذكاء اصطناعي\\\" استهداف OR \\\"طائرات مسيرة\\\" since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "bird search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-02\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object "
+      "message": "twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-03\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute '"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "opencli twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "bird search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-02\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute '"
+      "message": "twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-03\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "opencli twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "bird search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-03\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-09T03:17:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-02\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
-    },
-    {
-      "time": "2026-12-09T03:17:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
-    },
-    {
-      "time": "2026-12-09T03:17:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "bird search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-02\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
-    },
-    {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-09T03:17:41Z",
+      "time": "2026-12-10T01:51:00Z",
       "level": "warning",
       "agent": "GeminiRouter",
       "message": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. "
+    },
+    {
+      "time": "2026-12-10T01:51:00Z",
+      "level": "error",
+      "agent": "GroqRouter",
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1188)"
+    },
+    {
+      "time": "2026-12-10T01:51:00Z",
+      "level": "info",
+      "agent": "RaindropTriageAgent",
+      "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2026-12-10T01:51:00Z",
+      "level": "info",
+      "agent": "NotificationAgent",
+      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": false,
-  "notification_sent": false,
-  "notification_reason": "not morning run"
+  "notification_enabled": true,
+  "notification_sent": true,
+  "notification_reason": "sent"
 }
