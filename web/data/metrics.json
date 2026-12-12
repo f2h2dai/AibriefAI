@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:55:24Z",
+  "generated_at": "2026-12-12T04:39:17Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.9167,
+  "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-11T08:55:24Z",
+  "latest_successful_run": "2026-12-12T04:39:17Z",
   "highest_ranked_signal": {
-    "id": "arxiv-015",
+    "id": "arxiv-012",
     "title": "How AI Agents Refactor, and How We Perceive It",
-    "action_score": 79.25,
+    "action_score": 78.5,
     "url": "https://arxiv.org/abs/2612.17282v1"
   },
   "source_contribution": {
-    "arxiv": 4,
-    "google-news": 1,
-    "github": 7
+    "github": 8,
+    "google-news": 2,
+    "arxiv": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1026)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 827)"
     }
   ],
-  "runtime_seconds": 30.852,
+  "runtime_seconds": 38.49,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-11T08:55:24Z",
+    "planned_at": "2026-12-12T04:39:17Z",
     "production_threshold": 70.0
   }
 }
