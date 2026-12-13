@@ -1,33 +1,34 @@
 {
-  "generated_at": "2026-12-12T09:11:13Z",
+  "generated_at": "2026-12-13T03:25:10Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "source_failure_rate": 0.2,
+  "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-12T09:11:13Z",
+  "latest_successful_run": "2026-12-13T03:25:10Z",
   "highest_ranked_signal": {
-    "id": "github-005",
-    "title": "shibing624/ai-paper-analysis",
-    "action_score": 76.0,
-    "url": "https://github.com/shibing624/ai-paper-analysis"
+    "id": "github-009",
+    "title": "Dinaverse/ai-agent-skill-definitions",
+    "action_score": 78.5,
+    "url": "https://github.com/Dinaverse/ai-agent-skill-definitions"
   },
   "source_contribution": {
     "github": 8,
-    "hackernews": 2,
-    "google-news": 2
+    "google-news": 1,
+    "hackernews": 1,
+    "arxiv": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 823)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 976)"
     }
   ],
-  "runtime_seconds": 59.691,
+  "runtime_seconds": 34.727,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +88,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-12T09:11:13Z",
+    "planned_at": "2026-12-13T03:25:10Z",
     "production_threshold": 70.0
   }
 }
