@@ -1,5 +1,5 @@
 {
-  "alerted_count": 4,
+  "alerted_count": 3,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -133,48 +133,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "6a8e9426f079809d598a365826e3a8aaf334907f09c82b99e41ebd0f98f0b595",
-      "confidence": 0,
-      "event_time": "2026-09-07T07:00:00Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-09-07T07:00:00Z",
-          "independence_group": null,
-          "observation_time": "2026-12-10T07:54:26Z",
-          "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQUZDcU1BSk9LSVVhd2dHakRJdjVXQ1VNeDJhN1FodFpMRy1wbHhDeldHMUx5QVZKaEZLOUNuSVM1c1lpTzhlVmNmQk9CSEttQ2JjOEE5VWVQN1VaTjdiTlYzV1BQUjdrUVpmVDdTdEEwcGY4czNTT0dwYlNCRVNXS01sVHNnM1hJRGhwa05sYzZGVDgtaDJ6c3BUbzgzRXItR2hKUWNTcmI5MW9JY2RrbjJ3",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQUZDcU1BSk9LSVVhd2dHakRJdjVXQ1VNeDJhN1FodFpMRy1wbHhDeldHMUx5QVZKaEZLOUNuSVM1c1lpTzhlVmNmQk9CSEttQ2JjOEE5VWVQN1VaTjdiTlYzV1BQUjdrUVpmVDdTdEEwcGY4czNTT0dwYlNCRVNXS01sVHNnM1hJRGhwa05sYzZGVDgtaDJ6c3BUbzgzRXItR2hKUWNTcmI5MW9JY2RrbjJ3"
-      ],
-      "freshness": "stale",
-      "id": "story-31b288b628122314728d0935",
-      "observed_at": "2026-12-10T07:54:26Z",
-      "reason": "LG TV flaws could let attackers listen in, even in standby mode - Malwarebytes Malwarebytes",
-      "relevance_score": 15.0,
-      "saudi_relevant": false,
-      "score": 15.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-10T07:54:26Z",
-      "source": "google-news",
-      "source_published_at": "2026-09-07T07:00:00Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQUZDcU1BSk9LSVVhd2dHakRJdjVXQ1VNeDJhN1FodFpMRy1wbHhDeldHMUx5QVZKaEZLOUNuSVM1c1lpTzhlVmNmQk9CSEttQ2JjOEE5VWVQN1VaTjdiTlYzV1BQUjdrUVpmVDdTdEEwcGY4czNTT0dwYlNCRVNXS01sVHNnM1hJRGhwa05sYzZGVDgtaDJ6c3BUbzgzRXItR2hKUWNTcmI5MW9JY2RrbjJ3",
-      "status": "x-intel",
-      "title": "LG TV flaws could let attackers listen in, even in standby mode - Malwarebytes",
-      "webswarm_evidence_terms": [],
-      "webswarm_mode": "",
-      "webswarm_node": ""
     }
   ],
   "last_alert": {
@@ -184,13 +142,13 @@
     "title": "San Diego airport issued temporary ground stop amid runway light repair - 10News.com"
   },
   "last_run": {
-    "alerted_now": 1,
-    "clustered": 8,
-    "collected": 9,
+    "alerted_now": 0,
+    "clustered": 7,
+    "collected": 8,
     "corroborated_count": 0,
-    "initial_collected": 9,
+    "initial_collected": 8,
     "initial_source_counts": {
-      "google-news": 9
+      "google-news": 8
     },
     "initial_x_relevant": 5,
     "news_fallback_collected": 0,
@@ -199,8 +157,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 15.922,
-      "projected_minutes_per_30d": 764.27,
+      "measured_seconds": 18.727,
+      "projected_minutes_per_30d": 898.91,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -238,11 +196,11 @@
       "twitter_cookie_present": true
     },
     "x_collector_status": "healthy",
-    "x_intel_published": 1
+    "x_intel_published": 0
   },
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-12T23:44:17Z",
+  "updated_at": "2026-12-13T10:18:08Z",
   "version": 1
 }
