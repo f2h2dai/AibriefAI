@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:00:36Z",
+  "generated_at": "2026-12-15T13:42:46Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,9 +9,9 @@
   "source_failure_rate": 0.3333,
   "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-15T09:00:36Z",
+  "latest_successful_run": "2026-12-15T13:42:46Z",
   "highest_ranked_signal": {
-    "id": "arxiv-014",
+    "id": "arxiv-016",
     "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
     "action_score": 77.5,
     "url": "https://arxiv.org/abs/2612.22831v1"
@@ -23,10 +23,10 @@
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 851)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1095)"
     }
   ],
-  "runtime_seconds": 21.898,
+  "runtime_seconds": 49.623,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -86,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-15T09:00:36Z",
+    "planned_at": "2026-12-15T13:42:46Z",
     "production_threshold": 70.0
   }
 }
