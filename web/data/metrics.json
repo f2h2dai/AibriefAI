@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:22:44Z",
+  "generated_at": "2026-12-16T20:29:39Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,26 +7,26 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.3333,
-  "primary_source_link_rate": 1.0,
+  "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-16T08:22:44Z",
+  "latest_successful_run": "2026-12-16T20:29:39Z",
   "highest_ranked_signal": {
-    "id": "arxiv-019",
-    "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
-    "action_score": 79.25,
-    "url": "https://arxiv.org/abs/2612.24873v1"
+    "id": "github-012",
+    "title": "Mehul-Gupta-SMH/Commonality",
+    "action_score": 74.5,
+    "url": "https://github.com/Mehul-Gupta-SMH/Commonality"
   },
   "source_contribution": {
-    "arxiv": 4,
-    "github": 8
+    "github": 8,
+    "hackernews": 4
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 2 column 9 (char 10)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1122)"
     }
   ],
-  "runtime_seconds": 52.518,
+  "runtime_seconds": 48.412,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -86,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-16T08:22:44Z",
+    "planned_at": "2026-12-16T20:29:39Z",
     "production_threshold": 70.0
   }
 }
