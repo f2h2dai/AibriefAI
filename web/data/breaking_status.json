@@ -1,7 +1,51 @@
 {
-  "alerted_count": 12,
+  "alerted_count": 13,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "ff71c7f8c3e0d20c768a8532a984e78e8f9d159c6a37501ad8e4644d9dafde21",
+      "confidence": 0,
+      "event_time": "2026-12-16T23:00:00Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-16T23:00:00Z",
+          "independence_group": null,
+          "observation_time": "2026-12-16T23:34:02Z",
+          "original_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE"
+      ],
+      "freshness": "fresh",
+      "id": "story-f82f8ba9ec7ba9a40ab2050b",
+      "observed_at": "2026-12-16T23:34:02Z",
+      "reason": "Travel advisory issued for McGhee Tyson Airport amidst Wi-Fi outage, airport says - WVLT WVLT",
+      "relevance_score": 45.0,
+      "saudi_relevant": false,
+      "score": 45.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-16T23:34:02Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-16T23:00:00Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE",
+      "status": "x-intel",
+      "title": "Travel advisory issued for McGhee Tyson Airport amidst Wi-Fi outage, airport says - WVLT",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "df0838ebde1409d8dc37d044fcd59174ad6ef8775481bb25ff453787840f9af8",
       "confidence": 0,
@@ -570,10 +614,10 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-16T17:36:19Z",
+    "alerted_at": "2026-12-16T23:34:02Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZ3pBTjJ1djlablFVLWhaYWhvb2xMLXFNcEp3Q1ZBV1R1RWhsbUVTQWhiSUtzNHlMSFJQWEpXNkVDUTRNVFRZUDFQNDlBODNyZFh2ZlMxNGFjdWZPVEN4SUtsV1BGYU90cVU0bGRLZEw2SXR2ekZybzFjX3pGVlQ1QzZPcE5ZSmRfMGlXNE14UklHdGNreG9Ka2h4SDh0SVNjR2lETTB1Y1c2NmZNZC11Q1RPbGJaal9hZC03NzZ5Qzhfb0JBRFE",
-    "title": "Microsoft restores Azure storage after outage disrupts flights, school software and business apps - GeekWire"
+    "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE",
+    "title": "Travel advisory issued for McGhee Tyson Airport amidst Wi-Fi outage, airport says - WVLT"
   },
   "last_run": {
     "alerted_now": 1,
@@ -591,8 +635,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 13.925,
-      "projected_minutes_per_30d": 668.39,
+      "measured_seconds": 14.661,
+      "projected_minutes_per_30d": 703.72,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -635,6 +679,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-16T17:36:19Z",
+  "updated_at": "2026-12-16T23:34:02Z",
   "version": 1
 }
