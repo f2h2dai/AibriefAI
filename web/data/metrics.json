@@ -1,37 +1,32 @@
 {
-  "generated_at": "2026-12-16T05:18:26Z",
+  "generated_at": "2026-12-16T08:22:44Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.4,
-  "primary_source_link_rate": 0.6667,
+  "source_failure_rate": 0.3333,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-16T05:18:26Z",
+  "latest_successful_run": "2026-12-16T08:22:44Z",
   "highest_ranked_signal": {
-    "id": "arxiv-010",
+    "id": "arxiv-019",
     "title": "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science",
     "action_score": 79.25,
     "url": "https://arxiv.org/abs/2612.24873v1"
   },
   "source_contribution": {
-    "arxiv": 8,
-    "hackernews": 2,
-    "google-news": 2
+    "arxiv": 4,
+    "github": 8
   },
   "failed_sources": [
     {
-      "source": "GitHubAgent",
-      "reason": "HTTP Error 403: rate limit exceeded"
-    },
-    {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 903)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 2 column 9 (char 10)"
     }
   ],
-  "runtime_seconds": 26.425,
+  "runtime_seconds": 52.518,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -91,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-16T05:18:26Z",
+    "planned_at": "2026-12-16T08:22:44Z",
     "production_threshold": 70.0
   }
 }
