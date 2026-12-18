@@ -1,28 +1,32 @@
 {
-  "generated_at": "2026-12-17T21:49:10Z",
+  "generated_at": "2026-12-18T16:59:29Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.0,
-  "primary_source_link_rate": 0.6667,
+  "source_failure_rate": 0.3333,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-17T21:49:10Z",
+  "latest_successful_run": "2026-12-18T16:59:29Z",
   "highest_ranked_signal": {
-    "id": "github-007",
-    "title": "aadegtyarev/agent-artifacts",
-    "action_score": 75.5,
-    "url": "https://github.com/aadegtyarev/agent-artifacts"
+    "id": "arxiv-019",
+    "title": "Coordinating AI Agent Emergency Shutdowns",
+    "action_score": 82.5,
+    "url": "https://arxiv.org/abs/2612.29291v1"
   },
   "source_contribution": {
-    "github": 8,
-    "hackernews": 3,
-    "google-news": 1
+    "arxiv": 5,
+    "github": 7
   },
-  "failed_sources": [],
-  "runtime_seconds": 28.466,
+  "failed_sources": [
+    {
+      "source": "GroqRouter",
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 908)"
+    }
+  ],
+  "runtime_seconds": 48.254,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -82,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-17T21:49:10Z",
+    "planned_at": "2026-12-18T16:59:29Z",
     "production_threshold": 70.0
   }
 }
