@@ -1,9 +1,9 @@
 {
   "project": "AIbrief",
-  "generated_at": "2026-12-18T21:38:13Z",
+  "generated_at": "2026-12-19T16:08:57Z",
   "signals": 12,
-  "approved": 12,
-  "held": 0,
+  "approved": 10,
+  "held": 2,
   "errors": 2,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
@@ -15,132 +15,132 @@
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.21,
+  "max_source_age_days": 1.92,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "events": [
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-11\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object "
+      "message": "opencli twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "bird search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"(\\\"Saudi\\\" OR \\\"KSA\\\" OR \\\"Riyadh\\\" OR \\\"Nusuk\\\" OR \\\"Saudi National Bank\\\") (AI OR cyber OR security OR surveillance OR leaked OR exposed) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-12\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute '"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-11\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute '"
+      "message": "opencli twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "bird search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "bird search \"(\\\"LG TV\\\" OR \\\"smart TV\\\" OR \\\"connected device\\\") (privacy OR surveillance OR microphone OR telemetry OR vulnerability) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
+      "message": "twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-12\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-11\" --json --max 20 --full-text exited 1. stderr: WARNING twitter_cli.client: Failed to init ClientTransaction: 'NoneType' object has no attribute 'group'"
+      "message": "opencli twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "opencli twitter search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'opencli'"
+      "message": "bird search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-12\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "bird search \"(السعودية OR الرياض OR نسك) (اختراق OR تسريب OR مراقبة OR أمن سيبراني OR ذكاء اصطناعي) since:2026-12-11\" exited 127. stderr: [Errno 2] No such file or directory: 'bird'"
-    },
-    {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "GeminiRouter",
       "message": "Gemini TimeoutError: The read operation timed out"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 997)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 910)"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 987)"
+      "message": "Groq error: JSONDecodeError: Expecting ',' delimiter: line 3 column 112 (char 631)"
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "warning",
       "agent": "GroqRouter",
       "message": "Groq rate limit reached; remaining signals use rule-based fallback."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-18T21:38:13Z",
+      "time": "2026-12-19T16:08:57Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2026-12-19T16:08:57Z",
+      "level": "info",
+      "agent": "NotificationAgent",
+      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": false,
-  "notification_sent": false,
-  "notification_reason": "not morning run"
+  "notification_enabled": true,
+  "notification_sent": true,
+  "notification_reason": "sent"
 }
