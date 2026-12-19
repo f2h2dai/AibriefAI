@@ -1,7 +1,51 @@
 {
-  "alerted_count": 17,
+  "alerted_count": 18,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "15da9afe19d7159cb03d9837cb2753c13a08ae98c648df5098e457f59f6925e8",
+      "confidence": 0,
+      "event_time": "2026-12-19T02:34:43Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T02:34:43Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T04:27:26Z",
+          "original_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObnNoTTIwRVhPZjQyOHlRblFrejU1M2dQem92VGg4NkhlLWZlQk5HXzhtQ0JJMWFtdHRKS2U3V3BZemRNNWNpbU5YTC1sWFV2Z3A3aTNyemhOYVYwLTFtWGU0SUtoc1lab1BzUldMQ1U0eVhsNC15ZzlJWlZTdHE5cVZ4U21Udkh6eGRhazhOS3FiZGpNY1RRdDY3Q3VOejBQYXVucHoyZlREZw",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObnNoTTIwRVhPZjQyOHlRblFrejU1M2dQem92VGg4NkhlLWZlQk5HXzhtQ0JJMWFtdHRKS2U3V3BZemRNNWNpbU5YTC1sWFV2Z3A3aTNyemhOYVYwLTFtWGU0SUtoc1lab1BzUldMQ1U0eVhsNC15ZzlJWlZTdHE5cVZ4U21Udkh6eGRhazhOS3FiZGpNY1RRdDY3Q3VOejBQYXVucHoyZlREZw"
+      ],
+      "freshness": "fresh",
+      "id": "story-afc5f0b3a2807eab24aaf494",
+      "observed_at": "2026-12-19T04:27:26Z",
+      "reason": "FAA imposes ground stop at Los Angeles airport over radar outage - Reuters Reuters",
+      "relevance_score": 45.0,
+      "saudi_relevant": false,
+      "score": 45.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T04:27:26Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-19T02:34:43Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObnNoTTIwRVhPZjQyOHlRblFrejU1M2dQem92VGg4NkhlLWZlQk5HXzhtQ0JJMWFtdHRKS2U3V3BZemRNNWNpbU5YTC1sWFV2Z3A3aTNyemhOYVYwLTFtWGU0SUtoc1lab1BzUldMQ1U0eVhsNC15ZzlJWlZTdHE5cVZ4U21Udkh6eGRhazhOS3FiZGpNY1RRdDY3Q3VOejBQYXVucHoyZlREZw",
+      "status": "x-intel",
+      "title": "FAA imposes ground stop at Los Angeles airport over radar outage - Reuters",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "5aec9eaf46821826fbaab516413a89ab895b426720f5a13c8ed2abb5db06425b",
       "confidence": 0,
@@ -766,10 +810,10 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-18T23:59:58Z",
+    "alerted_at": "2026-12-19T04:27:26Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNUVZCYVhCU2YycmN6eklCRzdiU2sxaFMxNDdNOTd3RHJuMWp6UGNSQ1JLeURheXU2ckI5bUl6ak90SUp6alNHc2I2VHRiMThXX2MzaEgtclk5T1VmUTJBSU9UNkNiOEtzaVZDdmZIdEdNSElOLWxnQzJvYkhHWTk2SkM2ejlSbXZ6N096QUhrUmZYaXlIdW54Wm5sZWJwUkhWUjIwTjQ4bFF2NTVPSTdYei1ra3Jyb1NoUy1DdEF3ekNRbmlhOGRraGU5NnMxYldhY2NKY1J2VFVZbzd2dTRBOA",
-    "title": "NBC 6. . Miami airport outage causes long lines, baggage delays amid holiday travel rush. A network outage at Miami International Airport (MIA) is disrupting op"
+    "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObnNoTTIwRVhPZjQyOHlRblFrejU1M2dQem92VGg4NkhlLWZlQk5HXzhtQ0JJMWFtdHRKS2U3V3BZemRNNWNpbU5YTC1sWFV2Z3A3aTNyemhOYVYwLTFtWGU0SUtoc1lab1BzUldMQ1U0eVhsNC15ZzlJWlZTdHE5cVZ4U21Udkh6eGRhazhOS3FiZGpNY1RRdDY3Q3VOejBQYXVucHoyZlREZw",
+    "title": "FAA imposes ground stop at Los Angeles airport over radar outage - Reuters"
   },
   "last_run": {
     "alerted_now": 1,
@@ -787,8 +831,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 15.113,
-      "projected_minutes_per_30d": 725.43,
+      "measured_seconds": 11.287,
+      "projected_minutes_per_30d": 541.76,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -831,6 +875,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-18T23:59:58Z",
+  "updated_at": "2026-12-19T04:27:26Z",
   "version": 1
 }
