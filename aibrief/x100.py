@@ -51,6 +51,9 @@ def digest(signals, now):
     result = []
     for row,account,stamp,body in eligible(signals,now):
         ar = ' '.join((row.get('brief_ar') or '').split())
+        recipient = re.match(r'\s*(@[A-Za-z0-9_]+)', row.get('content', ''))
+        if recipient and recipient[1].lower() in ar.lower():
+            continue
         if row.get('provider') not in ('groq','gemini') or len(ar)>320:
             continue
         if len(re.findall('[ء-ي]',ar)) < max(14,.5*sum(c.isalpha() for c in ar)):

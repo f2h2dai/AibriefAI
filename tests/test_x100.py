@@ -51,3 +51,8 @@ class X100(unittest.TestCase):
         env['x100_enabled']=True
         exec(block,env)
         self.assertEqual('OpenAI',env['feed']['x100']['items'][0]['author'])
+
+    def test_recipient_is_not_the_author(self):
+        item=dict(post(),content='@somebody Our new AI model is available for testing today.',
+                  brief_ar='بحسب @somebody يتوفر نموذج الذكاء الاصطناعي للاختبار اليوم.')
+        self.assertFalse(digest([item],now))
