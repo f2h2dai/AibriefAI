@@ -1106,3 +1106,10 @@ these surfaces. Keep the editorial layout unchanged. Use a mirrored icon rail wi
 expansion, collapsed on mobile. The system and task pages share a pale blue workspace,
 Riyadh clock, calendar and status filters. Task details use accessible disclosure controls.
 Percentages must name a measured denominator. Missing runtime or completion uses a dash.
+
+## 2026-12-21 • Page Drop navigation
+
+The menu button reveals a full-width navigation panel while the page moves down.
+Keep the compact desktop shortcuts, mirror their reserved space with direction,
+and use a single menu button on mobile. Support Escape and reduced motion.
+The Arabic timeline label is المتابعة الزمنية.

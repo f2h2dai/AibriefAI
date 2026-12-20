@@ -104,7 +104,7 @@ function render(){
  }
  if(!area.childElementCount){
   const empty=document.createElement('p');
-  empty.textContent=({identity:'لم تتأكد هوية حساب القراءة. أُوقف عرض الخط الزمني.',empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'})[feed?.state]||'خلاصة المتابعة غير متاحة حاليًا.';area.append(empty);
+  empty.textContent=({identity:'لم تتأكد هوية حساب القراءة. توقّف عرض المتابعة الزمنية.',empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'})[feed?.state]||'المتابعة الزمنية غير متاحة حاليًا.';area.append(empty);
  }
  if(feed&&Number.isFinite(Date.parse(feed.checked))){
   const stamp=document.createElement('small');
