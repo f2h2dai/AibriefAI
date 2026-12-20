@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T07:35:01Z",
+  "generated_at": "2026-12-20T16:25:46Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,24 +9,24 @@
   "source_failure_rate": 0.3333,
   "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-20T07:35:01Z",
+  "latest_successful_run": "2026-12-20T16:25:46Z",
   "highest_ranked_signal": {
-    "id": "github-008",
-    "title": "Tokagero13/agent-ntf",
-    "action_score": 75.5,
-    "url": "https://github.com/Tokagero13/agent-ntf"
+    "id": "twitter-020",
+    "title": "@emollick: This year, AI became much more powerful which also had the effect of making AI much more accessible &amp; easy-to-use for most people. Promp",
+    "action_score": 73.5,
+    "url": "https://x.com/emollick/status/2134668655048741087"
   },
   "source_contribution": {
-    "github": 6,
-    "twitter": 6
+    "twitter": 7,
+    "github": 5
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 855)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 976)"
     }
   ],
-  "runtime_seconds": 126.807,
+  "runtime_seconds": 139.223,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -61,7 +61,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 6,
+    "public_x_signals": 7,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -86,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-20T07:35:01Z",
+    "planned_at": "2026-12-20T16:25:46Z",
     "production_threshold": 70.0
   }
 }
