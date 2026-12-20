@@ -64,3 +64,10 @@ class World(unittest.TestCase):
         self.assertIn('persist-credentials: false',workflow)
         self.assertRegex(workflow,r'actions/checkout@[a-f0-9]{40}')
         self.assertNotIn('github.token',workflow.split('Publish only')[0])
+
+    def test_direct_news_and_link_scope(self):
+        now=datetime(2026,12,20,tzinfo=timezone.utc)
+        raw=b'<rss><channel><item><title>Mobile banking outage</title><link>https://www.finextra.com/newsarticle/123/bank</link><pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        self.assertEqual(parse(raw,'Finextra',now)[0]['topic'],'Banking')
+        self.assertFalse(parse(raw.replace(b'finextra.com',b'example.org'),'Finextra',now))
+        self.assertFalse(parse(raw.replace(b'/bank<',b'/bank?secret=123<'),'Finextra',now))

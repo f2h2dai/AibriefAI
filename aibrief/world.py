@@ -30,7 +30,28 @@ def classify(title):
     if re.search(APPS,s):
         return 'Messaging'
 
+DIRECT={
+    'Finextra':'https://www.finextra.com/rss/headlines.aspx',
+    'BankInfoSecurity':'https://www.bankinfosecurity.com/rssFeeds.php?type=main',
+    'The Quantum Insider':'https://thequantuminsider.com/feed/',
+    'Dark Reading':'https://www.darkreading.com/rss.xml',
+    'The Register':'https://www.theregister.com/headlines.atom',
+    'BleepingComputer':'https://www.bleepingcomputer.com/feed/',
+    'SecurityWeek':'https://www.securityweek.com/feed/',
+    'Al Jazeera':'https://www.aljazeera.com/xml/rss/all.xml',
+    'TechCrunch':'https://techcrunch.com/feed/',
+    'Mobile World Live':'https://www.mobileworldlive.com/feed/',
+    'Android Authority':'https://www.androidauthority.com/feed/'
+}
+
+def direct_link(url,publisher):
+    if publisher not in DIRECT or not re.fullmatch(r'https://[a-z0-9.-]+/[A-Za-z0-9_./~-]+',url):
+        return False
+    u=urlsplit(url)
+    return u.netloc==urlsplit(DIRECT[publisher]).netloc and '..' not in u.path and not u.path.startswith('//')
+
 def feeds():
+    yield from DIRECT.items()
     for os in ['Android','iOS','Desktop']:
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
@@ -62,7 +83,7 @@ def public_row(row):
     if not isinstance(row,dict) or set(row)!=FIELDS:return False
     if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
     if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical'):return False
-    if not isinstance(row['url'],str) or len(row['url'])>4096 or not PUBLIC_LINK.fullmatch(row['url']):return False
+    if not isinstance(row['url'],str) or len(row['url'])>4096 or not (PUBLIC_LINK.fullmatch(row['url']) or direct_link(row['url'],row['source'])):return False
     if row['content']!=row['source']:return False
     return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
                for k,cap in [('title',250),('source',80),('sourcePublishedAt',40)])
@@ -71,18 +92,21 @@ def parse(raw,kind,now):
     if len(raw)>2000000 or b'\x00' in raw or b'<!DOCTYPE' in raw.upper():raise ValueError('Invalid feed')
     root=ET.fromstring(raw)
     rows=[]
-    news=kind=='news'
+    news=kind=='news' or kind in DIRECT
     if root.tag.split('}')[-1] != ('rss' if news else 'feed'):
         raise ValueError('Unexpected feed format')
     for item in root.findall('./channel/item' if news else '{*}entry'):
         try:
             if news:
-                publisher=item.findtext('source') or 'Google News'
+                publisher=kind if kind in DIRECT else item.findtext('source') or 'Google News'
                 title=(item.findtext('title') or '').removesuffix(' - '+publisher)
                 url=item.findtext('link') or ''
                 stamp=parsedate_to_datetime(item.findtext('pubDate') or '')
                 category=classify(title)
                 host='news.google.com'
+                if kind in DIRECT:
+                    if not direct_link(url,kind):continue
+                    host=urlsplit(DIRECT[kind]).netloc
             else:
                 publisher='Signal · GitHub'
                 version=item.findtext('{*}title') or ''
@@ -127,7 +151,7 @@ def fetch(pair):
         with urlopen(Request(url,headers={'User-Agent':'AIbrief/1.0 RSS reader'}),timeout=10) as res:
             return parse(res.read(2000001),kind,datetime.now(timezone.utc))
     except (OSError,ValueError,ET.ParseError) as exc:
-        print(kind,type(exc).__name__)
+        print(kind,type(exc).__name__,getattr(exc,'code',''))
         return None
 
 def main():
@@ -140,7 +164,9 @@ def main():
     if not rows or not any(results):
         raise SystemExit('No usable results. Keeping previous feed.')
     payload=dict(generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',
-                 feeds_ok=ok,feeds_total=len(results),stories=rows)
+                 feeds_ok=ok,feeds_total=len(results),
+                 feeds_failed=[name for (name,_),result in zip(feeds(),results) if result is None],
+                 stories=rows)
     PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(ok,len(results),len(rows))
 
