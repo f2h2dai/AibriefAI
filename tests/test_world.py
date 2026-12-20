@@ -71,3 +71,36 @@ class World(unittest.TestCase):
         self.assertEqual(parse(raw,'Finextra',now)[0]['topic'],'Banking')
         self.assertFalse(parse(raw.replace(b'finextra.com',b'example.org'),'Finextra',now))
         self.assertFalse(parse(raw.replace(b'/bank<',b'/bank?secret=123<'),'Finextra',now))
+
+class ExpandedCoverage(unittest.TestCase):
+    def test_new_topics(self):
+        for title, topic in [
+            ('Signal Desktop retains deleted contacts','Signal'),
+            ('WhatsApp adds end-to-end encrypted backups','E2EE'),
+            ('تشفير من طرف إلى طرف في تطبيق جديد','E2EE'),
+            ('OpenAI launches a new model','AIReleases'),
+            ('ChatGPT service outage','AIIssues'),
+            ('توقف خدمات الذكاء الاصطناعي','AIIssues'),
+            ('Enterprise AI spending grows','AINews'),
+            ('Radio signal down','')]:
+            self.assertEqual(classify(title) or '',topic)
+
+    def test_coverage(self):
+        from aibrief.world import trending
+        now=datetime(2026,12,20,tzinfo=timezone.utc)
+        row=dict(sourcePublishedAt=now.isoformat(),title='OpenAI launches Atlas browser for enterprises',
+                 topic='AIReleases',source='A',url='one')
+        other=dict(row,title='OpenAI unveils Atlas browser for enterprises',url='two')
+        self.assertFalse(trending([row,other],now))
+        self.assertEqual(set(trending([row,dict(other,source='B')],now)),{'one','two'})
+        self.assertFalse(trending([row,dict(other,source='B',sourcePublishedAt='2026-12-15T00:00:00+00:00')],now))
+
+    def test_expanded_search(self):
+        from aibrief.breaking_monitor import x_search_queries, is_x_intel_candidate
+        queries=x_search_queries({'BREAKING_MAX_X_QUERIES':'24'})
+        self.assertLessEqual(len(queries),24)
+        self.assertTrue(any('from:sysxplore' in q for q in queries))
+        self.assertTrue(is_x_intel_candidate(dict(title='Signal Desktop retains deleted contacts',
+            url='https://x.com/sysxplore/status/123',source='x'),{}))
+        self.assertEqual(classify('تقرير عن إطلاق النار والذكاء الاصطناعي'),'AINews')
+        self.assertEqual(classify('Encrypted messaging apps add backups'),'Messaging')

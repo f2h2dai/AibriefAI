@@ -16,6 +16,7 @@ from pathlib import Path
 
 from aibrief.evidence_policy import load_reviews, normalize_signal
 from aibrief.security_gateway import SecurityGateway
+from aibrief.world import classify as world_topic
 from aibrief.webswarm import (
     annotate_candidates as annotate_webswarm_candidates,
     build_ai_brief_webswarm_plan,
@@ -1509,6 +1510,8 @@ def x_intel_relevance_score(candidate: dict) -> int:
         score += 4
     outage_event = any(marker in text for marker in OUTAGE_EVENT_MARKERS)
     outage_domain = any(marker in text for marker in OUTAGE_DOMAIN_MARKERS)
+    if world_topic(text) in {'Signal','E2EE','AIReleases','AIIssues'}:
+        score = max(score, 2)
     if outage_event and outage_domain:
         score += 4
     return score
@@ -2103,6 +2106,12 @@ def x_search_queries(env: dict[str, str]) -> list[str]:
     queries.extend(batched_x_handle_queries(DEFAULT_X_OUTAGE_ACCOUNTS, DEFAULT_X_OUTAGE_ACCOUNT_QUERY, batch_size))
     queries.extend(batched_x_handle_queries(remaining_handles, DEFAULT_X_ACCOUNT_QUERY, batch_size))
     max_queries = max(1, safe_int(env.get("BREAKING_MAX_X_QUERIES"), 12))
+    if max_queries >= 15:
+        queries[2:2] = [
+            'from:sysxplore (AI OR Linux OR privacy OR encryption OR Signal OR security)',
+            '("Signal Desktop" OR "Signal Messenger" OR "end-to-end encryption" OR E2EE) (privacy OR metadata OR update OR deleted OR issue)',
+            '(AI OR ChatGPT OR Gemini OR Claude) (launches OR releases OR outage OR "open weights" OR incident)',
+        ]
     return queries[:max_queries]
 
 

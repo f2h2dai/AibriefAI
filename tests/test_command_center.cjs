@@ -64,3 +64,15 @@ test('global topics match by category and do not mark outages as attacks',()=>{
  assert.equal(V.matches(s,'','Critical'),false);
  assert.equal(V.matches({title:'traffic signal'},'','Signal'),false);
 });
+
+test('World AI filters separate press coverage, releases, incidents and encryption',()=>{
+  const row={world:true,topic:'AIReleases',title:'OpenAI launches Atlas',sourcePublishedAt:new Date().toISOString()};
+  assert(V.matches(row,'','AINews'));
+  assert(V.matches(row,'','AIReleases'));
+  assert(!V.matches(row,'','AIIssues'));
+  assert(!V.matches(row,'','AITrending'));
+  assert(V.matches({...row,trending:true},'','AITrending'));
+  assert(!V.matches({...row,trending:true,sourcePublishedAt:'2020-01-01'},'','AITrending'));
+  assert(V.matches({title:'Signal Desktop adds end-to-end encrypted backups'},'','E2EE'));
+  assert(!V.matches({title:'Signal Desktop retains contact data'},'','E2EE'));
+});

@@ -10,7 +10,13 @@
     Asia: [/asia|china|chinese|japan|korea|india|آسيا|الصين|اليابان|كوريا|الهند/i, 'آسيا'],
     'Middle East': [/middle east|saudi|iran|israel|qatar|emirates|السعود|إيران|ايران|إسرائيل|قطر|الإمارات|الشرق الأوسط/i, 'الشرق الأوسط']
   };
+  const aiNews = /\b(ai|llms?|openai|chatgpt|claude|anthropic|gemini|deepseek|gpt-?\d+|deepmind|artificial intelligence)\b|الذكاء الاصطناعي/i;
   const worldTopics = {
+    AINews: [aiNews,'أخبار الذكاء الاصطناعي'],
+    AITrending: [/(?!)/,'المتداول في الإعلام التقني'],
+    AIReleases: [/launch|releas|rolls? out|unveil|introduc|إطلاق|تطلق|إصدار|تحديث/i,'إصدارات الذكاء الاصطناعي'],
+    AIIssues: [/outage|failure|privacy|incident|safety|leak|degraded|تعطل|انقطاع|خصوصية|تسريب|ثغرة/i,'أعطال ومخاطر الذكاء الاصطناعي'],
+    E2EE: [/end[- ]to[- ]end (encrypt|security)|\be2ee\b|signal protocol|تشفير.{0,20}طرف.{0,12}طرف|التشفير التام/i,'التشفير من طرف إلى طرف'],
     Signal: [/\bsignal (messenger|app|chat|desktop|android|ios|messaging)|signalapp|سيغنال|سيجنال/i, 'تطبيق Signal'],
     Messaging: [/\b(whatsapp|wechat|telegram|discord|imessage|facetime|messenger)\b|واتساب|تليجرام|تيليجرام/i, 'تطبيقات الاتصال'],
     Banking: [/^(?=.*(?:\bbank(?:s|ing)?\b|payment system|بنك|البنوك|مدفوعات))(?=.*(?:outage|services down|disruption|تعطل|انقطاع|توقف))/is, 'تعطل البنوك والمدفوعات'],
@@ -36,7 +42,14 @@
   const fresh = (s, now=Date.now()) => {const date=Date.parse(eventTime(s)); return Number.isFinite(date) && date<=now+600000 && now-date<=48*3600000;};
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
   const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
-  const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || (Object.hasOwn(worldTopics,topic) ? s.world===true ? s.topic===topic : worldTopics[topic][0].test(corpus(s)) : topics[topic][0].test(corpus(s)))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
+  function worldMatch(s,topic){
+    if(topic==='AITrending')return s.world===true && s.trending===true && Date.now()-Date.parse(eventTime(s))<=48*3600000;
+    if(topic==='AINews' && s.world)return ['AINews','AIReleases','AIIssues'].includes(s.topic);
+    if(topic==='E2EE'||topic==='Messaging'||topic==='Signal')return s.topic===topic||worldTopics[topic][0].test(corpus(s));
+    if(s.world)return s.topic===topic;
+    return (!topic.startsWith('AI')||aiNews.test(corpus(s)))&&worldTopics[topic][0].test(corpus(s));
+  }
+  const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || (Object.hasOwn(worldTopics,topic) ? worldMatch(s,topic) : topics[topic][0].test(corpus(s)))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
   function x100Rows(rows,feed,only,now=Date.now()) {
     const day = ms => new Date(ms+10800000).toISOString().slice(0,10);
     const today=day(now);
@@ -180,6 +193,10 @@
       policy.url(s.url||s.source_url||s.primary_source_url) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
     if(!usable.length)return null;
+    if(key==='stories' && Array.isArray(value.trending_urls)){
+      const hot=new Set(value.trending_urls);
+      usable.forEach(s=>s.trending=hot.has(s.url));
+    }
     return {rows:usable,x100:value.x100,stamp:value.generated_at||value.updated_at||null};
   }
   async function readFeed(path,key){

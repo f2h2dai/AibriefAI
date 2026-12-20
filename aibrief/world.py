@@ -15,11 +15,16 @@ BANK = r'\bbank(s|ing)?\b|payment system|payment network|mobile payments|\batms?
 DOWN = r'outage|offline|disrupt|down\b|unavailable|unable to (access|log)|glitch|restored|service interruption|service failure|تعطل|توقف|خلل|انقطاع|عودة الخدمة'
 SECTOR = BANK + r'|critical infrastructure|hospital|healthcare|airport|airline|railway|power (grid|plant|station)|nuclear|energy|water (supply|plant|utility|treatment)|government|defen[cs]e|ministry|telecom|refinery|pipeline|oil and gas|data cent(er|re)|seaport|military base|\bport\b|utilities|electricity|مستشف|مطار|حكوم|وزارة|اتصالات|كهرباء|مياه|مصاف|بنية تحتية|البنية التحتية|نفط|ميناء|منشأة|منشآت|طاقة'
 ATTACK = r'cyber.?attack|ransomware|breach|hack(ed|ers|ing)|ddos|sabotage|drone strike|missile strike|\battacks?\b|bombing|هجوم|هجمات|اختراق|تسريب|فدية|استهداف|قصف'
+AI = r'\b(?:ai|llms?|openai|chatgpt|anthropic|deepmind|deepseek|hugging face|mistral ai|qwen|gpt-?\d+|claude|gemini|grok|copilot|artificial intelligence|machine learning)\b|ذكاء اصطناعي|الذكاء الاصطناعي|شات جي بي تي'
+ISSUE = DOWN + r'|degraded|elevated error|incident|malfunction|hallucinat|fail(?:s|ure|ed)|privacy|leak|vulnerabilit|lawsuit|safety|backlash|recall|misuse|bias|breach|تسريب|خصوصية|ثغرة|مخاطر|هلوسة|أعطال'
+RELEASE = r'\b(?:launch\w*|releas\w*|introduc\w*|unveil\w*|announc\w*|rolls? out|rolling out|open weights|debuts?|now available|new model|adds|updates?)\b|\b[وف]?(?:إطلاق|تطلق|تطرح|تكشف|تحديث|إصدار|نموذج جديد)\b'
+E2EE = r'end[- ]to[- ]end (?:encrypt|security)|\be2ee\b|e2e encryption|signal protocol|تشفير.{0,20}طرف.{0,12}طرف|التشفير التام'
+
 def classify(title):
     s=title.lower()
     if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|threaten|تهدد|يهدد|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
         return None
-    if re.search(r'\bsignal\b.{0,38}(messag|encrypt|messenger|privacy|app\b|chat|calls|stickers|update|group|outage)|(?:messag|encrypted|app\b|chat|whatsapp).{0,30}\bsignal\b|سيغنال|سيجنال|سيگنال',s) and not re.search(r'traffic signal|signal strength|radio signal|signal processing',s):
+    if re.search(r'\bsignal\b.{0,38}(desktop|android|ios|contact|metadata|delet|messag|encrypt|messenger|privacy|app\b|chat|calls|stickers|update|group|outage)|(?:messag|encrypted|app\b|chat|whatsapp).{0,30}\bsignal\b|سيغنال|سيجنال|سيگنال',s) and not re.search(r'traffic signal|signal strength|radio signal|signal processing',s):
         return 'Signal'
     if re.search(r'post.quantum|quantum.{0,32}(crypt|key distribution|secure|safe|resistant)|\bpqc\b|\bqkd\b|تشفير.{0,22}كم[وي]|توزيع المفاتيح الكم',s):
         return 'Quantum'
@@ -27,10 +32,22 @@ def classify(title):
         return 'Banking'
     if re.search(SECTOR,s) and re.search(ATTACK,s):
         return 'Critical'
-    if re.search(APPS,s):
+    if re.search(E2EE,s):
+        return 'E2EE'
+    if re.search(AI,s):
+        if re.search(ISSUE,s):return 'AIIssues'
+        if re.search(r'إطلاق النار|يدعو إلى إطلاق|fund announces|dividend|stock price',s):
+            return 'AINews'
+        return 'AIReleases' if re.search(RELEASE,s) else 'AINews'
+    if re.search(APPS,s) or re.search(r'encrypted (messag|chat|calls)',s):
         return 'Messaging'
 
 DIRECT={
+    'OpenAI':'https://openai.com/news/rss.xml',
+    'Google AI':'https://blog.google/technology/ai/rss/',
+    'Hugging Face':'https://huggingface.co/blog/feed.xml',
+    'OpenAI Status':'https://status.openai.com/history.rss',
+    'Claude Status':'https://status.claude.com/history.rss',
     'Finextra':'https://www.finextra.com/rss/headlines.aspx',
     'BankInfoSecurity':'https://www.bankinfosecurity.com/rssFeeds.php?type=main',
     'The Quantum Insider':'https://thequantuminsider.com/feed/',
@@ -56,6 +73,12 @@ def feeds():
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '"Signal Desktop" (privacy OR contacts OR metadata OR deletion OR database)',
+            '"Signal Desktop" OR "Signal Protocol" OR "Signal Android" OR "Signal iOS"',
+            '"end-to-end encryption" OR "end-to-end encrypted" OR "E2EE" OR "encrypted messaging"',
+            '(AI OR OpenAI OR Anthropic OR Gemini OR DeepSeek) (launches OR releases OR "open weights" OR "rolls out")',
+            '(ChatGPT OR Claude OR "AI model" OR "AI agent") (outage OR privacy OR incident OR safety OR hallucinations OR vulnerability)',
+            '("artificial intelligence" OR "generative AI" OR "AI infrastructure" OR "AI research")',
             '"Signal messenger" OR "Signal app" OR "Signal messaging" OR "Signal encrypted" OR "Signal chat"',
             '(WhatsApp OR Telegram OR iMessage OR WeChat OR Discord OR FaceTime) (update OR outage OR encryption OR feature)',
             '(Telegram OR WeChat OR Discord OR Signal OR iMessage OR FaceTime) ("new feature" OR "voice calls" OR outage OR "security update" OR "encrypted messaging")',
@@ -64,7 +87,10 @@ def feeds():
             '(cyberattack OR ransomware OR breach OR sabotage) (hospital OR government OR airport OR telecom OR bank OR ministry)',
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
-        ('ar','SA',['"تطبيق سيغنال" OR "تطبيق سيجنال" OR "واتساب" OR "تيليجرام"',
+        ('ar','SA',[
+                    '"الذكاء الاصطناعي" (إطلاق OR تحديث OR أعطال OR مخاطر OR أبحاث)',
+                    '"التشفير من طرف إلى طرف" OR "التشفير التام" OR "تطبيقات المراسلة المشفرة"',
+                    '"تطبيق سيغنال" OR "تطبيق سيجنال" OR "واتساب" OR "تيليجرام"',
                     '"تعطل خدمات" بنوك OR "انقطاع خدمات" بنك OR "تعطل تطبيق" بنك OR "التشفير الكمي" OR "تشفير ما بعد الكم"',
                     '(هجوم OR اختراق OR استهداف) (مطار OR مستشفى OR وزارة OR منشأة OR اتصالات OR ميناء OR كهرباء)'])]:
         for query in queries:
@@ -82,7 +108,7 @@ PRIVATE_TEXT=re.compile(
 def public_row(row):
     if not isinstance(row,dict) or set(row)!=FIELDS:return False
     if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
-    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical'):return False
+    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews'):return False
     if not isinstance(row['url'],str) or len(row['url'])>4096 or not (PUBLIC_LINK.fullmatch(row['url']) or direct_link(row['url'],row['source'])):return False
     if row['content']!=row['source']:return False
     return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
@@ -102,7 +128,13 @@ def parse(raw,kind,now):
                 title=(item.findtext('title') or '').removesuffix(' - '+publisher)
                 url=item.findtext('link') or ''
                 stamp=parsedate_to_datetime(item.findtext('pubDate') or '')
-                category=classify(title)
+                if kind in ('OpenAI Status','Claude Status'):
+                    title=kind+' · '+title
+                    category='AIIssues'
+                else:
+                    category=classify(title)
+                    if not category and kind in ('OpenAI','Google AI','Hugging Face'):
+                        category=classify('AI '+title)
                 host='news.google.com'
                 if kind in DIRECT:
                     if not direct_link(url,kind):continue
@@ -154,6 +186,23 @@ def fetch(pair):
         print(kind,type(exc).__name__,getattr(exc,'code',''))
         return None
 
+def trending(rows,now):
+    """Similar headlines from different named publishers over 48 hours."""
+    stop=set('that with from this will their what about more than after into your launches releases unveils announces artificial intelligence announced launch model models update على بعد هذا الذكاء الاصطناعي تطلق تكشف'.split())
+    candidates=[]
+    hits=set()
+    for r in rows:
+        if not r['topic'].startswith('AI') or r['source']=='Google News':continue
+        if not timedelta(0)<=now-datetime.fromisoformat(r['sourcePublishedAt'])<=timedelta(hours=48):continue
+        words=set(re.findall(r'\w{3,}',r['title'].casefold()))-stop
+        publisher=re.sub(r'\W+','',r['source'].casefold()).removesuffix('com')
+        for other,source,url in candidates:
+            shared=len(words & other)
+            if publisher!=source and shared>=3 and shared*2>=min(len(words),len(other)):
+                hits.update((url,r['url']))
+        candidates.append((words,publisher,r['url']))
+    return hits
+
 def main():
     old=json.loads(PATH.read_text()) if PATH.exists() else {}
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -163,7 +212,8 @@ def main():
     ok=sum(x is not None for x in results)
     if not rows or not any(results):
         raise SystemExit('No usable results. Keeping previous feed.')
-    payload=dict(generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',
+    hot=trending(rows,now)
+    payload=dict(trending_urls=sorted(hot),generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',
                  feeds_ok=ok,feeds_total=len(results),
                  feeds_failed=[name for (name,_),result in zip(feeds(),results) if result is None],
                  stories=rows)
