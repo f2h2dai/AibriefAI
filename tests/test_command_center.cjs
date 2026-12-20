@@ -58,3 +58,9 @@ test('Riyadh digest excludes stale items, other sources and unmatched summaries'
   assert.equal(V.x100Rows(rows,undefined,true,now).length,0);
   assert.equal(V.x100Rows(rows,feed,false,now).length,2);
 });
+test('global topics match by category and do not mark outages as attacks',()=>{
+ const s={world:true,topic:'Banking',title:'Service disruption',source:'News'};
+ assert.equal(V.matches(s,'','Banking'),true);
+ assert.equal(V.matches(s,'','Critical'),false);
+ assert.equal(V.matches({title:'traffic signal'},'','Signal'),false);
+});

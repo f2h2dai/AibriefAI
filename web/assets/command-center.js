@@ -10,7 +10,15 @@
     Asia: [/asia|china|chinese|japan|korea|india|آسيا|الصين|اليابان|كوريا|الهند/i, 'آسيا'],
     'Middle East': [/middle east|saudi|iran|israel|qatar|emirates|السعود|إيران|ايران|إسرائيل|قطر|الإمارات|الشرق الأوسط/i, 'الشرق الأوسط']
   };
+  const worldTopics = {
+    Signal: [/\bsignal (messenger|app|chat|desktop|android|ios|messaging)|signalapp|سيغنال|سيجنال/i, 'تطبيق Signal'],
+    Messaging: [/\b(whatsapp|wechat|telegram|discord|imessage|facetime|messenger)\b|واتساب|تليجرام|تيليجرام/i, 'تطبيقات الاتصال'],
+    Banking: [/^(?=.*(?:\bbank(?:s|ing)?\b|payment system|بنك|البنوك|مدفوعات))(?=.*(?:outage|services down|disruption|تعطل|انقطاع|توقف))/is, 'تعطل البنوك والمدفوعات'],
+    Quantum: [/post.quantum|quantum (cryptography|encryption|key distribution)|التشفير الكمي|تشفير ما بعد الكم/i, 'التشفير الكمي وما بعد الكمي'],
+    Critical: [/^(?=.*(?:hospital|government|power grid|critical infrastructure|airport|refinery|pipeline|telecom|مطار|مستشف|كهرباء|وزارة|اتصالات|منشأة))(?=.*(?:cyber.?attack|ransomware|breach|sabotage|missile strike|drone strike|هجوم|هجمات|استهداف|اختراق))/is, 'تقارير الهجمات على المنشآت']
+  };
   const topics = {
+    ...worldTopics,
     'AI & Agents': [/\bai\b|agent|llm|model|ذكاء|وكلاء|نماذج/i, 'الذكاء الاصطناعي والوكلاء'],
     Infrastructure: [/infrastructure|data cent|compute|cloud|البنية التحتية|حوسبة|مراكز بيانات/i, 'البنية التحتية'],
     Cybersecurity: [/cyber|security|vulnerab|credential|espionage|أمن|ثغرة|تجسس/i, 'الأمن السيبراني'],
@@ -28,7 +36,7 @@
   const fresh = (s, now=Date.now()) => {const date=Date.parse(eventTime(s)); return Number.isFinite(date) && date<=now+600000 && now-date<=48*3600000;};
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
   const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
-  const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || topics[topic][0].test(corpus(s))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
+  const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || (Object.hasOwn(worldTopics,topic) ? s.world===true ? s.topic===topic : worldTopics[topic][0].test(corpus(s)) : topics[topic][0].test(corpus(s)))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
   function x100Rows(rows,feed,only,now=Date.now()) {
     const day = ms => new Date(ms+10800000).toISOString().slice(0,10);
     const today=day(now);
@@ -51,6 +59,8 @@
   const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
   const state = {all:[], main:[], x:[], region:'', topic:'', query:'', language:'en', expanded:false, tickerPaused:false, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
+  const initialTopic=new URLSearchParams(location.search).get('topic');
+  if(!onlyX100&&Object.hasOwn(worldTopics,initialTopic))state.topic=initialTopic;
   const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = (en,ar) => state.language==='ar'?ar:en;
   const i18n = {
@@ -64,7 +74,7 @@
   const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.innerHTML]));
   const source = s => ({github:'GitHub',arxiv:'arXiv',hackernews:'HN',twitter:'X',x:'X',birdclaw:'X','google-news':'News'}[s.source]||s.source||'Source');
   const title = s => s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+s.x100.topic : s.title || s.text || t('Source update','تحديث المصدر');
-  const summary = s => s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
+  const summary = s => s.world && Object.hasOwn(worldTopics,s.topic) ? t(s.topic,worldTopics[s.topic][1])+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
   const short = (value,n=200) => String(value||'').length>n?String(value).slice(0,n)+'…':String(value||'');
   const label = status => t(status, {unverified:'غير مؤكد',corroborated:'مدعوم بمصادر مستقلة',verified:'مؤكد'}[status]||status);
   const confidence = s => label(policy.status(s));
@@ -91,7 +101,7 @@
     const featured=actions.length?actions.slice(0,3):ranked.slice(0,3);
     $('actionList').innerHTML=(!actions.length?empty('Showing top signals for review. No immediate action required.','أبرز الإشارات للمراجعة. لا يلزم إجراء فوري.'):'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(s.topic||'AI')}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
-    const tickerSignals=latest.slice(0,12);
+    const tickerSignals=Object.hasOwn(worldTopics,state.topic)?latest:latest.slice(0,12);
     const headline=s=>s.x100&&state.language==='ar'?s.x100.summary_ar+' · @'+s.x100.author:title(s);
     const tickerItem=(s,duplicate=false)=>`<button class="signal-row" type="button" data-story="${state.all.indexOf(s)}"${duplicate?' tabindex="-1" aria-hidden="true"':''}><i class="dot"></i><span class="signal-copy"><span class="headline" dir="auto" title="${esc(headline(s))}">${esc(headline(s))}</span><span class="signal-meta"><strong>${esc(source(s))}</strong><time>${time(eventTime(s))}</time></span></span><span class="signal-arrow" aria-hidden="true">→</span></button>`;
     const tickerGroup=tickerSignals.map(s=>tickerItem(s)).join('');
@@ -117,6 +127,9 @@
       $('detailContent').textContent='';
       if($('detailDialog').open)$('detailDialog').close();
     }
+    if(state.selected!==null&&!filtered.includes(state.all[state.selected]))state.selected=filtered.length?state.all.indexOf(filtered[0]):null;
+    if(state.selected===null&&filtered.length)state.selected=state.all.indexOf(filtered[0]);
+    if(state.selected===null)$('detailContent').textContent='';
     if(state.selected!==null)renderDetails(state.all[state.selected]);
   }
   function detailMarkup(s,mobile=false) {
@@ -132,6 +145,7 @@
     else {$('workspace').classList.remove('inspector-closed');}
   }
   function language(value) {
+    document.querySelectorAll('[data-i18n="system"],[data-i18n="systemStatus"]').forEach(a=>a.href='system/?lang='+value);
     state.language=value;document.documentElement.lang=value;document.body.dir=value==='ar'?'rtl':'ltr';
     original.forEach((copy,e)=>e.innerHTML=value==='ar'?(i18n[e.dataset.i18n]||copy):copy);
     document.querySelectorAll('[data-language]').forEach(b=>{b.classList.toggle('active',b.dataset.language===value);b.setAttribute('aria-pressed',String(b.dataset.language===value));});
@@ -192,11 +206,11 @@
     if(loading)return;
     loading=true;
     try{
-      const [main,x]=await Promise.all([readFeed('data/signals.json','signals'),readFeed('data/breaking_status.json','feed')]);
+      const [main,x,world]=await Promise.all([readFeed('data/signals.json','signals'),readFeed('data/breaking_status.json','feed'),onlyX100?null:readFeed('data/world.json','stories')]);
       const previous=state.all[state.selected]?.url;
       state.failed=[];state.saved=[];
-      for(const [name,data] of [['AIbrief',main],['X',x]]){
-        if(onlyX100&&name==='X')continue;
+      for(const [name,data] of [['AIbrief',main],['X',x],['World',world]]){
+        if(onlyX100&&name!=='AIbrief')continue;
         if(!data)state.failed.push(name);
         else if(data.saved)state.saved.push([name,data.stamp]);
       }
@@ -204,13 +218,16 @@
       state.x=onlyX100?[]:x?.rows||[];
       state.generated=main?.stamp||x?.stamp;state.xGenerated=x?.stamp;
       state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
-      const current=state.all.find(s=>s.url===previous)||[...state.all].sort((a,b)=>b.score-a.score)[0];
+      if(world?.rows&&Date.now()-Date.parse(world.stamp)>86400000&&!world.saved)state.saved.push(['World',world.stamp]);
+      if(world?.rows)state.all=policy.combine(state.all,world.rows.filter(s=>s.world&&Object.hasOwn(worldTopics,s.topic)&&Date.parse(eventTime(s))<=Date.now()));
+      const visible=state.all.filter(s=>matches(s,state.region,state.topic,state.query)&&(state.rawSource!=='x'||isX(s)));
+      const current=visible.find(s=>s.url===previous)||[...visible].sort((a,b)=>b.score-a.score)[0];
       state.selected=current?state.all.indexOf(current):null;
       menu();render();
       if(!current&&!main)$('actionList').innerHTML=empty('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.');
     }finally{loading=false;}
   }
-  if(onlyX100)language('ar');
+  language(onlyX100||new URLSearchParams(location.search).get('lang')==='ar'?'ar':'en');
   load();
   setInterval(()=>{if(!document.hidden)load();},300000);
   root.addEventListener('online',load);
