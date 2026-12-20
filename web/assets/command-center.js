@@ -14,7 +14,7 @@
     'AI & Agents': [/\bai\b|agent|llm|model|ذكاء|وكلاء|نماذج/i, 'الذكاء الاصطناعي والوكلاء'],
     Infrastructure: [/infrastructure|data cent|compute|cloud|البنية التحتية|حوسبة|مراكز بيانات/i, 'البنية التحتية'],
     Cybersecurity: [/cyber|security|vulnerab|credential|espionage|أمن|ثغرة|تجسس/i, 'الأمن السيبراني'],
-    Research: [/arxiv|research paper|scientific paper|research study|بحث علمي|ورقة بحثية/i, 'الأبحاث'],
+    Research: [/arxiv|\bresearch(er(s)?)?\b|research paper|scientific paper|research study|بحث علمي|ورقة بحثية/i, 'الأبحاث'],
     'Physical AI': [/robot|physical ai|autonomous|روبوت|ذاتي/i, 'الذكاء الاصطناعي المادي'],
     'Computer Vision': [/computer vision|imagery|image|satellite|رؤية حاسوبية|صور|أقمار/i, 'الرؤية الحاسوبية'],
     Drones: [/drone|uav|مسير|طائرة/i, 'الطائرات المسيّرة'],
@@ -27,7 +27,7 @@
   const eventTime = s => s.event_time || s.sourcePublishedAt || s.source_published_at || s.published_at || s.createdAt;
   const fresh = (s, now=Date.now()) => {const date=Date.parse(eventTime(s)); return Number.isFinite(date) && date<=now+600000 && now-date<=48*3600000;};
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
-  const actionable = s => policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
+  const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
   const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || topics[topic][0].test(corpus(s))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
   root.AIbriefView = {corpus, isX, eventTime, fresh, reviewedCount, actionable, matches};
   if (typeof document === 'undefined') return;
@@ -69,9 +69,9 @@
     $('actionCount').textContent=state.all.filter(actionable).length;
     $('updatedTime').textContent=time(state.generated);
     $('updatedDate').textContent=t('Last briefing · ','آخر إحاطة · ')+dateLabel(state.generated)+' AST';
-    $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه');
+    $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه')+' · '+filtered.length+' '+t('total signals','إشارة ضمن النتائج');
     const featured=actions.length?actions.slice(0,3):ranked.slice(0,3);
-    $('actionList').innerHTML=(!actions.length?empty('No verified, fresh signal currently requires action. Top signals for review:','لا توجد إشارة مؤكدة وحديثة تستدعي إجراءً الآن. أبرز الإشارات للمراجعة:'):'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(s.topic||'AI')}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
+    $('actionList').innerHTML=(!actions.length?empty('Showing top signals for review. No immediate action required.','أبرز الإشارات للمراجعة. لا يلزم إجراء فوري.'):'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(s.topic||'AI')}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
     const tickerSignals=latest.slice(0,12);
     const tickerItem=(s,duplicate=false)=>`<button class="signal-row" type="button" data-story="${state.all.indexOf(s)}"${duplicate?' tabindex="-1" aria-hidden="true"':''}><i class="dot"></i><span class="signal-copy"><span class="headline" dir="auto" title="${esc(title(s))}">${esc(title(s))}</span><span class="signal-meta"><strong>${esc(source(s))}</strong><time>${time(eventTime(s))}</time></span></span><span class="signal-arrow" aria-hidden="true">→</span></button>`;
@@ -88,6 +88,11 @@
     $('filterLabel').textContent=[state.region?t(state.region,regions[state.region][1]):'',state.topic?t(state.topic,topics[state.topic][1]):'',state.query,state.rawSource==='x'?'X':''].filter(Boolean).join(' · ')+` (${filtered.length})`;
     const old=!state.generated||Date.now()-Date.parse(state.generated)>48*3600000;
     $('snapshotStatus').textContent=state.failed.length?t('Some feeds unavailable','بعض المصادر غير متاحة'):old?t('Older snapshot · '+dateLabel(state.generated),'نسخة قديمة · '+dateLabel(state.generated)):t('Briefing updated · '+dateLabel(state.generated),'آخر تحديث للإحاطة · '+dateLabel(state.generated));
+    if(state.saved?.length){
+      const dates=state.saved.map(([key,stamp])=>key+' '+dateLabel(stamp)+' '+time(stamp));
+      $('snapshotStatus').textContent=t('Saved data · ','بيانات محفوظة · ')+dates.join(' · ')+(state.failed.length?t(' · Partial feed',' · بعض المصادر غير متاحة'):'');
+      $('latestCount').textContent=t(tickerSignals.length+' signals including saved data','عدد الإشارات مع البيانات المحفوظة '+tickerSignals.length);
+    }
     if(state.selected!==null)renderDetails(state.all[state.selected]);
   }
   function detailMarkup(s,mobile=false) {
@@ -128,14 +133,59 @@
   $('viewAll').addEventListener('click',()=>{state.tickerPaused=!state.tickerPaused;render();});
   $('closeInspector').addEventListener('click',()=>$('workspace').classList.add('inspector-closed'));
   $('detailDialog').querySelector('.close-dialog').addEventListener('click',()=>$('detailDialog').close());
-  async function json(path){const r=await fetch(path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Feed unavailable');return r.json();}
+  const snapshots=new Map();
+  function validate(value,key){
+    const rows=Array.isArray(value)?value:value?.[key];
+    if(!Array.isArray(rows))return null;
+    const usable=rows.filter(s=>s && !s.duplicate_of && s.source!=='fallback' &&
+      [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
+      policy.url(s.url||s.source_url||s.primary_source_url) &&
+      (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
+    if(!usable.length)return null;
+    return {rows:usable,stamp:value.generated_at||value.updated_at||null};
+  }
+  async function readFeed(path,key){
+    const id='aibrief:public:v1:'+key;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(path,{cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw Error('Feed unavailable');
+      const value=await response.json(),data=validate(value,key);
+      if(!data)throw Error('Empty or invalid feed');
+      snapshots.set(key,data);
+      try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,generated_at:data.stamp}));}catch{}
+      return data;
+    }catch{
+      let saved=snapshots.get(key);
+      if(!saved)try{saved=validate(JSON.parse(localStorage.getItem(id)),key);}catch{}
+      if(!saved)return null;
+      return {stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
+    }finally{clearTimeout(timeout);}
+  }
+  let loading=false;
   async function load(){
-    const results=await Promise.allSettled([json('data/signals.json'),json('data/breaking_status.json')]);
-    if(results[0].status==='fulfilled'){const p=results[0].value;state.main=Array.isArray(p)?p:p.signals||[];state.generated=p.generated_at;}else state.failed.push('briefing');
-    if(results[1].status==='fulfilled'){const p=results[1].value;state.x=Array.isArray(p.feed)?p.feed:[];state.xGenerated=p.updated_at;}else state.failed.push('X');
-    state.all=policy.combine(state.main,state.x);menu();render();
-    if(state.all.length){state.selected=state.all.indexOf([...state.all].sort((a,b)=>Number(b.score||0)-Number(a.score||0))[0]);renderDetails(state.all[state.selected]);}
-    if(!state.all.length && state.failed.length)$('actionList').innerHTML=empty('Feeds could not be loaded. Refresh to retry.','تعذر تحميل المصادر. حدّث الصفحة لإعادة المحاولة.');
+    if(loading)return;
+    loading=true;
+    try{
+      const [main,x]=await Promise.all([readFeed('data/signals.json','signals'),readFeed('data/breaking_status.json','feed')]);
+      const previous=state.all[state.selected]?.url;
+      state.failed=[];state.saved=[];
+      for(const [name,data] of [['AIbrief',main],['X',x]]){
+        if(!data)state.failed.push(name);
+        else if(data.saved)state.saved.push([name,data.stamp]);
+      }
+      state.main=main?.rows||[];state.x=x?.rows||[];
+      state.generated=main?.stamp||x?.stamp;state.xGenerated=x?.stamp;
+      state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
+      const current=state.all.find(s=>s.url===previous)||[...state.all].sort((a,b)=>b.score-a.score)[0];
+      state.selected=current?state.all.indexOf(current):null;
+      menu();render();
+      if(!current)$('actionList').innerHTML=empty('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.');
+    }finally{loading=false;}
   }
   load();
+  setInterval(()=>{if(!document.hidden)load();},300000);
+  root.addEventListener('online',load);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 })(typeof window!=='undefined'?window:globalThis);

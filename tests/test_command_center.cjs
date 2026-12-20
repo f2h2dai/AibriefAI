@@ -38,3 +38,10 @@ test('region, topic and Arabic searches apply to the same merged records', () =>
   assert.equal(P.saudi({title:'مسائل معقدة في الرياضيات والفيزياء'}),false);
   assert.equal(V.matches({title:'مسائل في الرياضيات'},'Saudi Arabia'),false);
 });
+test('saved snapshots cannot trigger actions, even with reviewed evidence',()=>{
+ const s={score:91,event_time:new Date().toISOString(),evidence_policy_version:1,
+ evidence:['a','b'].map(g=>({original_url:'https://'+g+'.org/',reviewer:'editor',independence_group:g,confirmation_state:'reviewed_support',primary:true}))};
+ assert.equal(V.actionable(s),true);
+ assert.equal(V.actionable({...s,savedSnapshot:true}),false);
+ assert.equal(V.matches({title:'AI research in hospitals'},'','Research'),true);
+});
