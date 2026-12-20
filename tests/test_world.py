@@ -135,3 +135,36 @@ class WatchScope(unittest.TestCase):
             self.assertTrue({'signalapp','sysxplore','sama','karpathy','jeffdean','andrewyng'}<=names)
             covered.update(names)
         self.assertTrue({h.lower() for h in DEFAULT_X_INFLUENCERS}<=covered)
+
+class ArabicWatch(unittest.TestCase):
+    def test_arabic_topics(self):
+        for title,topic in [
+            ('تشغيل نموذج لغوي عربي محلياً','ArabicLocal'),
+            ('Arabic OCR for scanned PDFs','ArabicOCR'),
+            ('استخراج النصوص العربية من الوثائق','ArabicOCR'),
+            ('I ran an Arabic model with llama.cpp','ArabicLocal')]:
+            self.assertEqual(classify(title),topic)
+        self.assertNotEqual(classify('English OCR for invoices'),'ArabicOCR')
+        self.assertNotEqual(classify('Arabic translation via hosted API'),'ArabicLocal')
+
+    def test_models(self):
+        import json
+        from aibrief.world import public_row
+        now=datetime(2026,12,20,tzinfo=timezone.utc)
+        model=dict(id='lab/Arabic-OCR',private=False,gated=False,lastModified='2026-12-01T12:00:00Z',
+                   tags=['ar','ocr','cpu','license:mit'],siblings=[{'rfilename':'a.onnx'}])
+        def read(**kw):return parse(json.dumps([{**model,**kw}]).encode(),'HF:ocr',now)
+        row=read()[0]
+        self.assertTrue(public_row(row))
+        self.assertIn('ONNX',row['content'])
+        self.assertIn('mit',row['content'])
+        self.assertEqual(build([row],[],now),[row])
+        for bad in [dict(private=True),dict(gated='auto'),dict(id='lab/../other'),dict(siblings=[]),
+                    dict(lastModified='2026-12-21T12:00:00Z'),dict(id='lab/English-OCR',tags=['en'])]:
+            self.assertFalse(read(**bad))
+        self.assertFalse(public_row(dict(row,url='https://huggingface.co/other/repo')))
+        self.assertFalse(public_row(dict(row,content='password=bad')))
+        adapter=read(id='lab/Arabic-LLM',pipeline_tag='text-generation',tags=['ar','lora'],
+                     siblings=[{'rfilename':'adapter_model.safetensors'}])[0]
+        self.assertEqual(adapter['topic'],'ArabicLocal')
+        self.assertIn('Adapter',adapter['content'])

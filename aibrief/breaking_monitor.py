@@ -1510,7 +1510,7 @@ def x_intel_relevance_score(candidate: dict) -> int:
         score += 4
     outage_event = any(marker in text for marker in OUTAGE_EVENT_MARKERS)
     outage_domain = any(marker in text for marker in OUTAGE_DOMAIN_MARKERS)
-    if (world_topic(text) in {'Signal','E2EE','AIReleases','AIIssues','AIVoices','EW','CryptoIncidents'}
+    if (world_topic(text) in {'ArabicLocal','ArabicOCR','Signal','E2EE','AIReleases','AIIssues','AIVoices','EW','CryptoIncidents'}
             or re.match(r'https://(?:www\.)?(?:x|twitter)\.com/signalapp/status/\d+',str(candidate.get('url','')),re.I)):
         score = max(score, 2)
     if outage_event and outage_domain:
@@ -2116,6 +2116,7 @@ def x_search_queries(env: dict[str, str]) -> list[str]:
     if max_queries >= 24:
         queries[2:2] = [
             'from:signalapp -filter:replies',
+            '(Arabic OR عربي OR العربية) (OCR OR GGUF OR llama.cpp OR Ollama OR "local LLM" OR "fine-tuned" OR "نموذج محلي" OR "التعرف الضوئي") -filter:retweets',
             '(from:karpathy OR from:sama OR from:jeffdean OR from:andrewyng OR from:gdb OR from:drfeifei OR from:emollick OR from:DarioAmodei) (AI OR LLM OR model OR agents OR OpenAI OR Anthropic)',
             '"electronic warfare" OR "electromagnetic warfare" OR "stolen signing keys" OR "compromised encryption keys" OR "الحرب الإلكترونية"',
         ]

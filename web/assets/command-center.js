@@ -12,6 +12,8 @@
   };
   const aiNews = /\b(ai|llms?|openai|chatgpt|claude|anthropic|gemini|deepseek|gpt-?\d+|deepmind|artificial intelligence)\b|الذكاء الاصطناعي/i;
   const worldTopics = {
+    ArabicOCR: [/ocr\b|optical character recognition|استخراج النصوص|التعرف الضوئي|رقمنة الوثائق/i,'قراءة المستندات العربية OCR'],
+    ArabicLocal: [/gguf|ollama|llama\.cpp|lora\b|local(?:ly)?\b|offline|open.weight|fine.tun|محلي|دون إنترنت|مفتوح الأوزان|ضبط دقيق/i,'نماذج اللغة العربية المحلية'],
     AIVoices: [/(?:x|twitter)\.com\/(?:karpathy|sama|jeffdean|andrewyng|drfeifei|gdb|emollick|darioamodei|natolambert|simonw)\/status\/|sam altman|andrej karpathy|dario amodei|andrew ng|fei-fei li|jeff dean|ethan mollick/i,'أصوات الذكاء الاصطناعي في أمريكا'],
     EW: [/electronic warfare|electromagnetic warfare|spectrum warfare|gps (jamming|spoofing)|الحرب الإلكتروني|الحرب الكهرومغناطيسية|التشويش الإلكتروني/i,'الحرب الإلكترونية'],
     CryptoIncidents: [/^(?=.*(?:encryption|signing keys?|private keys?|digital certificates?|تشفير|مفاتيح التوقيع))(?=.*(?:attack|breach|compromis|expos|stolen|leak|revok|vulnerabilit|flaw|اختراق|سرقة|تسريب|هجوم|ثغرة))/is,'حوادث التشفير وتسريب المفاتيح'],
@@ -46,6 +48,12 @@
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
   const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
   function worldMatch(s,topic){
+    if(topic==='ArabicOCR'||topic==='ArabicLocal'){
+      if(s.world)return s.topic===topic;
+      const text=corpus(s);
+      return /arabic|عربي|اللهجة السعودية/i.test(text)&&worldTopics[topic][0].test(text)
+        &&(topic==='ArabicOCR'||/llm|model|qwen|llama|gemma|mistral|نموذج|نماذج/i.test(text));
+    }
     if(topic==='AIVoices' && s.world)return s.topic===topic;
     if(topic==='Signal' && /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/signalapp\/status\//i.test(s.source_url||s.url||''))return true;
     if(['EW','CryptoIncidents','AIVoices'].includes(topic))return s.topic===topic||worldTopics[topic][0].test(corpus(s)+' '+(s.source_url||s.url||''));
@@ -93,7 +101,17 @@
   const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.innerHTML]));
   const source = s => ({github:'GitHub',arxiv:'arXiv',hackernews:'HN',twitter:'X',x:'X',birdclaw:'X','google-news':'News'}[s.source]||s.source||'Source');
   const title = s => s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+s.x100.topic : s.title || s.text || t('Source update','تحديث المصدر');
-  const summary = s => s.world && Object.hasOwn(worldTopics,s.topic) ? t(s.topic,worldTopics[s.topic][1])+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
+  function modelSummary(s){
+    const tags=String(s.content).split(' ');
+    const licence=tags.find(x=>x.startsWith('license:'))?.slice(8);
+    return [t('Repository update','تحديث المستودع'),tags.filter(x=>['ONNX','GGUF','Safetensors'].includes(x)).join(' / '),
+      t('License ','الترخيص ')+(licence&&licence!=='unknown'?licence:t('unspecified','غير مذكور')),
+      tags.includes('Adapter')&&t('Adapter requires base model','ملحق يحتاج النموذج الأساسي'),
+      tags.includes('CPU')&&t('CPU tag from publisher','الناشر يذكر دعم المعالج'),
+      tags.includes('Eval-tag')&&t('Evaluation tag from publisher','وسم تقييم من الناشر'),
+      t('Arabic quality and local execution untested','لم نختبر جودة العربية أو التشغيل المحلي')].filter(Boolean).join(' · ');
+  }
+  const summary = s => s.source==='Hugging Face Models' ? modelSummary(s) : s.world && Object.hasOwn(worldTopics,s.topic) ? t(s.topic,worldTopics[s.topic][1])+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
   const short = (value,n=200) => String(value||'').length>n?String(value).slice(0,n)+'…':String(value||'');
   const label = status => t(status, {unverified:'غير مؤكد',corroborated:'مدعوم بمصادر مستقلة',verified:'مؤكد'}[status]||status);
   const confidence = s => label(policy.status(s));

@@ -24,8 +24,19 @@ EW = r'electronic warfare|electromagnetic warfare|spectrum warfare|satellite nav
 KEYS = r'(?:encryption|signing|private|cryptographic|tls|ssh|session) keys?|digital certificates?|certificate authorit|end.to.end encrypt|تشفير|مفاتيح التوقيع|شهادات رقمية'
 INCIDENT = r'compromis|stolen|theft|revok|revocation|leak|breach|attack|expos|vulnerabilit|flaw|سرقة|تسريب|كشف|اختراق|هجوم|هجمات|ثغرة'
 VOICES = r'sam altman|andrej karpathy|andrew ng|dario amodei|jeff dean|fei-fei li|ethan mollick|greg brockman|nathan lambert|simon willison|سام ألتمان|داريو أمودي'
+ARABIC = r'arabic|العربي|عربي|اللغة العربية|اللهجة السعودية'
+OCR = r'ocr\b|optical character recognition|document recognition|التعرف الضوئي|استخراج النصوص|رقمنة الوثائق'
+LOCAL = r'gguf|ollama|llama\.cpp|lora\b|local(?:ly)?\b|offline|open.weight|fine.tun|محلي|دون إنترنت|مفتوح الأوزان|ضبط دقيق'
+LANGUAGE = r'llm|model|qwen|llama|gemma|mistral|نموذج|نماذج'
+MODEL_ID = r'[A-Za-z0-9][\w.-]{0,63}/[A-Za-z0-9][\w.-]{0,95}'
+HF = 'https://huggingface.co/'
+HF_SOURCE = 'Hugging Face Models'
+
 def classify(title):
     s=title.lower()
+    if re.search(ARABIC,s):
+        if re.search(OCR,s):return 'ArabicOCR'
+        if re.search(LOCAL,s) and re.search(LANGUAGE,s):return 'ArabicLocal'
     if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|threaten|تهدد|يهدد|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
         return None
     if re.search(r'\bsignal\b.{0,38}(desktop|android|ios|contact|metadata|delet|messag|encrypt|messenger|privacy|app\b|chat|calls|stickers|update|group|outage)|(?:messag|encrypted|app\b|chat|whatsapp).{0,30}\bsignal\b|سيغنال|سيجنال|سيگنال',s) and not re.search(r'traffic signal|signal strength|radio signal|signal processing',s):
@@ -82,11 +93,17 @@ def direct_link(url,publisher):
     return u.netloc==urlsplit(DIRECT[publisher]).netloc and '..' not in u.path and not u.path.startswith('//')
 
 def feeds():
+    for name,query in [('ocr','search=arabic-ocr'),('docs','filter=ar&search=ocr'),
+                       ('local','search=arabic&pipeline_tag=text-generation'),
+                       ('gguf','search=arabic&filter=gguf'),('arabic','filter=ar&pipeline_tag=text-generation')]:
+        yield 'HF:'+name, HF+'api/models?'+query+'&sort=lastModified&limit=30&full=true'
     yield from DIRECT.items()
     for os in ['Android','iOS','Desktop']:
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '"Arabic OCR" OR "Arabic document recognition" OR "Arabic handwriting recognition"',
+            '("Arabic LLM" OR "Arabic language model") (local OR GGUF OR Ollama OR fine-tuning)',
             '"electronic warfare" OR "electromagnetic warfare" OR "spectrum warfare"',
             '("encryption keys" OR "signing keys" OR "private keys" OR "digital certificates") (breach OR stolen OR compromised OR exposed OR revoked)',
             '("end-to-end encryption" OR "encrypted messaging") (vulnerability OR attack OR flaw OR breach)',
@@ -108,6 +125,8 @@ def feeds():
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
         ('ar','SA',[
+                    '("التعرف الضوئي" OR "استخراج النصوص" OR OCR) (العربية OR عربي)',
+                    '("نموذج لغوي عربي" OR "نماذج عربية") (محلي OR "مفتوح الأوزان" OR Ollama)',
                     '"الحرب الإلكترونية" OR "الحرب الكهرومغناطيسية" OR "التشويش الإلكتروني"',
                     '("مفاتيح التشفير" OR "التشفير من طرف إلى طرف") (اختراق OR سرقة OR تسريب OR ثغرة)',
                     '"الذكاء الاصطناعي" (إطلاق OR تحديث OR أعطال OR مخاطر OR أبحاث)',
@@ -130,14 +149,52 @@ PRIVATE_TEXT=re.compile(
 def public_row(row):
     if not isinstance(row,dict) or set(row)!=FIELDS:return False
     if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
-    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews','EW','CryptoIncidents','AIVoices'):return False
+    if row['source']==HF_SOURCE:
+        if not all(isinstance(row[k],str) and not PRIVATE_TEXT.search(row[k]) for k in ('title','url','content','sourcePublishedAt')):return False
+        return (row['topic'] in ('ArabicOCR','ArabicLocal') and row['url']==HF+row['title']
+                and bool(re.fullmatch(MODEL_ID,row['title'],re.ASCII)) and '..' not in row['title']
+                and bool(re.fullmatch(r'[A-Za-z0-9+_.: -]{1,155}',row['content']))
+                and bool(re.fullmatch(r'[\dT:.+-]{20,40}',row['sourcePublishedAt'])))
+    if row['topic'] not in ('ArabicOCR','ArabicLocal','Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews','EW','CryptoIncidents','AIVoices'):return False
     if not isinstance(row['url'],str) or len(row['url'])>4096 or not (PUBLIC_LINK.fullmatch(row['url']) or direct_link(row['url'],row['source'])):return False
     if row['content']!=row['source']:return False
     return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
                for k,cap in [('title',250),('source',80),('sourcePublishedAt',40)])
 
+def models(raw,now):
+    items=json.loads(raw)
+    if not isinstance(items,list):raise ValueError('Invalid model list')
+    rows=[]
+    for m in items[:30]:
+        if not isinstance(m,dict) or m.get('private') is not False or m.get('gated') is not False:continue
+        name=m.get('id')
+        if not isinstance(name,str) or not re.fullmatch(MODEL_ID,name,re.ASCII):continue
+        try:stamp=datetime.fromisoformat(m['lastModified'].replace('Z','+00:00'))
+        except (KeyError,ValueError,AttributeError):continue
+        if not stamp.tzinfo or not timedelta(0)<=now-stamp<=timedelta(days=30):continue
+        tags={t.lower() for t in (m.get('tags') or []) if isinstance(t,str)}
+        label=name.split('/')[1].lower()
+        if 'ar' not in tags and not any('arabic' in t for t in tags|{label}):continue
+        files=[str(f.get('rfilename','')).lower() for f in (m.get('siblings') or []) if isinstance(f,dict)]
+        formats=[fmt for ext,fmt in [('.gguf','GGUF'),('.onnx','ONNX'),('.safetensors','Safetensors')]
+                 if any(f.endswith(ext) for f in files)]
+        if not formats:continue
+        if 'ocr' in label or any(t=='ocr' or t.endswith('-ocr') for t in tags):topic='ArabicOCR'
+        elif m.get('pipeline_tag')=='text-generation' or tags & {'text-generation','conversational','llm'}:
+            topic='ArabicLocal'
+        else:continue
+        license_id=next((t for t in sorted(tags) if re.fullmatch(r'license:[a-z0-9_.+-]{1,40}',t)),'license:unknown')
+        if any(f.endswith('adapter_model.safetensors') for f in files) or 'peft' in tags:formats.append('Adapter')
+        if 'cpu' in tags:formats.append('CPU')
+        if tags & {'eval-results','model-index'}:formats.append('Eval-tag')
+        row=dict(title=name,url=HF+name,topic=topic,source=HF_SOURCE,content=' '.join(formats+[license_id]),
+                 sourcePublishedAt=stamp.astimezone(timezone.utc).isoformat(),world=True,status='unverified',score=35)
+        if public_row(row):rows.append(row)
+    return rows
+
 def parse(raw,kind,now):
     if len(raw)>2000000 or b'\x00' in raw or b'<!DOCTYPE' in raw.upper():raise ValueError('Invalid feed')
+    if kind.startswith('HF:'):return models(raw,now)
     if kind=='Signal Status':
         if b'<title>Signal Status</title>' not in raw:raise ValueError('Unknown status page')
         if b'Signal is up and running.' in raw:
@@ -203,14 +260,20 @@ def build(rows,previous,now):
     vendors={}
     result=[]
     for row in sorted(rows+previous,key=lambda r:r['sourcePublishedAt'],reverse=True):
-        if now-datetime.fromisoformat(row['sourcePublishedAt'])>timedelta(days=7):continue
+        try:age=now-datetime.fromisoformat(row['sourcePublishedAt'])
+        except (ValueError,TypeError):continue
+        if not timedelta(0)<=age<=timedelta(days=30 if row['source']==HF_SOURCE else 7):continue
         key=re.sub(r'\W+','',row['title'].casefold())
         topic=row['topic']
         vendor=re.search(r'whatsapp|واتساب|واتس آب|telegram|تيليجرام|تليجرام|signal desktop|signal android|signal ios|microsoft|bank of baroda',row['title'],re.I)
-        if vendor:
+        if row['source']==HF_SOURCE:
+            name='hf:'+topic+':'+row['title'].split('/')[0].lower()
+            vendor=True
+            if vendors.get(name,0)>=3:continue
+        elif vendor:
             name=vendor[0].lower().replace('واتساب','whatsapp').replace('واتس آب','whatsapp')
             if vendors.get(name,0)>=5:continue
-        if not key or key in seen or row['url'] in seen or topics.get(topic,0)>=18:continue
+        if not key or key in seen or row['url'] in seen or topics.get(topic,0)>=(42 if topic in ('ArabicLocal','ArabicOCR') else 18):continue
         if vendor:vendors[name]=vendors.get(name,0)+1
         seen.update([key,row['url']])
         topics[topic]=topics.get(topic,0)+1

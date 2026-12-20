@@ -84,3 +84,11 @@ test('Direct and public reporting stay in their own categories',()=>{
   assert(V.matches({title:'Stolen signing keys'},'','CryptoIncidents'));
   assert(!V.matches({title:'New encryption standard'},'','CryptoIncidents'));
 });
+
+test('Arabic document and local model coverage requires Arabic context',()=>{
+  assert(V.matches({title:'Arabic OCR offline'},'','ArabicOCR'));
+  assert(V.matches({title:'نموذج لغوي عربي محلي'},'','ArabicLocal'));
+  assert(!V.matches({title:'English model with Ollama'},'','ArabicLocal'));
+  assert(!V.matches({title:'Arabic OCR offline'},'','ArabicLocal'));
+  assert(V.matches({world:true,topic:'ArabicLocal',title:'lab/model'},'','ArabicLocal'));
+});
