@@ -12,6 +12,9 @@
   };
   const aiNews = /\b(ai|llms?|openai|chatgpt|claude|anthropic|gemini|deepseek|gpt-?\d+|deepmind|artificial intelligence)\b|الذكاء الاصطناعي/i;
   const worldTopics = {
+    AIVoices: [/(?:x|twitter)\.com\/(?:karpathy|sama|jeffdean|andrewyng|drfeifei|gdb|emollick|darioamodei|natolambert|simonw)\/status\/|sam altman|andrej karpathy|dario amodei|andrew ng|fei-fei li|jeff dean|ethan mollick/i,'أصوات الذكاء الاصطناعي في أمريكا'],
+    EW: [/electronic warfare|electromagnetic warfare|spectrum warfare|gps (jamming|spoofing)|الحرب الإلكتروني|الحرب الكهرومغناطيسية|التشويش الإلكتروني/i,'الحرب الإلكترونية'],
+    CryptoIncidents: [/^(?=.*(?:encryption|signing keys?|private keys?|digital certificates?|تشفير|مفاتيح التوقيع))(?=.*(?:attack|breach|compromis|expos|stolen|leak|revok|vulnerabilit|flaw|اختراق|سرقة|تسريب|هجوم|ثغرة))/is,'حوادث التشفير وتسريب المفاتيح'],
     AINews: [aiNews,'أخبار الذكاء الاصطناعي'],
     AITrending: [/(?!)/,'المتداول في الإعلام التقني'],
     AIReleases: [/launch|releas|rolls? out|unveil|introduc|إطلاق|تطلق|إصدار|تحديث/i,'إصدارات الذكاء الاصطناعي'],
@@ -43,13 +46,16 @@
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
   const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
   function worldMatch(s,topic){
+    if(topic==='AIVoices' && s.world)return s.topic===topic;
+    if(topic==='Signal' && /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/signalapp\/status\//i.test(s.source_url||s.url||''))return true;
+    if(['EW','CryptoIncidents','AIVoices'].includes(topic))return s.topic===topic||worldTopics[topic][0].test(corpus(s)+' '+(s.source_url||s.url||''));
     if(topic==='AITrending')return s.world===true && s.trending===true && Date.now()-Date.parse(eventTime(s))<=48*3600000;
-    if(topic==='AINews' && s.world)return ['AINews','AIReleases','AIIssues'].includes(s.topic);
+    if(topic==='AINews' && s.world)return ['AINews','AIReleases','AIIssues','AIVoices'].includes(s.topic);
     if(topic==='E2EE'||topic==='Messaging'||topic==='Signal')return s.topic===topic||worldTopics[topic][0].test(corpus(s));
     if(s.world)return s.topic===topic;
     return (!topic.startsWith('AI')||aiNews.test(corpus(s)))&&worldTopics[topic][0].test(corpus(s));
   }
-  const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || (Object.hasOwn(worldTopics,topic) ? worldMatch(s,topic) : topics[topic][0].test(corpus(s)))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
+  const matches = (s, region='', topic='', query='') => (s.source!=='Signal Status'||(topic==='Signal'&&Date.now()-Date.parse(eventTime(s))<3600000)) && (!region || regions[region][0].test(corpus(s))) && (!topic || (Object.hasOwn(worldTopics,topic) ? worldMatch(s,topic) : topics[topic][0].test(corpus(s)))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
   function x100Rows(rows,feed,only,now=Date.now()) {
     const day = ms => new Date(ms+10800000).toISOString().slice(0,10);
     const today=day(now);
@@ -188,7 +194,7 @@
   function validate(value,key){
     const rows=Array.isArray(value)?value:value?.[key];
     if(!Array.isArray(rows))return null;
-    const usable=rows.filter(s=>s && !s.duplicate_of && s.source!=='fallback' &&
+    const usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
       [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
       policy.url(s.url||s.source_url||s.primary_source_url) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));

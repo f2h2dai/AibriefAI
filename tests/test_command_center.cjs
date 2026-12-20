@@ -76,3 +76,11 @@ test('World AI filters separate press coverage, releases, incidents and encrypti
   assert(V.matches({title:'Signal Desktop adds end-to-end encrypted backups'},'','E2EE'));
   assert(!V.matches({title:'Signal Desktop retains contact data'},'','E2EE'));
 });
+
+test('Direct and public reporting stay in their own categories',()=>{
+  assert(V.matches({url:'https://x.com/signalapp/status/123'},'','Signal'));
+  assert(V.matches({source_url:'https://x.com/karpathy/status/123'},'','AIVoices'));
+  assert(V.matches({title:'Electronic warfare policy'},'','EW'));
+  assert(V.matches({title:'Stolen signing keys'},'','CryptoIncidents'));
+  assert(!V.matches({title:'New encryption standard'},'','CryptoIncidents'));
+});

@@ -20,6 +20,10 @@ ISSUE = DOWN + r'|degraded|elevated error|incident|malfunction|hallucinat|fail(?
 RELEASE = r'\b(?:launch\w*|releas\w*|introduc\w*|unveil\w*|announc\w*|rolls? out|rolling out|open weights|debuts?|now available|new model|adds|updates?)\b|\b[وف]?(?:إطلاق|تطلق|تطرح|تكشف|تحديث|إصدار|نموذج جديد)\b'
 E2EE = r'end[- ]to[- ]end (?:encrypt|security)|\be2ee\b|e2e encryption|signal protocol|تشفير.{0,20}طرف.{0,12}طرف|التشفير التام'
 
+EW = r'electronic warfare|electromagnetic warfare|spectrum warfare|satellite navigation interference|gps (?:jamming|spoofing)|الحرب الإلكتروني|الحرب الالكتروني|الحرب الكهرومغناطيسية|التشويش الإلكتروني'
+KEYS = r'(?:encryption|signing|private|cryptographic|tls|ssh|session) keys?|digital certificates?|certificate authorit|end.to.end encrypt|تشفير|مفاتيح التوقيع|شهادات رقمية'
+INCIDENT = r'compromis|stolen|theft|revok|revocation|leak|breach|attack|expos|vulnerabilit|flaw|سرقة|تسريب|كشف|اختراق|هجوم|هجمات|ثغرة'
+VOICES = r'sam altman|andrej karpathy|andrew ng|dario amodei|jeff dean|fei-fei li|ethan mollick|greg brockman|nathan lambert|simon willison|سام ألتمان|داريو أمودي'
 def classify(title):
     s=title.lower()
     if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|threaten|تهدد|يهدد|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
@@ -32,6 +36,13 @@ def classify(title):
         return 'Banking'
     if re.search(SECTOR,s) and re.search(ATTACK,s):
         return 'Critical'
+    if re.search(EW,s):return 'EW'
+    if re.search(KEYS,s) and re.search(INCIDENT,s):return 'CryptoIncidents'
+    if re.search(VOICES,s) and re.search(AI,s):
+        if re.search(r'garfield|movie|gunfire|net worth|worth now|random person|molotov|good guy',s):return None
+        if re.search(r'\bai\b|artificial intelligence|model|claude|chatgpt|compute|agent|token|llm|ذكاء اصطناعي|الذكاء الاصطناعي',s):
+            return 'AIVoices'
+        return None
     if re.search(E2EE,s):
         return 'E2EE'
     if re.search(AI,s):
@@ -43,6 +54,8 @@ def classify(title):
         return 'Messaging'
 
 DIRECT={
+    'Signal Status':'https://status.signal.org/',
+    'Simon Willison':'https://simonwillison.net/atom/everything/',
     'OpenAI':'https://openai.com/news/rss.xml',
     'Google AI':'https://blog.google/technology/ai/rss/',
     'Hugging Face':'https://huggingface.co/blog/feed.xml',
@@ -62,6 +75,7 @@ DIRECT={
 }
 
 def direct_link(url,publisher):
+    if publisher=='Signal Status':return url==DIRECT[publisher]
     if publisher not in DIRECT or not re.fullmatch(r'https://[a-z0-9.-]+/[A-Za-z0-9_./~-]+',url):
         return False
     u=urlsplit(url)
@@ -73,6 +87,12 @@ def feeds():
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '"electronic warfare" OR "electromagnetic warfare" OR "spectrum warfare"',
+            '("encryption keys" OR "signing keys" OR "private keys" OR "digital certificates") (breach OR stolen OR compromised OR exposed OR revoked)',
+            '("end-to-end encryption" OR "encrypted messaging") (vulnerability OR attack OR flaw OR breach)',
+            '("Sam Altman" OR "Dario Amodei" OR "Greg Brockman" OR "Jeff Dean") (AI OR OpenAI OR Anthropic)',
+            '("Andrej Karpathy" OR "Andrew Ng" OR "Fei-Fei Li" OR "Ethan Mollick" OR "Nathan Lambert") (AI OR LLM)',
+            'site:signal.org/blog/',
             '"Signal Desktop" (privacy OR contacts OR metadata OR deletion OR database)',
             '"Signal Desktop" OR "Signal Protocol" OR "Signal Android" OR "Signal iOS"',
             '"end-to-end encryption" OR "end-to-end encrypted" OR "E2EE" OR "encrypted messaging"',
@@ -88,6 +108,8 @@ def feeds():
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
         ('ar','SA',[
+                    '"الحرب الإلكترونية" OR "الحرب الكهرومغناطيسية" OR "التشويش الإلكتروني"',
+                    '("مفاتيح التشفير" OR "التشفير من طرف إلى طرف") (اختراق OR سرقة OR تسريب OR ثغرة)',
                     '"الذكاء الاصطناعي" (إطلاق OR تحديث OR أعطال OR مخاطر OR أبحاث)',
                     '"التشفير من طرف إلى طرف" OR "التشفير التام" OR "تطبيقات المراسلة المشفرة"',
                     '"تطبيق سيغنال" OR "تطبيق سيجنال" OR "واتساب" OR "تيليجرام"',
@@ -108,7 +130,7 @@ PRIVATE_TEXT=re.compile(
 def public_row(row):
     if not isinstance(row,dict) or set(row)!=FIELDS:return False
     if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
-    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews'):return False
+    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews','EW','CryptoIncidents','AIVoices'):return False
     if not isinstance(row['url'],str) or len(row['url'])>4096 or not (PUBLIC_LINK.fullmatch(row['url']) or direct_link(row['url'],row['source'])):return False
     if row['content']!=row['source']:return False
     return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
@@ -116,9 +138,18 @@ def public_row(row):
 
 def parse(raw,kind,now):
     if len(raw)>2000000 or b'\x00' in raw or b'<!DOCTYPE' in raw.upper():raise ValueError('Invalid feed')
+    if kind=='Signal Status':
+        if b'<title>Signal Status</title>' not in raw:raise ValueError('Unknown status page')
+        if b'Signal is up and running.' in raw:
+            title='Signal · الخدمة تعمل بحسب صفحة الحالة'
+        elif b'Signal is experiencing technical difficulties.' in raw:
+            title='Signal · صفحة الحالة تشير إلى صعوبات تقنية'
+        else:raise ValueError('Unknown status message')
+        return [dict(title=title,url=DIRECT[kind],source=kind,topic='Signal',sourcePublishedAt=now.isoformat(),
+                     score=35,content=kind,status='unverified',world=True)]
     root=ET.fromstring(raw)
     rows=[]
-    news=kind=='news' or kind in DIRECT
+    news=kind=='news' or (kind in DIRECT and root.tag.split('}')[-1]!='feed')
     if root.tag.split('}')[-1] != ('rss' if news else 'feed'):
         raise ValueError('Unexpected feed format')
     for item in root.findall('./channel/item' if news else '{*}entry'):
@@ -139,6 +170,15 @@ def parse(raw,kind,now):
                 if kind in DIRECT:
                     if not direct_link(url,kind):continue
                     host=urlsplit(DIRECT[kind]).netloc
+            elif kind in DIRECT:
+                publisher=kind
+                title=item.findtext('{*}title') or ''
+                url=next((v.get('href','') for v in item.findall('{*}link') if v.get('rel','alternate')=='alternate'),'')
+                if not direct_link(url,kind):continue
+                host=urlsplit(DIRECT[kind]).netloc
+                stamp=datetime.fromisoformat((item.findtext('{*}published') or item.findtext('{*}updated')).replace('Z','+00:00'))
+                category=classify(title)
+                if kind=='Simon Willison' and re.search(AI,title.lower()):category='AIVoices'
             else:
                 publisher='Signal · GitHub'
                 version=item.findtext('{*}title') or ''
@@ -208,9 +248,9 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(fetch,feeds()))
     now=datetime.now(timezone.utc)
-    rows=build([r for group in results if group for r in group],[r for r in old.get('stories',[]) if public_row(r)],now)
+    rows=build([r for group in results if group for r in group],[r for r in old.get('stories',[]) if public_row(r) and r['source']!='Signal Status'],now)
     ok=sum(x is not None for x in results)
-    if not rows or not any(results):
+    if not rows or not any(r['source']!='Signal Status' for group in results if group for r in group):
         raise SystemExit('No usable results. Keeping previous feed.')
     hot=trending(rows,now)
     payload=dict(trending_urls=sorted(hot),generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',

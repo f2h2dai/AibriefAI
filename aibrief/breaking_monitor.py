@@ -1510,7 +1510,8 @@ def x_intel_relevance_score(candidate: dict) -> int:
         score += 4
     outage_event = any(marker in text for marker in OUTAGE_EVENT_MARKERS)
     outage_domain = any(marker in text for marker in OUTAGE_DOMAIN_MARKERS)
-    if world_topic(text) in {'Signal','E2EE','AIReleases','AIIssues'}:
+    if (world_topic(text) in {'Signal','E2EE','AIReleases','AIIssues','AIVoices','EW','CryptoIncidents'}
+            or re.match(r'https://(?:www\.)?(?:x|twitter)\.com/signalapp/status/\d+',str(candidate.get('url','')),re.I)):
         score = max(score, 2)
     if outage_event and outage_domain:
         score += 4
@@ -2104,7 +2105,7 @@ def x_search_queries(env: dict[str, str]) -> list[str]:
     queries = list(DEFAULT_X_QUERY_FAMILIES)
     queries.extend(batched_x_handle_queries(priority_handles, DEFAULT_X_ACCOUNT_QUERY, batch_size))
     queries.extend(batched_x_handle_queries(DEFAULT_X_OUTAGE_ACCOUNTS, DEFAULT_X_OUTAGE_ACCOUNT_QUERY, batch_size))
-    queries.extend(batched_x_handle_queries(remaining_handles, DEFAULT_X_ACCOUNT_QUERY, batch_size))
+    batches = batched_x_handle_queries(remaining_handles, DEFAULT_X_ACCOUNT_QUERY + ' OR LLM OR agents OR models OR OpenAI OR Claude', batch_size)
     max_queries = max(1, safe_int(env.get("BREAKING_MAX_X_QUERIES"), 12))
     if max_queries >= 15:
         queries[2:2] = [
@@ -2112,7 +2113,18 @@ def x_search_queries(env: dict[str, str]) -> list[str]:
             '("Signal Desktop" OR "Signal Messenger" OR "end-to-end encryption" OR E2EE) (privacy OR metadata OR update OR deleted OR issue)',
             '(AI OR ChatGPT OR Gemini OR Claude) (launches OR releases OR outage OR "open weights" OR incident)',
         ]
-    return queries[:max_queries]
+    if max_queries >= 24:
+        queries[2:2] = [
+            'from:signalapp -filter:replies',
+            '(from:karpathy OR from:sama OR from:jeffdean OR from:andrewyng OR from:gdb OR from:drfeifei OR from:emollick OR from:DarioAmodei) (AI OR LLM OR model OR agents OR OpenAI OR Anthropic)',
+            '"electronic warfare" OR "electromagnetic warfare" OR "stolen signing keys" OR "compromised encryption keys" OR "الحرب الإلكترونية"',
+        ]
+        # Rotate the remaining batches within the existing query budget.
+        slots = max_queries - len(queries)
+        if 0 < slots < len(batches):
+            start = (int(utc_now().timestamp()) // 3600 * slots) % len(batches)
+            batches = batches[start:] + batches[:start]
+    return (queries + batches)[:max_queries]
 
 
 def x_search_commands(query: str) -> list[list[str]]:
@@ -2233,9 +2245,11 @@ def collect_x_cli(env: dict[str, str], limit: int = 20) -> list[dict]:
     ]
     command_env = x_cli_env(env)
     queries = x_search_queries(env)
-    per_query_limit = max(1, (limit + len(queries) - 1) // max(1, len(queries)))
+    # Allocate the remaining capacity across all outstanding queries.
     seen_urls = {candidate.get("url") for candidate in collected}
-    for query in queries:
+    for index, query in enumerate(queries):
+        remaining = len(queries) - index
+        per_query_limit = max(1, (limit - len(collected) + remaining - 1) // remaining)
         for command in x_search_commands(query):
             try:
                 completed = subprocess.run(

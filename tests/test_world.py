@@ -104,3 +104,34 @@ class ExpandedCoverage(unittest.TestCase):
             url='https://x.com/sysxplore/status/123',source='x'),{}))
         self.assertEqual(classify('تقرير عن إطلاق النار والذكاء الاصطناعي'),'AINews')
         self.assertEqual(classify('Encrypted messaging apps add backups'),'Messaging')
+
+class WatchScope(unittest.TestCase):
+    def test_topics(self):
+        self.assertEqual(classify('Electronic warfare policy review'),'EW')
+        self.assertIsNone(classify('Andrew Garfield plays OpenAI CEO Sam Altman in movie'))
+        self.assertEqual(classify('تطورات الحرب الإلكترونية'),'EW')
+        self.assertEqual(classify('Stolen signing keys trigger certificate revocation'),'CryptoIncidents')
+        self.assertIsNone(classify('Crypto exchange prices fall'))
+        self.assertEqual(classify('Hospital hit by ransomware'),'Critical')
+
+    def test_status(self):
+        from aibrief.world import parse, public_row
+        now=datetime.now(timezone.utc)
+        r=parse(b'<title>Signal Status</title>Signal is up and running.', 'Signal Status',now)[0]
+        self.assertTrue(public_row(r))
+        self.assertFalse(public_row(dict(r,url='https://status.signal.org/other')))
+        with self.assertRaises(ValueError):parse(b'Access denied','Signal Status',now)
+
+    def test_rotation(self):
+        from aibrief.breaking_monitor import x_search_queries, DEFAULT_X_INFLUENCERS
+        from unittest.mock import patch
+        import re
+        covered=set()
+        for hour in range(10):
+            with patch('aibrief.breaking_monitor.utc_now',return_value=datetime(2026,12,20,hour,tzinfo=timezone.utc)):
+                queries=x_search_queries({'BREAKING_MAX_X_QUERIES':'24'})
+            self.assertLessEqual(len(queries),24)
+            names=set(re.findall(r'from:(\w+)',' '.join(queries).lower()))
+            self.assertTrue({'signalapp','sysxplore','sama','karpathy','jeffdean','andrewyng'}<=names)
+            covered.update(names)
+        self.assertTrue({h.lower() for h in DEFAULT_X_INFLUENCERS}<=covered)
