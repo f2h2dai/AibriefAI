@@ -1,104 +1,146 @@
 {
   "project": "AIbrief",
-  "generated_at": "2026-12-20T16:25:46Z",
+  "generated_at": "2026-12-20T21:08:41Z",
   "signals": 12,
-  "approved": 12,
-  "held": 0,
-  "errors": 2,
+  "approved": 9,
+  "held": 3,
+  "errors": 1,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
     "gemini": 4,
-    "groq": 6,
-    "rule-based": 2
+    "groq": 7,
+    "rule-based": 1
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.78,
+  "max_source_age_days": 2.34,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "events": [
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "INFO",
       "agent": "twitter",
       "message": "X access credential parsed OK"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "INFO",
       "agent": "twitter",
       "message": "X session metadata parsed OK"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "warning",
       "agent": "GitHubAgent",
       "message": "Curated repo metadata fallback used: HTTP Error 404: Not Found"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "info",
       "agent": "AgentReachDoctor",
       "message": "agent-reach doctor exited 0. Twitter/X routes: {\"schema_version\": 1, \"ok\": true, \"action\": \"doctor\", \"result\": {\"version\": \"1.6.2\", \"channels\": [{\"channel\": \"github\", .... stderr: (empty)"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
-      "level": "info",
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
       "agent": "XInfluencerAgent",
-      "message": "Collected 20 X influencer signals."
+      "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X influencer search returned zero items. Configure X access and influencer handles."
+    },
+    {
+      "time": "2026-12-20T21:08:41Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "warning",
       "agent": "GeminiRouter",
-      "message": "Gemini TimeoutError: The read operation timed out"
+      "message": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 976)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 4 column 9 (char 1295)"
     },
     {
-      "time": "2026-12-20T16:25:46Z",
+      "time": "2026-12-20T21:08:41Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-20T16:25:46Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 977)"
-    },
-    {
-      "time": "2026-12-20T16:25:46Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-20T16:25:46Z",
-      "level": "info",
-      "agent": "NotificationAgent",
-      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": true,
-  "notification_sent": true,
-  "notification_reason": "sent"
+  "notification_enabled": false,
+  "notification_sent": false,
+  "notification_reason": "not morning run"
 }
