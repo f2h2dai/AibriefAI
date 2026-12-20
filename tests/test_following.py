@@ -1,0 +1,24 @@
+import unittest,json
+from datetime import datetime,timezone
+from aibrief.following import collect
+
+class Following(unittest.TestCase):
+    def test_identity_and_privacy(self):
+        calls=[]
+        now=datetime(2026,12,20,20,tzinfo=timezone.utc)
+        def run(args,timeout):
+            calls.append(args[1])
+            return {'returncode':0,'stdout':json.dumps({'data':{'user':{'username':who}} if args[1]=='whoami' else
+                [{'author':{'screenName':'example'},'id':'2134728543477088696','text':'PRIVATE'}]*2})}
+        def summarize(title,body):
+            self.assertNotIn('PRIVATE',body)
+            return '', 'أعلن المطور إصدار نموذج تجريبي للقراءة باللغة العربية', 'groq'
+        who='other'
+        self.assertEqual(collect(run,summarize,now)['state'],'identity')
+        self.assertEqual(calls,['whoami'])
+        who='1aibrief'
+        self.assertFalse(collect(run,summarize,now,lambda *args:'')['items'])
+        data=collect(run,summarize,now,lambda *args:'New Arabic OCR model available for tests')
+        self.assertEqual(len(data['items']),1)
+        self.assertNotIn('PRIVATE',json.dumps(data))
+        self.assertFalse(collect(run,lambda *args:('','English','groq'),now,lambda *args:'New OCR model for testing')['items'])

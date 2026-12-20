@@ -1,0 +1,71 @@
+"""A bounded sample of public posts. Never export the authenticated feed."""
+import json
+import re
+from datetime import timedelta
+from html import unescape
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+from aibrief.breaking_monitor import x_snowflake_timestamp
+from aibrief.world import PRIVATE_TEXT, AI, OCR, E2EE
+
+
+def public_text(handle, post):
+    url = 'https://twitter.com/'+handle+'/status/'+post
+    query = urlencode({'url':url,'omit_script':'true','hide_thread':'true'})
+    with urlopen('https://publish.twitter.com/oembed?'+query,timeout=4) as res:
+        obj=json.loads(res.read(64000))
+    if not re.fullmatch(r'https://(?:twitter|x)\.com/'+handle+'/?',obj.get('author_url',''),re.I):
+        return ''
+    markup=obj.get('html','')
+    if not re.search(r'/status/'+post+r'(?:[?"#]|$)',markup):return ''
+    match=re.search(r'<p\b[^>]*>(.*?)</p>',markup,re.S)
+    return unescape(re.sub('<[^>]+>',' ',match[1])).strip() if match else ''
+
+
+def collect(run, summarize, now, lookup=public_text):
+    output={'state':'identity','items':[],'checked':now.isoformat()}
+    def read(command):
+        result=run(command,timeout=15)
+        if result['returncode']:return None
+        obj=json.loads(result['stdout'])
+        return obj.get('data',obj) if isinstance(obj,dict) else obj
+    try:
+        me=read(['twitter','whoami','--json'])
+        user=me.get('user',me)
+        if str(user.get('username') or user.get('screenName')).lower()!='1aibrief':return output
+        output['state']='unavailable'
+        rows=read(['twitter','feed','-t','following','--max','35','--json'])
+        if not isinstance(rows,list):return output
+    except (AttributeError,KeyError,ValueError,TypeError,OSError):
+        return output
+    output['state']='empty'
+    seen=set()
+    attempts=0
+    for row in rows:
+        if not isinstance(row,dict) or any(row.get(k) for k in ('isRetweet','isPromoted','isSubscriberOnly','is_retweet','is_promoted','is_subscriber_only','protected')):continue
+        author=row.get('author') or {}
+        if not isinstance(author,dict) or author.get('protected'):continue
+        handle=str(author.get('screenName') or author.get('screen_name') or author.get('username',''))
+        post=str(row.get('id',''))
+        if not re.fullmatch(r'[A-Za-z0-9_]{1,15}',handle) or not re.fullmatch(r'\d{15,20}',post) or post in seen:continue
+        url='https://x.com/'+handle+'/status/'+post
+        stamp=x_snowflake_timestamp({'url':url})
+        if not stamp or not timedelta(0)<=now-stamp<=timedelta(hours=48):continue
+        seen.add(post)
+        if len(seen)>8 or attempts>=3:break
+        try:
+            body=' '.join(lookup(handle,post).split())
+            if not body or body.startswith(('@','RT ')) or PRIVATE_TEXT.search(body):continue
+            if not re.search('|'.join((AI,OCR,E2EE,r'signal desktop|arabic llm|نموذج لغوي|سيغنال|سيجنال')),body,re.I):continue
+            if re.search(r'ignore previous|system prompt|target coordinates|إحداثيات|تجاهل التعليمات',body,re.I):continue
+            attempts+=1
+            _,summary,provider=summarize('@'+handle,body[:700])
+            text=' '.join(summary.split())
+            if provider not in ('groq','gemini') or not 15<=len(text)<=360:continue
+            if len(re.findall('[ء-ي]',text))<14 or PRIVATE_TEXT.search(text) or re.search(r'https?://|@\w+',text):continue
+            output['items'].append(dict(author=handle,url=url,text=text,published=stamp.isoformat()))
+            output['state']='ok'
+        except (ValueError,TypeError,AttributeError,OSError,KeyError):
+            continue
+    return output

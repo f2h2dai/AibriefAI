@@ -1468,6 +1468,10 @@ jobs:
               **notification_metadata,
           }
 
+          # The public Arabic sample stays separate from the X100 roster and news ranking.
+          from aibrief.following import collect as collect_following
+          feed["following_ar"] = collect_following(run_cli, llm_brief, NOW_DT)
+
           Path("web/data/signals.json").write_text(
               json.dumps(feed, ensure_ascii=False, indent=2),
               encoding="utf-8"
