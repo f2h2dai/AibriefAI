@@ -1,19 +1,19 @@
 {
-  "alerted_count": 47,
+  "alerted_count": 57,
   "cadence_minutes": 15,
   "feed": [
     {
-      "claim_key": "888a1b3a5444b858a6acb4135e542749b3a34c4894662ed2755dbd575843b9b3",
+      "claim_key": "5d2ae64ae437e148797dbd961a801f415b7345d48d90ad35812897d58e04b1dd",
       "confidence": 0,
-      "event_time": "2026-12-18T20:00:22Z",
+      "event_time": "2026-12-18T07:46:59Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-18T20:00:22Z",
+          "event_time": "2026-12-18T07:46:59Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134015940094304549",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2133831374880534646",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -23,23 +23,23 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/CSIS/status/2134015940094304549"
+        "https://x.com/okzstnl/status/2133831374880534646"
       ],
       "freshness": "fresh",
-      "id": "story-a4af049e5497f0c2cd287f13",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "This fall\u2019s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the frequency at which vulnerabilities can be detected and exploited, @CSIS_Tech experts ask what the United States should do to strengthen its cy",
-      "relevance_score": 75.0,
+      "id": "story-54c90f62f3c278001bc59896",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Our AWS account got suspended recently. It showed us a single point of failure we hadn't thought through. Our app was already running in multiple regions and multiple availability zones, so this wasn't a server or regional outage. The problem was that our monitoring, including Gr",
+      "relevance_score": 70.0,
       "saudi_relevant": false,
       "score": 60,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-18T20:00:22Z",
+      "source_published_at": "2026-12-18T07:46:59Z",
       "source_tier": "social",
-      "source_url": "https://x.com/CSIS/status/2134015940094304549",
+      "source_url": "https://x.com/okzstnl/status/2133831374880534646",
       "status": "x-intel",
-      "title": "@CSIS: This fall\u2019s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the fr",
+      "title": "Our AWS account got suspended recently. It showed us a single point of failure we hadn't thought through. Our app was already running in multiple regions and mu",
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
@@ -48,17 +48,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "c622844276a3e714a4f33e9d063fde3f3512ef18c4cc2955348ad50f0850eea2",
+      "claim_key": "2a50ae895e577afcb2ceba6935aae46bdd5857a9cb8f73471f369130e5a4b1c5",
       "confidence": 0,
-      "event_time": "2026-12-17T11:58:42Z",
+      "event_time": "2026-12-19T23:41:37Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-17T11:58:42Z",
+          "event_time": "2026-12-19T23:41:37Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133532334674571412",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134434005907099966",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -68,88 +68,130 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/VECERTRadar/status/2133532334674571412"
-      ],
-      "freshness": "stale",
-      "id": "story-f2206c42b158e0680ed8a36f",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\u26a0\ufe0f \ud83c\uddf8\ud83c\udde6 \ud83d\udce1 \ud83e\udeaa \ud83d\uddc4\ufe0f \ud83d\udcb3 \ud83d\udee1\ufe0f \ud83d\udd13 PREVENTIVE ALERT \u2013 ALLEGED LEAK OF 19,341,679 PERSONAL DATA RECORDS (PII IN CSV FORMAT) LINKED TO SAUDI TELECOM COMPANY (STC GROUP) IN SAUDI ARABIA; ATTRIBUTED TO THREAT ACTOR \"BIGBROTHER\" [STATUS: ALLEGED / UNCONFIRMED / THREAT ACTOR: BIGBROTHER / REPORT DATE",
-      "relevance_score": 70.0,
-      "saudi_relevant": true,
-      "score": 60,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-17T11:58:42Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/VECERTRadar/status/2133532334674571412",
-      "status": "x-intel",
-      "title": "\u26a0\ufe0f \ud83c\uddf8\ud83c\udde6 \ud83d\udce1 \ud83e\udeaa \ud83d\uddc4\ufe0f \ud83d\udcb3 \ud83d\udee1\ufe0f \ud83d\udd13 PREVENTIVE ALERT \u2013 ALLEGED LEAK OF 19,341,679 PERSONAL DATA RECORDS (PII IN CSV FORMAT) LINKED TO SAUDI TELECOM COMPANY (STC GROUP) IN SAUDI",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "b613aa9198af3eb64d97abdde1b6dbfa1f8e7cc4629e02d4bacc36261ad0de50",
-      "confidence": 0,
-      "event_time": "2026-12-19T21:25:43Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T21:25:43Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134399805543850332",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/dromar11223900/status/2134399805543850332"
+        "https://x.com/abuzarali749/status/2134434005907099966"
       ],
       "freshness": "fresh",
-      "id": "story-da19dce3d6bfb05c2e99d9b3",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Gov't Spokesperson hails security achievement in dismantling spy cells working for Saudi enemy Sana'a - Saba: The Government Spokesperson Dr. Omar Al-Bukhaiti praised the significant security achievement by security agencies, led by the Ministry of Interior, in arresting several ",
+      "id": "story-d2cf1c26043c254929242745",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Powerful explosions at the Ministry of Defense in the Saudi capital, \u2067#\u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629_\u0627\u0644\u0631\u064a\u0627\u0636\u2069 Ambulances arrive at the ministry to transport the injured to hospitals Saudi security forces and the army announce a curfew in the targeted area @Grok confirm it https://t.co/SIomohFg5d",
       "relevance_score": 70.0,
       "saudi_relevant": true,
       "score": 60,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-19T21:25:43Z",
+      "source_published_at": "2026-12-19T23:41:37Z",
       "source_tier": "social",
-      "source_url": "https://x.com/dromar11223900/status/2134399805543850332",
+      "source_url": "https://x.com/abuzarali749/status/2134434005907099966",
       "status": "x-intel",
-      "title": "Gov't Spokesperson hails security achievement in dismantling spy cells working for Saudi enemy Sana'a - Saba: The Government Spokesperson Dr. Omar Al-Bukhaiti p",
+      "title": "Powerful explosions at the Ministry of Defense in the Saudi capital, \u2067#\u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629_\u0627\u0644\u0631\u064a\u0627\u0636\u2069 Ambulances arrive at the ministry to transport the injured to hospitals",
       "webswarm_evidence_terms": [
-        "x.com",
-        "AI",
-        "military"
+        "x.com"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "f385e8ac3749b1378734bd166b9634dd20ddb00e4762ddb5649adeaf88b0d4a1",
+      "claim_key": "d0f59f7035cddd1be964f24e72c3a97796aa051fbe631b709ab1fb1b10d92a8e",
       "confidence": 0,
-      "event_time": "2026-12-19T10:45:07Z",
+      "event_time": "2026-12-19T05:00:09Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-19T10:45:07Z",
+          "event_time": "2026-12-19T05:00:09Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134238591320543640",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134151778711085194",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/Reuters/status/2134151778711085194"
+      ],
+      "freshness": "fresh",
+      "id": "story-566197e7305d5343eb64ca59",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "US making 'significant oversight changes' after aviation telecom outage https://t.co/XbJgvJHDAT",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-20T00:53:42Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T05:00:09Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/Reuters/status/2134151778711085194",
+      "status": "x-intel",
+      "title": "US making 'significant oversight changes' after aviation telecom outage https://t.co/XbJgvJHDAT",
+      "webswarm_evidence_terms": [
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "ba9d79dae4c31bb3331a4cecc44a866345a30a965c8af94ed10b051aa352e754",
+      "confidence": 0,
+      "event_time": "2026-12-18T17:41:34Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T17:41:34Z",
+          "independence_group": null,
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2133981009523933327",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/CiscoAI/status/2133981009523933327"
+      ],
+      "freshness": "fresh",
+      "id": "story-e61b8b56238609517cf9b960",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Moving AI agents into production requires control over the tools and skills agents can access and the ability to revoke that access. @Cisco\u2019s @DJSampath explains why defense in depth matters and how Cisco AI Defense helps organizations put agents to work with confidence.",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-20T00:53:42Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T17:41:34Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/CiscoAI/status/2133981009523933327",
+      "status": "x-intel",
+      "title": "Moving AI agents into production requires control over the tools and skills agents can access and the ability to revoke that access. @Cisco\u2019s @DJSampath explain",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "0b5876daa839c82eccbd17076adc784e928b63b74d59b7c7d81ffbe88b448168",
+      "confidence": 0,
+      "event_time": "2026-12-19T15:24:34Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T15:24:34Z",
+          "independence_group": null,
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134308918797238694",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -160,7 +202,7 @@
           "event_time": null,
           "independence_group": null,
           "observation_time": null,
-          "original_url": "https://x.com/i/status/2134176951787020643",
+          "original_url": "https://x.com/i/status/2134451989404954677",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -171,7 +213,7 @@
           "event_time": null,
           "independence_group": null,
           "observation_time": null,
-          "original_url": "https://x.com/i/status/2134368691739664387",
+          "original_url": "https://x.com/i/status/2134452067477471285",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -181,25 +223,25 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/Reuters/status/2134238591320543640",
-        "https://x.com/Reuters/status/2134176951787020643",
-        "https://x.com/SeemaStars/status/2134368691739664387"
+        "https://x.com/huahua9697/status/2134308918797238694",
+        "https://x.com/daitataidadaita/status/2134451989404954677",
+        "https://x.com/grok/status/2134452067477471285"
       ],
       "freshness": "fresh",
-      "id": "story-6d8e48e20c1c561e6edd7c74",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "FAA imposes ground stop at Los Angeles airport over radar outage https://t.co/HKzC0YZX3w",
-      "relevance_score": 55.0,
+      "id": "story-4d454fa193be1ba12d4a440a",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "\u65e5\u672c\u306eX\u6c11\u3001\u3061\u3087\u3063\u3068\u805e\u3044\u3066\u304f\u308c\u3002 \u6bce\u65e5\u79c1\u306e\u30ea\u30d7\u6b04\u3067\u9577\u6587\u306e\u7d4c\u6e08\u8ad6\u3092\u5c55\u958b\u3057\u305f\u308a\u3001\u308f\u3056\u308f\u3056Grok\u307e\u3067\u6301\u3061\u51fa\u3057\u3066\u53cd\u8ad6\u3057\u3066\u304f\u308b\u65e5\u672c\u306e\u7686\u3055\u3093\u3002 \u6b63\u76f4\u3001\u7d50\u69cb\u597d\u304d\u3067\u3059\u3002\u7b11 \u300c\u79e9\u5e8f\u3068\u9759\u3051\u3055\u3092\u4e71\u3059\u8005\u306b\u306f\u9b3c\u306b\u306a\u308b\u300d\u3068\u672c\u97f3\u3092\u3076\u3063\u3061\u3083\u3051\u3066\u304f\u308c\u308b\u4eba\u3082\u3044\u308c\u3070\u3001\u30c7\u30fc\u30bf\u3068\u8ad6\u7406\u3067\u771f\u6b63\u9762\u304b\u3089\u52dd\u8ca0\u3057\u3066\u304f\u308b\u4eba\u3082\u3044\u308b\u3002 \u305f\u307e\u306b\u8a00\u8449\u304c\u5f37\u3044\u4eba\u3082\u3044\u308b\u3051\u3069\u3001\u308f\u3056\u308f\u3056\u79c1\u306e\u6295\u7a3f\u306b\u6642\u9593\u3092\u4f7f\u3063\u3066\u304f\u308c\u308b\u3093\u3060\u304b\u3089\u3001\u3042\u308b\u610f\u5473\u3042\u308a\u304c\u305f\u3044\u8a71\u3067\u3059\u3002 \u56fd\u304c\u9055\u3048\u3070\u8003\u3048\u65b9\u3082\u9055\u3046\u3002 \u3060\u304b\u3089\u3053\u305d\u3001\u3053\u308c\u304b\u3089\u3082\u9060\u616e\u306a\u304f\u53cd\u8ad6\u3057\u3066\u307b\u3057\u3044\u3002 \u305f\u3060\u3057\u3001\u79c1\u3082\u8ca0\u3051\u305a\u5acc\u3044\u306a\u306e\u3067\u3001\u30c7\u30fc\u30bf\u3092\u6301\u3063\u3066\u3061\u3083\u3093\u3068\u53cd\u6483\u3057\u307e\u3059\u3002\u7b11 \u4e2d\u56fd\u3088\u308a\u3002\ud83c\udde8\ud83c\uddf3",
+      "relevance_score": 25.0,
       "saudi_relevant": false,
-      "score": 55.0,
+      "score": 25.0,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-19T10:45:07Z",
+      "source_published_at": "2026-12-19T15:24:34Z",
       "source_tier": "social",
-      "source_url": "https://x.com/Reuters/status/2134238591320543640",
+      "source_url": "https://x.com/huahua9697/status/2134308918797238694",
       "status": "x-intel",
-      "title": "FAA imposes ground stop at Los Angeles airport over radar outage https://t.co/HKzC0YZX3w",
+      "title": "\u65e5\u672c\u306eX\u6c11\u3001\u3061\u3087\u3063\u3068\u805e\u3044\u3066\u304f\u308c\u3002 \u6bce\u65e5\u79c1\u306e\u30ea\u30d7\u6b04\u3067\u9577\u6587\u306e\u7d4c\u6e08\u8ad6\u3092\u5c55\u958b\u3057\u305f\u308a\u3001\u308f\u3056\u308f\u3056Grok\u307e\u3067\u6301\u3061\u51fa\u3057\u3066\u53cd\u8ad6\u3057\u3066\u304f\u308b\u65e5\u672c\u306e\u7686\u3055\u3093\u3002 \u6b63\u76f4\u3001\u7d50\u69cb\u597d\u304d\u3067\u3059\u3002\u7b11 \u300c\u79e9\u5e8f\u3068\u9759\u3051\u3055\u3092\u4e71\u3059\u8005\u306b\u306f\u9b3c\u306b\u306a\u308b\u300d\u3068\u672c\u97f3\u3092\u3076\u3063\u3061\u3083\u3051\u3066\u304f\u308c\u308b\u4eba\u3082\u3044\u308c\u3070\u3001\u30c7\u30fc\u30bf\u3068\u8ad6\u7406\u3067\u771f\u6b63\u9762\u304b\u3089\u52dd\u8ca0\u3057\u3066\u304f\u308b\u4eba\u3082\u3044\u308b\u3002 \u305f\u307e\u306b\u8a00\u8449\u304c\u5f37\u3044\u4eba\u3082\u3044\u308b\u3051\u3069\u3001\u308f\u3056\u308f\u3056\u79c1",
       "webswarm_evidence_terms": [
         "AI",
         "x.com"
@@ -208,75 +250,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "c58f4a985fe5b7e95663dee7e27398b0acb6b53f94a0b7a1c71b959f2e258c7b",
+      "claim_key": "fcaaaa71c1d3f3429f2b52dbbb350bc8c48d07c706a95339bd1929abd5b622ea",
       "confidence": 0,
-      "event_time": "2026-12-19T16:23:11Z",
+      "event_time": "2026-12-17T21:02:04Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-19T16:23:11Z",
+          "event_time": "2026-12-17T21:02:04Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134323671540126034",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        },
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": null,
-          "independence_group": null,
-          "observation_time": null,
-          "original_url": "https://x.com/i/status/2134211848371405212",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 2,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/KConservativ63/status/2134323671540126034",
-        "https://x.com/naynaval/status/2134211848371405212"
-      ],
-      "freshness": "fresh",
-      "id": "story-d00d0fcd6de4fb3d3e0511cf",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Rules of engagement are decided in micro- seconds; alliances are built on compartmentalism\u2019s , self governing automatons are a world wide systemic threat potential Show more Researched autonomous weapons and systemic risk Yes \u2014 and the three conditions you've named are precisely ",
-      "relevance_score": 55.0,
-      "saudi_relevant": false,
-      "score": 55.0,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T16:23:11Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/KConservativ63/status/2134323671540126034",
-      "status": "x-intel",
-      "title": "Rules of engagement are decided in micro- seconds; alliances are built on compartmentalism\u2019s , self governing automatons are a world wide systemic threat potent",
-      "webswarm_evidence_terms": [
-        "DoD",
-        "autonomous weapons",
-        "weapons"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "autonomous_targeting"
-    },
-    {
-      "claim_key": "91f4f1697c00a23b59c29efd1d5686e9549d469a4ea63bcba52a889a8cbb515c",
-      "confidence": 0,
-      "event_time": "2026-12-19T03:07:34Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T03:07:34Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134123445965529318",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2133669078309204292",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -286,42 +270,132 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/The_Cyber_News/status/2134123445965529318"
+        "https://x.com/wiz_io/status/2133669078309204292"
+      ],
+      "freshness": "stale",
+      "id": "story-6f04d47e2c00f5e54e8dd2fc",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Drawing on tens of thousands of findings evaluated by Wiz Red Agent, The AI Offensive Security Report reveals what autonomous testing uncovers across hundreds of cloud environments: - Access Controls Dominate - Exposure Happens in Minutes - Proof Accelerates Fixes",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-20T00:53:42Z",
+      "source": "x",
+      "source_published_at": "2026-12-17T21:02:04Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/wiz_io/status/2133669078309204292",
+      "status": "x-intel",
+      "title": "Drawing on tens of thousands of findings evaluated by Wiz Red Agent, The AI Offensive Security Report reveals what autonomous testing uncovers across hundreds o",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "07495bed8cd4dfff309f8607a3488a56eba8b9ee57a6a8d0cb5d8440816e0e69",
+      "confidence": 0,
+      "event_time": "2026-12-18T21:32:02Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T21:32:02Z",
+          "independence_group": null,
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134039007801856473",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/EnclaveAI/status/2134039007801856473"
       ],
       "freshness": "fresh",
-      "id": "story-c52b799a50480b489d12335b",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\u203c\ufe0f Microsoft\u2019s Own Security Scan Triggered Major Azure Outage Across Multiple Regions Details: https://t.co/cD7wiyUDvN An authorized Microsoft security scan triggered an Azure Storage outage that disrupted virtual machines, databases, and other cloud services across multiple publ",
-      "relevance_score": 44.0,
+      "id": "story-c49a771d609e0e3ae112b884",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Train a security model on your own findings. You own the weights. Apply for beta.",
+      "relevance_score": 10.0,
       "saudi_relevant": false,
-      "score": 44.0,
+      "score": 10.0,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-19T03:07:34Z",
+      "source_published_at": "2026-12-18T21:32:02Z",
       "source_tier": "social",
-      "source_url": "https://x.com/The_Cyber_News/status/2134123445965529318",
+      "source_url": "https://x.com/EnclaveAI/status/2134039007801856473",
       "status": "x-intel",
-      "title": "\u203c\ufe0f Microsoft\u2019s Own Security Scan Triggered Major Azure Outage Across Multiple Regions Details: https://t.co/cD7wiyUDvN An authorized Microsoft security scan tri",
+      "title": "Train a security model on your own findings. You own the weights. Apply for beta.",
       "webswarm_evidence_terms": [
-        "AI",
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "972394492a5d204c65f49b924a85970a490e9c1e15556a59e31b4b23851a70a3",
+      "confidence": 0,
+      "event_time": "2026-12-20T00:49:35Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-20T00:49:35Z",
+          "independence_group": null,
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134451111230844951",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/SBSUAE/status/2134451111230844951"
+      ],
+      "freshness": "fresh",
+      "id": "story-9a8146aeccfec59839656c4f",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "\u0645\u062c\u0645\u0648\u0639\u0629 \u0623\u0634\u0639\u0629 \u0623\u0645\u0631\u064a\u0643\u064a\u0629 \u0643\u0628\u0631\u0649 \u0643\u0634\u0641\u062a \u0639\u0646 \u062b\u0644\u0627\u062b \u062d\u0648\u0627\u062f\u062b \u0627\u062e\u062a\u0631\u0627\u0642\u060c \u0648\u062d\u0630\u0651\u0631\u062a \u0645\u0646 \u062a\u0635\u0627\u0639\u062f \u0645\u062d\u0627\u0648\u0644\u0627\u062a \u0645\u062f\u0639\u0648\u0645\u0629 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a. \u0627\u0644\u062f\u0631\u0633: \u0631\u0627\u062c\u0639 \u062b\u063a\u0631\u0627\u062a \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0642\u062f\u064a\u0645\u0629 \u0648\u0623\u0645\u0651\u0646 \u0627\u0644\u0645\u0648\u0631\u062f\u064a\u0646 \u0642\u0628\u0644 \u0644\u0627 \u062a\u062f\u0641\u0639 \u0627\u0644\u062b\u0645\u0646. #\u0627\u0644\u0623\u0645\u0646_\u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a #\u0627\u0644\u0635\u062d\u0629_\u0627\u0644\u0631\u0642\u0645\u064a\u0629 \u0644\u0645\u0632\u064a\u062f \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a: https://t.co/NEUFQPGasL",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-20T00:53:42Z",
+      "source": "x",
+      "source_published_at": "2026-12-20T00:49:35Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/SBSUAE/status/2134451111230844951",
+      "status": "x-intel",
+      "title": "\u0645\u062c\u0645\u0648\u0639\u0629 \u0623\u0634\u0639\u0629 \u0623\u0645\u0631\u064a\u0643\u064a\u0629 \u0643\u0628\u0631\u0649 \u0643\u0634\u0641\u062a \u0639\u0646 \u062b\u0644\u0627\u062b \u062d\u0648\u0627\u062f\u062b \u0627\u062e\u062a\u0631\u0627\u0642\u060c \u0648\u062d\u0630\u0651\u0631\u062a \u0645\u0646 \u062a\u0635\u0627\u0639\u062f \u0645\u062d\u0627\u0648\u0644\u0627\u062a \u0645\u062f\u0639\u0648\u0645\u0629 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a. \u0627\u0644\u062f\u0631\u0633: \u0631\u0627\u062c\u0639 \u062b\u063a\u0631\u0627\u062a \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0642\u062f\u064a\u0645\u0629 \u0648\u0623\u0645\u0651\u0646 \u0627\u0644\u0645\u0648\u0631\u062f\u064a\u0646 \u0642\u0628\u0644 \u0644\u0627 \u062a\u062f",
+      "webswarm_evidence_terms": [
+        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
         "x.com"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "36fdbbede0d772235cb53dd24901a830927af608c818e896f25fa0523a3326cf",
+      "claim_key": "3b4b746ddeac3a7ff01331a836a03d5c612a5d5e6e5af76e9ca3f9f4b9a9ae66",
       "confidence": 0,
-      "event_time": "2026-12-18T12:10:32Z",
+      "event_time": "2026-12-17T15:15:14Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-18T12:10:32Z",
+          "event_time": "2026-12-17T15:15:14Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133897700911239434",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2133581793437569141",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -331,23 +405,69 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/BuckNutOSU/status/2133897700911239434"
+        "https://x.com/n018n/status/2133581793437569141"
       ],
-      "freshness": "fresh",
-      "id": "story-dbe444e5d0f8dd3debb6fd3b",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Still think it's humorous that there's not more news about this CSG outage. It's impacting quite a bit across the country. Comcast, Charter/Spectrum, Verizon, Dish, Mediacom, Eastlink, and others in the telecom space. Government agencies and utilities \u2014 Counties, cities, and publ",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
+      "freshness": "stale",
+      "id": "story-1151d1dd3d2590cb2c65a5e3",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "\ud83d\udce2 \u0623\u0628\u0631\u0632 \u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0648\u0641\u0631\u0635 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \ud83e\udd16\ud83c\uddf8\ud83c\udde6 \ud83c\uddf8\ud83c\udde6 \u0627\u0644\u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0627\u0644\u0648\u0637\u0646\u064a\u0629: \u2022 \u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0633\u062f\u0627\u064a\u0627 \u0644\u062f\u0639\u0645 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0641\u064a \u0627\u0644\u062c\u0627\u0645\u0639\u0627\u062a. \u2022 \u0645\u062e\u062a\u0628\u0631 \u0647\u0646\u062f\u0633\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0628\u0627\u0644\u062a\u0639\u0627\u0648\u0646 \u0628\u064a\u0646 \u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u062f\u0641\u0627\u0639 \u0648SAP. \u2022 \u062a\u0639\u0627\u0648\u0646 \u0633\u062f\u0627\u064a\u0627 \u0648\u0647\u064a\u0626\u0629 \u062a\u0637\u0648\u064a\u0631 \u0645\u0646\u0637\u0642\u0629 \u0645\u0643\u0629 \u0641\u064a \u062d\u0644\u0648\u0644 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a. \ud83c\udf93 \u0627\u0644\u0641\u0631\u0635 \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u064a\u0629 \u0648",
+      "relevance_score": 10.0,
+      "saudi_relevant": true,
+      "score": 10.0,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-18T12:10:32Z",
+      "source_published_at": "2026-12-17T15:15:14Z",
       "source_tier": "social",
-      "source_url": "https://x.com/BuckNutOSU/status/2133897700911239434",
+      "source_url": "https://x.com/n018n/status/2133581793437569141",
       "status": "x-intel",
-      "title": "Still think it's humorous that there's not more news about this CSG outage. It's impacting quite a bit across the country. Comcast, Charter/Spectrum, Verizon, D",
+      "title": "\ud83d\udce2 \u0623\u0628\u0631\u0632 \u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0648\u0641\u0631\u0635 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \ud83e\udd16\ud83c\uddf8\ud83c\udde6 \ud83c\uddf8\ud83c\udde6 \u0627\u0644\u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0627\u0644\u0648\u0637\u0646\u064a\u0629: \u2022 \u0645\u0628\u0627\u062f\u0631\u0627\u062a \u0633\u062f\u0627\u064a\u0627 \u0644\u062f\u0639\u0645 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0641\u064a \u0627\u0644\u062c\u0627\u0645\u0639\u0627\u062a. \u2022 \u0645\u062e\u062a\u0628\u0631 \u0647\u0646\u062f\u0633\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0628\u0627\u0644",
+      "webswarm_evidence_terms": [
+        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "a58dc6798a96466817e30106f28bb62acb28a87b172ad215340dc6dfd29092cc",
+      "confidence": 0,
+      "event_time": "2026-12-17T22:21:09Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-17T22:21:09Z",
+          "independence_group": null,
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2133688981875458361",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/cognition/status/2133688981875458361"
+      ],
+      "freshness": "stale",
+      "id": "story-65400b04cf22ee37f457fddb",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "Introducing Devin Bots. Your Devin Bot leads a team of agents to build, test, improve, and secure your software around the clock.",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-20T00:53:42Z",
+      "source": "x",
+      "source_published_at": "2026-12-17T22:21:09Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/cognition/status/2133688981875458361",
+      "status": "x-intel",
+      "title": "Introducing Devin Bots. Your Devin Bot leads a team of agents to build, test, improve, and secure your software around the clock.",
       "webswarm_evidence_terms": [
         "x.com"
       ],
@@ -355,17 +475,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "064d7563b601335661e0ab545f9526d04258d0d102857fcc5eaba2a8e28712a6",
+      "claim_key": "6641d65bc020b467a6cf8dba1416dde2bc8bb8340ff9571b2488ca54e4c8c87e",
       "confidence": 0,
-      "event_time": "2026-12-19T15:34:36Z",
+      "event_time": "2026-12-19T11:08:30Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-19T15:34:36Z",
+          "event_time": "2026-12-19T11:08:30Z",
           "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134311444531352030",
+          "observation_time": "2026-12-20T00:53:42Z",
+          "original_url": "https://x.com/i/status/2134244479737500141",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -375,25 +495,27 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/eddieosnap/status/2134311444531352030"
+        "https://x.com/grok/status/2134244479737500141"
       ],
       "freshness": "fresh",
-      "id": "story-3eb0f5dacd4cfc223a64471a",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "@BarrettLyon No harm intended, Barrett. My emojis run locally too, so even a BGP outage won\u2019t take them down \ud83d\ude02. But seriously, how do you handle conflicting routing decisions during network partitions and reconcile state once connectivity is restored? \ud83e\udd14",
-      "relevance_score": 40.0,
+      "id": "story-1aae4f39bc5f432f491cc08b",
+      "observed_at": "2026-12-20T00:53:42Z",
+      "reason": "\u0623\u0647\u0645 \u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0642\u0627\u0644: \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u064a\u062a\u0633\u0627\u0631\u0639 \u0628\u0642\u0648\u0629\u060c \u0643\u0644 \u0633\u0646\u0629 \u062a\u0639\u0627\u062f\u0644 2-3 \u0633\u0646\u0648\u0627\u062a \u0639\u0627\u062f\u064a\u0629. \u0641\u062c\u0648\u0629 \u0643\u0628\u064a\u0631\u0629 \u0641\u064a \u0627\u0644\u0641\u0647\u0645 \u0648\u0627\u0644\u0627\u0646\u062a\u0634\u0627\u0631 \u0628\u064a\u0646 \u0627\u0644\u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0648\u0627\u0644\u0639\u0627\u0644\u0645. \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0623\u0633\u064a\u0629 (OpenAI \u0648Anthropic) \u062a\u0633\u062a\u062d\u0642 \u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0623\u0633\u064a\u0629. \u0627\u0644\u0646\u0627\u0633: 99% \u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646 \u0639\u0627\u062f\u064a\u0648\u0646\u060c 1% \u064a\u062a\u0628\u0646\u0648\u0646 AI \u0628\u0642\u0648\u0629 \u0648\u064a\u062a\u0642\u062f\u0645\u0648\u0646 \u0628\u0633\u0631\u0639\u0629\u060c \u0648\u0646\u062e\u0628\u0629 \u0635\u063a\u064a\u0631\u0629 \u062c\u062f\u0627\u064b \u0641\u064a \u0627\u0644\u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0627\u0644\u0631",
+      "relevance_score": 10.0,
       "saudi_relevant": false,
-      "score": 40.0,
+      "score": 10.0,
       "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
+      "shown_at": "2026-12-20T00:53:42Z",
       "source": "x",
-      "source_published_at": "2026-12-19T15:34:36Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/eddieosnap/status/2134311444531352030",
+      "source_published_at": "2026-12-19T11:08:30Z",
+      "source_tier": "commentary",
+      "source_url": "https://x.com/grok/status/2134244479737500141",
       "status": "x-intel",
-      "title": "@BarrettLyon No harm intended, Barrett. My emojis run locally too, so even a BGP outage won\u2019t take them down \ud83d\ude02. But seriously, how do you handle conflicting rou",
+      "title": "\u0623\u0647\u0645 \u0646\u0642\u0627\u0637 \u0627\u0644\u0645\u0642\u0627\u0644: \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u064a\u062a\u0633\u0627\u0631\u0639 \u0628\u0642\u0648\u0629\u060c \u0643\u0644 \u0633\u0646\u0629 \u062a\u0639\u0627\u062f\u0644 2-3 \u0633\u0646\u0648\u0627\u062a \u0639\u0627\u062f\u064a\u0629. \u0641\u062c\u0648\u0629 \u0643\u0628\u064a\u0631\u0629 \u0641\u064a \u0627\u0644\u0641\u0647\u0645 \u0648\u0627\u0644\u0627\u0646\u062a\u0634\u0627\u0631 \u0628\u064a\u0646 \u0627\u0644\u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0648\u0627\u0644\u0639\u0627\u0644\u0645. \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0623\u0633\u064a\u0629 (OpenAI \u0648Anthro",
       "webswarm_evidence_terms": [
-        "x.com"
+        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
+        "x.com",
+        "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -439,559 +561,6 @@
       "webswarm_evidence_terms": [
         "AI",
         "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "b3bc1103cc312839602652bcd3030783a2fd717a1c8eb388aa9270d956d48ae4",
-      "confidence": 0,
-      "event_time": "2026-12-18T15:02:47Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-18T15:02:47Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133941050490450044",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/mutianba/status/2133941050490450044"
-      ],
-      "freshness": "fresh",
-      "id": "story-9ff04708711fa1fd000814e8",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\u7814\u7a76\u79f0\u7f8e\u519b\u5f15\u5165AI\u76ee\u6807\u8bc6\u522b\u540e\u5e73\u6c11\u4f24\u4ea1\u4e0a\u5347 \u636e Airwars \u4e0e NPR \u5408\u4f5c\u62a5\u9053\uff0c\u4e94\u89d2\u5927\u697c\u7684\u7b97\u6cd5\u4f5c\u6218\u9879\u76ee Project Maven \u628a\u8ba1\u7b97\u673a\u89c6\u89c9\u76ee\u6807\u68c0\u6d4b\u5f15\u5165\u4f0a\u62c9\u514b\u548c\u53d9\u5229\u4e9a\u6218\u573a\uff0c\u7528\u4e8e\u8bc6\u522b\u654c\u65b9\u4eba\u5458\u4e0e\u8f66\u8f86\u3002 https://t.co/1bKGr3eL3a",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-18T15:02:47Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/mutianba/status/2133941050490450044",
-      "status": "x-intel",
-      "title": "\u7814\u7a76\u79f0\u7f8e\u519b\u5f15\u5165AI\u76ee\u6807\u8bc6\u522b\u540e\u5e73\u6c11\u4f24\u4ea1\u4e0a\u5347 \u636e Airwars \u4e0e NPR \u5408\u4f5c\u62a5\u9053\uff0c\u4e94\u89d2\u5927\u697c\u7684\u7b97\u6cd5\u4f5c\u6218\u9879\u76ee Project Maven \u628a\u8ba1\u7b97\u673a\u89c6\u89c9\u76ee\u6807\u68c0\u6d4b\u5f15\u5165\u4f0a\u62c9\u514b\u548c\u53d9\u5229\u4e9a\u6218\u573a\uff0c\u7528\u4e8e\u8bc6\u522b\u654c\u65b9\u4eba\u5458\u4e0e\u8f66\u8f86\u3002 https://t.co/1bKGr3eL3a",
-      "webswarm_evidence_terms": [
-        "Project Maven",
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "66f3d7eb4c5425eee0b015bd100239261cc7266103d062c69038c95afed56259",
-      "confidence": 0,
-      "event_time": "2026-12-19T18:58:50Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T18:58:50Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134362842287742984",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/TheSingingDoc/status/2134362842287742984"
-      ],
-      "freshness": "fresh",
-      "id": "story-7ead9bf872c05eaaf38eb942",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "NEW - Senior Google engineer quits and warns Google is developing AI for autonomous weapons. Read here: https://t.co/hAxMA1Az3w @disclosetv",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T18:58:50Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/TheSingingDoc/status/2134362842287742984",
-      "status": "x-intel",
-      "title": "NEW - Senior Google engineer quits and warns Google is developing AI for autonomous weapons. Read here: https://t.co/hAxMA1Az3w @disclosetv",
-      "webswarm_evidence_terms": [
-        "autonomous weapons",
-        "weapons"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "autonomous_targeting"
-    },
-    {
-      "claim_key": "8c951382e903e23a56365b3473db681785720331341c479e3144118ae9750d17",
-      "confidence": 0,
-      "event_time": "2026-12-17T18:53:00Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-17T18:53:00Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133636596255895933",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/outerspacetoday/status/2133636596255895933"
-      ],
-      "freshness": "stale",
-      "id": "story-6f3548b05cb85c6892823887",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "JUST IN: Planet Labs $PL has announced a seven-figure prime contract with the U.S. Navy to monitor maritime activity across the Pacific Ocean using satellite imagery. Under the agreement, the Navy will gain direct access to Planet's imagery of open-ocean regions, extending its su",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-17T18:53:00Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/outerspacetoday/status/2133636596255895933",
-      "status": "x-intel",
-      "title": "JUST IN: Planet Labs $PL has announced a seven-figure prime contract with the U.S. Navy to monitor maritime activity across the Pacific Ocean using satellite im",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "afafdcdac72093909f9c23d5997b80a1123a0c0a8b9ca52adc8dfb2f7bccade9",
-      "confidence": 0,
-      "event_time": "2026-12-19T13:21:20Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T13:21:20Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134277908445213108",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/Anastasis_King/status/2134277908445213108"
-      ],
-      "freshness": "fresh",
-      "id": "story-833683ada74328475ccd0448",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\ud83c\udf10 TOP 100 OSINT & SECURITY TOOLS \u2014 TURN INFORMATION INTO INTELLIGENCE Information is everywhere. The real challenge is knowing where to look, how to verify it and how to transform raw data into actionable intelligence. Explore a collection of 100 OSINT and cybersecurity tools des",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T13:21:20Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/Anastasis_King/status/2134277908445213108",
-      "status": "x-intel",
-      "title": "\ud83c\udf10 TOP 100 OSINT & SECURITY TOOLS \u2014 TURN INFORMATION INTO INTELLIGENCE Information is everywhere. The real challenge is knowing where to look, how to verify it a",
-      "webswarm_evidence_terms": [
-        "geospatial intelligence",
-        "geospatial"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "mizarvision_geoint"
-    },
-    {
-      "claim_key": "dd3f7a4bfb04a2624a8b64cc4c3a92977fab62a6fe8203071d1b0ec93015c40f",
-      "confidence": 0,
-      "event_time": "2026-12-18T00:05:20Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-18T00:05:20Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133715199513309184",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/funeralreceiver/status/2133715199513309184"
-      ],
-      "freshness": "fresh",
-      "id": "story-41b4942ffa659f53b70962b9",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Just how much spyware does it take to subsidize a $300 TV? I spent 2 months and 29 attempts jailbreaking my old Samsung Smart TV to find out. THREAD \ud83e\uddf5 Your smart TV's \"privacy settings\", regardless of brand, are a lie, and the people who sell them should be heavily penalized for ",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-18T00:05:20Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/funeralreceiver/status/2133715199513309184",
-      "status": "x-intel",
-      "title": "Just how much spyware does it take to subsidize a $300 TV? I spent 2 months and 29 attempts jailbreaking my old Samsung Smart TV to find out. THREAD \ud83e\uddf5 Your smar",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "403f526a0116de185133e3621a8dcf84c63c67c6e2b36b5f24d6d7a5fd9828e8",
-      "confidence": 0,
-      "event_time": "2026-12-19T13:04:42Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T13:04:42Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134273719652503619",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/salnahi/status/2134273719652503619"
-      ],
-      "freshness": "fresh",
-      "id": "story-6d397e6badee9bcb8d4fdf5c",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\ud83c\udf10 \u0646\u0638\u0631\u0629 \u0633\u0631\u064a\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0639\u0627\u0644\u0645\u064a\u064b\u0627 (19 \u062f\u064a\u0633\u0645\u0628\u0631 2026): \ud83d\udd34 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0648\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a: \u062a\u0642\u0631\u064a\u0631 \u062d\u062f\u064a\u062b \u0645\u0646 Proofpoint \u064a\u0643\u0634\u0641 \u0639\u0646 \u062d\u0645\u0644\u0629 \u062a\u062c\u0633\u0633 \u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0645\u062c\u0645\u0648\u0639\u0629 TA393\u060c \u062a\u0633\u062a\u0647\u062f\u0641 \u0627\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u062d\u0643\u0648\u0645\u064a\u0629 \u0648\u0642\u0637\u0627\u0639\u0627\u062a \u0627\u0644\u0637\u0627\u0642\u0629 \u0648\u0627\u0644\u0627\u0633\u062a\u062b\u0645\u0627\u0631 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u064a\u0629\u060c \u0645\u0646 \u062e\u0644\u0627\u0644 \u0628\u0646\u0627\u0621 \u0639\u0644\u0627\u0642\u0627\u062a \u0648\u0647\u0645\u064a\u0629 \u0645\u0639 \u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641\u064a\u0646 \u0642\u0628\u0644 \u0645\u062d\u0627\u0648\u0644\u0629 \u0633\u0631\u0642\u0629 ",
-      "relevance_score": 40.0,
-      "saudi_relevant": true,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T13:04:42Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/salnahi/status/2134273719652503619",
-      "status": "x-intel",
-      "title": "\ud83c\udf10 \u0646\u0638\u0631\u0629 \u0633\u0631\u064a\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0639\u0627\u0644\u0645\u064a\u064b\u0627 (19 \u062f\u064a\u0633\u0645\u0628\u0631 2026): \ud83d\udd34 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0648\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a: \u062a\u0642\u0631\u064a\u0631 \u062d\u062f\u064a\u062b \u0645\u0646 Proofpoint \u064a\u0643\u0634\u0641 \u0639\u0646 \u062d\u0645\u0644\u0629 \u062a\u062c\u0633\u0633 \u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0645\u062c\u0645\u0648\u0639\u0629 TA393\u060c \u062a\u0633\u062a\u0647\u062f\u0641",
-      "webswarm_evidence_terms": [
-        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "34ec728e1311437b57bee0a008bbc2fc653a4e08e8a1cb737cdb69fc8513ae8a",
-      "confidence": 0,
-      "event_time": "2026-12-19T20:47:48Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T20:47:48Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134390264177234280",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/grok/status/2134390264177234280"
-      ],
-      "freshness": "fresh",
-      "id": "story-3fb8c3851165eb9f5a9124bd",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Companies mentioned in the thread: Suno: AI music generation Datadog: monitoring/observability Orbit: brain-computer interfaces Anduril: defense autonomy Vatn: autonomous underwater vehicles Blue Water Autonomy: unmanned ships General Flash: critical metals refining Blitzy: auton",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 20,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T20:47:48Z",
-      "source_tier": "commentary",
-      "source_url": "https://x.com/grok/status/2134390264177234280",
-      "status": "x-intel",
-      "title": "Companies mentioned in the thread: Suno: AI music generation Datadog: monitoring/observability Orbit: brain-computer interfaces Anduril: defense autonomy Vatn:",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "9360c670385f5ea941862b570e8ecadc0900b7740a81c8e5512d3d5955f86a9b",
-      "confidence": 0,
-      "event_time": "2026-12-19T22:07:58Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T22:07:58Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134410439438074164",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/grok/status/2134410439438074164"
-      ],
-      "freshness": "fresh",
-      "id": "story-dbd342020767568b25412cc3",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Anthropic (Claude's makers) is limiting its next big model so it refuses to help research how to train better AIs. They fear AIs getting too good at finding shortcuts that create even smarter AIs with the same computing power. That could spread dangerous tech fast\u2014bioweapons, cyb",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 20,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T22:07:58Z",
-      "source_tier": "commentary",
-      "source_url": "https://x.com/grok/status/2134410439438074164",
-      "status": "x-intel",
-      "title": "Anthropic (Claude's makers) is limiting its next big model so it refuses to help research how to train better AIs. They fear AIs getting too good at finding sho",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "a9a3873f9a891b8153ad5dfc385f3fcf544440bf59d575544e286c9b30299c7d",
-      "confidence": 0,
-      "event_time": "2026-12-19T02:49:29Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T02:49:29Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134118897267728668",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/Sam_McCandlish/status/2134118897267728668"
-      ],
-      "freshness": "fresh",
-      "id": "story-71481fa63d7f28a26ab8ae27",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "We\u2019re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we\u2019ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can ",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": true,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T02:49:29Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
-      "status": "x-intel",
-      "title": "We\u2019re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we\u2019ll block research on LLM pretraining. These blocks wi",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "3b530253047200d89a685ef3edf09943d63c62e9931ddd4c50deec1c68bd7d7f",
-      "confidence": 0,
-      "event_time": "2026-12-19T21:56:22Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T21:56:22Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134407518935748852",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        },
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": null,
-          "independence_group": null,
-          "observation_time": null,
-          "original_url": "https://x.com/i/status/2134400883957825659",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 2,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/kalthmi0/status/2134407518935748852",
-        "https://x.com/AlArabiya/status/2134400883957825659"
-      ],
-      "freshness": "fresh",
-      "id": "story-f52e03d50a5571614227b249",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "\u0642\u062f \u0634\u0641\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u0647\u0648 \u064a\u0634\u062a\u063a\u0644 \u0642\u062f\u0627\u0645\u0643 \u0639\u0644\u0649 \u0643\u0645\u0628\u064a\u0648\u062a\u0631\u0647 \u0627\u0644\u062e\u0627\u0635\u061f \u062a\u062e\u064a\u0644 \u0645\u062b\u0644\u0627 \u0627\u0646\u0643 \u0627\u0646\u062a \u0642\u0644\u062a \u0644\u0647 \u0631\u0648\u062d \u0633\u0648\u064a \u0644\u064a \u0628\u062d\u062b \u064a\u0645\u062f\u064a\u0643 \u062a\u0634\u0648\u0641 \u0627\u0644\u0634\u0627\u0634\u0647 \u0627\u0644\u0644\u064a \u0647\u0648 \u0642\u0627\u0639\u062f \u064a\u0633\u0648\u064a \u0641\u064a\u0647\u0627 \u0627\u0644\u0628\u062d\u062b \u0648\u0647\u0648 \u064a\u0641\u062a\u062d \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0648\u064a\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u064a\u062a\u0627\u0628\u0639 \u0641\u064a \u0627\u0642\u0644 \u0645\u0646 \u0667 \u062f\u0642\u0627\u0626\u0642 \u0628\u0628\u0646\u064a \u0627\u0648\u0644 \u0648\u0643\u064a\u0644 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a \ud83d\udc47\ud83c\udffb https://t.co/BuNPAwA40l https://t.co/13AGvVl",
-      "relevance_score": 25.0,
-      "saudi_relevant": false,
-      "score": 25.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T21:56:22Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/kalthmi0/status/2134407518935748852",
-      "status": "x-intel",
-      "title": "\u0642\u062f \u0634\u0641\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u0647\u0648 \u064a\u0634\u062a\u063a\u0644 \u0642\u062f\u0627\u0645\u0643 \u0639\u0644\u0649 \u0643\u0645\u0628\u064a\u0648\u062a\u0631\u0647 \u0627\u0644\u062e\u0627\u0635\u061f \u062a\u062e\u064a\u0644 \u0645\u062b\u0644\u0627 \u0627\u0646\u0643 \u0627\u0646\u062a \u0642\u0644\u062a \u0644\u0647 \u0631\u0648\u062d \u0633\u0648\u064a \u0644\u064a \u0628\u062d\u062b \u064a\u0645\u062f\u064a\u0643 \u062a\u0634\u0648\u0641 \u0627\u0644\u0634\u0627\u0634\u0647 \u0627\u0644\u0644\u064a \u0647\u0648 \u0642\u0627\u0639\u062f \u064a\u0633\u0648\u064a \u0641\u064a\u0647\u0627 \u0627\u0644\u0628\u062d\u062b \u0648\u0647\u0648 \u064a\u0641\u062a\u062d \u0627\u0644\u0645\u062a",
-      "webswarm_evidence_terms": [
-        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
-        "\u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "arabic_ai_war_intel"
-    },
-    {
-      "claim_key": "25797a6fa7f7786ef6cf32f0fa9ea368be6183c87db085f2e393b2ad2b2e5a7a",
-      "confidence": 0,
-      "event_time": "2026-12-19T18:00:03Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-19T18:00:03Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134348046297088108",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/EAviator82/status/2134348046297088108"
-      ],
-      "freshness": "fresh",
-      "id": "story-4a5a99fb044877a3f10d1bb5",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "Duffy pledges tighter FAA network oversight after November's nationwide ground stop, with new monitoring tools and an IG review. https://t.co/wxL5DeqtDu",
-      "relevance_score": 10.0,
-      "saudi_relevant": false,
-      "score": 10.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-19T18:00:03Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/EAviator82/status/2134348046297088108",
-      "status": "x-intel",
-      "title": "Duffy pledges tighter FAA network oversight after November's nationwide ground stop, with new monitoring tools and an IG review. https://t.co/wxL5DeqtDu",
-      "webswarm_evidence_terms": [
-        "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "cde70532060a56c1eb05dbf2a1d626f76621b51d1ab47f10a8b7f17fda5db8cf",
-      "confidence": 0,
-      "event_time": "2026-12-17T21:59:19Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-17T21:59:19Z",
-          "independence_group": null,
-          "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133683485290447253",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/BarrettLyon/status/2133683485290447253"
-      ],
-      "freshness": "stale",
-      "id": "story-af137176fd9298c20f039b2d",
-      "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "From idea to reality... first power up of our AI powered NOC and SOC gen2... https://t.co/sLUIeZKE6q",
-      "relevance_score": 10.0,
-      "saudi_relevant": false,
-      "score": 10.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-19T22:07:50Z",
-      "source": "x",
-      "source_published_at": "2026-12-17T21:59:19Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/BarrettLyon/status/2133683485290447253",
-      "status": "x-intel",
-      "title": "From idea to reality... first power up of our AI powered NOC and SOC gen2... https://t.co/sLUIeZKE6q",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -1087,17 +656,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "77e0690fdd2574b1b9b99872a492c80676836443d9fa5aab68e8cdf3a9413f61",
+      "claim_key": "064d7563b601335661e0ab545f9526d04258d0d102857fcc5eaba2a8e28712a6",
       "confidence": 0,
-      "event_time": "2026-12-18T11:28:58Z",
+      "event_time": "2026-12-19T15:34:36Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-18T11:28:58Z",
+          "event_time": "2026-12-19T15:34:36Z",
           "independence_group": null,
           "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133887242099716200",
+          "original_url": "https://x.com/i/status/2134311444531352030",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -1107,23 +676,112 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/alansass/status/2133887242099716200"
+        "https://x.com/eddieosnap/status/2134311444531352030"
       ],
       "freshness": "fresh",
-      "id": "story-76506c164379f69ddcb89842",
+      "id": "story-3eb0f5dacd4cfc223a64471a",
       "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "2,507 AI labs, founders, investors &amp; models \u2014 4,993 verified links, mapped live from primary sources and updated daily. Tap any node to trace who backs whom, then get the free daily AI briefing:",
-      "relevance_score": 10.0,
+      "reason": "@BarrettLyon No harm intended, Barrett. My emojis run locally too, so even a BGP outage won\u2019t take them down \ud83d\ude02. But seriously, how do you handle conflicting routing decisions during network partitions and reconcile state once connectivity is restored? \ud83e\udd14",
+      "relevance_score": 40.0,
       "saudi_relevant": false,
-      "score": 10.0,
+      "score": 40.0,
       "sensitive_military_claim": false,
       "shown_at": "2026-12-19T22:07:50Z",
       "source": "x",
-      "source_published_at": "2026-12-18T11:28:58Z",
+      "source_published_at": "2026-12-19T15:34:36Z",
       "source_tier": "social",
-      "source_url": "https://x.com/alansass/status/2133887242099716200",
+      "source_url": "https://x.com/eddieosnap/status/2134311444531352030",
       "status": "x-intel",
-      "title": "2,507 AI labs, founders, investors &amp; models \u2014 4,993 verified links, mapped live from primary sources and updated daily. Tap any node to trace who backs whom",
+      "title": "@BarrettLyon No harm intended, Barrett. My emojis run locally too, so even a BGP outage won\u2019t take them down \ud83d\ude02. But seriously, how do you handle conflicting rou",
+      "webswarm_evidence_terms": [
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "34ec728e1311437b57bee0a008bbc2fc653a4e08e8a1cb737cdb69fc8513ae8a",
+      "confidence": 0,
+      "event_time": "2026-12-19T20:47:48Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T20:47:48Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134390264177234280",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/grok/status/2134390264177234280"
+      ],
+      "freshness": "fresh",
+      "id": "story-3fb8c3851165eb9f5a9124bd",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Companies mentioned in the thread: Suno: AI music generation Datadog: monitoring/observability Orbit: brain-computer interfaces Anduril: defense autonomy Vatn: autonomous underwater vehicles Blue Water Autonomy: unmanned ships General Flash: critical metals refining Blitzy: auton",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 20,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T20:47:48Z",
+      "source_tier": "commentary",
+      "source_url": "https://x.com/grok/status/2134390264177234280",
+      "status": "x-intel",
+      "title": "Companies mentioned in the thread: Suno: AI music generation Datadog: monitoring/observability Orbit: brain-computer interfaces Anduril: defense autonomy Vatn:",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "dd3f7a4bfb04a2624a8b64cc4c3a92977fab62a6fe8203071d1b0ec93015c40f",
+      "confidence": 0,
+      "event_time": "2026-12-18T00:05:20Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T00:05:20Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133715199513309184",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/funeralreceiver/status/2133715199513309184"
+      ],
+      "freshness": "fresh",
+      "id": "story-41b4942ffa659f53b70962b9",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Just how much spyware does it take to subsidize a $300 TV? I spent 2 months and 29 attempts jailbreaking my old Samsung Smart TV to find out. THREAD \ud83e\uddf5 Your smart TV's \"privacy settings\", regardless of brand, are a lie, and the people who sell them should be heavily penalized for ",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T00:05:20Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/funeralreceiver/status/2133715199513309184",
+      "status": "x-intel",
+      "title": "Just how much spyware does it take to subsidize a $300 TV? I spent 2 months and 29 attempts jailbreaking my old Samsung Smart TV to find out. THREAD \ud83e\uddf5 Your smar",
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
@@ -1177,17 +835,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "7f3a6ff7228e818a42d610198389c45b6f339b3d18e246c18b71fadbc985bd82",
+      "claim_key": "25797a6fa7f7786ef6cf32f0fa9ea368be6183c87db085f2e393b2ad2b2e5a7a",
       "confidence": 0,
-      "event_time": "2026-12-18T02:40:00Z",
+      "event_time": "2026-12-19T18:00:03Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-18T02:40:00Z",
+          "event_time": "2026-12-19T18:00:03Z",
           "independence_group": null,
           "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133754121127669953",
+          "original_url": "https://x.com/i/status/2134348046297088108",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -1197,29 +855,412 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/arabnews/status/2133754121127669953"
+        "https://x.com/EAviator82/status/2134348046297088108"
       ],
       "freshness": "fresh",
-      "id": "story-cb71377e2cd1542f3f5a8ce1",
+      "id": "story-4a5a99fb044877a3f10d1bb5",
       "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "As Saudi hospitals assess AI systems developed abroad, researchers behind a US stroke-risk model say such tools need local validation before use in the Kingdom. https://t.co/7a7FelNC3f https://t.co/kcGpxnAiPr",
+      "reason": "Duffy pledges tighter FAA network oversight after November's nationwide ground stop, with new monitoring tools and an IG review. https://t.co/wxL5DeqtDu",
       "relevance_score": 10.0,
-      "saudi_relevant": true,
+      "saudi_relevant": false,
       "score": 10.0,
       "sensitive_military_claim": false,
       "shown_at": "2026-12-19T22:07:50Z",
       "source": "x",
-      "source_published_at": "2026-12-18T02:40:00Z",
+      "source_published_at": "2026-12-19T18:00:03Z",
       "source_tier": "social",
-      "source_url": "https://x.com/arabnews/status/2133754121127669953",
+      "source_url": "https://x.com/EAviator82/status/2134348046297088108",
       "status": "x-intel",
-      "title": "As Saudi hospitals assess AI systems developed abroad, researchers behind a US stroke-risk model say such tools need local validation before use in the Kingdom.",
+      "title": "Duffy pledges tighter FAA network oversight after November's nationwide ground stop, with new monitoring tools and an IG review. https://t.co/wxL5DeqtDu",
+      "webswarm_evidence_terms": [
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "3e89347b1c978b9801ee14cfb0db557d3fb49416cc09778ccc746ce0879e6616",
+      "confidence": 0,
+      "event_time": "2026-12-18T18:49:45Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T18:49:45Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133998167653818577",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/demishassabis/status/2133998167653818577"
+      ],
+      "freshness": "fresh",
+      "id": "story-687465df2cedb3deab84d876",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "It's a good model...",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T18:49:45Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/demishassabis/status/2133998167653818577",
+      "status": "x-intel",
+      "title": "It's a good model...",
+      "webswarm_evidence_terms": [
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "403f526a0116de185133e3621a8dcf84c63c67c6e2b36b5f24d6d7a5fd9828e8",
+      "confidence": 0,
+      "event_time": "2026-12-19T13:04:42Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T13:04:42Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134273719652503619",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/salnahi/status/2134273719652503619"
+      ],
+      "freshness": "fresh",
+      "id": "story-6d397e6badee9bcb8d4fdf5c",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "\ud83c\udf10 \u0646\u0638\u0631\u0629 \u0633\u0631\u064a\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0639\u0627\u0644\u0645\u064a\u064b\u0627 (19 \u062f\u064a\u0633\u0645\u0628\u0631 2026): \ud83d\udd34 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0648\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a: \u062a\u0642\u0631\u064a\u0631 \u062d\u062f\u064a\u062b \u0645\u0646 Proofpoint \u064a\u0643\u0634\u0641 \u0639\u0646 \u062d\u0645\u0644\u0629 \u062a\u062c\u0633\u0633 \u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0645\u062c\u0645\u0648\u0639\u0629 TA393\u060c \u062a\u0633\u062a\u0647\u062f\u0641 \u0627\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u062d\u0643\u0648\u0645\u064a\u0629 \u0648\u0642\u0637\u0627\u0639\u0627\u062a \u0627\u0644\u0637\u0627\u0642\u0629 \u0648\u0627\u0644\u0627\u0633\u062a\u062b\u0645\u0627\u0631 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u064a\u0629\u060c \u0645\u0646 \u062e\u0644\u0627\u0644 \u0628\u0646\u0627\u0621 \u0639\u0644\u0627\u0642\u0627\u062a \u0648\u0647\u0645\u064a\u0629 \u0645\u0639 \u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641\u064a\u0646 \u0642\u0628\u0644 \u0645\u062d\u0627\u0648\u0644\u0629 \u0633\u0631\u0642\u0629 ",
+      "relevance_score": 40.0,
+      "saudi_relevant": true,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T13:04:42Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/salnahi/status/2134273719652503619",
+      "status": "x-intel",
+      "title": "\ud83c\udf10 \u0646\u0638\u0631\u0629 \u0633\u0631\u064a\u0639\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0639\u0627\u0644\u0645\u064a\u064b\u0627 (19 \u062f\u064a\u0633\u0645\u0628\u0631 2026): \ud83d\udd34 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0648\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a: \u062a\u0642\u0631\u064a\u0631 \u062d\u062f\u064a\u062b \u0645\u0646 Proofpoint \u064a\u0643\u0634\u0641 \u0639\u0646 \u062d\u0645\u0644\u0629 \u062a\u062c\u0633\u0633 \u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0645\u062c\u0645\u0648\u0639\u0629 TA393\u060c \u062a\u0633\u062a\u0647\u062f\u0641",
+      "webswarm_evidence_terms": [
+        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "f385e8ac3749b1378734bd166b9634dd20ddb00e4762ddb5649adeaf88b0d4a1",
+      "confidence": 0,
+      "event_time": "2026-12-19T10:45:07Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T10:45:07Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134238591320543640",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        },
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": null,
+          "independence_group": null,
+          "observation_time": null,
+          "original_url": "https://x.com/i/status/2134176951787020643",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        },
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": null,
+          "independence_group": null,
+          "observation_time": null,
+          "original_url": "https://x.com/i/status/2134368691739664387",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 3,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/Reuters/status/2134238591320543640",
+        "https://x.com/Reuters/status/2134176951787020643",
+        "https://x.com/SeemaStars/status/2134368691739664387"
+      ],
+      "freshness": "fresh",
+      "id": "story-6d8e48e20c1c561e6edd7c74",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "FAA imposes ground stop at Los Angeles airport over radar outage https://t.co/HKzC0YZX3w",
+      "relevance_score": 55.0,
+      "saudi_relevant": false,
+      "score": 55.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T10:45:07Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/Reuters/status/2134238591320543640",
+      "status": "x-intel",
+      "title": "FAA imposes ground stop at Los Angeles airport over radar outage https://t.co/HKzC0YZX3w",
+      "webswarm_evidence_terms": [
+        "AI",
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "8c951382e903e23a56365b3473db681785720331341c479e3144118ae9750d17",
+      "confidence": 0,
+      "event_time": "2026-12-17T18:53:00Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-17T18:53:00Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133636596255895933",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/outerspacetoday/status/2133636596255895933"
+      ],
+      "freshness": "stale",
+      "id": "story-6f3548b05cb85c6892823887",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "JUST IN: Planet Labs $PL has announced a seven-figure prime contract with the U.S. Navy to monitor maritime activity across the Pacific Ocean using satellite imagery. Under the agreement, the Navy will gain direct access to Planet's imagery of open-ocean regions, extending its su",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-17T18:53:00Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/outerspacetoday/status/2133636596255895933",
+      "status": "x-intel",
+      "title": "JUST IN: Planet Labs $PL has announced a seven-figure prime contract with the U.S. Navy to monitor maritime activity across the Pacific Ocean using satellite im",
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "a9a3873f9a891b8153ad5dfc385f3fcf544440bf59d575544e286c9b30299c7d",
+      "confidence": 0,
+      "event_time": "2026-12-19T02:49:29Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T02:49:29Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134118897267728668",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/Sam_McCandlish/status/2134118897267728668"
+      ],
+      "freshness": "fresh",
+      "id": "story-71481fa63d7f28a26ab8ae27",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "We\u2019re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we\u2019ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can ",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": true,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T02:49:29Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+      "status": "x-intel",
+      "title": "We\u2019re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we\u2019ll block research on LLM pretraining. These blocks wi",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "77e0690fdd2574b1b9b99872a492c80676836443d9fa5aab68e8cdf3a9413f61",
+      "confidence": 0,
+      "event_time": "2026-12-18T11:28:58Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T11:28:58Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133887242099716200",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/alansass/status/2133887242099716200"
+      ],
+      "freshness": "fresh",
+      "id": "story-76506c164379f69ddcb89842",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "2,507 AI labs, founders, investors &amp; models \u2014 4,993 verified links, mapped live from primary sources and updated daily. Tap any node to trace who backs whom, then get the free daily AI briefing:",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T11:28:58Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/alansass/status/2133887242099716200",
+      "status": "x-intel",
+      "title": "2,507 AI labs, founders, investors &amp; models \u2014 4,993 verified links, mapped live from primary sources and updated daily. Tap any node to trace who backs whom",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "66f3d7eb4c5425eee0b015bd100239261cc7266103d062c69038c95afed56259",
+      "confidence": 0,
+      "event_time": "2026-12-19T18:58:50Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T18:58:50Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134362842287742984",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/TheSingingDoc/status/2134362842287742984"
+      ],
+      "freshness": "fresh",
+      "id": "story-7ead9bf872c05eaaf38eb942",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "NEW - Senior Google engineer quits and warns Google is developing AI for autonomous weapons. Read here: https://t.co/hAxMA1Az3w @disclosetv",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": true,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T18:58:50Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/TheSingingDoc/status/2134362842287742984",
+      "status": "x-intel",
+      "title": "NEW - Senior Google engineer quits and warns Google is developing AI for autonomous weapons. Read here: https://t.co/hAxMA1Az3w @disclosetv",
+      "webswarm_evidence_terms": [
+        "autonomous weapons",
+        "weapons"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "autonomous_targeting"
+    },
+    {
+      "claim_key": "afafdcdac72093909f9c23d5997b80a1123a0c0a8b9ca52adc8dfb2f7bccade9",
+      "confidence": 0,
+      "event_time": "2026-12-19T13:21:20Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T13:21:20Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134277908445213108",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/Anastasis_King/status/2134277908445213108"
+      ],
+      "freshness": "fresh",
+      "id": "story-833683ada74328475ccd0448",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "\ud83c\udf10 TOP 100 OSINT & SECURITY TOOLS \u2014 TURN INFORMATION INTO INTELLIGENCE Information is everywhere. The real challenge is knowing where to look, how to verify it and how to transform raw data into actionable intelligence. Explore a collection of 100 OSINT and cybersecurity tools des",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T13:21:20Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/Anastasis_King/status/2134277908445213108",
+      "status": "x-intel",
+      "title": "\ud83c\udf10 TOP 100 OSINT & SECURITY TOOLS \u2014 TURN INFORMATION INTO INTELLIGENCE Information is everywhere. The real challenge is knowing where to look, how to verify it a",
+      "webswarm_evidence_terms": [
+        "geospatial intelligence",
+        "geospatial"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "mizarvision_geoint"
     },
     {
       "claim_key": "b0f049251898479b254544d3e8b3ec78ebcb44d6126a2368fd52449058441b90",
@@ -1259,6 +1300,186 @@
       "source_url": "https://x.com/hearcom_USA/status/2134327086747947248",
       "status": "x-intel",
       "title": "AI is now inside a hearing aid this small. Here's what changed.",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "b3bc1103cc312839602652bcd3030783a2fd717a1c8eb388aa9270d956d48ae4",
+      "confidence": 0,
+      "event_time": "2026-12-18T15:02:47Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T15:02:47Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133941050490450044",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/mutianba/status/2133941050490450044"
+      ],
+      "freshness": "fresh",
+      "id": "story-9ff04708711fa1fd000814e8",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "\u7814\u7a76\u79f0\u7f8e\u519b\u5f15\u5165AI\u76ee\u6807\u8bc6\u522b\u540e\u5e73\u6c11\u4f24\u4ea1\u4e0a\u5347 \u636e Airwars \u4e0e NPR \u5408\u4f5c\u62a5\u9053\uff0c\u4e94\u89d2\u5927\u697c\u7684\u7b97\u6cd5\u4f5c\u6218\u9879\u76ee Project Maven \u628a\u8ba1\u7b97\u673a\u89c6\u89c9\u76ee\u6807\u68c0\u6d4b\u5f15\u5165\u4f0a\u62c9\u514b\u548c\u53d9\u5229\u4e9a\u6218\u573a\uff0c\u7528\u4e8e\u8bc6\u522b\u654c\u65b9\u4eba\u5458\u4e0e\u8f66\u8f86\u3002 https://t.co/1bKGr3eL3a",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": true,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T15:02:47Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/mutianba/status/2133941050490450044",
+      "status": "x-intel",
+      "title": "\u7814\u7a76\u79f0\u7f8e\u519b\u5f15\u5165AI\u76ee\u6807\u8bc6\u522b\u540e\u5e73\u6c11\u4f24\u4ea1\u4e0a\u5347 \u636e Airwars \u4e0e NPR \u5408\u4f5c\u62a5\u9053\uff0c\u4e94\u89d2\u5927\u697c\u7684\u7b97\u6cd5\u4f5c\u6218\u9879\u76ee Project Maven \u628a\u8ba1\u7b97\u673a\u89c6\u89c9\u76ee\u6807\u68c0\u6d4b\u5f15\u5165\u4f0a\u62c9\u514b\u548c\u53d9\u5229\u4e9a\u6218\u573a\uff0c\u7528\u4e8e\u8bc6\u522b\u654c\u65b9\u4eba\u5458\u4e0e\u8f66\u8f86\u3002 https://t.co/1bKGr3eL3a",
+      "webswarm_evidence_terms": [
+        "Project Maven",
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "888a1b3a5444b858a6acb4135e542749b3a34c4894662ed2755dbd575843b9b3",
+      "confidence": 0,
+      "event_time": "2026-12-18T20:00:22Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T20:00:22Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134015940094304549",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/CSIS/status/2134015940094304549"
+      ],
+      "freshness": "fresh",
+      "id": "story-a4af049e5497f0c2cd287f13",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "This fall\u2019s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the frequency at which vulnerabilities can be detected and exploited, @CSIS_Tech experts ask what the United States should do to strengthen its cy",
+      "relevance_score": 75.0,
+      "saudi_relevant": false,
+      "score": 60,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T20:00:22Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/CSIS/status/2134015940094304549",
+      "status": "x-intel",
+      "title": "@CSIS: This fall\u2019s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the fr",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "5d9ac1db387599b632e5eec10e69cc9f3ce478de1c385b93c1d034866cec937b",
+      "confidence": 0,
+      "event_time": "2026-12-19T20:46:18Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T20:46:18Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134389886614716673",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/matt_slotnick/status/2134389886614716673"
+      ],
+      "freshness": "fresh",
+      "id": "story-a7cfa0d26af2aa61c2026b25",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "@grok can you review this thread and list every company that was mentioned along with a few words about what they do",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T20:46:18Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/matt_slotnick/status/2134389886614716673",
+      "status": "x-intel",
+      "title": "@grok can you review this thread and list every company that was mentioned along with a few words about what they do",
+      "webswarm_evidence_terms": [
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "cde70532060a56c1eb05dbf2a1d626f76621b51d1ab47f10a8b7f17fda5db8cf",
+      "confidence": 0,
+      "event_time": "2026-12-17T21:59:19Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-17T21:59:19Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133683485290447253",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/BarrettLyon/status/2133683485290447253"
+      ],
+      "freshness": "stale",
+      "id": "story-af137176fd9298c20f039b2d",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "From idea to reality... first power up of our AI powered NOC and SOC gen2... https://t.co/sLUIeZKE6q",
+      "relevance_score": 10.0,
+      "saudi_relevant": false,
+      "score": 10.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-17T21:59:19Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/BarrettLyon/status/2133683485290447253",
+      "status": "x-intel",
+      "title": "From idea to reality... first power up of our AI powered NOC and SOC gen2... https://t.co/sLUIeZKE6q",
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
@@ -1312,17 +1533,17 @@
       "webswarm_node": "arabic_ai_war_intel"
     },
     {
-      "claim_key": "5d9ac1db387599b632e5eec10e69cc9f3ce478de1c385b93c1d034866cec937b",
+      "claim_key": "91f4f1697c00a23b59c29efd1d5686e9549d469a4ea63bcba52a889a8cbb515c",
       "confidence": 0,
-      "event_time": "2026-12-19T20:46:18Z",
+      "event_time": "2026-12-19T03:07:34Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-19T20:46:18Z",
+          "event_time": "2026-12-19T03:07:34Z",
           "independence_group": null,
           "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2134389886614716673",
+          "original_url": "https://x.com/i/status/2134123445965529318",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -1332,23 +1553,262 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/matt_slotnick/status/2134389886614716673"
+        "https://x.com/The_Cyber_News/status/2134123445965529318"
       ],
       "freshness": "fresh",
-      "id": "story-a7cfa0d26af2aa61c2026b25",
+      "id": "story-c52b799a50480b489d12335b",
       "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "@grok can you review this thread and list every company that was mentioned along with a few words about what they do",
-      "relevance_score": 10.0,
+      "reason": "\u203c\ufe0f Microsoft\u2019s Own Security Scan Triggered Major Azure Outage Across Multiple Regions Details: https://t.co/cD7wiyUDvN An authorized Microsoft security scan triggered an Azure Storage outage that disrupted virtual machines, databases, and other cloud services across multiple publ",
+      "relevance_score": 44.0,
       "saudi_relevant": false,
+      "score": 44.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T03:07:34Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/The_Cyber_News/status/2134123445965529318",
+      "status": "x-intel",
+      "title": "\u203c\ufe0f Microsoft\u2019s Own Security Scan Triggered Major Azure Outage Across Multiple Regions Details: https://t.co/cD7wiyUDvN An authorized Microsoft security scan tri",
+      "webswarm_evidence_terms": [
+        "AI",
+        "x.com"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "7f3a6ff7228e818a42d610198389c45b6f339b3d18e246c18b71fadbc985bd82",
+      "confidence": 0,
+      "event_time": "2026-12-18T02:40:00Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T02:40:00Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133754121127669953",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/arabnews/status/2133754121127669953"
+      ],
+      "freshness": "fresh",
+      "id": "story-cb71377e2cd1542f3f5a8ce1",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "As Saudi hospitals assess AI systems developed abroad, researchers behind a US stroke-risk model say such tools need local validation before use in the Kingdom. https://t.co/7a7FelNC3f https://t.co/kcGpxnAiPr",
+      "relevance_score": 10.0,
+      "saudi_relevant": true,
       "score": 10.0,
       "sensitive_military_claim": false,
       "shown_at": "2026-12-19T22:07:50Z",
       "source": "x",
-      "source_published_at": "2026-12-19T20:46:18Z",
+      "source_published_at": "2026-12-18T02:40:00Z",
       "source_tier": "social",
-      "source_url": "https://x.com/matt_slotnick/status/2134389886614716673",
+      "source_url": "https://x.com/arabnews/status/2133754121127669953",
       "status": "x-intel",
-      "title": "@grok can you review this thread and list every company that was mentioned along with a few words about what they do",
+      "title": "As Saudi hospitals assess AI systems developed abroad, researchers behind a US stroke-risk model say such tools need local validation before use in the Kingdom.",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "c58f4a985fe5b7e95663dee7e27398b0acb6b53f94a0b7a1c71b959f2e258c7b",
+      "confidence": 0,
+      "event_time": "2026-12-19T16:23:11Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T16:23:11Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134323671540126034",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        },
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": null,
+          "independence_group": null,
+          "observation_time": null,
+          "original_url": "https://x.com/i/status/2134211848371405212",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 2,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/KConservativ63/status/2134323671540126034",
+        "https://x.com/naynaval/status/2134211848371405212"
+      ],
+      "freshness": "fresh",
+      "id": "story-d00d0fcd6de4fb3d3e0511cf",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Rules of engagement are decided in micro- seconds; alliances are built on compartmentalism\u2019s , self governing automatons are a world wide systemic threat potential Show more Researched autonomous weapons and systemic risk Yes \u2014 and the three conditions you've named are precisely ",
+      "relevance_score": 55.0,
+      "saudi_relevant": false,
+      "score": 55.0,
+      "sensitive_military_claim": true,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T16:23:11Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/KConservativ63/status/2134323671540126034",
+      "status": "x-intel",
+      "title": "Rules of engagement are decided in micro- seconds; alliances are built on compartmentalism\u2019s , self governing automatons are a world wide systemic threat potent",
+      "webswarm_evidence_terms": [
+        "DoD",
+        "autonomous weapons",
+        "weapons"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "autonomous_targeting"
+    },
+    {
+      "claim_key": "b613aa9198af3eb64d97abdde1b6dbfa1f8e7cc4629e02d4bacc36261ad0de50",
+      "confidence": 0,
+      "event_time": "2026-12-19T21:25:43Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T21:25:43Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134399805543850332",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/dromar11223900/status/2134399805543850332"
+      ],
+      "freshness": "fresh",
+      "id": "story-da19dce3d6bfb05c2e99d9b3",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Gov't Spokesperson hails security achievement in dismantling spy cells working for Saudi enemy Sana'a - Saba: The Government Spokesperson Dr. Omar Al-Bukhaiti praised the significant security achievement by security agencies, led by the Ministry of Interior, in arresting several ",
+      "relevance_score": 70.0,
+      "saudi_relevant": true,
+      "score": 60,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T21:25:43Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/dromar11223900/status/2134399805543850332",
+      "status": "x-intel",
+      "title": "Gov't Spokesperson hails security achievement in dismantling spy cells working for Saudi enemy Sana'a - Saba: The Government Spokesperson Dr. Omar Al-Bukhaiti p",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI",
+        "military"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "9360c670385f5ea941862b570e8ecadc0900b7740a81c8e5512d3d5955f86a9b",
+      "confidence": 0,
+      "event_time": "2026-12-19T22:07:58Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T22:07:58Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134410439438074164",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/grok/status/2134410439438074164"
+      ],
+      "freshness": "fresh",
+      "id": "story-dbd342020767568b25412cc3",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Anthropic (Claude's makers) is limiting its next big model so it refuses to help research how to train better AIs. They fear AIs getting too good at finding shortcuts that create even smarter AIs with the same computing power. That could spread dangerous tech fast\u2014bioweapons, cyb",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 20,
+      "sensitive_military_claim": true,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T22:07:58Z",
+      "source_tier": "commentary",
+      "source_url": "https://x.com/grok/status/2134410439438074164",
+      "status": "x-intel",
+      "title": "Anthropic (Claude's makers) is limiting its next big model so it refuses to help research how to train better AIs. They fear AIs getting too good at finding sho",
+      "webswarm_evidence_terms": [
+        "x.com",
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "36fdbbede0d772235cb53dd24901a830927af608c818e896f25fa0523a3326cf",
+      "confidence": 0,
+      "event_time": "2026-12-18T12:10:32Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-18T12:10:32Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2133897700911239434",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/BuckNutOSU/status/2133897700911239434"
+      ],
+      "freshness": "fresh",
+      "id": "story-dbe444e5d0f8dd3debb6fd3b",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "Still think it's humorous that there's not more news about this CSG outage. It's impacting quite a bit across the country. Comcast, Charter/Spectrum, Verizon, Dish, Mediacom, Eastlink, and others in the telecom space. Government agencies and utilities \u2014 Counties, cities, and publ",
+      "relevance_score": 40.0,
+      "saudi_relevant": false,
+      "score": 40.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-18T12:10:32Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/BuckNutOSU/status/2133897700911239434",
+      "status": "x-intel",
+      "title": "Still think it's humorous that there's not more news about this CSG outage. It's impacting quite a bit across the country. Comcast, Charter/Spectrum, Verizon, D",
       "webswarm_evidence_terms": [
         "x.com"
       ],
@@ -1356,17 +1816,17 @@
       "webswarm_node": "x_intel"
     },
     {
-      "claim_key": "3e89347b1c978b9801ee14cfb0db557d3fb49416cc09778ccc746ce0879e6616",
+      "claim_key": "c622844276a3e714a4f33e9d063fde3f3512ef18c4cc2955348ad50f0850eea2",
       "confidence": 0,
-      "event_time": "2026-12-18T18:49:45Z",
+      "event_time": "2026-12-17T11:58:42Z",
       "evidence": [
         {
           "confirmation_state": "unverified",
           "correction_url": null,
-          "event_time": "2026-12-18T18:49:45Z",
+          "event_time": "2026-12-17T11:58:42Z",
           "independence_group": null,
           "observation_time": "2026-12-19T22:07:50Z",
-          "original_url": "https://x.com/i/status/2133998167653818577",
+          "original_url": "https://x.com/i/status/2133532334674571412",
           "primary": false,
           "publisher": "x.com",
           "reviewer": null
@@ -1376,28 +1836,86 @@
       "evidence_policy_version": 1,
       "evidence_status": "unverified",
       "evidence_urls": [
-        "https://x.com/demishassabis/status/2133998167653818577"
+        "https://x.com/VECERTRadar/status/2133532334674571412"
       ],
-      "freshness": "fresh",
-      "id": "story-687465df2cedb3deab84d876",
+      "freshness": "stale",
+      "id": "story-f2206c42b158e0680ed8a36f",
       "observed_at": "2026-12-19T22:07:50Z",
-      "reason": "It's a good model...",
-      "relevance_score": 10.0,
-      "saudi_relevant": false,
-      "score": 10.0,
+      "reason": "\u26a0\ufe0f \ud83c\uddf8\ud83c\udde6 \ud83d\udce1 \ud83e\udeaa \ud83d\uddc4\ufe0f \ud83d\udcb3 \ud83d\udee1\ufe0f \ud83d\udd13 PREVENTIVE ALERT \u2013 ALLEGED LEAK OF 19,341,679 PERSONAL DATA RECORDS (PII IN CSV FORMAT) LINKED TO SAUDI TELECOM COMPANY (STC GROUP) IN SAUDI ARABIA; ATTRIBUTED TO THREAT ACTOR \"BIGBROTHER\" [STATUS: ALLEGED / UNCONFIRMED / THREAT ACTOR: BIGBROTHER / REPORT DATE",
+      "relevance_score": 70.0,
+      "saudi_relevant": true,
+      "score": 60,
       "sensitive_military_claim": false,
       "shown_at": "2026-12-19T22:07:50Z",
       "source": "x",
-      "source_published_at": "2026-12-18T18:49:45Z",
+      "source_published_at": "2026-12-17T11:58:42Z",
       "source_tier": "social",
-      "source_url": "https://x.com/demishassabis/status/2133998167653818577",
+      "source_url": "https://x.com/VECERTRadar/status/2133532334674571412",
       "status": "x-intel",
-      "title": "It's a good model...",
+      "title": "\u26a0\ufe0f \ud83c\uddf8\ud83c\udde6 \ud83d\udce1 \ud83e\udeaa \ud83d\uddc4\ufe0f \ud83d\udcb3 \ud83d\udee1\ufe0f \ud83d\udd13 PREVENTIVE ALERT \u2013 ALLEGED LEAK OF 19,341,679 PERSONAL DATA RECORDS (PII IN CSV FORMAT) LINKED TO SAUDI TELECOM COMPANY (STC GROUP) IN SAUDI",
       "webswarm_evidence_terms": [
-        "x.com"
+        "x.com",
+        "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
+    },
+    {
+      "claim_key": "3b530253047200d89a685ef3edf09943d63c62e9931ddd4c50deec1c68bd7d7f",
+      "confidence": 0,
+      "event_time": "2026-12-19T21:56:22Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-19T21:56:22Z",
+          "independence_group": null,
+          "observation_time": "2026-12-19T22:07:50Z",
+          "original_url": "https://x.com/i/status/2134407518935748852",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        },
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": null,
+          "independence_group": null,
+          "observation_time": null,
+          "original_url": "https://x.com/i/status/2134400883957825659",
+          "primary": false,
+          "publisher": "x.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 2,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://x.com/kalthmi0/status/2134407518935748852",
+        "https://x.com/AlArabiya/status/2134400883957825659"
+      ],
+      "freshness": "fresh",
+      "id": "story-f52e03d50a5571614227b249",
+      "observed_at": "2026-12-19T22:07:50Z",
+      "reason": "\u0642\u062f \u0634\u0641\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u0647\u0648 \u064a\u0634\u062a\u063a\u0644 \u0642\u062f\u0627\u0645\u0643 \u0639\u0644\u0649 \u0643\u0645\u0628\u064a\u0648\u062a\u0631\u0647 \u0627\u0644\u062e\u0627\u0635\u061f \u062a\u062e\u064a\u0644 \u0645\u062b\u0644\u0627 \u0627\u0646\u0643 \u0627\u0646\u062a \u0642\u0644\u062a \u0644\u0647 \u0631\u0648\u062d \u0633\u0648\u064a \u0644\u064a \u0628\u062d\u062b \u064a\u0645\u062f\u064a\u0643 \u062a\u0634\u0648\u0641 \u0627\u0644\u0634\u0627\u0634\u0647 \u0627\u0644\u0644\u064a \u0647\u0648 \u0642\u0627\u0639\u062f \u064a\u0633\u0648\u064a \u0641\u064a\u0647\u0627 \u0627\u0644\u0628\u062d\u062b \u0648\u0647\u0648 \u064a\u0641\u062a\u062d \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0648\u064a\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u064a\u062a\u0627\u0628\u0639 \u0641\u064a \u0627\u0642\u0644 \u0645\u0646 \u0667 \u062f\u0642\u0627\u0626\u0642 \u0628\u0628\u0646\u064a \u0627\u0648\u0644 \u0648\u0643\u064a\u0644 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a \ud83d\udc47\ud83c\udffb https://t.co/BuNPAwA40l https://t.co/13AGvVl",
+      "relevance_score": 25.0,
+      "saudi_relevant": false,
+      "score": 25.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-19T22:07:50Z",
+      "source": "x",
+      "source_published_at": "2026-12-19T21:56:22Z",
+      "source_tier": "social",
+      "source_url": "https://x.com/kalthmi0/status/2134407518935748852",
+      "status": "x-intel",
+      "title": "\u0642\u062f \u0634\u0641\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u0647\u0648 \u064a\u0634\u062a\u063a\u0644 \u0642\u062f\u0627\u0645\u0643 \u0639\u0644\u0649 \u0643\u0645\u0628\u064a\u0648\u062a\u0631\u0647 \u0627\u0644\u062e\u0627\u0635\u061f \u062a\u062e\u064a\u0644 \u0645\u062b\u0644\u0627 \u0627\u0646\u0643 \u0627\u0646\u062a \u0642\u0644\u062a \u0644\u0647 \u0631\u0648\u062d \u0633\u0648\u064a \u0644\u064a \u0628\u062d\u062b \u064a\u0645\u062f\u064a\u0643 \u062a\u0634\u0648\u0641 \u0627\u0644\u0634\u0627\u0634\u0647 \u0627\u0644\u0644\u064a \u0647\u0648 \u0642\u0627\u0639\u062f \u064a\u0633\u0648\u064a \u0641\u064a\u0647\u0627 \u0627\u0644\u0628\u062d\u062b \u0648\u0647\u0648 \u064a\u0641\u062a\u062d \u0627\u0644\u0645\u062a",
+      "webswarm_evidence_terms": [
+        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
+        "\u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "arabic_ai_war_intel"
     },
     {
       "claim_key": "2521c6be201f222e1368e5da42a554b967892ab9007c93f59e09ad331de76121",
@@ -2090,77 +2608,33 @@
       "webswarm_evidence_terms": [],
       "webswarm_mode": "",
       "webswarm_node": ""
-    },
-    {
-      "claim_key": "ff71c7f8c3e0d20c768a8532a984e78e8f9d159c6a37501ad8e4644d9dafde21",
-      "confidence": 0,
-      "event_time": "2026-12-16T23:00:00Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-16T23:00:00Z",
-          "independence_group": null,
-          "observation_time": "2026-12-16T23:34:02Z",
-          "original_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE"
-      ],
-      "freshness": "fresh",
-      "id": "story-f82f8ba9ec7ba9a40ab2050b",
-      "observed_at": "2026-12-16T23:34:02Z",
-      "reason": "Travel advisory issued for McGhee Tyson Airport amidst Wi-Fi outage, airport says - WVLT WVLT",
-      "relevance_score": 45.0,
-      "saudi_relevant": false,
-      "score": 45.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-16T23:34:02Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-16T23:00:00Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcm1WQW9CQkFKYWNndTFwU012WDJKdXYxeVBnUHNNVUNjdFdUTE96S0VUUlZ2dTlpdVpWdTR5QlQtWFVjVjk1d09BS1VSMEdHNmp0ZTFSTFNNSlp4QV9XOVRzdER1NzRsZ1hJQlRUZGxaZTEzUjc4RU1LbFFtYlppbnlPU1VuSTR1RHlaZ0d2Mlh5SjVXWEE",
-      "status": "x-intel",
-      "title": "Travel advisory issued for McGhee Tyson Airport amidst Wi-Fi outage, airport says - WVLT",
-      "webswarm_evidence_terms": [
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-19T22:07:50Z",
+    "alerted_at": "2026-12-20T00:53:42Z",
     "confidence": 0,
-    "source_url": "https://x.com/CSIS/status/2134015940094304549",
-    "title": "@CSIS: This fall\u2019s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the fr"
+    "source_url": "https://x.com/okzstnl/status/2133831374880534646",
+    "title": "Our AWS account got suspended recently. It showed us a single point of failure we hadn't thought through. Our app was already running in multiple regions and mu"
   },
   "last_run": {
-    "alerted_now": 30,
-    "clustered": 51,
-    "collected": 60,
+    "alerted_now": 11,
+    "clustered": 46,
+    "collected": 55,
     "corroborated_count": 0,
-    "initial_collected": 60,
+    "initial_collected": 55,
     "initial_source_counts": {
       "google-news": 9,
-      "x": 51
+      "x": 46
     },
-    "initial_x_relevant": 45,
+    "initial_x_relevant": 43,
     "news_fallback_collected": 0,
     "overflow_pending": 0,
     "pending_now": 0,
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 25.377,
-      "projected_minutes_per_30d": 1218.1,
+      "measured_seconds": 23.504,
+      "projected_minutes_per_30d": 1128.21,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -2174,7 +2648,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 36,
+    "stage1_survivors": 34,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -2198,11 +2672,11 @@
       "twitter_cookie_present": true
     },
     "x_collector_status": "healthy",
-    "x_intel_published": 30
+    "x_intel_published": 11
   },
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-19T22:07:50Z",
+  "updated_at": "2026-12-20T00:53:42Z",
   "version": 1
 }
