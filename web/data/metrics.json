@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T20:54:35Z",
+  "generated_at": "2026-12-20T07:35:01Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,24 +9,24 @@
   "source_failure_rate": 0.3333,
   "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-19T20:54:35Z",
+  "latest_successful_run": "2026-12-20T07:35:01Z",
   "highest_ranked_signal": {
-    "id": "twitter-021",
-    "title": "@CSIS: This fall’s spate of cyberattacks and outages has revealed systemic vulnerabilities in U.S. digital infrastructure. As AI accelerates the fr",
-    "action_score": 74.25,
-    "url": "https://x.com/CSIS/status/2134015940094304549"
+    "id": "github-008",
+    "title": "Tokagero13/agent-ntf",
+    "action_score": 75.5,
+    "url": "https://github.com/Tokagero13/agent-ntf"
   },
   "source_contribution": {
-    "github": 7,
-    "twitter": 5
+    "github": 6,
+    "twitter": 6
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 839)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 855)"
     }
   ],
-  "runtime_seconds": 48.523,
+  "runtime_seconds": 126.807,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -61,7 +61,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 5,
+    "public_x_signals": 6,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -86,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-19T20:54:35Z",
+    "planned_at": "2026-12-20T07:35:01Z",
     "production_threshold": 70.0
   }
 }
