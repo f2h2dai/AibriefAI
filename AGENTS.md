@@ -33,3 +33,10 @@ decision changes, update `DESIGN.md` in the same commit.
 Preserve application functionality, accessibility, source links, evidence semantics, and data
 behavior unless the task explicitly requires a functional change. Run the evidence UI tests and
 desktop/mobile browser QA for frontend changes.
+
+## Project change history
+
+For each change to code, configuration, content or design, update CHANGELOG.md in the same commit.
+Use the Riyadh date, explain what changed, list affected paths and verification, and distinguish
+remaining work from delivered changes. Routine automated feed snapshots retain their own Git history.
+Never include credentials or private logs.
