@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:08:41Z",
+  "generated_at": "2026-12-20T23:17:16Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,25 +9,25 @@
   "source_failure_rate": 0.25,
   "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-20T21:08:41Z",
+  "latest_successful_run": "2026-12-20T23:17:16Z",
   "highest_ranked_signal": {
-    "id": "github-009",
-    "title": "metopq/agent-passport",
-    "action_score": 75.5,
-    "url": "https://github.com/metopq/agent-passport"
+    "id": "github-008",
+    "title": "Shraddhameduri/agentdesk",
+    "action_score": 74.25,
+    "url": "https://github.com/Shraddhameduri/agentdesk"
   },
   "source_contribution": {
     "github": 8,
-    "hackernews": 1,
-    "google-news": 3
+    "hackernews": 2,
+    "google-news": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 4 column 9 (char 1295)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 977)"
     }
   ],
-  "runtime_seconds": 84.715,
+  "runtime_seconds": 45.217,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-20T21:08:41Z",
+    "planned_at": "2026-12-20T23:17:16Z",
     "production_threshold": 70.0
   }
 }

@@ -1,19 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-20T21:08:41Z",
+  "generated_at": "2026-12-20T23:17:16Z",
   "signals": 12,
   "approved": 9,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 4,
-    "groq": 7,
-    "rule-based": 1
+    "gemini": 0,
+    "groq": 9,
+    "rule-based": 3
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 2.34,
+  "max_source_age_days": 2.43,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "agents": [
@@ -60,61 +60,61 @@
   ],
   "events": [
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-20T21:08:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "X100 batch unavailable."
-    },
-    {
-      "time": "2026-12-20T21:08:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "X100 batch unavailable."
-    },
-    {
-      "time": "2026-12-20T21:08:41Z",
-      "level": "warning",
-      "agent": "XInfluencerAgent",
-      "message": "X100 batch unavailable."
-    },
-    {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "warning",
       "agent": "GeminiRouter",
-      "message": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+      "message": "Gemini TimeoutError: The read operation timed out"
     },
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 4 column 9 (char 1295)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 977)"
     },
     {
-      "time": "2026-12-20T21:08:41Z",
+      "time": "2026-12-20T23:17:16Z",
+      "level": "info",
+      "agent": "RaindropTriageAgent",
+      "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2026-12-20T23:17:16Z",
+      "level": "warning",
+      "agent": "GroqRouter",
+      "message": "Groq rate limit reached; remaining signals use rule-based fallback."
+    },
+    {
+      "time": "2026-12-20T23:17:16Z",
+      "level": "info",
+      "agent": "RaindropTriageAgent",
+      "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2026-12-20T23:17:16Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
