@@ -1098,3 +1098,11 @@ A UI change is complete only when:
 - the design lint has no errors;
 - the implementation diff was reviewed;
 - permanent design changes are reflected in this file.
+
+## 2026-12-21 • System dashboard and site navigation
+
+The requested site-wide rail and system dashboard supersede the navigation lock only for
+these surfaces. Keep the editorial layout unchanged. Use a mirrored icon rail with text on
+expansion, collapsed on mobile. The system and task pages share a pale blue workspace,
+Riyadh clock, calendar and status filters. Task details use accessible disclosure controls.
+Percentages must name a measured denominator. Missing runtime or completion uses a dash.

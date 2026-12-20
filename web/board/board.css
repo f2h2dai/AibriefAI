@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#1c2534;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;padding:0 26px 50px;margin:auto}
+nav,header,.tools,.top,.bottom,.tags,li,.meta,.links{display:flex;align-items:center;gap:12px}
+nav{padding:20px 0;border-bottom:1px solid #e1e5ec}
+a,button{color:#2456bc;text-decoration:none;font:inherit;font-size:14px}
+a:hover,button:hover{text-decoration:underline}
+button{cursor:pointer;border:0;background:transparent;padding:8px}
+:focus-visible{outline:3px solid #527af0;outline-offset:3px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-1px;color:#152439;margin-inline-end:auto}
+.brand i{color:#0aa999}
+header,.tools,.links{justify-content:space-between}
+header{margin:36px 0 18px}
+h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.02em}
+p,footer,.tools,.bottom,.links,.meta{font-size:14px;color:#5a687a;margin:4px 0}
+#reload{background:#234fc6;color:white;border-radius:12px;padding:10px 20px;white-space:nowrap}
+#reload:disabled{opacity:.55}
+.task{--ink:#235dda;--tint:#ebf1ff;background:white;border-radius:22px;border:1px solid #dee3ea;margin:0 0 16px;box-shadow:0 3px 5px #13274305,0 9px 25px #13274304}
+#brief{--ink:#6745bf;--tint:#f0ecff}#alerts{--ink:#a74c12;--tint:#fff2e5}#models{--ink:#087668;--tint:#e4f6f3}
+summary{list-style:none;cursor:pointer;padding:22px 25px;border-radius:22px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f9fbfe}
+.top strong{font-size:18px;margin-inline-end:auto}
+.glyph,.badge{display:inline-grid;place-items:center;background:var(--tint);color:var(--ink);flex-shrink:0}
+.glyph{width:40px;height:40px;border-radius:12px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+progress{width:clamp(55px,14vw,145px);height:8px;border:0;border-radius:10px;overflow:hidden;background:#ebedf2;accent-color:var(--ink)}
+progress::-webkit-progress-bar{background:#ebedf2}
+progress::-webkit-progress-value{background:var(--ink);border-radius:10px}
+.percent{font-size:14px;color:#526178;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+.arrow{color:#748095;display:flex}
+[open] .arrow{transform:rotate(180deg)}
+.bottom{margin:16px 0 0;gap:15px;flex-wrap:wrap}
+.flag,.clock,.chip{display:inline-flex;align-items:center;gap:6px}
+.flag{color:#126957}.warn{color:#b04223}.clock svg{color:#2d75da;width:17px}
+.tags{margin-inline-start:auto;gap:0;direction:ltr}
+.badge{background:white;border:1px solid #dfe4eb;box-shadow:0 1px 3px #1122440a;width:32px;height:32px;border-radius:50%;font-size:11px;font-weight:700}
+.tags .badge+.badge{margin-left:-6px}
+[open] .tags{display:none}
+.panel{padding:0 25px 22px}
+ul{list-style:none;padding:0;margin:0 0 18px}
+li{position:relative;padding:9px 0;gap:14px;font-size:15px}
+li:before{content:"";position:absolute;inset-inline-start:9px;top:50%;height:100%;width:2px;background:#d4dff3}
+li:last-child:before{display:none}
+.dot{position:relative;width:20px;height:20px;display:grid;place-items:center;border-radius:100%;background:var(--ink);color:white;font-size:13px;flex:none}
+.dot.issue{background:#fff0e8;color:#a84019}.dot.neutral{background:#e9eef6;color:#506078}
+li b{margin-inline-start:auto;font-weight:550;text-align:end;font-size:14px}
+.meta{flex-wrap:wrap;gap:7px;margin:12px 0}
+.chip{border-radius:22px;background:#f3f5f8;padding:4px 10px;font-size:13px;color:#374253}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.links{border-top:1px solid #edf0f4;padding-top:12px;margin-top:16px;flex-wrap:wrap}
+footer{padding:8px 0}small{font-size:13px;color:#606d81}
+@media(max-width:560px){main{padding:0 13px 25px}summary{padding:16px}.panel{padding:0 16px 16px}.top{gap:6px}.top strong{font-size:15px}.glyph{width:32px;height:32px}.bottom{gap:9px;font-size:13px}.badge{width:26px;height:26px;font-size:10px}.chip{font-size:12px}li{font-size:14px;gap:9px}.percent{min-width:32px;font-size:12px}header{margin:22px 0 10px}#reload{padding:9px 13px}.tools{font-size:13px}}
+#timeline{margin:22px 0;padding:22px 24px;background:white;border:1px solid #dee3ea;border-radius:22px;scroll-margin:18px}
+#timeline h2{font-size:20px;margin:0}
+#posts article,#posts>p{margin:16px 0;border-top:1px solid #e5e9ee;padding-top:16px}
+#posts article p{color:#1c2534;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
