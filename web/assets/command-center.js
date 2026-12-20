@@ -29,8 +29,26 @@
   const reviewedCount = s => new Set((s.evidence||[]).filter(e=>e.confirmation_state==='reviewed_support' && e.reviewer && e.independence_group && !e.correction_url).map(e=>e.independence_group)).size;
   const actionable = s => !s.savedSnapshot && policy.status(s)==='verified' && fresh(s) && Number(s.action_score||s.score||0)>=70 && !s.duplicate_of && !Number(s.unsupported_claims||0);
   const matches = (s, region='', topic='', query='') => (!region || regions[region][0].test(corpus(s))) && (!topic || topics[topic][0].test(corpus(s))) && (!query || corpus(s).toLowerCase().includes(query.toLowerCase()));
-  root.AIbriefView = {corpus, isX, eventTime, fresh, reviewedCount, actionable, matches};
+  function x100Rows(rows,feed,only,now=Date.now()) {
+    const day = ms => new Date(ms+10800000).toISOString().slice(0,10);
+    const today=day(now);
+    if(feed?.day!==today || !Array.isArray(feed.items)) return only?[]:rows;
+    const byURL=new Map();
+    for(const item of feed.items){
+      const stamp=Date.parse(item?.published);
+      if(!Number.isFinite(stamp)||stamp>now||day(stamp)!==today||!item.summary_ar)continue;
+      if(!/^https:\/\/x\.com\/\w+\/status\/\d+$/.test(item.url)||item.url.split('/')[3]!==item.author)continue;
+      byURL.set(item.url,item);
+    }
+    return rows.flatMap(row=>{
+      const item=byURL.get(row.url);
+      if(!item||row.source!=='twitter'||item.summary_ar!==String(row.brief_ar||'').trim().replace(/\s+/g,' '))return only?[]:[row];
+      return [{...row,x100:item,topic:item.topic,sourcePublishedAt:item.published}];
+    });
+  }
+  root.AIbriefView = {x100Rows,corpus, isX, eventTime, fresh, reviewedCount, actionable, matches};
   if (typeof document === 'undefined') return;
+  const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
   const state = {all:[], main:[], x:[], region:'', topic:'', query:'', language:'en', expanded:false, tickerPaused:false, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
   const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -45,8 +63,8 @@
   };
   const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.innerHTML]));
   const source = s => ({github:'GitHub',arxiv:'arXiv',hackernews:'HN',twitter:'X',x:'X',birdclaw:'X','google-news':'News'}[s.source]||s.source||'Source');
-  const title = s => s.title || s.text || t('Source update','تحديث المصدر');
-  const summary = s => policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
+  const title = s => s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+s.x100.topic : s.title || s.text || t('Source update','تحديث المصدر');
+  const summary = s => s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
   const short = (value,n=200) => String(value||'').length>n?String(value).slice(0,n)+'…':String(value||'');
   const label = status => t(status, {unverified:'غير مؤكد',corroborated:'مدعوم بمصادر مستقلة',verified:'مؤكد'}[status]||status);
   const confidence = s => label(policy.status(s));
@@ -92,6 +110,11 @@
       const dates=state.saved.map(([key,stamp])=>key+' '+dateLabel(stamp)+' '+time(stamp));
       $('snapshotStatus').textContent=t('Saved data · ','بيانات محفوظة · ')+dates.join(' · ')+(state.failed.length?t(' · Partial feed',' · بعض المصادر غير متاحة'):'');
       $('latestCount').textContent=t(tickerSignals.length+' signals including saved data','عدد الإشارات مع البيانات المحفوظة '+tickerSignals.length);
+    }
+    if(onlyX100&&!state.all.length){
+      $('actionList').innerHTML=empty('No eligible summaries for today yet.','لم يتوفر ملخص مطابق لليوم حتى الآن.')+'<a class="read" href="./#latest">'+t('Latest signals','أحدث الإشارات')+'</a>';
+      $('detailContent').textContent='';
+      if($('detailDialog').open)$('detailDialog').close();
     }
     if(state.selected!==null)renderDetails(state.all[state.selected]);
   }
@@ -142,7 +165,7 @@
       policy.url(s.url||s.source_url||s.primary_source_url) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
     if(!usable.length)return null;
-    return {rows:usable,stamp:value.generated_at||value.updated_at||null};
+    return {rows:usable,x100:value.x100,stamp:value.generated_at||value.updated_at||null};
   }
   async function readFeed(path,key){
     const id='aibrief:public:v1:'+key;
@@ -154,13 +177,13 @@
       const value=await response.json(),data=validate(value,key);
       if(!data)throw Error('Empty or invalid feed');
       snapshots.set(key,data);
-      try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,generated_at:data.stamp}));}catch{}
+      try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,x100:data.x100,generated_at:data.stamp}));}catch{}
       return data;
     }catch{
       let saved=snapshots.get(key);
       if(!saved)try{saved=validate(JSON.parse(localStorage.getItem(id)),key);}catch{}
       if(!saved)return null;
-      return {stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
+      return {x100:saved.x100,stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
     }finally{clearTimeout(timeout);}
   }
   let loading=false;
@@ -172,18 +195,21 @@
       const previous=state.all[state.selected]?.url;
       state.failed=[];state.saved=[];
       for(const [name,data] of [['AIbrief',main],['X',x]]){
+        if(onlyX100&&name==='X')continue;
         if(!data)state.failed.push(name);
         else if(data.saved)state.saved.push([name,data.stamp]);
       }
-      state.main=main?.rows||[];state.x=x?.rows||[];
+      state.main=x100Rows(main?.rows||[],main?.x100,onlyX100);
+      state.x=onlyX100?[]:x?.rows||[];
       state.generated=main?.stamp||x?.stamp;state.xGenerated=x?.stamp;
       state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
       const current=state.all.find(s=>s.url===previous)||[...state.all].sort((a,b)=>b.score-a.score)[0];
       state.selected=current?state.all.indexOf(current):null;
       menu();render();
-      if(!current)$('actionList').innerHTML=empty('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.');
+      if(!current&&!main)$('actionList').innerHTML=empty('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.');
     }finally{loading=false;}
   }
+  if(onlyX100)language('ar');
   load();
   setInterval(()=>{if(!document.hidden)load();},300000);
   root.addEventListener('online',load);

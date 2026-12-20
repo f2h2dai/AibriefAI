@@ -45,3 +45,16 @@ test('saved snapshots cannot trigger actions, even with reviewed evidence',()=>{
  assert.equal(V.actionable({...s,savedSnapshot:true}),false);
  assert.equal(V.matches({title:'AI research in hospitals'},'','Research'),true);
 });
+test('Riyadh digest excludes stale items, other sources and unmatched summaries',()=>{
+  const now=Date.parse('2026-12-19T21:15:00Z');
+  const item={author:'OpenAI',url:'https://x.com/OpenAI/status/123',published:'2026-12-20T00:00:00+03:00',summary_ar:'أعلنت الشركة إطلاق نموذج للتعرف على الكلام.',topic:'نماذج'};
+  const rows=[{source:'twitter',url:item.url,content:'New model',brief_ar:item.summary_ar},{source:'github'}];
+  const feed={day:'2026-12-20',items:[item]};
+  const result=V.x100Rows(rows,feed,true,now);
+  assert.equal(result.length,1);
+  assert.equal(result[0].x100.author,'OpenAI');
+  assert.equal(P.status(result[0]),'unverified');
+  assert.equal(V.x100Rows(rows,feed,true,now+86400000).length,0);
+  assert.equal(V.x100Rows(rows,undefined,true,now).length,0);
+  assert.equal(V.x100Rows(rows,feed,false,now).length,2);
+});
