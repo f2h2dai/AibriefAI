@@ -22,3 +22,45 @@ class World(unittest.TestCase):
         self.assertFalse(parse(raw.replace(b'https:',b'javascript:'),'news',now))
         self.assertEqual(len(build(rows+rows,[],now)),1)
         self.assertEqual(build([],rows,now),rows)
+
+    def test_public_feed_schedule(self):
+        from pathlib import Path
+        path=Path('.github/workflows/world-news.yml')
+        self.assertTrue(path.exists())
+        workflow=path.read_text()
+        self.assertIn('cron: "*/15 * * * *"',workflow)
+        self.assertIn('python3 -m aibrief.world',workflow)
+        self.assertIn('git add -- web/data/world.json',workflow)
+        self.assertNotIn('secrets.',workflow)
+        self.assertNotIn('pip install',workflow)
+
+    def test_failure_preserves_snapshot(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from aibrief import world
+        with TemporaryDirectory() as temp:
+            file=Path(temp)/'world.json'
+            file.write_text('{"stories":[],"generated_at":"old"}')
+            with patch.object(world,'PATH',file),patch.object(world,'fetch',return_value=None):
+                with self.assertRaises(SystemExit):
+                    world.main()
+            self.assertEqual(file.read_text(),'{"stories":[],"generated_at":"old"}')
+
+    def test_public_output_boundary(self):
+        from aibrief.world import public_row
+        r=dict(title='Signal Desktop release',topic='Signal',source='Signal · GitHub',
+               content='Signal · GitHub',world=True,score=35,status='unverified',
+               url='https://github.com/signalapp/Signal-Desktop/releases/tag/v8.1.0',
+               sourcePublishedAt='2026-12-20T00:00:00+00:00')
+        self.assertTrue(public_row(r))
+        for bad in [dict(url=r['url']+'?key=example'),dict(title='API_KEY=example'),
+                    dict(status='verified'),dict(token='example'),dict(title='<tag>')]:
+            self.assertFalse(public_row({**r,**bad}))
+
+    def test_no_persistent_checkout_credentials(self):
+        from pathlib import Path
+        workflow=Path('.github/workflows/world-news.yml').read_text()
+        self.assertIn('persist-credentials: false',workflow)
+        self.assertRegex(workflow,r'actions/checkout@[a-f0-9]{40}')
+        self.assertNotIn('github.token',workflow.split('Publish only')[0])

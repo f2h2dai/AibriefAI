@@ -34,6 +34,7 @@ limits:
     max_tool_calls: 120
     workflows:
       - .github/workflows/breaking-alerts.yml
+      - .github/workflows/world-news.yml
     emergency_stop: switch notify mode to website and disable scheduled scans
 
   oracle_db_ops_review:

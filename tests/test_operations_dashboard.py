@@ -16,7 +16,7 @@ class OperationsDashboardTests(unittest.TestCase):
         for marker in [
             "Act Now", "Latest Signals", "Saudi Intelligence",
             "Miami / United States", "Research", 'id="detailContent"',
-            'id="detailDialog"', 'href="health/"',
+            'id="detailDialog"', 'href="system/"',
         ]:
             self.assertIn(marker, html)
 

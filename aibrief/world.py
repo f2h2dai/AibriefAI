@@ -49,8 +49,26 @@ def feeds():
         for query in queries:
             yield 'news', 'https://news.google.com/rss/search?q='+quote_plus(query+' when:7d')+f'&hl={lang}-{country}&gl={country}&ceid={country}:{lang}'
 
+FIELDS={'title','topic','url','source','sourcePublishedAt','score','content','world','status'}
+PUBLIC_LINK=re.compile(
+    r'https://(?:news\.google\.com/rss/articles/[A-Za-z0-9_=-]+(?:\?oc=\d+)?|'
+    r'github\.com/signalapp/Signal-(?:Android|iOS|Desktop)/releases/tag/[a-zA-Z0-9_.+-]+)')
+PRIVATE_TEXT=re.compile(
+    r'(?i)(?:api[ _-]?key|authorization|password|access[ _-]?token|cookie)\s*[:=]|'
+    r'Bearer\s+\S+|(?:gh[pousr]_|github_pat_|sk-|gsk_|AIza)[A-Za-z0-9_-]{16,}|'
+    r'-----BEGIN [A-Z ]*PRIVATE KEY|[<>\x00-\x1f]')
+
+def public_row(row):
+    if not isinstance(row,dict) or set(row)!=FIELDS:return False
+    if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
+    if row['topic'] not in ('Signal','Messaging','Banking','Quantum','Critical'):return False
+    if not isinstance(row['url'],str) or len(row['url'])>4096 or not PUBLIC_LINK.fullmatch(row['url']):return False
+    if row['content']!=row['source']:return False
+    return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
+               for k,cap in [('title',250),('source',80),('sourcePublishedAt',40)])
+
 def parse(raw,kind,now):
-    if b'<!DOCTYPE' in raw.upper():return []
+    if len(raw)>2000000 or b'\x00' in raw or b'<!DOCTYPE' in raw.upper():raise ValueError('Invalid feed')
     root=ET.fromstring(raw)
     rows=[]
     news=kind=='news'
@@ -81,7 +99,7 @@ def parse(raw,kind,now):
                              sourcePublishedAt=stamp.astimezone(timezone.utc).isoformat(),score=35,
                              content=publisher[:80],status='unverified',world=True))
         except (AttributeError,ValueError,TypeError,OverflowError):continue
-    return rows
+    return [r for r in rows if public_row(r)]
 
 def build(rows,previous,now):
     seen=set()
@@ -107,7 +125,7 @@ def fetch(pair):
     kind,url=pair
     try:
         with urlopen(Request(url,headers={'User-Agent':'AIbrief/1.0 RSS reader'}),timeout=10) as res:
-            return parse(res.read(2000000),kind,datetime.now(timezone.utc))
+            return parse(res.read(2000001),kind,datetime.now(timezone.utc))
     except (OSError,ValueError,ET.ParseError) as exc:
         print(kind,type(exc).__name__)
         return None
@@ -117,11 +135,10 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(fetch,feeds()))
     now=datetime.now(timezone.utc)
-    rows=build([r for group in results if group for r in group],old.get('stories',[]),now)
+    rows=build([r for group in results if group for r in group],[r for r in old.get('stories',[]) if public_row(r)],now)
     ok=sum(x is not None for x in results)
-    if not rows or not ok:
-        print('No usable results. Keeping previous feed.')
-        return
+    if not rows or not any(results):
+        raise SystemExit('No usable results. Keeping previous feed.')
     payload=dict(generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',
                  feeds_ok=ok,feeds_total=len(results),stories=rows)
     PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
