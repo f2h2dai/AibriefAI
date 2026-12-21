@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:21:19Z",
+  "generated_at": "2026-12-21T01:26:36Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,12 +9,12 @@
   "source_failure_rate": 0.25,
   "primary_source_link_rate": 0.75,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-21T01:21:19Z",
+  "latest_successful_run": "2026-12-21T01:26:36Z",
   "highest_ranked_signal": {
-    "id": "github-007",
-    "title": "charetterat/awesome-agent-motion-skills",
-    "action_score": 75.5,
-    "url": "https://github.com/charetterat/awesome-agent-motion-skills"
+    "id": "github-011",
+    "title": "asjath44/ai-workflow-automation-agent",
+    "action_score": 76.0,
+    "url": "https://github.com/asjath44/ai-workflow-automation-agent"
   },
   "source_contribution": {
     "github": 8,
@@ -23,11 +23,11 @@
   },
   "failed_sources": [
     {
-      "source": "AcademicAgent",
-      "reason": "HTTP Error 406: Not Acceptable"
+      "source": "GroqRouter",
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 802)"
     }
   ],
-  "runtime_seconds": 42.575,
+  "runtime_seconds": 43.207,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-21T01:21:19Z",
+    "planned_at": "2026-12-21T01:26:36Z",
     "production_threshold": 70.0
   }
 }
