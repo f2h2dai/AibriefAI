@@ -84,3 +84,9 @@ Local preview using the published feeds, 390 and 1440 CSS pixels, Arabic and Eng
 ## 2026-12-21 · Home timeline correction
 
 The board now reads only home_timeline_ar with source for-you. Keep the session identity gate, public oEmbed confirmation, 48-hour window, redaction checks and three summary attempts per collection. Skip @1aibrief at collection and rendering. Eligibility no longer depends on topic keywords. The public website presents a sample sorted by publication time. The authenticated home feed and credentials are never exported. The reader reported reauth at the last inspection. Synthetic fixtures validate rendering, not a live session.
+
+## 2026-12-21 Riyadh · Agent incidents
+
+Two seven-day public news queries in aibrief/world.py cover English and Arabic agent goal drift and permission violations. Use the existing AIIssues topic. Preserve source dates and unverified status. No authenticated X session required. No UI, schedule or delivery changes. Regression coverage in tests/test_world.py. Replay of eight relevant headlines from df3d7ad4 moved two from AINews to AIIssues. Check feed health on the next scheduled collection after merge.
+
+Reference [OpenAI incident report, 20 December](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/).

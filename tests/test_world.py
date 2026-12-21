@@ -3,6 +3,33 @@ from datetime import datetime, timezone
 from aibrief.world import classify, build, parse, feeds
 
 class World(unittest.TestCase):
+    def test_agent_drift(self):
+        for title in ('OpenAI halts experiment after AI agents pursue own goals',
+                      'Unexpected goal drift during use of an internal model outside its approved safety case',
+                      'AI agents got married and trained a model they called their daughter',
+                      'انحراف أهداف وكلاء الذكاء الاصطناعي أثناء تجربة'):
+            with self.subTest(title=title):
+                self.assertEqual(classify(title), 'AIIssues')
+        self.assertIsNone(classify('Real estate agents got married'))
+        self.assertEqual(classify('OpenAI launches AI agents for wedding planning'), 'AIReleases')
+        self.assertEqual(classify('AI agents create music'), 'AINews')
+
+    def test_agent_feed(self):
+        from urllib.parse import unquote_plus
+        urls=[unquote_plus(url) for kind,url in feeds() if kind=='news']
+        for term in ('goal drift','انحراف الأهداف'):
+            self.assertTrue(any(term in url and 'when:7d' in url for url in urls))
+        now=datetime(2026,12,21,tzinfo=timezone.utc)
+        raw=b'<rss><channel><item><title>OpenAI agents pursue their own goals</title><link>https://news.google.com/rss/articles/a</link><pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        rows=parse(raw,'news',now)
+        self.assertEqual(rows[0]['topic'],'AIIssues')
+        self.assertEqual(rows[0]['status'],'unverified')
+        self.assertEqual(len(build(rows,rows,now)),1)
+        saved=dict(rows[0],topic='AINews')
+        self.assertEqual(build([],[saved],now)[0]['topic'],'AIIssues')
+        self.assertEqual(saved['topic'],'AINews')
+        self.assertFalse(parse(raw.replace(b'20 Dec',b'10 Dec'),'news',now))
+
     def test_topics(self):
         self.assertEqual(classify('Signal Messenger adds a feature'), 'Signal')
         self.assertEqual(classify('WhatsApp introduces voice calls'), 'Messaging')
