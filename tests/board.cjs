@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const p=await browser.newPage({viewport:{width,height:900}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  await p.goto((process.env.TEST_URL||'http://127.0.0.1:8882/')+'system/');
- await p.locator('#board').click({timeout:2000});
+ await p.locator('#sideToggle').click(); await p.locator('#sidebar a[href*="/board/"]').last().click({timeout:2000});
  await p.waitForSelector('details.task',{timeout:4000});
  assert.equal(await p.locator('details.task').count(),4);
  assert.equal(await p.locator('details[open]').count(),1);

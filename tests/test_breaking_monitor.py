@@ -1179,7 +1179,8 @@ class BreakingMonitorTests(unittest.TestCase):
     def test_landing_page_exposes_breaking_watch_panel(self):
         html = Path("web/landing-template.html").read_text(encoding="utf-8")
         browser_js = Path("web/assets/command-center.js").read_text(encoding="utf-8")
-        self.assertIn("data-x-filter", html)
+        self.assertIn("assets/rail.js", html)
+        self.assertIn("data-x-filter", Path("web/assets/rail.js").read_text(encoding="utf-8"))
         self.assertIn('id="latestList"', html)
         self.assertIn("data/breaking_status.json", browser_js)
         self.assertIn("policy.combine(state.main,state.x)", browser_js)

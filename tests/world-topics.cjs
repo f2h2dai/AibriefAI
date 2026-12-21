@@ -13,9 +13,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.match(await p.locator('#detailContent').textContent(),/غير مؤكد/);
    assert(await p.locator('#detailContent a.primary').getAttribute('href').then(s=>s.startsWith('https://')));
   }
+  await p.locator('#sideToggle').click({timeout:2000});
   await p.locator('#topicsMenu summary').click();
   await p.locator('#topicOptions [data-topic=Signal]').click({timeout:3500});
   assert.equal(await p.locator('.ticker-group:first-child .signal-row').count(),counts.Signal);
+  await p.locator('#sideToggle').click();
+  await p.locator('#regionsMenu summary').click();
+  await p.locator('#regionOptions [data-region="Saudi Arabia"]').click();
+  assert.match(await p.locator('#filterLabel').innerText(),/السعودية/);
+  await p.locator('[data-reset]').click();
+  await p.locator('#sideToggle').click();
+  await p.locator('#sidebar [data-x-filter]').click();
+  assert.match(await p.locator('#filterLabel').innerText(),/X/);
   assert.deepEqual(errors,[]); console.log(width,counts);await p.close();
  }}finally{await b.close()}
 })()

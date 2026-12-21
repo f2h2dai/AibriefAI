@@ -1120,3 +1120,11 @@ This revision replaces the single mobile menu button. Keep the nine icon links v
 at all viewport widths with dedicated inline space. The fixed dark top bar names the
 current section and displays the labeled menu control. Opening the navigation moves the
 reading surface and the rail together. Preserve focus return and reduced motion.
+
+### 2026-12-21 • Floating sidebar
+
+Supersedes the persistent rail. Start with no gutter and show the green panel
+control at inline start. Open a dark translucent dialog with menu search, nested
+topics and regions, a compact icon mode and an optional research preview on wide
+screens. Mirror the layout for Arabic. Keep the separate page drop, keyboard
+dismissal, focus restoration and reduced motion.

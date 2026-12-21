@@ -86,6 +86,7 @@
   const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
   const state = {all:[], main:[], x:[], region:'', topic:'', query:'', language:'en', expanded:false, tickerPaused:false, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
+  if(new URLSearchParams(location.search).get('source')==='x')state.rawSource='x';
   const initialTopic=new URLSearchParams(location.search).get('topic');
   if(!onlyX100&&Object.hasOwn(worldTopics,initialTopic))state.topic=initialTopic;
   const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,9 +121,16 @@
   const empty = (en='No matching signals in this snapshot.',ar='لا توجد إشارات مطابقة في هذه النسخة.') => `<p class="empty">${t(en,ar)}</p>`;
   const icon = name => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${({open:'<path d="M11 3h6v6m0-6-9 9M8 4H4v12h12v-4"/>',share:'<circle cx="5" cy="10" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="15" cy="16" r="2"/><path d="m7 9 6-4M7 11l6 4"/>',save:'<path d="M5 3h10v14l-5-3-5 3z"/>'})[name]}</svg>`;
   function menu() {
-    $('regionOptions').innerHTML=Object.entries(regions).map(([name,v])=>`<button type="button" data-region="${esc(name)}" aria-pressed="${state.region===name}">${esc(t(name,v[1]))}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor"/></svg></button>`).join('');
+    const places=Object.entries(regions).map(([name,v])=>`<button type="button" data-region="${esc(name)}" aria-pressed="${state.region===name}">${esc(t(name,v[1]))}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor"/></svg></button>`).join('');
     const options=Object.entries(topics).map(([name,v])=>`<button type="button" data-topic="${esc(name)}" aria-pressed="${state.topic===name}">${esc(t(name,v[1]))}</button>`).join('');
-    $('topicOptions').innerHTML=options; $('regionTopics').innerHTML=options;
+    root.AIbriefFilters={places,options,apply};
+  }
+  function apply(key,value){
+    if(key==='region'&&Object.hasOwn(regions,value))state.region=value;
+    else if(key==='topic'&&Object.hasOwn(topics,value))state.topic=value;
+    else if(key==='source'&&value==='x'){state.rawSource='x';state.expanded=true;}
+    else return;
+    menu();render();$('latest').scrollIntoView({block:'start'});
   }
   function compact(s) {
     return `<button class="compact-story" type="button" data-story="${state.all.indexOf(s)}"><h3 dir="auto">${esc(short(title(s),150))}</h3><p dir="auto">${esc(short(summary(s),220))}</p><small><span>${esc(source(s))} · ${esc(confidence(s))}</span><time>${esc(time(eventTime(s)))}</time></small></button>`;
@@ -192,9 +200,8 @@
   function closeMenus(){document.querySelectorAll('details[open]').forEach(d=>d.open=false);}
   document.addEventListener('click',async e=>{
     const b=e.target.closest('button');
-    if(b?.dataset.region||b?.dataset.topic){if(b.dataset.region)state.region=b.dataset.region;if(b.dataset.topic)state.topic=b.dataset.topic;closeMenus();menu();render();$('latest').scrollIntoView({block:'start'});}
+    if(b?.dataset.topic)apply('topic',b.dataset.topic);
     if(b?.hasAttribute('data-reset')){state.region='';state.topic='';state.query='';state.rawSource='all';$('search').value='';menu();render();}
-    if(e.target.closest('[data-x-filter]')){state.rawSource='x';state.expanded=true;render();}
     if(b?.hasAttribute('data-methodology')||b?.hasAttribute('data-about')){const method=b.hasAttribute('data-methodology');$('mobileDetailContent').innerHTML=`<h2 id="mobileDetailTitle">${method?t('Methodology','المنهجية'):t('About AIbrief','حول إحاطة')}</h2><p>${method?t('Single-source claims remain unverified. Corroborated claims require reviewed independent sources. Verified claims also require a primary source. Relevance scores do not measure truth. Counts represent unique records in the current snapshot.','الادعاءات أحادية المصدر تبقى غير مؤكدة. الدعم يحتاج مصادر مستقلة مراجعة، والتأكيد يحتاج أيضًا مصدرًا أوليًا. درجة الأهمية لا تقيس صحة الادعاء. الأعداد تمثل السجلات الفريدة في النسخة الحالية.'):t('AIbrief brings together public-source intelligence from Saudi Arabia, the United States and the world. Open any signal to inspect its original source and evidence.','تجمع إحاطة إشارات المصادر العامة من السعودية والولايات المتحدة والعالم. افتح أي إشارة لمراجعة المصدر الأصلي والأدلة.')}</p>`;if(!$('detailDialog').open)$('detailDialog').showModal();}
     if(b?.dataset.language)language(b.dataset.language);
     if(b?.hasAttribute('data-story'))select(Number(b.dataset.story));

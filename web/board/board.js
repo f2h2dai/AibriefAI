@@ -85,7 +85,6 @@ function render(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
  $('lang').textContent=t('English','العربية');$('heading').textContent=t('لوحة المهام','Task board');
  document.title=$('heading').textContent+' · AIbrief';
- $('system').textContent=t('حالة النظام','System status');$('system').href='../system/?lang='+(ar?'ar':'en');
  $('sub').textContent=t('آخر نتائج الرصد بتوقيت الرياض','Latest monitoring results in Riyadh time');
  $('reload').disabled=busy;$('reload').textContent=busy?t('جارٍ التحديث','Refreshing'):t('تحديث','Refresh');
  const focus=document.activeElement?.closest('details')?.id;
