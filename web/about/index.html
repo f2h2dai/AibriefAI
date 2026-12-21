@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://aibriefai.onrender.com/assets/miami-hero.webp">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "عن إحاطة ومنهجية الرصد | AIbrief", "url": "https://aibriefai.onrender.com/about/", "description": "كيف تجمع إحاطة أخبار الذكاء الاصطناعي والبنية التحتية، وكيف تقرأ درجة الأهمية وتراجع المصادر وترسل تصحيحًا؟", "inLanguage": "ar"}</script>
 <style>body{font:1.1rem/1.85 system-ui,sans-serif;color:#0d1d2d;background:#f6f8fa;margin:auto;max-width:44rem;padding:1.3rem}a{color:#07538b}h1,h2{line-height:1.5}h2{font-size:1.28rem;margin-top:1.6em}nav,footer{border-block-end:1px solid #c9d7e1;padding-block:1rem}</style>
-<script src="/assets/rail.js?v=20261221-motion" defer></script></head>
+<script src="/assets/rail.js?v=20261221-glass" defer></script></head>
 <body>
 <nav><a href="/">إحاطة</a> / عن المنصة</nav>
 <main>
@@ -38,4 +38,25 @@
 <p>أرسل رابط المادة ومصدر التصحيح إلى <a href="https://x.com/1aibrief">حساب إحاطة على إكس</a>.</p>
 </main>
 <footer><a href="/?lang=ar">العودة إلى الإحاطة</a></footer>
-</body></html>
+<script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+ document.documentElement.lang='en';
+ document.documentElement.dir='ltr';
+ document.title='About AIbrief';
+ document.querySelector('nav').innerHTML='<a href="/?lang=en">AIbrief</a> / About';
+ document.querySelector('main').innerHTML=`
+ <h1>What is AIbrief?</h1>
+ <p>AIbrief collects public reports about AI and infrastructure. Researchers and technical teams can track releases, outages and original sources.</p>
+ <h2>How can I follow a topic?</h2>
+ <p>Choose a topic and open a report to check its source and date. Start with <a href="/?lang=en&topic=AIReleases">AI releases</a>, <a href="/?lang=en&topic=AIIssues">incidents</a> or <a href="/?lang=en&topic=Signal">Signal</a>.</p>
+ <h2>Does trending mean confirmed?</h2>
+ <p>Similar headlines from different publishers over 48 hours can indicate a trend. Publishers may repeat one source. Relevance scores do not measure accuracy.</p>
+ <h2>What are the sources?</h2>
+ <p>They include <a href="https://openai.com/news/">OpenAI</a>, <a href="https://huggingface.co/blog">Hugging Face</a>, <a href="https://github.com/signalapp/Signal-Desktop/releases">Signal Desktop releases</a>, <a href="https://status.signal.org/">Signal status</a>, press reports and public X posts.</p>
+ <h2>How can I check freshness?</h2>
+ <p>See <a href="/system/?lang=en">system status</a> for update times. Saved data may appear when a source is unavailable.</p>
+ <h2>How can I report a correction?</h2>
+ <p>Send the article and correction source to <a href="https://x.com/1aibrief">AIbrief on X</a>.</p>`;
+ document.querySelector('footer').innerHTML='<a href="/?lang=en">Back to AIbrief</a>';
+}
+</script></body></html>

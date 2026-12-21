@@ -39,3 +39,34 @@ h1{margin:0}
 #boardEmpty{text-align:center;padding:20px}
 @media(max-width:1050px){#layout{grid-template-columns:270px minmax(0,1fr)}#desk,#planner{padding:16px}}
 @media(max-width:760px){#layout{display:flex;flex-direction:column}#planner{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:13px}#planner h2{margin:0;font-size:15px}#planner .filter{width:auto;padding:6px 7px;font-size:13px;gap:5px;flex:auto;margin:0}#watch{order:-1;width:100%;margin:0;padding:6px 12px;justify-content:space-between}#watch #face{display:none}#watch div{display:flex;align-items:center;gap:9px}#month{width:100%;margin-top:6px}#desk{padding:12px}#planner .filter i{display:none}#desk #rows{padding-inline:12px}#planner #showMonth{font-size:13px}}
+
+/* V3: opaque operational surfaces */
+body{background:#e8eff7;color:#14233e;font-family:system-ui,sans-serif}
+body main{max-width:1200px;padding:24px}
+#layout{border:0;box-shadow:none;gap:20px;align-items:start;background:transparent;border-radius:0;overflow:visible}
+#planner,#desk,#metrics>div,#rows,.task,#timeline{background:#f7faff;border:1px solid #cbd8e7;border-radius:18px}
+#watch,#month{background:white;box-shadow:none;border-color:#cbd8e7}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+#metrics>div{padding:18px;color:#52647a;font-size:14px}
+#metrics strong{display:block;font-size:clamp(16px,1.5vw,23px);color:#14233e;margin-top:5px}
+#metrics>div:nth-child(3) strong{font-size:16px}
+#rows section details{flex:1;min-width:0}
+#rows section summary{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+#rows summary:after{content:'⌄';color:#284d9c}
+#rows details[open] summary:after{transform:rotate(180deg)}
+#rows details span{font-size:14px;color:#284d9c}
+#rows details[open] summary{margin-bottom:10px}
+#rows section[hidden]{display:none}
+#pageSheet #rows section b{font-size:16px}
+#pageSheet main>header{gap:10px;flex-wrap:wrap}
+@media(max-width:800px){
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px}
+ #metrics>div{padding:10px;font-size:13px}
+ body main{padding:14px 9px}
+ #desk,#planner{width:100%}
+ #rows{padding:0 10px;font-size:14px}
+ #pageSheet #rows section{gap:6px}
+ #pageSheet #desk{padding:10px}
+ #pageSheet #timeline{padding:12px}
+ #pageSheet main>header h1{font-size:22px}
+}

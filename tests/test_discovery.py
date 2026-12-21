@@ -15,7 +15,7 @@ class Discovery(unittest.TestCase):
             self.assertEqual(home,(WEB/file).read_text())
         self.assertNotIn('markets and opportunities',home)
         self.assertNotIn('والأسواق والفرص',(WEB/'assets/command-center.js').read_text())
-        self.assertIn('إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية.',(WEB/'assets/command-center.js').read_text())
+        self.assertIn('إحاطة يومية بالذكاء الاصطناعي والتقنية',(WEB/'assets/command-center.js').read_text())
 
     def test_discovery(self):
         robots=RobotFileParser()
@@ -31,11 +31,11 @@ class Discovery(unittest.TestCase):
             self.assertIn(f'rel="canonical" href="{url}"',page)
             self.assertNotIn('noindex',page.lower())
             self.assertIn('name="description"',page)
-            self.assertEqual(len(re.findall('<h1[ >]',page)),1)
+            self.assertEqual(len(re.findall('<h1[ >]',re.sub(r'<script[^>]*>.*?</script>', '', page, flags=re.S))),1)
             titles.add(re.search('<title>(.*?)</title>',page)[1])
             schema=json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',page,re.S)[1])
             self.assertEqual(schema['url'],url)
             for link in re.findall('(?:href|src)="(/[^"]*)"',page):
-                target=WEB/link[1:].split('?')[0]
+                target=WEB/link[1:].split('?')[0].split('#')[0]
                 self.assertTrue(target.exists(),link)
         self.assertEqual(len(titles),3)

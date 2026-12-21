@@ -85,23 +85,24 @@
   if (typeof document === 'undefined') return;
   const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
-  const state = {all:[], main:[], x:[], topic:'', query:'', language:'en', expanded:false, tickerPaused:!!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
+  const state = {ready:false,limit:6,all:[], main:[], x:[], topic:'', query:'', language:'en', expanded:false, tickerPaused:!!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
   if(new URLSearchParams(location.search).get('source')==='x')state.rawSource='x';
   const initialTopic=new URLSearchParams(location.search).get('topic');
-  if(!onlyX100&&Object.hasOwn(worldTopics,initialTopic))state.topic=initialTopic;
+  if(!onlyX100&&Object.hasOwn(topics,initialTopic))state.topic=initialTopic;
   const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = (en,ar) => state.language==='ar'?ar:en;
   const i18n = {
     tagline:'إشارات عالمية. أثر محلي.', intelligence:'الإحاطة', topics:'المواضيع', research:'الأبحاث', system:'النظام',
-    eyebrow:'السعودية · ميامي · إحاطة عالمية', headline:'<strong>اعرف ما يهم</strong><br>قبل أن يضيع<br>وسط الضجيج.',
-    description:'إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية.',
-    attention:'إشارات تستدعي<br>الانتباه', signals:'إشارة فريدة<br>في هذه النسخة', clear:'مسح الفلاتر', actNow:'تحرّك الآن', latest:'أحدث الإشارات',
-    viewAll:'عرض الكل ←', saudi:'الإحاطة السعودية', us:'ميامي / الولايات المتحدة',
+    activity:'الإشارات خلال آخر ٢٤ ساعة',domains:'نطاقات المصادر',verified:'إشارات مؤكدة',retry:'إعادة المحاولة',timeline:'المتابعة الزمنية',topTopics:'المواضيع',
+    headline:'إحاطة يومية بالذكاء الاصطناعي والتقنية', daily:'إحاطة اليوم',skip:'انتقل للمحتوى',
+    description:'أخبار وأبحاث وإصدارات مع روابط للمصادر الأصلية.',
+    attention:'للمراجعة', signals:'الإشارات', clear:'مسح الفلاتر', actNow:'الإحاطة', latest:'أحدث الإشارات',
+    viewAll:'عرض الكل ←', security:'الأمن السيبراني', models:'النماذج العربية',
     signal:'الإشارة', sources:'المصادر', methodology:'المنهجية', systemStatus:'حالة النظام',about:'حول إحاطة'
   };
   const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.innerHTML]));
   const source = s => ({github:'GitHub',arxiv:'arXiv',hackernews:'HN',twitter:'X',x:'X',birdclaw:'X','google-news':'News'}[s.source]||s.source||'Source');
-  const title = s => s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+s.x100.topic : s.title || s.text || t('Source update','تحديث المصدر');
+  const title = s => s.source==='Signal Status'&&state.language==='en'?'Signal · Service status':s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+topicName(s.x100.topic) : s.title || s.text || t('Source update','تحديث المصدر');
   function modelSummary(s){
     const tags=String(s.content).split(' ');
     const licence=tags.find(x=>x.startsWith('license:'))?.slice(8);
@@ -112,19 +113,20 @@
       tags.includes('Eval-tag')&&t('Evaluation tag from publisher','وسم تقييم من الناشر'),
       t('Arabic quality and local execution untested','لم نختبر جودة العربية أو التشغيل المحلي')].filter(Boolean).join(' · ');
   }
-  const summary = s => s.source==='Hugging Face Models' ? modelSummary(s) : s.world && Object.hasOwn(worldTopics,s.topic) ? t(s.topic,worldTopics[s.topic][1])+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
+  const summary = s => s.source==='Hugging Face Models' ? modelSummary(s) : s.world && Object.hasOwn(worldTopics,s.topic) ? topicName(s.topic)+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
   const short = (value,n=200) => String(value||'').length>n?String(value).slice(0,n)+'…':String(value||'');
   const label = status => t(status, {unverified:'غير مؤكد',corroborated:'مدعوم بمصادر مستقلة',verified:'مؤكد'}[status]||status);
   const confidence = s => label(policy.status(s));
-  const time = value => {const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleTimeString(state.language==='ar'?'ar-SA':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'});};
-  const dateLabel = value => {const d=new Date(value);return Number.isNaN(d.getTime())?t('Unavailable','غير متاح'):d.toLocaleDateString(state.language==='ar'?'ar-SA':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Riyadh'});};
+  const time = value => {if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleTimeString(state.language==='ar'?'ar-SA':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'});};
+  const dateLabel = value => {if(!value)return t('Unavailable','غير متاح');const d=new Date(value);return Number.isNaN(d.getTime())?t('Unavailable','غير متاح'):d.toLocaleDateString(state.language==='ar'?'ar-SA':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Riyadh'});};
   const empty = (en='No matching signals in this snapshot.',ar='لا توجد إشارات مطابقة في هذه النسخة.') => `<p class="empty">${t(en,ar)}</p>`;
   const icon = name => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${({open:'<path d="M11 3h6v6m0-6-9 9M8 4H4v12h12v-4"/>',share:'<circle cx="5" cy="10" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="15" cy="16" r="2"/><path d="m7 9 6-4M7 11l6 4"/>',save:'<path d="M5 3h10v14l-5-3-5 3z"/>'})[name]}</svg>`;
   function menu() {
-    const options=Object.entries(topics).map(([name,v])=>`<button type="button" data-topic="${esc(name)}" aria-pressed="${state.topic===name}">${esc(t(name,v[1]))}</button>`).join('');
+    const options=Object.entries(topics).map(([name,v])=>`<button type="button" data-topic="${esc(name)}" aria-pressed="${state.topic===name}">${esc(topicName(name))}</button>`).join('');
     root.AIbriefFilters={options,apply};
   }
   function apply(key,value){
+    state.limit=6;
     if(key==='topic'&&Object.hasOwn(topics,value))state.topic=value;
     else if(key==='source'&&value==='x'){state.rawSource='x';state.expanded=true;}
     else return;
@@ -133,16 +135,54 @@
   function compact(s) {
     return `<button class="compact-story" type="button" data-story="${state.all.indexOf(s)}"><h3 dir="auto">${esc(short(title(s),150))}</h3><p dir="auto">${esc(short(summary(s),220))}</p><small><span>${esc(source(s))} · ${esc(confidence(s))}</span><time>${esc(time(eventTime(s)))}</time></small></button>`;
   }
+  const labels={AI:'AI',AIVoices:'AI commentary',AINews:'AI news',AITrending:'Trending AI',AIReleases:'AI releases',AIIssues:'AI incidents',ArabicOCR:'Arabic OCR',ArabicLocal:'Local Arabic models',EW:'Electronic warfare',CryptoIncidents:'Encryption incidents',Critical:'Critical infrastructure',E2EE:'End-to-end encryption',Quantum:'Quantum technology'};
+  const topicName=k=>k==='AI'?t('AI','الذكاء الاصطناعي'):Object.hasOwn(topics,k)?t(labels[k]||k,topics[k][1]):k;
+  function renderOverview(filtered){
+    const now=Date.now(), bins=Array(24).fill(0),hosts=new Set();
+    let verified=0;
+    for(const s of state.all){
+      const age=Math.floor((now-Date.parse(eventTime(s)))/3600000);
+      if(age>=0&&age<24)bins[23-age]++;
+      const url=policy.url(s.url||s.source_url||s.primary_source_url);
+      if(url)hosts.add(new URL(url).hostname);
+      if(policy.status(s)==='verified')verified++;
+    }
+    const known=state.ready&&(state.all.length||!state.failed.length);
+    $('domains').textContent=known?hosts.size:'—';
+    $('verified').textContent=known?verified:'—';
+    $('recentCount').textContent=known?bins.reduce((a,b)=>a+b,0):'—';
+    const high=Math.max(1,...bins);
+    $('trend').replaceChildren(...bins.map(n=>{
+      const bar=document.createElement('i');
+      bar.style.height=(n/high*100)+'%';return bar;
+    }));
+    $('rangeStart').textContent=t('24h ago','قبل ٢٤ ساعة');
+    $('rangeEnd').textContent=t('Now · Riyadh','الآن · الرياض');
+    const names=['AINews','AIReleases','AIIssues','ArabicOCR','ArabicLocal','Cybersecurity','Quantum','Messaging','Banking','Research'];
+    if(state.countedRows!==state.all){
+      state.countedRows=state.all;
+      state.counts=Object.fromEntries(names.map(k=>[k,state.all.filter(s=>matches(s,'',k)).length]));
+    }
+    const focused=$('filters').contains(document.activeElement)?document.activeElement.dataset.topic:null;
+    $('filters').innerHTML=names.map(k=>'<button type="button" data-topic="'+k+'" aria-pressed="'+(state.topic===k)+'">'+esc(topicName(k))+'<span>'+state.counts[k]+'</span></button>').join('');
+    if(focused&&names.includes(focused))$('filters').children[names.indexOf(focused)].focus({preventScroll:true});
+    $('tracking').href='/board/?lang='+state.language+'#timeline';
+    $('more').hidden=filtered.length<=state.limit;
+    $('more').textContent=t('Show more','عرض المزيد');
+    if(!known)$('actionCount').textContent=$('signalTotal').textContent='—';
+    if(!state.generated){$('updatedTime').textContent='—';$('updatedDate').textContent=t('Last briefing','آخر إحاطة')}
+  }
   function render() {
     const filtered=state.all.filter(s=>matches(s,'',state.topic,state.query) && (state.rawSource!=='x'||isX(s)));
     const actions=filtered.filter(actionable).sort((a,b)=>Number(b.action_score||b.score)-Number(a.action_score||a.score));
     const ranked=[...filtered].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+    $('signalTotal').textContent=state.all.length;
     $('actionCount').textContent=state.all.filter(actionable).length;
     $('updatedTime').textContent=time(state.generated);
     $('updatedDate').textContent=t('Last briefing · ','آخر إحاطة · ')+dateLabel(state.generated)+' AST';
     $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه')+' · '+filtered.length+' '+t('total signals','إشارة ضمن النتائج');
-    const featured=actions.length?actions.slice(0,3):ranked.slice(0,3);
-    $('actionList').innerHTML=(!actions.length?empty('Showing top signals for review. No immediate action required.','أبرز الإشارات للمراجعة. لا يلزم إجراء فوري.'):'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(s.topic||'AI')}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
+    const featured=[...new Set([...actions,...ranked])].slice(0,state.limit);
+    $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
     const tickerSignals=Object.hasOwn(worldTopics,state.topic)?latest:latest.slice(0,12);
     const headline=s=>s.x100&&state.language==='ar'?s.x100.summary_ar+' · @'+s.x100.author:title(s);
@@ -154,33 +194,54 @@
     $('latestList').innerHTML=tickerSignals.length?`<div class="ticker-track${state.tickerPaused?' paused':''}"><div class="ticker-group">${tickerGroup}</div>${copy.repeat(2*repeats-1)}</div>`:empty();
     $('latestCount').textContent=t(`${tickerSignals.length} live signals`,`عدد الإشارات المباشرة ${tickerSignals.length}`);
     tickerControl();
-    $('saudiList').innerHTML=filtered.filter(policy.saudi).slice(0,1).map(compact).join('')||empty('No Saudi signals match the current filters.','لا توجد إشارات سعودية مطابقة للفلاتر الحالية.');
-    $('usList').innerHTML=ranked.filter(s=>matches(s,'United States')).slice(0,1).map(compact).join('')||empty();
+    $('securityList').innerHTML=filtered.filter(s=>matches(s,'','Cybersecurity')).slice(0,2).map(compact).join('')||empty();
+    $('modelsList').innerHTML=filtered.filter(s=>matches(s,'','ArabicLocal')).slice(0,2).map(compact).join('')||empty();
     $('researchList').innerHTML=filtered.filter(s=>matches(s,'','Research')).slice(0,2).map(compact).join('')||empty();
     $('filterbar').hidden=!(state.topic||state.query||state.rawSource==='x');
-    $('filterLabel').textContent=[state.topic?t(state.topic,topics[state.topic][1]):'',state.query,state.rawSource==='x'?'X':''].filter(Boolean).join(' · ')+` (${filtered.length})`;
-    const old=!state.generated||Date.now()-Date.parse(state.generated)>48*3600000;
+    $('filterLabel').textContent=[state.topic?topicName(state.topic):'',state.query,state.rawSource==='x'?'X':''].filter(Boolean).join(' · ')+` (${filtered.length})`;
+    const age=Date.now()-Date.parse(state.generated);
+    const old=!Number.isFinite(age)||age< -600000||age>48*3600000||state.late;
     $('snapshotStatus').textContent=state.failed.length?t('Some feeds unavailable','بعض المصادر غير متاحة'):old?t('Older snapshot · '+dateLabel(state.generated),'نسخة قديمة · '+dateLabel(state.generated)):t('Briefing updated · '+dateLabel(state.generated),'آخر تحديث للإحاطة · '+dateLabel(state.generated));
+    if(old&&!state.failed.length)$('snapshotStatus').textContent=t('Some updates are overdue or undated','بعض التحديثات متأخرة أو بلا تاريخ');
     if(state.saved?.length){
-      const dates=state.saved.map(([key,stamp])=>key+' '+dateLabel(stamp)+' '+time(stamp));
+      const dates=state.saved.map(([key,stamp])=>(key==='World'?t('World','الأخبار العالمية'):key)+' '+dateLabel(stamp)+' '+time(stamp));
       $('snapshotStatus').textContent=t('Saved data · ','بيانات محفوظة · ')+dates.join(' · ')+(state.failed.length?t(' · Partial feed',' · بعض المصادر غير متاحة'):'');
       $('latestCount').textContent=t(tickerSignals.length+' signals including saved data','عدد الإشارات مع البيانات المحفوظة '+tickerSignals.length);
     }
-    if(onlyX100&&!state.all.length){
+    renderOverview(filtered);
+    const status=!state.ready?'loading':!state.all.length&&state.failed.length?'error':!filtered.length?'empty':state.saved?.length?'saved':state.failed.length?'partial':old?'stale':'ready';
+    $('feedState').dataset.state=status;
+    if(state.lastStatus!==status){
+      state.lastStatus=status;
+      document.dispatchEvent(new CustomEvent('aibrief:feed',{detail:{status}}));
+    }
+    $('retry').hidden=['loading','ready'].includes(status);
+    if(status==='loading'||status==='error'||status==='empty'){
+      const message=status==='loading'?t('Loading sources…','جارٍ تحميل المصادر…'):status==='error'?t('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.'):t('No matching signals.','لا توجد إشارات مطابقة.');
+      $('snapshotStatus').textContent=message;
+      $('actionList').innerHTML=empty(message,message);
+      $('latestList').textContent=message;
+      $('actionStatus').textContent='';
+      if(status!=='empty')for(const k of ['modelsList','securityList','researchList'])$(k).textContent=message;
+    }
+    if(onlyX100&&!state.all.length&&status==='empty'){
       $('actionList').innerHTML=empty('No eligible summaries for today yet.','لم يتوفر ملخص مطابق لليوم حتى الآن.')+'<a class="read" href="./#latest">'+t('Latest signals','أحدث الإشارات')+'</a>';
       $('detailContent').textContent='';
       if($('detailDialog').open)$('detailDialog').close();
     }
     if(state.selected!==null&&!filtered.includes(state.all[state.selected]))state.selected=filtered.length?state.all.indexOf(filtered[0]):null;
     if(state.selected===null&&filtered.length)state.selected=state.all.indexOf(filtered[0]);
-    if(state.selected===null)$('detailContent').textContent='';
+    if(state.selected===null){
+      $('detailContent').textContent=$('snapshotStatus').textContent;
+      if($('detailDialog').open)$('detailDialog').close();
+    }
     if(state.selected!==null)renderDetails(state.all[state.selected]);
   }
   function detailMarkup(s,mobile=false) {
     const records=Array.isArray(s.evidence)?s.evidence:[];
     const refs=records.length?records: [{original_url:s.source_url||s.url,confirmation_state:'unverified'}];
     const links=refs.filter(e=>policy.url(e.original_url)).map(e=>`<a href="${esc(policy.url(e.original_url))}" target="_blank" rel="noopener noreferrer">${esc(new URL(policy.url(e.original_url)).hostname)} ${icon('open')}<small>${e.confirmation_state==='reviewed_support'?t('Reviewed support','دعم مراجَع'):t('Source link · not independently confirmed','رابط مصدر · غير مؤكد بصورة مستقلة')}</small></a>`).join('');
-    return `<span class="chip ${actionable(s)?'red':'teal'}">${esc(confidence(s))}</span><h2 ${mobile?'id="mobileDetailTitle"':''} dir="auto">${esc(title(s))}</h2><div class="detail-meta">${time(eventTime(s))} · ${dateLabel(eventTime(s))}<br>${esc(source(s))} / ${esc(s.topic||'AI')}<br>${fresh(s)?t('Within 48 hours','خلال ٤٨ ساعة'):t('Older or unknown event date','تاريخ الحدث قديم أو غير معروف')}</div><div class="detail-block"><h3>${t('Event / source report','الحدث / رواية المصدر')}</h3><p dir="auto">${esc(summary(s))}</p></div><div class="detail-block"><h3>${t('Why it matters','الأثر')}</h3><p dir="auto">${esc(s.impact||s.why_it_matters||t('Impact has not been assessed independently.','لم يُقيّم الأثر بصورة مستقلة.'))}</p></div><div class="detail-block"><h3>${t('Action','الإجراء')}</h3><p dir="auto">${esc(s.recommended_action||s.action||t(actionable(s)?'Review the evidence and assess applicability.':'Monitor the original source; seek independent confirmation before acting.',actionable(s)?'راجع الأدلة وقيّم مدى انطباقها.':'تابع المصدر الأصلي واطلب تأكيدًا مستقلًا قبل اتخاذ إجراء.'))}</p></div><div class="detail-block"><h3>${t('Evidence','الأدلة')} <span class="chip">${reviewedCount(s)} ${t('reviewed sources','مصادر مراجعة')}</span></h3><div class="evidence-list">${links||empty('No original source available.','المصدر الأصلي غير متاح.')}</div></div><div class="detail-block chips"><span class="chip teal">${esc(confidence(s))}</span><span class="chip">${t('Relevance score','درجة الأهمية')} ${Number(s.score||0)}</span></div><div class="detail-actions"><a class="primary" href="${esc(policy.url(s.source_url||s.url)||'#')}" target="_blank" rel="noopener noreferrer">${t('Open source','فتح المصدر')} ${icon('open')}</a><button type="button" data-share>${icon('share')} ${t('Share','مشاركة')}</button><button type="button" data-save>${icon('save')} ${t('Save','حفظ')}</button></div><p class="status-message" role="status"></p>`;
+    return `<span class="chip ${actionable(s)?'red':'teal'}">${esc(confidence(s))}</span><h2 ${mobile?'id="mobileDetailTitle"':''} dir="auto">${esc(title(s))}</h2><div class="detail-meta">${time(eventTime(s))} · ${dateLabel(eventTime(s))}<br>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}<br>${fresh(s)?t('Within 48 hours','خلال ٤٨ ساعة'):t('Older or unknown event date','تاريخ الحدث قديم أو غير معروف')}</div><div class="detail-block"><h3>${t('Event / source report','الحدث / رواية المصدر')}</h3><p dir="auto">${esc(summary(s))}</p></div><div class="detail-block"><h3>${t('Why it matters','الأثر')}</h3><p dir="auto">${esc(s.impact||s.why_it_matters||t('Impact has not been assessed independently.','لم يُقيّم الأثر بصورة مستقلة.'))}</p></div><div class="detail-block"><h3>${t('Action','الإجراء')}</h3><p dir="auto">${esc(s.recommended_action||s.action||t(actionable(s)?'Review the evidence and assess applicability.':'Monitor the original source; seek independent confirmation before acting.',actionable(s)?'راجع الأدلة وقيّم مدى انطباقها.':'تابع المصدر الأصلي واطلب تأكيدًا مستقلًا قبل اتخاذ إجراء.'))}</p></div><div class="detail-block"><h3>${t('Evidence','الأدلة')} <span class="chip">${reviewedCount(s)} ${t('reviewed sources','مصادر مراجعة')}</span></h3><div class="evidence-list">${links||empty('No original source available.','المصدر الأصلي غير متاح.')}</div></div><div class="detail-block chips"><span class="chip teal">${esc(confidence(s))}</span><span class="chip">${t('Relevance score','درجة الأهمية')} ${Number(s.score||0)}</span></div><div class="detail-actions"><a class="primary" href="${esc(policy.url(s.source_url||s.url)||'#')}" target="_blank" rel="noopener noreferrer">${t('Open source','فتح المصدر')} ${icon('open')}</a><button type="button" data-share>${icon('share')} ${t('Share','مشاركة')}</button><button type="button" data-save>${icon('save')} ${t('Save','حفظ')}</button></div><p class="status-message" role="status"></p>`;
   }
   function renderDetails(s) {if(!s)return;$('detailContent').innerHTML=detailMarkup(s);if($('detailDialog').open)$('mobileDetailContent').innerHTML=detailMarkup(s,true);}
   function select(index) {
@@ -190,7 +251,12 @@
   }
   function language(value) {
     document.querySelectorAll('[data-i18n="system"],[data-i18n="systemStatus"]').forEach(a=>a.href='system/?lang='+value);
+    if(document.documentElement.dir!==(value==='ar'?'rtl':'ltr'))document.documentElement.dir=value==='ar'?'rtl':'ltr';
     state.language=value;document.documentElement.lang=value;document.body.dir=value==='ar'?'rtl':'ltr';
+    $('theme').setAttribute('aria-label',t('Dark mode','الوضع الداكن'));
+    document.title=t('AIbrief · AI and technology','إحاطة · الذكاء الاصطناعي والتقنية');
+    $('inspector').setAttribute('aria-label',t('Signal details','تفاصيل الإشارة'));
+    document.querySelectorAll('#closeInspector,.close-dialog').forEach(b=>b.setAttribute('aria-label',t('Close details','إغلاق التفاصيل')));
     original.forEach((copy,e)=>e.innerHTML=value==='ar'?(i18n[e.dataset.i18n]||copy):copy);
     document.querySelectorAll('[data-language]').forEach(b=>{b.classList.toggle('active',b.dataset.language===value);b.setAttribute('aria-pressed',String(b.dataset.language===value));});
     $('search').placeholder=t('Search AIbrief...','ابحث في إحاطة...');$('search').setAttribute('aria-label',t('Search intelligence','ابحث في الإحاطة'));
@@ -199,6 +265,7 @@
   function closeMenus(){document.querySelectorAll('details[open]').forEach(d=>d.open=false);}
   document.addEventListener('click',async e=>{
     const b=e.target.closest('button');
+    if(b?.hasAttribute('data-reset'))state.limit=6;
     if(b?.dataset.topic)apply('topic',b.dataset.topic);
     if(b?.hasAttribute('data-reset')){state.topic='';state.query='';state.rawSource='all';$('search').value='';menu();render();}
     if(b?.hasAttribute('data-methodology')||b?.hasAttribute('data-about')){const method=b.hasAttribute('data-methodology');$('mobileDetailContent').innerHTML=`<h2 id="mobileDetailTitle">${method?t('Methodology','المنهجية'):t('About AIbrief','حول إحاطة')}</h2><p>${method?t('Single-source claims remain unverified. Corroborated claims require reviewed independent sources. Verified claims also require a primary source. Relevance scores do not measure truth. Counts represent unique records in the current snapshot.','الادعاءات أحادية المصدر تبقى غير مؤكدة. الدعم يحتاج مصادر مستقلة مراجعة، والتأكيد يحتاج أيضًا مصدرًا أوليًا. درجة الأهمية لا تقيس صحة الادعاء. الأعداد تمثل السجلات الفريدة في النسخة الحالية.'):t('AIbrief brings together public-source intelligence from Saudi Arabia, the United States and the world. Open any signal to inspect its original source and evidence.','تجمع إحاطة إشارات المصادر العامة من السعودية والولايات المتحدة والعالم. افتح أي إشارة لمراجعة المصدر الأصلي والأدلة.')}</p>`;if(!$('detailDialog').open)$('detailDialog').showModal();}
@@ -210,7 +277,7 @@
   });
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(other=>{if(other!==d)other.open=false;});}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
-  $('search').addEventListener('input',e=>{state.query=e.target.value;render();});
+  $('search').addEventListener('input',e=>{state.limit=6;state.query=e.target.value;render();});
   function tickerControl(){
     const track=$('latestList').querySelector('.ticker-track');
     track?.classList.toggle('paused',state.tickerPaused);
@@ -236,7 +303,7 @@
       [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
       policy.url(s.url||s.source_url||s.primary_source_url) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
-    if(!usable.length)return null;
+    if(!usable.length&&rows.length)return null;
     if(key==='stories' && Array.isArray(value.trending_urls)){
       const hot=new Set(value.trending_urls);
       usable.forEach(s=>s.trending=hot.has(s.url));
@@ -251,7 +318,14 @@
       const response=await fetch(path,{cache:'no-store',signal:controller.signal});
       if(!response.ok)throw Error('Feed unavailable');
       const value=await response.json(),data=validate(value,key);
-      if(!data)throw Error('Empty or invalid feed');
+      if(!data||!data.rows.length){
+        if(data&&!snapshots.has(key)){
+          let cached;
+          try{cached=validate(JSON.parse(localStorage.getItem(id)),key)}catch{}
+          if(!cached?.rows.length)return data;
+        }
+        throw Error('Empty or invalid feed');
+      }
       snapshots.set(key,data);
       try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,x100:data.x100,generated_at:data.stamp}));}catch{}
       return data;
@@ -266,10 +340,13 @@
   async function load(){
     if(loading)return;
     loading=true;
+    $('workspace').setAttribute('aria-busy','true');
+    $('retry').disabled=true;
     try{
       const [main,x,world]=await Promise.all([readFeed('data/signals.json','signals'),readFeed('data/breaking_status.json','feed'),onlyX100?null:readFeed('data/world.json','stories')]);
       const previous=state.all[state.selected]?.url;
-      state.failed=[];state.saved=[];
+      state.ready=true;state.failed=[];state.saved=[];
+      state.late=!onlyX100&&[world,x].some(feed=>feed?.stamp&&Date.now()-Date.parse(feed.stamp)>86400000);
       for(const [name,data] of [['AIbrief',main],['X',x],['World',world]]){
         if(onlyX100&&name!=='AIbrief')continue;
         if(!data)state.failed.push(name);
@@ -277,18 +354,30 @@
       }
       state.main=x100Rows(main?.rows||[],main?.x100,onlyX100);
       state.x=onlyX100?[]:x?.rows||[];
-      state.generated=main?.stamp||x?.stamp;state.xGenerated=x?.stamp;
+      state.generated=main?.stamp||x?.stamp||world?.stamp;state.xGenerated=x?.stamp;
       state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
-      if(world?.rows&&Date.now()-Date.parse(world.stamp)>86400000&&!world.saved)state.saved.push(['World',world.stamp]);
+
       if(world?.rows)state.all=policy.combine(state.all,world.rows.filter(s=>s.world&&Object.hasOwn(worldTopics,s.topic)&&Date.parse(eventTime(s))<=Date.now()));
       const visible=state.all.filter(s=>matches(s,'',state.topic,state.query)&&(state.rawSource!=='x'||isX(s)));
       const current=visible.find(s=>s.url===previous)||[...visible].sort((a,b)=>b.score-a.score)[0];
       state.selected=current?state.all.indexOf(current):null;
       menu();render();
-      if(!current&&!main)$('actionList').innerHTML=empty('Feeds unavailable. Retrying automatically.','تعذّر الاتصال بالمصادر. ستتم إعادة المحاولة تلقائيًا.');
-    }finally{loading=false;}
+
+    }finally{
+      loading=false;$('retry').disabled=false;
+      $('workspace').setAttribute('aria-busy','false');
+    }
   }
-  language(onlyX100||new URLSearchParams(location.search).get('lang')==='ar'?'ar':'en');
+  $('retry').onclick=load;
+  $('more').onclick=()=>{state.limit+=6;render()};
+  $('theme').onclick=()=>{
+    const dark=document.documentElement.dataset.theme!=='dark';
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    $('theme').setAttribute('aria-pressed',String(dark));
+    try{localStorage.setItem('brief-theme',dark?'dark':'light')}catch{}
+  };
+  try{if(localStorage.getItem('brief-theme')==='dark')$('theme').click()}catch{}
+  language(new URLSearchParams(location.search).get('lang')!=='en'?'ar':'en');
   load();
   setInterval(()=>{if(!document.hidden)load();},300000);
   root.addEventListener('online',load);

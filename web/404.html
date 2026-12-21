@@ -1,4 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الصفحة غير موجودة | إحاطة</title><meta name="robots" content="noindex"><script src="/assets/rail.js?v=20261221-motion" defer></script></head>
-<body><main><h1>الصفحة غير موجودة</h1><p><a href="/">العودة إلى إحاطة</a> · <a href="/system/">حالة النظام</a></p></main></body></html>
+<title>الصفحة غير موجودة | إحاطة</title><meta name="robots" content="noindex"><script src="/assets/rail.js?v=20261221-glass" defer></script></head>
+<body><main><h1>الصفحة غير موجودة</h1><p><a href="/">العودة إلى إحاطة</a> · <a href="/system/">حالة النظام</a></p></main><script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+ document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Page not found | AIbrief';
+ document.querySelector('main').innerHTML='<h1>Page not found</h1><p><a href="/?lang=en">Back to AIbrief</a> · <a href="/system/?lang=en">System status</a></p>';
+}
+</script></body></html>

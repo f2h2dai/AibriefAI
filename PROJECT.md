@@ -1,0 +1,47 @@
+# AIbrief · Frontend review
+
+Review date 2026-12-21, Riyadh. Branch `design/glass-review-20261221`. Production is unchanged. The product brief, style references, exceptions and earlier decisions are consolidated in [DESIGN.md](DESIGN.md#2026-12-21--editorial-workspace-and-glass-v3-review). The isolated branch uses the existing static runtime and the public snapshot files from `1a6ab2fffd06673584c580a1fa3a48e44d608931`.
+
+## Source material
+
+| Handoff | SHA-256 |
+| --- | --- |
+| AibriefAI-Design-System.zip | 1a9ac902f9cf7af53b04225ba48dc17ca59f5376576dfc4ef032eb7ef2e88696 |
+| AibriefAI-Design-v2(1).zip | 03a2d10439e0355ebd9fd0f4227690cd24ef7381e64956a7cb446c2a8b1f3614 |
+| AibriefAI-Design-v3-Glass.zip | 73bd96bce341af3fbecd6a3ae3408396d918e5b03c337b543be670cd7052958a |
+
+## Runtime contract
+
+- `/`, `/brief.html` and `/landing-template.html` share the command center. The workflow still generates both page copies from the template. The feed merges signals, breaking alerts and world stories through the existing evidence policy. Chart bins count unique dated records across the previous 24 rolling hours. The last bin covers the most recent hour. Unknown timestamps do not enter counts. Topic counts overlap.
+- `/board/` shows operational tasks, calendar and `#timeline`. Following requires account identity and public post checks. A reader requiring authentication displays that condition separately from the X100 list. This PR does not renew sessions.
+- `/system/` reads public health, digest, alerts and world summaries. Each row exposes date and status. Counts overlap. Missing values display a dash. `/about/` and `/404.html` offer Arabic and English. Use `?lang=en` or `?lang=ar`. Public source text may remain in its published language.
+- `/health/`, JSON endpoints, agents, schedules, provider routing, social publishing, authentication, privacy checks and security policy remain unchanged. No client keys or new paid services.
+- The main feed emits `aibrief:feed` with only `detail.status` on transitions. States are loading, ready, partial, saved, stale, empty and error. Retry fetches without reloading. Existing periodic, visibility and network recovery remain. Cached records retain their source timestamps and cannot independently trigger an action.
+
+## Reproduce
+
+Use Python 3, Node, Playwright and a compatible local Chromium. Run from the repository root. Supply CHROME_PATH when using a system browser. No production credentials are needed.
+
+```bash
+set -eu
+python3 -m unittest discover -s tests
+node --test tests/test_command_center.cjs
+node tests/test_evidence_ui.cjs
+cmp web/index.html web/brief.html
+cmp web/index.html web/landing-template.html
+python3 -m http.server 8894 --bind 127.0.0.1 -d web >/dev/null 2>&1 &
+server=$!
+trap 'kill "$server"' EXIT
+export TEST_URL=http://127.0.0.1:8894/
+sleep 1
+for test in design-review feed-continuity page-drop ticker board system-page world-topics
+do
+  node "tests/$test.cjs"
+done
+```
+
+## Review record
+
+Regression tests first detected a hidden navigation rail, absent operational metrics and a three-cell band instead of five. Updated earlier copy and route assertions to cover the approved replacement, and retained the evidence and no-data checks. Browser QA covered desktop and narrow views, language switching, saved data, cold failure, empty feeds, stale output, recovery, search, theme and navigation. The initial accessibility scan flagged low contrast in the dark inspector and redundant brand labels. Rechecked after correction. Automated inspection is not a WCAG certification or a physical-device test.
+
+Keep the PR in review until owner approval. For rollback before integration, close the PR. After integration revert the UI merge alone, retaining subsequent feed snapshots.

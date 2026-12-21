@@ -23,7 +23,7 @@ for(const width of [390,1440]){
  await p.route('**/data/signals.json*',r=>r.fulfill({body:'{'}));
  await p.reload();await p.waitForFunction(()=>document.querySelector('#latestCount').textContent.length);
  assert.equal(await count(),n);
- assert.match(await p.locator('#snapshotStatus').textContent(),/cached|saved/i);
+ assert.match(await p.locator('#snapshotStatus').textContent(),/cached|saved|محفوظة/i);
  }
  assert.deepEqual(errors,[]);await p.close();
 }

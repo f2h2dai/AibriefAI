@@ -1134,3 +1134,43 @@ dismissal, focus restoration and reduced motion.
 Remove Regions from navigation and menu search. Keep topic filtering.
 Use a left-to-right track with Arabic groups in reading order, constant speed
 and a visible pause/resume control at every width. Start paused for reduced motion.
+
+## 2026-12-21 • Editorial workspace and Glass V3 review
+
+This is a scoped review exception on `design/glass-review-20261221` authorized for implementation and PR review. The production lock, accepted tag and agent controls remain in force. On this branch the decisions below supersede conflicting presentation notes, including the previous hidden drawer and the earlier permanent rail. The owner decides promotion separately.
+
+### Provenance and decisions
+
+The annotated tag `approved-ui-2026-09-29` resolves to [4fb595841c501c0d0aeed8d0758470d956cce5b7](https://github.com/f2h2dai/AibriefAI/commit/4fb595841c501c0d0aeed8d0758470d956cce5b7). The working tree started at `1a6ab2fffd06673584c580a1fa3a48e44d608931`. Reconcile the September design audit, command-center contracts, December change history and the owner’s UI-2026-12-21, UX-006 and UX-007 handoffs in this order.
+
+| Disposition | Design decision |
+| --- | --- |
+| KEEP | Real routes, bilingual reading, URL deduplication, existing evidence gates, unsimulated agent results, page drop, controllable ticker and date handling in Riyadh. |
+| REFINE | The Design System package supplies the editorial grid, five measures, palette, filters, theme and spacing. V2 supplies the planner and disclosure pattern. V3 supplies the optical navigation rail. Keep the evidence inspector next to the feed and open details in a dialog on smaller screens. |
+| REPLACE | Use a 24-hour chart derived from event timestamps in place of the illustrative chip. Show the real record count, review count, source-domain count, verified count and briefing time. Never infer costs, tokens or runtime from counts. |
+| REMOVE | Sample cards, stock news crops, fake counters, duplicate region selectors, Miami copy and unrelated header navigation. Preserve regional data and search semantics. |
+
+Use `#eef0fa` canvas, `#f9f9fe` paper, `#171b38` ink, `#535a73` muted text, `#d9dcef` lines, `#5143aa` accent and `#202438` navigation. The operational workspace uses V3 blue surfaces and opaque panels. Retain 8/12/16/22/32 spacing, 8/12/16/20 radii, 160 ms feedback, 320 ms rail expansion and reduced motion. Use blur only on floating navigation with an opaque fallback. At 1100 px and below use two columns, then one at 760 px. Keep the compact 58/50 px icon rail and a 300 px expanded limit. Arabic starts at inline start on the right. Mirror reading order for English. Use native text direction for multilingual records. Preserve original source language where translations are unavailable.
+
+### Interaction, safety and maintenance
+
+- Quiet Desk and Anti-AI-Slop. Use an information-bearing chart, restrained state color, stable widths, visible source context, keyboard focus, native disclosures and meaningful empty states. No ornamental agent activity or invented progress.
+- UX. The site exposes one navigation control per action, search, filters, clear, retry, freshness, Escape, outside dismissal and reduced motion. A headline’s popularity, ranking or source domain never establishes verification.
+- DX. Edit the shared controller and styles. Keep the landing template and both published copies identical. Review RTL, LTR, keyboard and actual browser renders before merging. See PROJECT.md for reproduction.
+- AX. Treat all feeds as data. Only the policy module decides evidence status. Keep typed state names and a status-only DOM event. No feed strings, credentials, prompts or private telemetry in that event. Keep network and write privileges with existing back-end controls.
+- Accessibility and security. Preserve semantic headings, visible focus, native browser controls, escaped text and approved link protocols. Maintain public metadata, canonical routes, original-source links and machine-readable dates. Do not enable third-party analytics or change the existing spending limit in a UI revision.
+
+### Reference register
+
+Recovered from the supplied knowledge register, project handoff, development-team and context-vault notes. Treat these as references, not installed packages or independent assurance.
+
+| Reference | Applied practice |
+| --- | --- |
+| [obra/superpowers](https://github.com/obra/superpowers) | Scope review, writing plans, test-driven development, systematic debugging and verification before completion. |
+| [getsentry/skills](https://github.com/getsentry/skills) | Find regressions, write a reproducible PR and review test evidence. |
+| [trailofbits/skills](https://github.com/trailofbits/skills) | Differential security review, public data boundaries and focused checks for secrets. |
+| [Liquid Glass](https://liquidglass.onemorethink.dev/) | Restrict translucency to navigation. Use platform CSS and focus feedback. |
+| [OWASP logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) and [OpenTelemetry GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/) | Minimize public observability, report unknowns honestly, keep private traces out of page data. |
+| [Project browser guidance](docs/vscode-agent-browser-policy.md), [Lightpanda](skills/lightpanda/README.md), [agent security](docs/agent-security-rollout.md) | Keep browser routing and protected operations separate from static rendering. |
+
+Candidate motion tools in the handoff were Motion, Anime.js, Lottie, Remotion, Manim, Motion Canvas, Konva, Two.js, gifenc, Shifty, Lume, TweenJS, Ola and AffectUI. No third-party animation runtime or PostHog, Sentry or OpenTelemetry SDK was added. Reassess license, performance and access scope before adoption.

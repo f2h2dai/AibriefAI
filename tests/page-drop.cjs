@@ -12,11 +12,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal(await sheet.count(),1);
  assert.equal(await p.locator('.topbar .navigation').count(),0);
  const sidebar=p.locator('#siteRail #sidebar');
- assert(!await sidebar.isVisible());
+ assert(await sidebar.isVisible());
+ assert((await sidebar.boundingBox()).width<=58);
  assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).paddingInlineStart),"0px");
  await p.locator('#siteRail #sideToggle').click({timeout:2000});
  assert(await sidebar.isVisible());
  assert.equal(await sidebar.locator('a[href*="/system/"]').count(),1);
+ await p.waitForTimeout(420);
+ assert.equal((await sidebar.boundingBox()).width,300);
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
   await p.waitForTimeout(460);
@@ -35,7 +38,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }
  if(path.startsWith('?')&&process.env.SHOTS)await p.screenshot({path:'../menu'+width+'.png'});
  await p.keyboard.press('Escape');
- await sidebar.waitFor({state:'hidden'});
+ await p.waitForTimeout(420);
+ assert((await sidebar.boundingBox()).width<=58);
  assert((await menu.boundingBox()).y<60);
  assert.match(await menu.innerText(),/Menu|القائمة/);
  if(path.startsWith("?")&&process.env.SHOTS)await p.screenshot({path:"../closed"+width+".png"});
