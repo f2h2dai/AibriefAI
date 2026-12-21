@@ -280,3 +280,11 @@ html body:has(#siteRail){background:var(--bg)}
 #pageSheet .detail-actions button{background:var(--paper);color:var(--ink)}
 #feedState[data-state=error],#feedState[data-state=stale]{border-inline-start:3px solid var(--accent);padding-inline-start:12px}
 @media(max-width:500px){#pageSheet .summary-strip div{padding-inline:6px}}
+
+.summary-strip>div,figure.trend{position:relative}
+button[data-metric]{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:pointer}
+button[data-metric]:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+button[data-metric]:hover{box-shadow:inset 0 -2px var(--ink)}
+#filterbar,#act-now{scroll-margin-block-start:90px}
+#actionList .story{cursor:pointer}
+#mobileDetailContent .compact-story span{display:block;overflow-wrap:anywhere}

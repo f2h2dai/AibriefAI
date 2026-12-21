@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const state = {signals:[], x:[], metrics:null, generated:null, language:'en', region:'', topic:'', query:'', expanded:false, failed:false};
 const originalCopy = new Map([...document.querySelectorAll('[data-i18n]')].map(e => [e.dataset.i18n,e.innerHTML]));
-const arabic = {tagline:'إشارات عالمية. أثر محلي.',intelligence:'الإحاطة',regions:'المناطق',topics:'المواضيع',research:'الأبحاث',system:'النظام',tampa:'تامبا',allTampa:'كل أخبار تامبا',aiTech:'الذكاء الاصطناعي والتقنية',infrastructure:'البنية التحتية',business:'الأعمال',eyebrow:'السعودية · تامبا · إحاطة عالمية',headline:'<strong>اعرف ما يهم</strong><br>قبل أن يضيع<br>وسط الضجيج.',description:'إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية والأسواق والفرص، من السعودية إلى فلوريدا والعالم.',attention:'أخبار تستدعي<br>الانتباه اليوم',signals:'إشارة في هذه الإحاطة',clear:'مسح الفلاتر',actNow:'تحرّك الآن',latest:'أحدث الإشارات',viewAll:'عرض الكل ←',floridaFocus:'فلوريدا تحت المجهر',floridaTitle:'التقنية، الناس والفرص.',floridaDescription:'استكشف الإشارات المرتبطة بتامبا وميامي وولاية فلوريدا.',explore:'استكشف الإشارات ←',systemStatus:'حالة النظام',quick:'إجراءات سريعة',searchSignals:'البحث في الإشارات',openAct:'فتح تحرّك الآن',health:'حالة المصادر',switchLanguage:'Switch to English',saudiIntelligence:'الإحاطة السعودية',floridaUS:'فلوريدا / الولايات المتحدة',footer:'غد أكثر وضوحًا. إحاطة بعد إحاطة.'};
+const arabic = {tagline:'إشارات عالمية. أثر محلي.',intelligence:'الإحاطة',regions:'المناطق',topics:'المواضيع',research:'الأبحاث',system:'النظام',tampa:'تامبا',allTampa:'كل أخبار تامبا',aiTech:'الذكاء الاصطناعي والتقنية',infrastructure:'البنية التحتية',eyebrow:'السعودية · تامبا · إحاطة عالمية',headline:'<strong>اعرف ما يهم</strong><br>قبل أن يضيع<br>وسط الضجيج.',description:'إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية، من السعودية إلى فلوريدا والعالم.',attention:'أخبار تستدعي<br>الانتباه اليوم',signals:'إشارة في هذه الإحاطة',clear:'مسح الفلاتر',actNow:'تحرّك الآن',latest:'أحدث الإشارات',viewAll:'عرض الكل ←',floridaFocus:'فلوريدا تحت المجهر',floridaTitle:'التقنية، الناس.',floridaDescription:'استكشف الإشارات المرتبطة بتامبا وميامي وولاية فلوريدا.',explore:'استكشف الإشارات ←',systemStatus:'حالة النظام',quick:'إجراءات سريعة',searchSignals:'البحث في الإشارات',openAct:'فتح تحرّك الآن',health:'حالة المصادر',switchLanguage:'Switch to English',saudiIntelligence:'الإحاطة السعودية',floridaUS:'فلوريدا / الولايات المتحدة',footer:'غد أكثر وضوحًا. إحاطة بعد إحاطة.'};
 const regions = {
  'Saudi Arabia':[/saudi|riyadh|jeddah|السعود|الرياض|جدة/i,'السعودية'],
  'United States':[/united states|\busa\b|\bu\.s\.|american|pentagon|florida|miami|tampa|واشنطن|أمريك|الأمريك|الولايات المتحدة|البنتاغون/i,'الولايات المتحدة'],
@@ -20,9 +20,6 @@ const topics = {
  'Physical AI':[/robot|physical ai|autonomous|روبوت|ذاتي/i,'الذكاء الاصطناعي المادي'],
  'Computer Vision':[/computer vision|imagery|image|satellite|رؤية حاسوبية|صور|أقمار/i,'الرؤية الحاسوبية'],
  'Drones':[/drone|uav|مسير|طائرة/i,'الطائرات المسيّرة'],
- 'Business':[/business|investment|funding|market|startup|أعمال|استثمار|تمويل|أسواق/i,'الأعمال'],
- 'Real Estate':[/real estate|property|housing|عقار|إسكان/i,'العقارات'],
- 'Opportunities':[/opportunity|hiring|grant|fellowship|فرص|توظيف|منحة/i,'الفرص']
 };
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t = (en,ar) => state.language === 'ar' ? ar : en;

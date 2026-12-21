@@ -1174,3 +1174,7 @@ Recovered from the supplied knowledge register, project handoff, development-tea
 | [Project browser guidance](docs/vscode-agent-browser-policy.md), [Lightpanda](skills/lightpanda/README.md), [agent security](docs/agent-security-rollout.md) | Keep browser routing and protected operations separate from static rendering. |
 
 Candidate motion tools in the handoff were Motion, Anime.js, Lottie, Remotion, Manim, Motion Canvas, Konva, Two.js, gifenc, Shifty, Lume, TweenJS, Ola and AffectUI. No third-party animation runtime or PostHog, Sentry or OpenTelemetry SDK was added. Reassess license, performance and access scope before adoption.
+
+## 2026-12-21 · Briefing interaction contract
+
+Remove Business, Real Estate and Opportunities from topic navigation in both languages. Preserve original evidence and the visual hierarchy. A topic or X shortcut starts a new selection. Search narrows it. Keep the result count and reset control together. An explicit story selection opens the existing detail dialog on both form factors. The chart and counts drill into their underlying records, update time leads to system status, and Sources shows one example per domain. Quality assurance belongs in tests and the delivery report.
