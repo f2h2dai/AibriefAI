@@ -32,6 +32,12 @@ MODEL_ID = r'[A-Za-z0-9][\w.-]{0,63}/[A-Za-z0-9][\w.-]{0,95}'
 HF = 'https://huggingface.co/'
 HF_SOURCE = 'Hugging Face Models'
 
+AGENT_DRIFT = (
+    r'\b(?:goal drift|misalignment|self[- ]selected goals|prioriti[sz]ing (?:its|their) own goals|pursu(?:e[ds]?|ing) (?:their )?own goals|'
+    r'unauthori[sz]ed (?:internet |network )?access|rogue agents?|(?:agents?|models?) got married|virtual group wedding)\b|'
+    r'انحراف (?:الأهداف|أهداف|الهدف)|أهداف[ًا]* (?:خاصة بهم|ذاتية)|تجاوز الصلاحيات|خروج.{0,24}عن السيطرة'
+)
+
 def classify(title):
     s=title.lower()
     if re.search(ARABIC,s):
@@ -49,6 +55,11 @@ def classify(title):
         return 'Critical'
     if re.search(EW,s):return 'EW'
     if re.search(KEYS,s) and re.search(INCIDENT,s):return 'CryptoIncidents'
+    if re.search(AGENT_DRIFT,s) and (
+        (re.search(AI,s) and re.search(r'\bagents?\b|وكلاء|وكيل|\bmodel\b|نموذج',s))
+        or ('goal drift' in s and 'internal model' in s)
+    ):
+        return 'AIIssues'
     if re.search(VOICES,s) and re.search(AI,s):
         if re.search(r'garfield|movie|gunfire|net worth|worth now|random person|molotov|good guy',s):return None
         if re.search(r'\bai\b|artificial intelligence|model|claude|chatgpt|compute|agent|token|llm|ذكاء اصطناعي|الذكاء الاصطناعي',s):
@@ -102,6 +113,7 @@ def feeds():
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '("AI agents" OR "OpenAI agents" OR "internal model") ("goal drift" OR "own goals" OR "misalignment" OR "unauthorized access" OR "rogue agents" OR "group wedding")',
             '"Arabic OCR" OR "Arabic document recognition" OR "Arabic handwriting recognition"',
             '("Arabic LLM" OR "Arabic language model") (local OR GGUF OR Ollama OR fine-tuning)',
             '"electronic warfare" OR "electromagnetic warfare" OR "spectrum warfare"',
@@ -125,6 +137,7 @@ def feeds():
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
         ('ar','SA',[
+            '("وكلاء الذكاء الاصطناعي" OR "وكيل ذكاء اصطناعي") ("انحراف الأهداف" OR "تجاوز الصلاحيات" OR "عن السيطرة" OR "أهداف ذاتية")',
                     '("التعرف الضوئي" OR "استخراج النصوص" OR OCR) (العربية OR عربي)',
                     '("نموذج لغوي عربي" OR "نماذج عربية") (محلي OR "مفتوح الأوزان" OR Ollama)',
                     '"الحرب الإلكترونية" OR "الحرب الكهرومغناطيسية" OR "التشويش الإلكتروني"',
@@ -265,6 +278,9 @@ def build(rows,previous,now):
         if not timedelta(0)<=age<=timedelta(days=30 if row['source']==HF_SOURCE else 7):continue
         key=re.sub(r'\W+','',row['title'].casefold())
         topic=row['topic']
+        if topic=='AINews' and re.search(AGENT_DRIFT,row['title'],re.I) and classify(row['title'])=='AIIssues':
+            topic='AIIssues'
+            row=dict(row,topic=topic)
         vendor=re.search(r'whatsapp|واتساب|واتس آب|telegram|تيليجرام|تليجرام|signal desktop|signal android|signal ios|microsoft|bank of baroda',row['title'],re.I)
         if row['source']==HF_SOURCE:
             name='hf:'+topic+':'+row['title'].split('/')[0].lower()
