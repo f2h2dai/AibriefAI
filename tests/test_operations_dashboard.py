@@ -14,8 +14,8 @@ class OperationsDashboardTests(unittest.TestCase):
     def test_dashboard_has_approved_sections_and_details(self):
         html = (ROOT / "web" / "landing-template.html").read_text(encoding="utf-8")
         for marker in [
-            "Act Now", "Latest Signals", "Saudi Intelligence",
-            "Miami / United States", "Research", 'id="detailContent"',
+            "Briefing", "Latest Signals", "Cybersecurity",
+            "Arabic models", "Research", 'id="detailContent"',
             'id="detailDialog"', 'href="system/"',
         ]:
             self.assertIn(marker, html)

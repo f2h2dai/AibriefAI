@@ -92,6 +92,14 @@ function render(){
  if(focus)$(focus).querySelector('summary').focus({preventScroll:true});
  $('count').textContent=first?t('جارٍ جلب البيانات…','Loading…'):t('٤ مهام','4 tasks')+' · '+document.querySelectorAll('.warn').length+t(' للمراجعة',' to review');
  $('note').textContent=t('الأولوية للمصادر المتأخرة أو المتعذرة والمهام المعلّقة. النسبة تخص المقياس داخل كل بطاقة. الشرطة تعني أن القياس غير متاح.','Review flags indicate delayed sources, errors or pending work. Percentages use the metric inside each card. A dash indicates missing data.');
+ const timeline=$('timeline');
+ timeline.lang=ar?'ar':'en';timeline.dir=ar?'rtl':'ltr';
+ timeline.querySelector('h2').textContent=t('المتابعة الزمنية','Timeline');
+ timeline.querySelector(':scope > p').textContent=t('ملخصات عربية لمنشورات عامة من الحسابات التي يتابعها ⁦@1aibrief⁩ على ⁦X⁩.','Arabic summaries of public posts from accounts followed by @1aibrief on X.');
+ const digest=timeline.querySelector(':scope > a:last-child');
+ digest.textContent=t('عرض ملخصات قائمة المئة بالعربية ←','View the X100 briefing →');
+ digest.href='../?feed=x100&lang='+(ar?'ar':'en');
+ document.querySelector('nav a').href='../?lang='+(ar?'ar':'en');
  const feed=following,area=$('posts');
  area.replaceChildren();
  const posts=Array.isArray(feed?.items)?feed.items.filter(r=>r&&Number.isFinite(Date.parse(r.published)))
@@ -99,7 +107,8 @@ function render(){
  for(const row of posts){
   if(!/^[\w]{1,15}$/.test(row.author)||!/^https:\/\/x\.com\/\w+\/status\/\d{15,20}$/i.test(row.url)||!row.url.startsWith('https://x.com/'+row.author+'/')||!/[ء-ي]/.test(row.text))continue;
   const item=document.createElement('article'),body=document.createElement('p'),link=document.createElement('a');
-  body.textContent=row.text;link.href=row.url;link.textContent='بحسب ⁦@'+row.author+'⁩ · المنشور الأصلي · '+date(Date.parse(row.published));
+  body.lang='ar';body.dir='rtl';body.textContent=row.text;
+  link.href=row.url;link.textContent=t('بحسب ⁦@'+row.author+'⁩ · المنشور الأصلي','@'+row.author+' · Original post')+' · '+date(Date.parse(row.published));
   item.append(body,link);area.append(item);
  }
  if(!area.childElementCount){
@@ -114,12 +123,19 @@ function render(){
    unavailable:'تم التحقق من الحساب وتعذّر جلب منشورات المتابعة.',
    empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'
   };
-  empty.textContent=first?'جارٍ تحميل المتابعة…':states[feed?.state]||'المتابعة الزمنية غير متاحة حاليًا.';
+  const english={
+   identity:'The reader account does not match @1aibrief.',rate_limited:'X request limit reached. Waiting for the next collection.',
+   reader_missing:'X reader unavailable.',reader_timeout:'Account check timed out.',reader_unavailable:'Could not verify the reader account.',
+   reauth:'The X reader needs to sign in again.',unavailable:'Account verified. Following posts are unavailable.',
+   empty:'No eligible Arabic summaries in this collection.'
+  };
+  empty.textContent=first?t('جارٍ تحميل المتابعة…','Loading timeline…'):(ar?states:english)[feed?.state]||t('المتابعة الزمنية غير متاحة حاليًا.','Timeline unavailable.');
   area.append(empty);
  }
  if(feed&&Number.isFinite(Date.parse(feed.checked))){
   const stamp=document.createElement('small');
-  stamp.textContent=(feed.saved?'نسخة محفوظة':'آخر دورة رصد')+' · '+date(Date.parse(feed.checked));
+  stamp.textContent=(feed.saved?t('نسخة محفوظة','Saved copy'):t('آخر دورة رصد','Last collection'))+' · '+date(Date.parse(feed.checked));
+  if(Date.now()-Date.parse(feed.checked)>18*3600000)stamp.textContent+=t(' · تأخر التحديث',' · Update overdue');
   area.prepend(stamp);
  }
  updateExpand();
@@ -128,7 +144,12 @@ function updateExpand(){$('expand').textContent=opened.size===4?t('طي الكل
 async function refresh(){
  if(busy)return;busy=true;render();
  const followRequest=fetch('../data/signals.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
-  .then(r=>r.ok?r.json():null).then(d=>{following=d?.following_ar||null}).catch(()=>{following=null});
+  .then(async r=>{
+   if(!r.ok)throw Error();
+   const d=(await r.json()).following_ar;
+   if(!Array.isArray(d?.items))throw Error();
+   following=d;
+  }).catch(()=>{if(following)following={...following,saved:true}});
  await Promise.all([...new Set(Object.values(paths))].map(async name=>{
   const key='board-v1-'+name;
   try{
