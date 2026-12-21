@@ -1182,3 +1182,7 @@ Remove Business, Real Estate and Opportunities from topic navigation in both lan
 ## 2026-12-21 · Navigation ownership and digest
 
 Use موجز / Digest on the existing ?feed=x100 route. The drop-down owns six page destinations in three groups. The sidebar owns topic and source filters, with five direct topics and the rest under More topics. Do not repeat a direct topic in the nested list. Keep archived data dated and separate from current-day counts. Label a failed collection independently of a valid empty result. A retry reloads published files only.
+
+## 2026-12-21 · Timeline
+
+The board Timeline shows Arabic summaries of independently public posts from the verified account's For You feed. Exclude the account's own posts. Each entry links to its original author and shows publication time in Riyadh. Never display Following data or a collection timestamp as a substitute for a post.
