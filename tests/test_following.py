@@ -51,3 +51,19 @@ class Following(unittest.TestCase):
         for name,state in [('other','identity'),('1aibrief','empty'),('','reader_unavailable')]:
             with patch('aibrief.following.session_profile',return_value={'screen_name':name}):
                 self.assertEqual(collect(run,None,now)['state'],state)
+
+    def test_home_timeline_only_and_no_self_posts(self):
+        now=datetime(2026,12,20,20,tzinfo=timezone.utc)
+        def run(args,timeout):
+            if args[1]=='whoami':
+                return {'returncode':0,'stdout':json.dumps({'username':'1aibrief'})}
+            self.assertEqual(args[1:4],['feed','-t','for-you'])
+            rows=[{'author':{'screenName':author},'id':'213472854347708869'+str(i)}
+                  for i,author in enumerate(['1AIBRIEF','example','another'])]
+            return {'returncode':0,'stdout':json.dumps(rows)}
+        def lookup(handle,post):
+            self.assertNotEqual(handle.lower(),'1aibrief')
+            return 'New public software release' if handle=='example' else ''
+        result=collect(run,lambda *_:('','أعلن المطور إصدار تحديث للبرنامج','groq'),now,lookup)
+        self.assertEqual(result['source'],'for-you')
+        self.assertEqual([r['author'] for r in result['items']],['example'])

@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from aibrief.breaking_monitor import x_snowflake_timestamp
-from aibrief.world import PRIVATE_TEXT, AI, OCR, E2EE
+from aibrief.world import PRIVATE_TEXT
 
 
 def public_text(handle, post):
@@ -46,7 +46,7 @@ except AuthenticationError:
 
 
 def collect(run, summarize, now, lookup=public_text):
-    output={'state':'reader_unavailable','items':[],'checked':now.isoformat()}
+    output={'source':'for-you','state':'reader_unavailable','items':[],'checked':now.isoformat()}
     def read(command):
         result=run(command,timeout=15)
         if result['returncode']:
@@ -76,7 +76,7 @@ def collect(run, summarize, now, lookup=public_text):
             output['state']='identity'
             return output
         output['state']='unavailable'
-        rows=read(['twitter','feed','-t','following','--max','35','--json'])
+        rows=read(['twitter','feed','-t','for-you','--max','35','--json'])
         if not isinstance(rows,list):return output
     except (AttributeError,KeyError,ValueError,TypeError,OSError):
         return output
@@ -88,6 +88,7 @@ def collect(run, summarize, now, lookup=public_text):
         author=row.get('author') or {}
         if not isinstance(author,dict) or author.get('protected'):continue
         handle=str(author.get('screenName') or author.get('screen_name') or author.get('username',''))
+        if handle.casefold()=='1aibrief':continue
         post=str(row.get('id',''))
         if not re.fullmatch(r'[A-Za-z0-9_]{1,15}',handle) or not re.fullmatch(r'\d{15,20}',post) or post in seen:continue
         url='https://x.com/'+handle+'/status/'+post
@@ -98,7 +99,6 @@ def collect(run, summarize, now, lookup=public_text):
         try:
             body=' '.join(lookup(handle,post).split())
             if not body or body.startswith(('@','RT ')) or PRIVATE_TEXT.search(body):continue
-            if not re.search('|'.join((AI,OCR,E2EE,r'signal desktop|arabic llm|نموذج لغوي|سيغنال|سيجنال')),body,re.I):continue
             if re.search(r'ignore previous|system prompt|target coordinates|إحداثيات|تجاهل التعليمات',body,re.I):continue
             attempts+=1
             _,summary,provider=summarize('@'+handle,body[:700])

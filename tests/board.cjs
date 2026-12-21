@@ -23,12 +23,29 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.locator('#world').getByText(/saved/i).first().waitFor({timeout:4500});
  assert.equal(await p.locator('#world[open]').count(),1);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await p.route('**/data/signals.json*',r=>r.fulfill({json:{following_ar:{state:'ok',items:[1,2].map(i=>({
-  author:'example',url:'https://x.com/example/status/213472854347708869'+i,text:'اختبار '+i,published:'2026-12-20T0'+i+':00:00Z'
- }))}}}));
- await p.locator('#reload').click();
- await p.locator('#posts article').first().waitFor({timeout:5000});
+ const post=(author,n)=>({author,url:'https://x.com/'+author+'/status/213472854347708869'+n,text:'اختبار '+n,published:'2026-12-20T0'+n+':00:00Z'});
+ let payload={following_ar:{items:[post('other',1)]}};
+ await p.route('**/data/signals.json*',r=>r.fulfill({json:payload}));
+ const reload=async()=>{await p.click('#reload');await p.waitForFunction(()=>!document.querySelector('#reload').disabled)};
+ await reload();
+ assert.equal(await p.locator('#posts article').count(),0);
+ assert.match(await p.innerText('#timeline'),/For You/);
+ assert(!/1aibrief/i.test(await p.innerText('#timeline')));
+ payload={home_timeline_ar:{source:'for-you',state:'ok',items:[
+   post('example',1),post('example',2),post('1AIbrief',3),post('example',2),
+   {...post('other',4),url:'https://x.com/1aibrief/status/2134728543477088694'}]}};
+ await reload();
+ assert.equal(await p.locator('#posts article').count(),2);
  assert.equal(await p.locator('#posts article p').first().textContent(),'اختبار 2');
+ assert.equal(await p.locator('#posts article a').first().getAttribute('href'),post('example',2).url);
+ await p.click('#lang');
+ assert.match(await p.innerText('#timeline'),/لك/);
+ if(process.env.SHOTS)await p.locator('#timeline').screenshot({path:'/tmp/timeline'+width+'.png'});
+ payload={home_timeline_ar:{source:'for-you',state:'reauth',items:[],checked:new Date().toISOString()}};
+ await reload();
+ assert.equal(await p.locator('#posts article').count(),0);
+ assert.match(await p.innerText('#posts'),/تجديد/);
+ assert.equal(await p.locator('#posts small').count(),0);
  assert.deepEqual(errors,[]); console.log('Board passed',width);await p.close();
  }}finally{await browser.close()}
 })()

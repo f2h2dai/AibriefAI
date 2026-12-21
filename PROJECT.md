@@ -80,3 +80,7 @@ Local preview using the published feeds, 390 and 1440 CSS pixels, Arabic and Eng
 | Physical AI | 3 |
 | Computer Vision | 5 |
 | Drones | 3 |
+
+## 2026-12-21 · Home timeline correction
+
+The board now reads only home_timeline_ar with source for-you. Keep the session identity gate, public oEmbed confirmation, 48-hour window, redaction checks and three summary attempts per collection. Skip @1aibrief at collection and rendering. Eligibility no longer depends on topic keywords. The public website presents a sample sorted by publication time. The authenticated home feed and credentials are never exported. The reader reported reauth at the last inspection. Synthetic fixtures validate rendering, not a live session.

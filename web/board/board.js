@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let following=null;
+let homeFeed=null;
 let ar=new URLSearchParams(location.search).get('lang')!=='en',busy=false,first=true;
 const t=(a,e)=>ar?a:e;
 const cache=new Map(),opened=new Set(['world']);
@@ -95,17 +95,22 @@ function render(){
  const timeline=$('timeline');
  timeline.lang=ar?'ar':'en';timeline.dir=ar?'rtl':'ltr';
  timeline.querySelector('h2').textContent=t('المتابعة الزمنية','Timeline');
- timeline.querySelector(':scope > p').textContent=t('ملخصات عربية لمنشورات عامة من الحسابات التي يتابعها ⁦@1aibrief⁩ على ⁦X⁩.','Arabic summaries of public posts from accounts followed by @1aibrief on X.');
+ timeline.querySelector(':scope > p').textContent=t('ملخصات عربية لمنشورات عامة ظهرت في تبويب «لك» على ⁦X⁩، مرتبة حسب وقت النشر.','Arabic summaries of public posts seen in the For You feed on X, newest first.');
  const digest=timeline.querySelector(':scope > a:last-child');
  digest.textContent=t('موجز','Digest');
  digest.href='../?feed=x100&lang='+(ar?'ar':'en');
  document.querySelector('nav a').href='../?lang='+(ar?'ar':'en');
- const feed=following,area=$('posts');
+ const feed=homeFeed,area=$('posts');
  area.replaceChildren();
  const posts=Array.isArray(feed?.items)?feed.items.filter(r=>r&&Number.isFinite(Date.parse(r.published)))
   .sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)):[];
+ const seen=new Set();
  for(const row of posts){
+  if(typeof row.author!=='string'||row.author.toLowerCase()==='1aibrief'||typeof row.url!=='string'||typeof row.text!=='string')continue;
+  const id=row.url.split('/').pop();
+  if(seen.has(id)||Date.parse(row.published)>Date.now())continue;
   if(!/^[\w]{1,15}$/.test(row.author)||!/^https:\/\/x\.com\/\w+\/status\/\d{15,20}$/i.test(row.url)||!row.url.startsWith('https://x.com/'+row.author+'/')||!/[ء-ي]/.test(row.text))continue;
+  seen.add(id);
   const item=document.createElement('article'),body=document.createElement('p'),link=document.createElement('a');
   body.lang='ar';body.dir='rtl';body.textContent=row.text;
   link.href=row.url;link.textContent=t('بحسب ⁦@'+row.author+'⁩ · المنشور الأصلي','@'+row.author+' · Original post')+' · '+date(Date.parse(row.published));
@@ -119,22 +124,22 @@ function render(){
    reader_missing:'أداة قراءة X غير متاحة.',
    reader_timeout:'انتهت مهلة التحقق من حساب X.',
    reader_unavailable:'تعذّر التحقق من حساب القراءة في X.',
-   reauth:'تحتاج جلسة قراءة X إلى إعادة تسجيل الدخول.',
-   unavailable:'تم التحقق من الحساب وتعذّر جلب منشورات المتابعة.',
+   reauth:'تعذّر تحديث تبويب «لك». يلزم تجديد جلسة القراءة.',
+   unavailable:'تم التحقق من الحساب وتعذّر جلب منشورات تبويب «لك».',
    empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'
   };
   const english={
    identity:'The reader account does not match @1aibrief.',rate_limited:'X request limit reached. Waiting for the next collection.',
    reader_missing:'X reader unavailable.',reader_timeout:'Account check timed out.',reader_unavailable:'Could not verify the reader account.',
-   reauth:'The X reader needs to sign in again.',unavailable:'Account verified. Following posts are unavailable.',
+   reauth:'For You updates paused. The X reader needs to sign in again.',unavailable:'Account verified. The For You feed is unavailable.',
    empty:'No eligible Arabic summaries in this collection.'
   };
   empty.textContent=first?t('جارٍ تحميل المتابعة…','Loading timeline…'):(ar?states:english)[feed?.state]||t('المتابعة الزمنية غير متاحة حاليًا.','Timeline unavailable.');
   area.append(empty);
  }
- if(feed&&Number.isFinite(Date.parse(feed.checked))){
+ if(seen.size&&Number.isFinite(Date.parse(feed?.checked))){
   const stamp=document.createElement('small');
-  stamp.textContent=(feed.saved?t('نسخة محفوظة','Saved copy'):t('آخر دورة رصد','Last collection'))+' · '+date(Date.parse(feed.checked));
+  stamp.textContent=(feed.saved?t('نسخة محفوظة','Saved copy'):t('آخر تحديث للمتابعة','Timeline updated'))+' · '+date(Date.parse(feed.checked));
   if(Date.now()-Date.parse(feed.checked)>18*3600000)stamp.textContent+=t(' · تأخر التحديث',' · Update overdue');
   area.prepend(stamp);
  }
@@ -143,13 +148,13 @@ function render(){
 function updateExpand(){$('expand').textContent=opened.size===4?t('طي الكل','Collapse all'):t('توسيع الكل','Expand all')}
 async function refresh(){
  if(busy)return;busy=true;render();
- const followRequest=fetch('../data/signals.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+ const homeRequest=fetch('../data/signals.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
   .then(async r=>{
    if(!r.ok)throw Error();
-   const d=(await r.json()).following_ar;
-   if(!Array.isArray(d?.items))throw Error();
-   following=d;
-  }).catch(()=>{if(following)following={...following,saved:true}});
+   const d=(await r.json()).home_timeline_ar;
+   if(d?.source!=='for-you'||!Array.isArray(d.items))throw Error();
+   homeFeed=d;
+  }).catch(()=>{if(homeFeed)homeFeed={...homeFeed,saved:true}});
  await Promise.all([...new Set(Object.values(paths))].map(async name=>{
   const key='board-v1-'+name;
   try{
@@ -161,7 +166,7 @@ async function refresh(){
    try{const old=cache.get(name)||JSON.parse(localStorage.getItem(key));if(old&&num(old.ts))cache.set(name,{...old,saved:true})}catch{}
   }
  }));
- await followRequest;
+ await homeRequest;
  const scroll=first&&location.hash==='#timeline';
  first=false;busy=false;render();
  if(scroll)$('timeline').scrollIntoView();
