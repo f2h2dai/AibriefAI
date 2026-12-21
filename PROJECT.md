@@ -90,3 +90,7 @@ The board now reads only home_timeline_ar with source for-you. Keep the session 
 Two seven-day public news queries in aibrief/world.py cover English and Arabic agent goal drift and permission violations. Use the existing AIIssues topic. Preserve source dates and unverified status. No authenticated X session required. No UI, schedule or delivery changes. Regression coverage in tests/test_world.py. Replay of eight relevant headlines from df3d7ad4 moved two from AINews to AIIssues. Check feed health on the next scheduled collection after merge.
 
 Reference [OpenAI incident report, 20 December](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/).
+
+## 2026-12-21 Riyadh · Navigation glass
+
+Shared navigation lives in web/assets/rail.js. Digest-only text handling lives in web/assets/command-center.js. Seven HTML entry points reference the new script versions. Tested both languages on phone and desktop with local snapshots. No collector, account or delivery changes. Check production asset versions after approval.

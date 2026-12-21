@@ -20,6 +20,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal(await sidebar.locator('a[href*="/system/"]').count(),0);
  await p.waitForTimeout(420);
  assert.equal((await sidebar.boundingBox()).width,300);
+ assert(await sidebar.evaluate(e=>getComputedStyle(e).backgroundColor==="rgba(0, 0, 0, 0)" && getComputedStyle(e).backdropFilter.includes("blur")));
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
   await p.waitForTimeout(460);
@@ -47,6 +48,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await menu.click();await p.waitForTimeout(530);
  const panel=p.locator('#siteRail #drop');
  assert((await sheet.boundingBox()).y-start>100);
+ assert(await panel.evaluate(e=>getComputedStyle(e).backdropFilter.includes("blur")));
  assert(!await sidebar.isVisible());
  assert.equal(await panel.locator('a').count(),6);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

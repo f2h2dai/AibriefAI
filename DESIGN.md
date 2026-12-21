@@ -1186,3 +1186,7 @@ Use موجز / Digest on the existing ?feed=x100 route. The drop-down owns six p
 ## 2026-12-21 · Timeline
 
 The board Timeline shows Arabic summaries of independently public posts from the verified account's For You feed. Exclude the account's own posts. Each entry links to its original author and shows publication time in Riyadh. Never display Following data or a collection timestamp as a substitute for a post.
+
+## 2026-12-21 · Navigation glass and digest
+
+Owner-approved scope. KEEP the six destinations, sidebar topic ownership, page displacement and keyboard behavior. REFINE the bar, drawer and rail with a shared light translucent layer, backdrop blur, navy icons, a current-page marker and solid contrast and reduced-transparency fallbacks. REMOVE the bilingual account-list description under Digest. Keep archive dates and recovery controls in the existing status area.

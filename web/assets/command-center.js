@@ -200,7 +200,9 @@
       state.all.length&&!archive?t('Today in Riyadh','اليوم بتوقيت الرياض'):
       t('No qualifying summaries for today yet.','لا توجد ملخصات مطابقة لليوم حتى الآن.');
     const label=archive?t('Archive · ','الأرشيف · ')+archive:t('Today’s digest','موجز اليوم');
-    document.querySelector('[data-i18n="description"]').textContent=t('AI posts from a list of 100 X accounts. ','منشورات عن الذكاء الاصطناعي من قائمة تضم ١٠٠ حساب على X. ')+(state.ready?(archive?label:message):t('Loading…','جارٍ التحميل…'));
+    const description=document.querySelector('[data-i18n="description"]');
+    description.textContent='';
+    description.hidden=true;
     const daily=document.querySelector('[data-i18n="daily"]');
     daily.href='./?lang='+state.language;
     daily.textContent=t('All briefings','جميع الإحاطات');
