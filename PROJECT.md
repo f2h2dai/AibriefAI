@@ -45,3 +45,7 @@ done
 Regression tests first detected a hidden navigation rail, absent operational metrics and a three-cell band instead of five. Updated earlier copy and route assertions to cover the approved replacement, and retained the evidence and no-data checks. Browser QA covered desktop and narrow views, language switching, saved data, cold failure, empty feeds, stale output, recovery, search, theme and navigation. The initial accessibility scan flagged low contrast in the dark inspector and redundant brand labels. Rechecked after correction. Automated inspection is not a WCAG certification or a physical-device test.
 
 Keep the PR in review until owner approval. For rollback before integration, close the PR. After integration revert the UI merge alone, retaining subsequent feed snapshots.
+
+## 2026-12-21 · Navigation regression review
+
+Branch fix/navigation-qa-20261221 builds on the merged glass review at d8f6411. No pipeline, authentication or evidence changes. Check the served web directory with TEST_URL ending in / and CHROME_PATH pointing to Chromium, then run node tests/navigation-qa.cjs. The suite exercises Arabic and English at 390 and 1440 CSS pixels. Counts and coverage reflect the loaded snapshot. External publisher availability and live X authorization are outside this test.
