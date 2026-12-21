@@ -1,34 +1,33 @@
 {
-  "generated_at": "2026-12-21T12:02:52Z",
+  "generated_at": "2026-12-21T20:30:11Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.2,
-  "primary_source_link_rate": 0.75,
+  "source_failure_rate": 0.25,
+  "primary_source_link_rate": 0.9167,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-21T12:02:52Z",
+  "latest_successful_run": "2026-12-21T20:30:11Z",
   "highest_ranked_signal": {
-    "id": "arxiv-018",
-    "title": "Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance",
-    "action_score": 82.25,
-    "url": "https://arxiv.org/abs/2612.31188v1"
+    "id": "twitter-039",
+    "title": "@natolambert: New project! We converted my best and most thematic writing of the last few years of Interconnects into high-quality print books, with some ",
+    "action_score": 79.0,
+    "url": "https://x.com/natolambert/status/2135081418979963345"
   },
   "source_contribution": {
-    "github": 8,
-    "hackernews": 2,
-    "google-news": 1,
-    "arxiv": 1
+    "twitter": 5,
+    "github": 6,
+    "google-news": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1029)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1200)"
     }
   ],
-  "runtime_seconds": 18.401,
+  "runtime_seconds": 33.252,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -63,7 +62,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 0,
+    "public_x_signals": 5,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -88,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-21T12:02:52Z",
+    "planned_at": "2026-12-21T20:30:11Z",
     "production_threshold": 70.0
   }
 }
