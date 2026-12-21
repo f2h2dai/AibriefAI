@@ -22,3 +22,12 @@ class Following(unittest.TestCase):
         self.assertEqual(len(data['items']),1)
         self.assertNotIn('PRIVATE',json.dumps(data))
         self.assertFalse(collect(run,lambda *args:('','English','groq'),now,lambda *args:'New OCR model for testing')['items'])
+
+    def test_unavailable_account_is_not_mismatch(self):
+        now=datetime.now(timezone.utc)
+        def run(args,timeout):
+            self.assertEqual(args[1],'whoami')
+            return {'returncode':1,'stderr':'private diagnostic','stdout':''}
+        result=collect(run,None,now)
+        self.assertEqual(result['state'],'reader_unavailable')
+        self.assertNotIn('private',str(result))

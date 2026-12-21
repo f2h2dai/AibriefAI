@@ -24,16 +24,28 @@ def public_text(handle, post):
 
 
 def collect(run, summarize, now, lookup=public_text):
-    output={'state':'identity','items':[],'checked':now.isoformat()}
+    output={'state':'reader_unavailable','items':[],'checked':now.isoformat()}
     def read(command):
         result=run(command,timeout=15)
-        if result['returncode']:return None
+        if result['returncode']:
+            if command[1]=='whoami':
+                if result['returncode']==127:output['state']='reader_missing'
+                elif result['returncode']==124:output['state']='reader_timeout'
+                elif re.search(r'401|unauthorized|authentication required|not authenticated|no cookies',str(result.get('stderr','')),re.I):
+                    output['state']='reauth'
+            return None
         obj=json.loads(result['stdout'])
         return obj.get('data',obj) if isinstance(obj,dict) else obj
     try:
         me=read(['twitter','whoami','--json'])
+        if not isinstance(me,dict):return output
         user=me.get('user',me)
-        if str(user.get('username') or user.get('screenName')).lower()!='1aibrief':return output
+        if not isinstance(user,dict):return output
+        name=user.get('username') or user.get('screenName') or user.get('screen_name')
+        if not name:return output
+        if str(name).lower().removeprefix('@')!='1aibrief':
+            output['state']='identity'
+            return output
         output['state']='unavailable'
         rows=read(['twitter','feed','-t','following','--max','35','--json'])
         if not isinstance(rows,list):return output
