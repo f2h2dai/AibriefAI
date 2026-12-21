@@ -1190,3 +1190,9 @@ The board Timeline shows Arabic summaries of independently public posts from the
 ## 2026-12-21 · Navigation glass and digest
 
 Owner-approved scope. KEEP the six destinations, sidebar topic ownership, page displacement and keyboard behavior. REFINE the bar, drawer and rail with a shared light translucent layer, backdrop blur, navy icons, a current-page marker and solid contrast and reduced-transparency fallbacks. REMOVE the bilingual account-list description under Digest. Keep archive dates and recovery controls in the existing status area.
+
+## 2026-12-21 · FQ21 version 2
+
+The requested reference is the owner's Site version 2, source c75d745ad7e9e5c5d6c55e8d128e944f7ffbb660. Use its local Noto Sans Arabic, mark, pale blue canvas, glass navigation, dark photographic cover, responsive 3/2/1 story cards, saved list, guide typography and operational tiles. Retain the push-down destinations, evidence dialog, source links, ticker and monitoring controls. Keep panels opaque. A cover is decorative and never evidence. Only use branded illustrations when the title names that brand. Never copy the reference's example data or its static session status.
+
+The spotlight selects up to five existing filtered results, preferring the interface script and distinct artwork. Do not mutate feed order, evidence labels, scores or source filters. No autoplay. Controls and touch gestures advance slides. The digest retains its separate archive state. Local bookmarks share the existing aibrief-saved key.

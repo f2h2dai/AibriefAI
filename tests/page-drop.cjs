@@ -54,7 +54,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')&&process.env.SHOTS)await p.screenshot({path:'../drop'+width+'.png'});
- await p.keyboard.press('Escape');await p.waitForTimeout(520);
+ await p.keyboard.press('Escape');
+ // Wait for the rendered transform, even on a busy compositor. Bound the wait.
+ await p.waitForFunction(y=>Math.abs(document.querySelector('#pageSheet').getBoundingClientRect().y-y)<2,start,{timeout:1600});
  assert(Math.abs((await sheet.boundingBox()).y-start)<2);
  assert.equal(await menu.getAttribute('aria-expanded'),'false');
  }

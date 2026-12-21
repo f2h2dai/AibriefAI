@@ -94,3 +94,7 @@ Reference [OpenAI incident report, 20 December](https://openai.com/safety-alignm
 ## 2026-12-21 Riyadh · Navigation glass
 
 Shared navigation lives in web/assets/rail.js. Digest-only text handling lives in web/assets/command-center.js. Seven HTML entry points reference the new script versions. Tested both languages on phone and desktop with local snapshots. No collector, account or delivery changes. Check production asset versions after approval.
+
+## FQ21 · 2026-12-21 Riyadh
+
+The public reader, digest, guide, system and board share web/assets/fq.css and the owner's version 2 assets in web/assets/fq/. Presentation code is in web/assets/command-center.js. Retain the live Render data paths, including the real X reader status. No import from the example app's data.js or status.json. No new API, server, scheduled job or account permission. The local preview uses existing feed snapshots. Run tests/fq.cjs using TEST_URL and CHROME_PATH alongside navigation-qa, page-drop, design-review, ticker, board, system-page and digest-recovery. Verify counts with an identical snapshot. Revert this UI change as one commit if necessary.

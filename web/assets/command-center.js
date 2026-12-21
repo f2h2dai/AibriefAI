@@ -221,6 +221,127 @@
       $('latestList').textContent=message;
     }
   }
+  // Presentation only. Every slide maps back to the visible, already ranked list.
+  const displayTitle=s=>String(title(s)).replace(/[ـ_━─]{3,}/g,' ').trim()||title(s);
+  function art(s){
+    const name=title(s);
+    if(/\bapple\b|ماك بوك|آبل/i.test(name))return 'm4';
+    if(/openai|chatgpt|أوبن إي آي/i.test(name))return 'story0';
+    if(/robot|روبوت/i.test(name))return 'story3';
+    if(/cyber|privacy|breach|security|تشفير|اختراق|أمن|تجسس|spyware|privacy|surveillance/i.test(name+' '+s.topic))return 'story1';
+    return 'story2';
+  }
+  const shelf=document.createElement('button');
+  shelf.id='savedList';
+  shelf.type='button';
+  $('theme').before(shelf);
+  const readShelf=()=>{
+    const saved=JSON.parse(localStorage.getItem('aibrief-saved')||'[]');
+    if(!Array.isArray(saved))throw Error();
+    return saved.filter(row=>typeof row?.title==='string'&&typeof row.url==='string'&&policy.url(row.url));
+  };
+  function refreshShelf(){
+    let saved=[];
+    try{saved=readShelf()}catch{}
+    const urls=new Set(saved.map(x=>x.url));
+    document.querySelectorAll('[data-pin]').forEach(b=>{
+      const on=urls.has(originalLink(state.all[Number(b.dataset.pin)]));
+      b.setAttribute('aria-pressed',String(on));
+      b.title=on?t('Remove bookmark','إزالة الحفظ'):t('Save','حفظ');
+      b.setAttribute('aria-label',b.title);
+    });
+    shelf.innerHTML=icon('save')+(urls.size?'<small>'+urls.size+'</small>':'');
+    shelf.title=t('Saved','المحفوظات');
+    shelf.setAttribute('aria-label',shelf.title);
+  }
+  function pin(s){
+    return originalLink(s)?'<button type="button" data-pin="'+state.all.indexOf(s)+'">'+icon('save')+'</button>':'';
+  }
+  const shelfError=()=>showDialog('saved','<h2 id="mobileDetailTitle">'+t('Device storage unavailable.','تخزين الجهاز غير متاح.')+'</h2>');
+  shelf.onclick=()=>{
+    try{
+      const saved=readShelf();
+      showDialog('saved','<h2 id="mobileDetailTitle">'+t('Saved on this device','المحفوظات على هذا الجهاز')+'</h2>'+
+        (saved.length?saved.map((item,i)=>'<div class="saved-item"><a target="_blank" rel="noopener noreferrer" dir="auto" href="'+esc(policy.url(item.url))+'">'+esc(item.title)+'</a><button data-forget="'+i+'">'+t('Remove','إزالة')+'</button></div>').join(''):empty('No saved stories yet.','لا توجد مواد محفوظة.')));
+    }catch{shelfError()}
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pin],[data-forget]');
+    if(!b)return;
+    try{
+      const saved=readShelf();
+      if(b.hasAttribute('data-pin')){
+        const s=state.all[Number(b.dataset.pin)],url=originalLink(s);
+        const i=saved.findIndex(x=>x.url===url);
+        if(i<0)saved.push({url,title:title(s)});else saved.splice(i,1);
+      }else{
+        const link=b.parentElement.querySelector('a').href;
+        const i=saved.findIndex(x=>policy.url(x.url)===link);
+        if(i>=0)saved.splice(i,1);
+      }
+      localStorage.setItem('aibrief-saved',JSON.stringify(saved));
+      refreshShelf();
+      if(b.hasAttribute('data-forget'))shelf.click();
+    }catch{shelfError()}
+  });
+  const stage=document.createElement('section');
+  stage.id='spotlight';
+  stage.hidden=true;
+  document.querySelector('#home .hero').before(stage);
+  let slides=[],slide=0,startX;
+  function showSlide(index){
+    if(!slides.length)return;
+    slide=(index+slides.length)%slides.length;
+    const s=slides[slide],focus=stage.contains(document.activeElement)?document.activeElement.dataset.key:null;
+    const label=t('Read briefing','اقرأ الإحاطة');
+    const text=summary(s);
+    const repeated=String(text).slice(0,55)===String(title(s)).slice(0,55);
+    stage.setAttribute('aria-label',t('Featured stories','أبرز الإشارات'));
+    stage.innerHTML=`<img alt="" src="/assets/fq/${art(s)}.webp" fetchpriority="high">
+      <div class="copy" aria-live="polite">
+      <small><bdi>${esc(source(s))}</bdi> · ${esc(dateLabel(eventTime(s)))} · ${esc(confidence(s))}</small>
+      <h2 dir="auto">${esc(short(displayTitle(s),120))}</h2>
+      ${text&&!repeated?'<p dir="auto">'+esc(short(text,155))+'</p>':''}
+      <button data-key="read" data-story="${state.all.indexOf(s)}">${label} <span aria-hidden="true">${t('→','←')}</span></button> ${pin(s)}
+      </div>`+(slides.length>1?`<div class="steps" dir="ltr">
+      <button data-key="prev" data-step="-1" aria-label="${t('Previous','السابق')}">‹</button>
+      ${slides.map((_,i)=>`<button data-key="${i}" data-slide="${i}" aria-label="${t('Story ','إشارة ')}${i+1}" aria-pressed="${i===slide}"></button>`).join('')}
+      <button data-key="next" data-step="1" aria-label="${t('Next','التالي')}">›</button></div>`:'');
+    refreshShelf();
+    if(focus)stage.querySelector('[data-key="'+focus+'"]')?.focus({preventScroll:true});
+  }
+  stage.onclick=e=>{
+    const b=e.target.closest('button');
+    if(b?.hasAttribute('data-step'))showSlide(slide+Number(b.dataset.step));
+    if(b?.hasAttribute('data-slide'))showSlide(Number(b.dataset.slide));
+  };
+  stage.addEventListener('touchstart',e=>{startX=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    const delta=startX-e.changedTouches[0].clientX;
+    if(Math.abs(delta)>60)showSlide(slide+Math.sign(delta));
+  },{passive:true});
+  function renderStage(featured){
+    const last=slides[slide];
+    slides=[];
+    if(!onlyX100){
+      // Prefer localized headlines and distinct covers without sorting or mutating the feed.
+      const local=featured.filter(s=>/[ء-ي]/.test(title(s))===(state.language==='ar'));
+      const covers=new Set();
+      for(const s of [...local,...featured]){
+        if(!covers.has(art(s))){slides.push(s);covers.add(art(s))}
+        if(slides.length===5)break;
+      }
+      for(const s of featured){
+        if(slides.length===5)break;
+        if(!slides.includes(s))slides.push(s);
+      }
+    }
+    stage.hidden=!slides.length;
+    if(stage.hidden)stage.replaceChildren();
+    else showSlide(Math.max(0,slides.indexOf(last)));
+    document.querySelector('.topbar .brand strong').textContent=t('AibriefAI','إحاطة');
+    $('todayLabel').textContent=new Intl.DateTimeFormat(t('en-GB','ar-SA-u-ca-gregory'),{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Riyadh'}).format(new Date());
+  }
   function render() {
     const filtered=state.all.filter(s=>matches(s,'',state.topic,state.query) && (state.rawSource!=='x'||isX(s)));
     const actions=filtered.filter(actionable).sort((a,b)=>Number(b.action_score||b.score)-Number(a.action_score||a.score));
@@ -231,7 +352,9 @@
     $('updatedDate').textContent=t('Last briefing · ','آخر إحاطة · ')+dateLabel(state.generated)+' AST';
     $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه')+' · '+filtered.length+' '+t('total signals','إشارة ضمن النتائج');
     const featured=onlyX100?ranked:[...new Set([...actions,...ranked])].slice(0,state.limit);
-    $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
+    renderStage(ranked);
+    $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story">${pin(s)}<img class="illustration" loading="lazy" alt="" src="/assets/fq/${art(s)}.webp"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(displayTitle(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
+    refreshShelf();
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
     const tickerSignals=Object.hasOwn(worldTopics,state.topic)?latest:latest.slice(0,12);
     const headline=s=>s.x100&&state.language==='ar'?s.x100.summary_ar+' · @'+s.x100.author:title(s);
@@ -360,7 +483,7 @@
     if(b?.hasAttribute('data-methodology')||b?.hasAttribute('data-about')){const method=b.hasAttribute('data-methodology');showDialog('info',`<h2 id="mobileDetailTitle">${method?t('Methodology','المنهجية'):t('About AIbrief','حول إحاطة')}</h2><p>${method?t('Single-source claims remain unverified. Corroborated claims require reviewed independent sources. Verified claims also require a primary source. Relevance scores do not measure truth. Counts represent unique records in the current snapshot.','الادعاءات أحادية المصدر تبقى غير مؤكدة. الدعم يحتاج مصادر مستقلة مراجعة، والتأكيد يحتاج أيضًا مصدرًا أوليًا. درجة الأهمية لا تقيس صحة الادعاء. الأعداد تمثل السجلات الفريدة في النسخة الحالية.'):t('AIbrief brings together public-source intelligence from Saudi Arabia, the United States and the world. Open any signal to inspect its original source and evidence.','تجمع إحاطة إشارات المصادر العامة من السعودية والولايات المتحدة والعالم. افتح أي إشارة لمراجعة المصدر الأصلي والأدلة.')}</p>`);}
     if(b?.dataset.language)language(b.dataset.language);
     if(b?.hasAttribute('data-story'))select(Number(b.dataset.story));
-    if(b?.hasAttribute('data-save')){try{const saved=JSON.parse(localStorage.getItem('aibrief-saved')||'[]');const s=state.all[state.selected];const url=originalLink(s);if(!saved.some(x=>x.url===url))saved.push({url,title:title(s)});localStorage.setItem('aibrief-saved',JSON.stringify(saved));b.closest('.detail-actions').nextElementSibling.textContent=t('Saved on this device.','حُفظ على هذا الجهاز.');}catch{b.closest('.detail-actions').nextElementSibling.textContent=t('Device storage unavailable.','تخزين الجهاز غير متاح.');}}
+    if(b?.hasAttribute('data-save')){try{const saved=JSON.parse(localStorage.getItem('aibrief-saved')||'[]');const s=state.all[state.selected];const url=originalLink(s);if(!saved.some(x=>x.url===url))saved.push({url,title:title(s)});localStorage.setItem('aibrief-saved',JSON.stringify(saved));refreshShelf();b.closest('.detail-actions').nextElementSibling.textContent=t('Saved on this device.','حُفظ على هذا الجهاز.');}catch{b.closest('.detail-actions').nextElementSibling.textContent=t('Device storage unavailable.','تخزين الجهاز غير متاح.');}}
     if(b?.hasAttribute('data-share')){const s=state.all[state.selected],url=originalLink(s);try{await navigator.clipboard.writeText(url);b.closest('.detail-actions').nextElementSibling.textContent=t('Source link copied.','تم نسخ رابط المصدر.');}catch{b.closest('.detail-actions').nextElementSibling.textContent=t('Use Open source to share the original link.','استخدم فتح المصدر لمشاركة الرابط الأصلي.');}}
     if(!e.target.closest('details'))closeMenus();
   });
