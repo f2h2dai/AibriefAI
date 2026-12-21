@@ -18,7 +18,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "حالة نظام الرصد وآخر تحديث | إحاطة", "url": "https://aibriefai.onrender.com/system/", "description": "راجع وقت آخر تحديث وعدد المواد وحالة مصادر الرصد في منصة إحاطة.", "inLanguage": "ar"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#0d1d2d;font:16px/1.6 Arial,"Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:24px 18px}nav,header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding-bottom:18px;border-bottom:1px solid #dbe3ea}a,button{color:#07538b;font:inherit;text-decoration:none}button{background:white;border:1px solid #c9d7e1;border-radius:8px;padding:7px 14px;cursor:pointer}button:disabled{opacity:.6}strong{font-size:22px;color:#0d1d2d}em{color:#009e9b}h1{font-size:clamp(24px,5vw,32px);margin:26px 0 12px}article{background:white;padding:0 20px;border:1px solid #dbe3ea;border-radius:12px}section{padding:17px 0}section+section{border-top:1px solid #e3eaf0}b{font-size:22px}small{display:block;color:#536276}footer{margin-top:22px;flex-wrap:wrap}#summary{border-inline-start:4px solid #009e9b;padding-inline-start:12px}#summary.warn{border-color:#b97010}
-</style><script src="/assets/rail.js?v=20261221-glass" defer></script><link rel="stylesheet" href="/assets/planner.css?v=20261221-glass"><script defer src="/assets/planner.js?v=20261221-glass"></script></head><body><main>
+</style><script src="/assets/rail.js?v=20261221-digest" defer></script><link rel="stylesheet" href="/assets/planner.css?v=20261221-glass"><script defer src="/assets/planner.js?v=20261221-glass"></script></head><body><main>
 <nav><a href="../" dir="ltr"><strong>AIbrief<em>/</em></strong></a><button id="lang">English</button></nav>
 <header><h1>حالة النظام</h1><button id="refresh">تحديث</button></header>
 <div id="metrics"></div>
@@ -32,7 +32,7 @@ const t=(a,e)=>ar?a:e;
 const sources=[
  ['health.json','signals','الموجز','Briefing',18],
  ['data/breaking_status.json','feed','التنبيهات','Alerts',2],
- ['data/signals.json','x100','موجز المئة اليوم','X100 today',18],
+ ['data/signals.json','x100','موجز','Digest',18],
  ['data/world.json','stories','أخبار الخدمات والأمن','Services and security',1]
 ];
 const data=new Map();
@@ -41,7 +41,8 @@ function read(p,key){
  const ts=Date.parse(p?.generated_at||p?.updated_at);
  const count=key==='x100'?(Array.isArray(p?.x100?.items)?(p.x100.day===day(Date.now())?p.x100.items.length:0):null):key==='signals'?p?.signals:p?.[key]?.length;
  if(!Number.isFinite(ts)||ts>Date.now()+600000||!Number.isInteger(count)||count<0)return null;
- return {ts,count,ok:p.feeds_ok,total:p.feeds_total,rules:p.provider_counts?.['rule-based']||0,partial:p.status==='partial'||(key==='signals'&&p.status!=='ok')};
+ const failed=key==='x100'?(p.x100?.batches?.failed??(Array.isArray(p.events)?p.events.filter(e=>e?.message==='X100 batch unavailable.').length:0)):0;
+ return {ts,count,failed,ok:p.feeds_ok,total:p.feeds_total,rules:p.provider_counts?.['rule-based']||0,partial:failed>0||p.status==='partial'||(key==='signals'&&p.status!=='ok')};
 }
 function render(){
  const lang=ar?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';
@@ -71,7 +72,8 @@ function render(){
   if(d?.saved){date.textContent+=t(' · محفوظة',' · Saved');saved=true}
   if(old)date.textContent+=t(' · تأخر التحديث',' · Delayed');
   if(Number.isInteger(d?.ok)&&Number.isInteger(d?.total))date.textContent+=t(' · استجابات المصادر ',' · Feeds responding ')+d.ok+'/'+d.total;
-  if(d?.partial)date.textContent+=t(' · تغطية جزئية',' · Partial coverage');
+  if(d?.failed===10)date.textContent+=t(' · تعذّر جلب الدفعات العشر',' · All 10 batches failed');
+  else if(d?.partial)date.textContent+=t(' · تغطية جزئية',' · Partial coverage');
   if(!d||old||d.partial||d.saved)warn=true;
   row.dataset.review=String(!!(!d||old||d.partial||d.saved));const detail=document.createElement('details'),head=document.createElement('summary'),status=document.createElement('span');
   detail.dataset.key=key;detail.open=opened.has(key);

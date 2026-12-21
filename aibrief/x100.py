@@ -64,3 +64,22 @@ def digest(signals, now):
                            topic='الدفاع والنزاعات' if DEFENSE.search(body) else ('تطبيقات الذكاء الاصطناعي' if account[2].startswith('الدفاع') else account[2]),
                            summary_ar=ar,status='attributed'))
     return sorted(result,key=lambda x:x['published'],reverse=True)
+
+
+def archive(feed):
+    """Retain only the attributed public fields of a nonempty, validated digest."""
+    from datetime import datetime
+    block = feed.get('x100') or {}
+    if not block.get('items'):
+        return None
+    stamp = datetime.fromisoformat(feed['generated_at'].replace('Z', '+00:00'))
+    if stamp.astimezone(ZONE).date().isoformat() != block.get('day'):
+        return None
+    items = [item for item in digest(feed['signals'], stamp) if item in block['items']]
+    if not items:
+        return None
+    by_url = {row['url']: row for row, *_ in eligible(feed['signals'], stamp)}
+    fields = ('url','source','title','content','brief_ar','brief_en','sourcePublishedAt')
+    rows = [{k: by_url[item['url']][k] for k in fields if k in by_url[item['url']]} for item in items]
+    return dict(generated_at=feed['generated_at'], signals=rows,
+                x100=dict(day=block['day'], timezone='Asia/Riyadh', items=items))

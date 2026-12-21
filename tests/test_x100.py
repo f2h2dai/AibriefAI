@@ -56,3 +56,14 @@ class X100(unittest.TestCase):
         item=dict(post(),content='@somebody Our new AI model is available for testing today.',
                   brief_ar='بحسب @somebody يتوفر نموذج الذكاء الاصطناعي للاختبار اليوم.')
         self.assertFalse(digest([item],now))
+
+class ArchiveTest(unittest.TestCase):
+    def test_only_public_matching_records(self):
+        from aibrief.x100 import archive
+        records=[dict(post(),private_note='omit'),post(handle='unknown')]
+        feed=dict(generated_at=now.isoformat(),signals=records,x100=dict(day='2026-12-20',items=digest(records,now)))
+        result=archive(feed)
+        self.assertEqual(1,len(result['signals']))
+        self.assertNotIn('private_note',result['signals'][0])
+        feed['x100']['items']=[]
+        self.assertIsNone(archive(feed))
