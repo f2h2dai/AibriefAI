@@ -1,33 +1,34 @@
 {
-  "generated_at": "2026-12-21T01:40:20Z",
+  "generated_at": "2026-12-21T11:51:15Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.25,
+  "source_failure_rate": 0.2,
   "primary_source_link_rate": 0.75,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-21T01:40:20Z",
+  "latest_successful_run": "2026-12-21T11:51:15Z",
   "highest_ranked_signal": {
-    "id": "github-004",
-    "title": "LeonardoPizzoquero/kerfplan",
-    "action_score": 72.0,
-    "url": "https://github.com/LeonardoPizzoquero/kerfplan"
+    "id": "arxiv-018",
+    "title": "Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance",
+    "action_score": 82.25,
+    "url": "https://arxiv.org/abs/2612.31188v1"
   },
   "source_contribution": {
-    "google-news": 2,
     "github": 8,
-    "hackernews": 2
+    "hackernews": 2,
+    "google-news": 1,
+    "arxiv": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1115)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 937)"
     }
   ],
-  "runtime_seconds": 64.289,
+  "runtime_seconds": 22.583,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +88,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-21T01:40:20Z",
+    "planned_at": "2026-12-21T11:51:15Z",
     "production_threshold": 70.0
   }
 }
