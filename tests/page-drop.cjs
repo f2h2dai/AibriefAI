@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
- try{for(const width of [390,1440]){
+ try{for(const width of [390,423,1440]){
  const p=await browser.newPage({viewport:{width,height:850}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  const base=process.env.TEST_URL||'http://localhost:8882/';
@@ -10,14 +10,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.waitForTimeout(300);
  const menu=p.locator('#siteRail button').first(),sheet=p.locator('#pageSheet');
  assert.equal(await sheet.count(),1);
- if(width>900){
+ {
   const rail=await p.locator('#siteRail aside').boundingBox(),body=await sheet.boundingBox();
   assert(rail.x+rail.width<=body.x||rail.x>=body.x+body.width);
  }
+ assert.equal(await p.locator("#siteRail aside a:visible").count(),9);
+ assert((await menu.boundingBox()).y<60);
+ assert.match(await menu.innerText(),/Menu|القائمة/);
+ if(path.startsWith("?")&&process.env.SHOTS)await p.screenshot({path:"../closed"+width+".png"});
  const start=(await sheet.boundingBox()).y;
  await menu.click();await p.waitForTimeout(530);
  const panel=p.locator('#siteRail #drop');
  assert((await sheet.boundingBox()).y-start>200);
+ assert(await p.locator("#siteRail aside").isVisible());
  assert.equal(await panel.locator('a').count(),12);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth));

@@ -1113,3 +1113,10 @@ The menu button reveals a full-width navigation panel while the page moves down.
 Keep the compact desktop shortcuts, mirror their reserved space with direction,
 and use a single menu button on mobile. Support Escape and reduced motion.
 The Arabic timeline label is المتابعة الزمنية.
+
+## 2026-12-21 • Persistent sidebar and top menu
+
+This revision replaces the single mobile menu button. Keep the nine icon links visible
+at all viewport widths with dedicated inline space. The fixed dark top bar names the
+current section and displays the labeled menu control. Opening the navigation moves the
+reading surface and the rail together. Preserve focus return and reduced motion.
