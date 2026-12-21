@@ -49,3 +49,34 @@ Keep the PR in review until owner approval. For rollback before integration, clo
 ## 2026-12-21 · Navigation regression review
 
 Branch fix/navigation-qa-20261221 builds on the merged glass review at d8f6411. No pipeline, authentication or evidence changes. Check the served web directory with TEST_URL ending in / and CHROME_PATH pointing to Chromium, then run node tests/navigation-qa.cjs. The suite exercises Arabic and English at 390 and 1440 CSS pixels. Counts and coverage reflect the loaded snapshot. External publisher availability and live X authorization are outside this test.
+
+## 2026-12-21 · Digest continuity and menu audit
+
+The published signals snapshot at 01:40:20 UTC contained ten failed batch events and no eligible digest items. The separate Following feed reported reauth. The archive was derived from the seven matching public records at 0b31973 using aibrief.x100.archive. Only a nonempty matching digest replaces it. Live reader recovery requires a successful collection. Browser recovery was tested with controlled responses.
+
+Local preview using the published feeds, 390 and 1440 CSS pixels, Arabic and English. The six menu destinations returned the briefing (329), Digest (7 archived on Dec 20), Timeline (sign-in needed), Tasks (4), System (feed status), and About (methodology). The X source filter returned 58. Counts below overlap across filters and change as feeds refresh.
+
+| Sidebar topic | Results |
+| --- | ---: |
+| AINews | 119 |
+| Research | 13 |
+| ArabicOCR | 22 |
+| ArabicLocal | 42 |
+| Cybersecurity | 34 |
+| AIVoices | 21 |
+| EW | 18 |
+| CryptoIncidents | 13 |
+| AITrending | 16 |
+| AIReleases | 21 |
+| AIIssues | 21 |
+| E2EE | 3 |
+| Signal | 17 |
+| Messaging | 18 |
+| Banking | 18 |
+| Quantum | 18 |
+| Critical | 19 |
+| AI & Agents | 178 |
+| Infrastructure | 19 |
+| Physical AI | 3 |
+| Computer Vision | 5 |
+| Drones | 3 |

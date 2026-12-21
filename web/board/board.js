@@ -97,7 +97,7 @@ function render(){
  timeline.querySelector('h2').textContent=t('المتابعة الزمنية','Timeline');
  timeline.querySelector(':scope > p').textContent=t('ملخصات عربية لمنشورات عامة من الحسابات التي يتابعها ⁦@1aibrief⁩ على ⁦X⁩.','Arabic summaries of public posts from accounts followed by @1aibrief on X.');
  const digest=timeline.querySelector(':scope > a:last-child');
- digest.textContent=t('عرض ملخصات قائمة المئة بالعربية ←','View the X100 briefing →');
+ digest.textContent=t('موجز','Digest');
  digest.href='../?feed=x100&lang='+(ar?'ar':'en');
  document.querySelector('nav a').href='../?lang='+(ar?'ar':'en');
  const feed=following,area=$('posts');

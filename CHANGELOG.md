@@ -4,6 +4,12 @@
 
 ## ٢١ ديسمبر ٢٠٢٦
 
+### موجز وتوزيع القوائم
+
+- خُصصت القائمة العلوية لست وجهات والجانبية للمواضيع ومصدر X. بقي رابط موجز كما هو. يظهر آخر موجز محفوظ بتاريخه عند تعذّر جلب مواد اليوم. تعرض حالة النظام نتائج الرصد الحالي فقط.
+- شملت التغييرات web/{index,brief,landing-template,404}.html وweb/{system,about,board}/index.html وweb/board/board.js وweb/assets/{command-center.js,command-center.css,rail.js} وweb/data/x100-last.json وaibrief/x100.py و.github/workflows/update-feed.yml وDESIGN.md وPROJECT.md.
+- شملت الاختبارات tests/{navigation-qa,digest-recovery,board,system-page,page-drop}.cjs وtests/test_x100.py. نجح ١٩٥ اختبار بايثون و١٠ اختبارات جافاسكربت و٧ تحققات للأدلة. نتائج المواضيع في PROJECT.md. اختُبرت عودة البيانات بالمحاكاة. تجديد جلسة القراءة لم يتم.
+
 ### التنقل ونتائج الإحاطة
 
 - أزيلت تصنيفات الأعمال والفرص والعقارات. يفتح اختيار مادة تفاصيلها، وتعرض المؤشرات موادها، ويعرض زر المصادر مثالًا لكل نطاق. اختيار موضوع جديد يمسح قيود البحث السابقة ويحدّث الرابط.

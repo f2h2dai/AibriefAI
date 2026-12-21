@@ -135,7 +135,7 @@
     url.searchParams.set('lang',state.language);
     url.hash='';
     history.replaceState(history.state,'',url);
-    menu();render();showResults();
+    menu();render();window.dispatchEvent(new Event('aibrief:filter'));showResults();
   }
   function apply(key,value){
     if(onlyX100){location.assign('./?'+new URLSearchParams({lang:state.language,[key]:value}));return;}
@@ -183,21 +183,52 @@
     $('filters').innerHTML=names.map(k=>'<button type="button" data-topic="'+k+'" aria-pressed="'+(state.topic===k)+'">'+esc(topicName(k))+'<span>'+state.counts[k]+'</span></button>').join('');
     if(focused&&names.includes(focused))$('filters').children[names.indexOf(focused)].focus({preventScroll:true});
     $('tracking').href='/board/?lang='+state.language+'#timeline';
-    $('more').hidden=filtered.length<=state.limit;
+    $('more').hidden=onlyX100||filtered.length<=state.limit;
     $('more').textContent=t('Show more','عرض المزيد');
     if(!known)$('actionCount').textContent=$('signalTotal').textContent='—';
     if(!state.generated){$('updatedTime').textContent='—';$('updatedDate').textContent=t('Last briefing','آخر إحاطة')}
   }
+  function digestView(){
+    const archive=state.archiveDay,failed=state.batchFailures;
+    const heading=t('Digest','موجز');
+    document.title=heading+' · AIbrief';
+    $('headline').textContent=heading;
+    const message=failed===10?t('All 10 search batches failed.','تعذّر جلب دفعات الرصد العشر.'):
+      failed?t(failed+' search batches failed.', 'عدد دفعات الرصد المتعذرة '+failed+'.'):
+      state.failed.length?t('The daily feed is unavailable.','تعذّر تحميل موجز اليوم.'):
+      state.outdated?t('The latest scan predates today.','آخر رصد متاح يسبق اليوم.'):
+      state.all.length&&!archive?t('Today in Riyadh','اليوم بتوقيت الرياض'):
+      t('No qualifying summaries for today yet.','لا توجد ملخصات مطابقة لليوم حتى الآن.');
+    const label=archive?t('Archive · ','الأرشيف · ')+archive:t('Today’s digest','موجز اليوم');
+    document.querySelector('[data-i18n="description"]').textContent=t('AI posts from a list of 100 X accounts. ','منشورات عن الذكاء الاصطناعي من قائمة تضم ١٠٠ حساب على X. ')+(state.ready?(archive?label:message):t('Loading…','جارٍ التحميل…'));
+    const daily=document.querySelector('[data-i18n="daily"]');
+    daily.href='./?lang='+state.language;
+    daily.textContent=t('All briefings','جميع الإحاطات');
+    document.querySelector('[data-i18n="actNow"]').textContent=label;
+    document.querySelector('[data-i18n="latest"]').textContent=heading;
+    $('latestCount').textContent=t('Posts · ','المنشورات · ')+state.all.length;
+    if(!state.ready)return;
+    if(archive||failed||state.outdated||!state.all.length){
+      $('snapshotStatus').textContent=message+' '+(archive?label+' · '+state.all.length+' · ':'')+
+        (state.scan?t('Last scan · ','آخر فحص · ')+dateLabel(state.scan)+' '+time(state.scan)+' AST':'');
+      $('retry').hidden=false;
+      $('retry').textContent=t('Reload published data','إعادة تحميل البيانات');
+    }
+    if(!state.all.length){
+      $('actionList').innerHTML=empty(message,message)+'<a class="read" href="./?source=x&lang='+state.language+'">'+t('Other X posts','منشورات X الأخرى')+'</a>';
+      $('latestList').textContent=message;
+    }
+  }
   function render() {
     const filtered=state.all.filter(s=>matches(s,'',state.topic,state.query) && (state.rawSource!=='x'||isX(s)));
     const actions=filtered.filter(actionable).sort((a,b)=>Number(b.action_score||b.score)-Number(a.action_score||a.score));
-    const ranked=[...filtered].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+    const ranked=onlyX100?[...filtered].sort((a,b)=>Date.parse(b.x100.published)-Date.parse(a.x100.published)):[...filtered].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
     $('signalTotal').textContent=state.all.length;
     $('actionCount').textContent=state.all.filter(actionable).length;
     $('updatedTime').textContent=time(state.generated);
     $('updatedDate').textContent=t('Last briefing · ','آخر إحاطة · ')+dateLabel(state.generated)+' AST';
     $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه')+' · '+filtered.length+' '+t('total signals','إشارة ضمن النتائج');
-    const featured=[...new Set([...actions,...ranked])].slice(0,state.limit);
+    const featured=onlyX100?ranked:[...new Set([...actions,...ranked])].slice(0,state.limit);
     $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(title(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
     const tickerSignals=Object.hasOwn(worldTopics,state.topic)?latest:latest.slice(0,12);
@@ -240,11 +271,7 @@
       $('actionStatus').textContent='';
       if(status!=='empty')for(const k of ['modelsList','securityList','researchList'])$(k).textContent=message;
     }
-    if(onlyX100&&!state.all.length&&status==='empty'){
-      $('actionList').innerHTML=empty('No eligible summaries for today yet.','لم يتوفر ملخص مطابق لليوم حتى الآن.')+'<a class="read" href="./#latest">'+t('Latest signals','أحدث الإشارات')+'</a>';
-      $('detailContent').textContent='';
-      if($('detailDialog').open&&$('detailDialog').dataset.kind==='story')$('detailDialog').close();
-    }
+    if(onlyX100)digestView();
     if(state.selected!==null&&!filtered.includes(state.all[state.selected]))state.selected=filtered.length?state.all.indexOf(filtered[0]):null;
     if(state.selected===null&&filtered.length)state.selected=state.all.indexOf(filtered[0]);
     if(state.selected===null){
@@ -368,10 +395,11 @@
       const hot=new Set(value.trending_urls);
       usable.forEach(s=>s.trending=hot.has(s.url));
     }
-    return {rows:usable,x100:value.x100,stamp:value.generated_at||value.updated_at||null};
+    const failures=Array.isArray(value.events)?value.events.filter(e=>e?.agent==='XInfluencerAgent'&&e.message==='X100 batch unavailable.').length:0;
+    return {rows:usable,x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
   }
-  async function readFeed(path,key){
-    const id='aibrief:public:v1:'+key;
+  async function readFeed(path,key,slot=key){
+    const id='aibrief:public:v1:'+slot;
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),8000);
     try{
@@ -379,18 +407,18 @@
       if(!response.ok)throw Error('Feed unavailable');
       const value=await response.json(),data=validate(value,key);
       if(!data||!data.rows.length){
-        if(data&&!snapshots.has(key)){
+        if(data&&!snapshots.has(slot)){
           let cached;
           try{cached=validate(JSON.parse(localStorage.getItem(id)),key)}catch{}
           if(!cached?.rows.length)return data;
         }
         throw Error('Empty or invalid feed');
       }
-      snapshots.set(key,data);
+      snapshots.set(slot,data);
       try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,x100:data.x100,generated_at:data.stamp}));}catch{}
       return data;
     }catch{
-      let saved=snapshots.get(key);
+      let saved=snapshots.get(slot);
       if(!saved)try{saved=validate(JSON.parse(localStorage.getItem(id)),key);}catch{}
       if(!saved)return null;
       return {x100:saved.x100,stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
@@ -404,7 +432,7 @@
     $('workspace').setAttribute('aria-busy','true');
     $('retry').disabled=true;
     try{
-      const [main,x,world]=await Promise.all([readFeed('data/signals.json','signals'),readFeed('data/breaking_status.json','feed'),onlyX100?null:readFeed('data/world.json','stories')]);
+      const [main,x,world]=await Promise.all([readFeed('data/signals.json','signals'),onlyX100?null:readFeed('data/breaking_status.json','feed'),onlyX100?null:readFeed('data/world.json','stories')]);
       const previous=state.all[state.selected]?.url;
       state.ready=true;state.failed=[];state.saved=[];
       state.late=!onlyX100&&[world,x].some(feed=>feed?.stamp&&Date.now()-Date.parse(feed.stamp)>86400000);
@@ -414,8 +442,27 @@
         else if(data.saved)state.saved.push([name,data.stamp]);
       }
       state.main=x100Rows(main?.rows||[],main?.x100,onlyX100);
+      state.archiveDay=null;
+      state.scan=main?.stamp;
+      state.batchFailures=Number(main?.x100?.failed)||0;
+      const today=new Date(Date.now()+10800000).toISOString().slice(0,10);
+      state.outdated=main?.x100?.day && main.x100.day<today;
+      if(onlyX100&&!state.main.length){
+        const last=await readFeed('data/x100-last.json','signals','x100-archive');
+        const candidates=[main,last].filter(d=>d?.x100?.day<=today&&Date.parse(d.stamp)<=Date.now())
+          .sort((a,b)=>Date.parse(b.stamp)-Date.parse(a.stamp));
+        for(const data of candidates){
+          const rows=x100Rows(data.rows,data.x100,true,Date.parse(data.stamp));
+          if(!rows.length)continue;
+          state.main=rows;
+          state.archiveDay=data.x100.day;
+          state.archiveStamp=data.stamp;
+          state.late=true;
+          break;
+        }
+      }
       state.x=onlyX100?[]:x?.rows||[];
-      state.generated=main?.stamp||x?.stamp||world?.stamp;state.xGenerated=x?.stamp;
+      state.generated=state.archiveDay?state.archiveStamp:main?.stamp||x?.stamp||world?.stamp;state.xGenerated=x?.stamp;
       state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
 
       if(world?.rows)state.all=policy.combine(state.all,world.rows.filter(s=>s.world&&Object.hasOwn(worldTopics,s.topic)&&Date.parse(eventTime(s))<=Date.now()));
@@ -423,7 +470,7 @@
       const current=visible.find(s=>s.url===previous)||[...visible].sort((a,b)=>b.score-a.score)[0];
       state.selected=current?state.all.indexOf(current):null;
       menu();render();
-      if(initialScroll&&!location.hash&&(state.topic||state.rawSource==='x'||onlyX100))showResults();
+      if(initialScroll&&!location.hash&&!onlyX100&&(state.topic||state.rawSource==='x'))showResults();
       initialScroll=false;
     }finally{
       loading=false;$('retry').disabled=false;
@@ -439,6 +486,7 @@
     try{localStorage.setItem('brief-theme',dark?'dark':'light')}catch{}
   };
   try{if(localStorage.getItem('brief-theme')==='dark')$('theme').click()}catch{}
+  if(onlyX100)document.body.classList.add('digest-view');
   language(new URLSearchParams(location.search).get('lang')!=='en'?'ar':'en');
   load();
   setInterval(()=>{if(!document.hidden)load();},300000);

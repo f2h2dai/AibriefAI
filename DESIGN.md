@@ -1178,3 +1178,7 @@ Candidate motion tools in the handoff were Motion, Anime.js, Lottie, Remotion, M
 ## 2026-12-21 · Briefing interaction contract
 
 Remove Business, Real Estate and Opportunities from topic navigation in both languages. Preserve original evidence and the visual hierarchy. A topic or X shortcut starts a new selection. Search narrows it. Keep the result count and reset control together. An explicit story selection opens the existing detail dialog on both form factors. The chart and counts drill into their underlying records, update time leads to system status, and Sources shows one example per domain. Quality assurance belongs in tests and the delivery report.
+
+## 2026-12-21 · Navigation ownership and digest
+
+Use موجز / Digest on the existing ?feed=x100 route. The drop-down owns six page destinations in three groups. The sidebar owns topic and source filters, with five direct topics and the rest under More topics. Do not repeat a direct topic in the nested list. Keep archived data dated and separate from current-day counts. Label a failed collection independently of a valid empty result. A retry reloads published files only.

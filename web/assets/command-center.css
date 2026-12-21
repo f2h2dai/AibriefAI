@@ -288,3 +288,11 @@ button[data-metric]:hover{box-shadow:inset 0 -2px var(--ink)}
 #filterbar,#act-now{scroll-margin-block-start:90px}
 #actionList .story{cursor:pointer}
 #mobileDetailContent .compact-story span{display:block;overflow-wrap:anywhere}
+
+.digest-view .topic-rail,.digest-view .regional{display:none}
+.digest-view #workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:'feed'}
+@media(min-width:1101px){
+ .digest-view #workspace:not(.inspector-closed){grid-template-columns:minmax(230px,1fr) minmax(0,2.2fr);grid-template-areas:'detail feed'}
+}
+.digest-view #feedState{flex-wrap:wrap;gap:8px}
+.digest-view #snapshotStatus{overflow-wrap:anywhere}

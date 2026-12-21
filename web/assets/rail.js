@@ -8,20 +8,14 @@
  ['/system/','حالة النظام','System','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
  ['/board/','لوحة المهام','Tasks','M2 6l2 2 4-5M11 6h10M2 15l2 2 4-5M11 15h10M11 20h8'],
  ['/board/#timeline','المتابعة الزمنية','Timeline','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3'],
- ['/?topic=AINews','أخبار الذكاء','AI news','M5 3h15v17H5Q2 20 2 17V8h3M5 8v12M9 7h7M9 11h7M9 15h5'],
- ['/?topic=ArabicOCR','قراءة الوثائق','Arabic OCR','M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 9h10M7 13h10M7 17h6'],
- ['/?topic=ArabicLocal','النماذج المحلية','Local models','M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3'],
- ['/?topic=Signal','سيغنال','Signal','M4 17a9 9 0 1 1 4 3l-5 1zM8 12h.1M12 12h.1M16 12h.1'],
+ ['/?feed=x100','موجز','Digest'],
  ['/about/','عن إحاطة','About','M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v6M12 7h.1']
  ];
  const groups=[
-  ['الرصد','Monitor',[0,3,9,10]],
-  ['التقنية','Technology',[4,5,6,7]],
-  ['المنصة','Platform',[1,2,11,8]]
+  ['الإحاطات','Briefings',[0,4]],
+  ['المتابعة','Monitoring',[3,2]],
+  ['المنصة','Platform',[1,5]]
  ];
- items.push(['/?topic=EW','الحرب الإلكترونية','Electronic warfare'],
-  ['/?topic=CryptoIncidents','حوادث التشفير','Encryption incidents'],
-  ['/?feed=x100','موجز المئة','X100 digest']);
  const sheet=document.createElement('div');
  sheet.id='pageSheet';
  for(const child of [...document.body.children]){
@@ -184,15 +178,15 @@
   toggle.title=t('القائمة','Menu');toggle.setAttribute('aria-label',toggle.title);
   panel.setAttribute('aria-label',toggle.title);
   get('#close span').textContent=t('إغلاق','Close');
-  function link(i,sidebar=false){
+  function link(i){
    const [url,a,e,d]=items[i],target=new URL(url,location.origin);
    target.searchParams.set('lang',ar?'ar':'en');
-   return '<a '+(sidebar?'class="row" ':'')+'aria-label="'+t(a,e)+'" title="'+t(a,e)+'" href="'+target.href+'" '+(here===url?'aria-current="page"':'')+'>'+(sidebar?row(t(a,e),d||items[4][3]):t(a,e))+'</a>';
+   return '<a aria-label="'+t(a,e)+'" title="'+t(a,e)+'" href="'+target.href+'" '+(here===url?'aria-current="page"':'')+'>'+t(a,e)+'</a>';
   }
   rail.setAttribute('aria-label',side.title);
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
   const row=(label,path)=>icon(path)+'<span>'+label+'</span>';
-  const shortcut=i=>link(i,true);
+
   const filters=window.AIbriefFilters;
   const home='/?lang='+(ar?'ar':'en');
   function category(id,title,d){
@@ -201,20 +195,32 @@
     '<a class="row" href="'+home+'&panel='+id+'" title="'+title+'" aria-label="'+title+'">'+content+'</a>';
   }
   const search=t('بحث في القائمة','Search menu'),fold=t('طي أو توسيع','Collapse or expand'),exit=t('إغلاق','Close');
-  const x=t('منشورات X','X posts'),research=t('الأبحاث','Research');
+  const x=t('منشورات X','X posts');
+  function topic(key,arName,enName,path){
+   const name=t(arName,enName);
+   return '<a class="row '+(key==='Research'?'stats':'')+'" data-topic="'+key+'" href="'+home+'&topic='+key+'" title="'+name+'" aria-label="'+name+'">'+row(name,path)+'</a>';
+  }
   rail.innerHTML='<div class="cap"><span class="badge">'+icon('M3 18l9-14 9 14M7 14h10M12 18h.1')+'</span><b dir="ltr">AIbrief</b>'+
    '<button class="fold" title="'+fold+'" aria-label="'+fold+'">'+side.innerHTML+'</button><button class="dismiss" aria-label="'+exit+'">'+get('#close svg').outerHTML+'</button></div>'+
    '<label class="find">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'<input type="search" aria-label="'+search+'" placeholder="'+search+'"></label>'+
-   '<div class="links">'+[0,3,11].map(shortcut).join('')+
+   '<div class="links">'+
+   topic('AINews','أخبار الذكاء الاصطناعي','AI news','M4 4h16v16H4zM8 9h8M8 14h5')+
+   topic('Research','الأبحاث','Research','M3 20h18M6 16V9M12 16V3M18 16v-5')+
+   topic('ArabicOCR','قراءة الوثائق العربية','Arabic OCR','M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 10h10M7 14h7')+
+   topic('ArabicLocal','النماذج المحلية','Local models','M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3')+
+   topic('Cybersecurity','الأمن السيبراني','Cybersecurity','M12 3 21 7v6q0 5-9 9-9-4-9-9V7z')+
    '<a class="row" data-x-filter href="'+home+'&source=x" aria-label="'+x+'" title="'+x+'">'+row(x,'M4 17a9 9 0 1 1 4 3l-5 1zM8 12h.1M12 12h.1M16 12h.1')+'</a>'+
-   category('topics',t('المواضيع','Topics'),'M3 5h18M3 12h18M3 19h18')+
-   '<a class="row stats" title="'+research+'" aria-label="'+research+'" href="'+home+'#research">'+row(research,'M3 20h18M6 16V9M12 16V3M18 16v-5')+'</a>'+
-   '<a class="row" href="'+home+'&topic=Cybersecurity" title="'+t('الأمن السيبراني','Cybersecurity')+'" aria-label="'+t('الأمن السيبراني','Cybersecurity')+'">'+row(t('الأمن السيبراني','Cybersecurity'),'M12 3 21 7v6q0 5-9 9-9-4-9-9V7z')+'</a>'+
-   shortcut(1)+shortcut(2)+'<p hidden>'+t('لا توجد نتائج','No results')+'</p></div><div class="foot">'+shortcut(8)+'</div>';
+   category('topics',t('بقية المواضيع','More topics'),'M3 5h18M3 12h18M3 19h18')+
+   '<p hidden>'+t('لا توجد نتائج','No results')+'</p></div>';
   get('.fold').replaceWith(side);
   side.innerHTML=icon('M4 6h16M4 12h16M4 18h16');
   if(filters){
    get('#topicOptions').innerHTML=filters.options;
+   for(const shortcut of rail.querySelectorAll('a[data-topic]')){
+    const option=get('#topicOptions [data-topic="'+shortcut.dataset.topic+'"]');
+    if(option?.getAttribute('aria-pressed')==='true')shortcut.setAttribute('aria-current','true');
+    option?.remove();
+   }
    const articles=[...document.querySelectorAll('#researchList .compact-story h3')];
    if(articles.length){
     const peek=document.createElement('div');
@@ -226,6 +232,9 @@
     rail.append(peek);
    }
   }
+  const current=[...rail.querySelectorAll('[data-topic]')].find(b=>b.dataset.topic===params.get('topic'));
+  if(current)get('.where span').textContent=current.textContent;
+  if(params.get('source')==='x')get('.where span').textContent=x;
   get('nav').innerHTML=groups.map(([a,e,ids])=>'<section><h2>'+t(a,e)+'</h2>'+ids.map(i=>link(i)).join('')+'</section>').join('');
  }
  function openSide(){
@@ -325,6 +334,7 @@
  const observer=new MutationObserver(paint);
  for(const el of [html,document.body])observer.observe(el,{attributes:true,attributeFilter:['lang','dir']});
  window.addEventListener('hashchange',paint);
+ window.addEventListener('aibrief:filter',paint);
  window.addEventListener('pagehide',()=>{hideSide();show(false,false)});
  paint();
  const category=new URLSearchParams(location.search).get('panel');

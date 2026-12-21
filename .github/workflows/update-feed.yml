@@ -1184,11 +1184,14 @@ jobs:
 
           x100_enabled = os.getenv("X100_ENABLED", "").lower() == "true"
           if x100_enabled:
-              from aibrief.x100 import collect, digest, ZONE
+              from aibrief.x100 import archive, collect, digest, ZONE
+              batch_counts = {"attempted": 0, "failed": 0}
 
               def fetch_batch(query):
+                  batch_counts["attempted"] += 1
                   result = run_cli(x_search_commands(query)[0], timeout=12)
                   if result["returncode"] != 0:
+                      batch_counts["failed"] += 1
                       log_event("warning", "XInfluencerAgent", "X100 batch unavailable.")
                       return []
                   return parse_twitter_cli_output(result["stdout"], "") or []
@@ -1438,6 +1441,13 @@ jobs:
                   "timezone": "Asia/Riyadh",
                   "items": digest(signals, NOW_DT),
               }
+
+              feed["x100"]["batches"] = batch_counts
+              snapshot = archive(feed)
+              if snapshot:
+                  Path("web/data/x100-last.json").write_text(
+                      json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                  )
 
           report = {
               "project": "AIbrief",
@@ -2346,7 +2356,7 @@ jobs:
           git config user.name "aibrief-bot"
           git config user.email "aibrief-bot@example.com"
 
-          git add web/index.html web/brief.html web/data/signals.json web/data/metrics.json web/data/runs.json web/health.json web/health/index.html data/latest_report.json
+          git add web/index.html web/brief.html web/data/signals.json web/data/x100-last.json web/data/metrics.json web/data/runs.json web/health.json web/health/index.html data/latest_report.json
 
           if git diff --cached --quiet; then
             echo "No changes to commit"

@@ -14,22 +14,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    if(!await p.locator('#topicsMenu[open]').count())await click('#topicsMenu summary');
   };
   await menu();
-  const topics=await p.locator('#topicOptions [data-topic]').evaluateAll(bs=>bs.map(b=>b.dataset.topic));
-  assert(topics.length>=10&&!topics.some(x=>['Business','Real Estate','Opportunities'].includes(x)));
-  let empty=0;
+  const topics=await p.locator('#sidebar [data-topic]').evaluateAll(bs=>bs.map(b=>b.dataset.topic));
+  assert(new Set(topics).size===22&&topics.length===22&&!topics.some(x=>['Business','Real Estate','Opportunities'].includes(x)));
+  let empty=0;const counts={};
   for(const [i,key] of topics.entries()){
    if(i)await menu();
-   await click('#topicOptions [data-topic="'+key+'"]');
+   await click('#sidebar [data-topic="'+key+'"]');
    assert(await p.isVisible('#filterbar'));
    assert.equal(new URL(p.url()).searchParams.get('topic'),key);
    const n=Number((await p.textContent('#filterLabel')).match(/[(](\d+)[)]$/)[1]);
+   counts[key]=n;
    assert.equal(await p.locator('.story').count(),Math.min(6,n),key);
    if(!n){empty++;assert(await p.isVisible('#actionList .empty'));assert(await p.isVisible('[data-reset]'))}
   }
   await click('[data-reset]');
   await p.fill('#search','nothing-match-29382');
   await click('#sideToggle');await click('#sidebar [data-x-filter]');
-  assert.equal(await p.inputValue('#search'),'');
+  counts.X=await p.textContent('#filterLabel');assert.equal(await p.inputValue('#search'),'');
   await click('#filters [data-topic=Research]');
   assert(!/X/.test(await p.textContent('#filterLabel')));
   await click('[data-reset]');
@@ -50,20 +51,42 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.href)),[]);
   await click('[data-metric=updatedTime]');await p.waitForURL('**/system/?lang='+lang);
   const links=await p.locator('#drop a').evaluateAll(as=>as.map(a=>a.href));
-  assert.equal(links.length,12);
+  assert.equal(links.length,6);
+  const destinations=await p.locator('#sidebar a').evaluateAll(as=>as.map(a=>a.href));
+  assert.deepEqual(links.filter(l=>destinations.includes(l)),[]);
+  assert.equal(new Set(links).size,6);
+  assert(!links.some(l=>new URL(l).searchParams.has('topic')));
   for(const link of links){
-   const target=new URL(link),response=await p.goto(link);
-   if(response)assert(response.ok(),link);
+   const target=new URL(link);
+   await click('#siteRail #toggle');
+   await click('#drop a[href="'+link+'"]');
+   await p.waitForURL(link);
+   assert(await p.isVisible('h1'),link);
    if(target.hash)await p.waitForSelector(target.hash);
-   if(target.searchParams.has('topic')){
-    await p.waitForSelector('#actionList .story, #feedState[data-state=empty]');
-    assert(await p.isVisible('#filterbar'),link);
+   if(target.hash==='#timeline'){
+    await p.waitForFunction(()=>document.querySelector('#posts')?.innerText.trim().length>0);
+    counts.timeline=await p.innerText('#posts');
    }
-   if(target.searchParams.has('feed'))await p.waitForSelector('#actionList .story, #actionList .empty + a');
+   if(target.pathname==='/board/')counts.tasks=await p.locator('.task').count();
+   if(target.pathname==='/system/')await p.waitForSelector('#rows section');
+   if(target.pathname==='/'&&!target.searchParams.has('feed')){
+    await p.waitForSelector('.story');
+    counts.all=await p.innerText('#signalTotal');
+   }
+   if(target.searchParams.has('feed')){
+     await p.waitForSelector('#actionList .story');
+     assert.equal(await p.textContent('#headline'),lang==='ar'?'موجز':'Digest');
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     counts.digest=await p.locator('.story').count();
+     counts.status=await p.textContent('#snapshotStatus');
+     await click('.story h3');
+     assert.match(await p.locator('dialog a.primary').getAttribute('href'),/^https:\/\/x.com\//);
+     await close();
+   }
    assert.equal(await p.getAttribute('html','lang'),lang,link);
   }
   assert.deepEqual(errors,[]);
-  console.log({width,lang,topics:topics.length,empty});await p.close();
+  console.log(JSON.stringify({width,lang,topics:topics.length,empty,counts}));await p.close();
  }
  }finally{await browser.close()}
 })();
