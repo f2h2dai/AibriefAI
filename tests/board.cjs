@@ -23,6 +23,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.locator('#world').getByText(/saved/i).first().waitFor({timeout:4500});
  assert.equal(await p.locator('#world[open]').count(),1);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.route('**/data/signals.json*',r=>r.fulfill({json:{following_ar:{state:'ok',items:[1,2].map(i=>({
+  author:'example',url:'https://x.com/example/status/213472854347708869'+i,text:'اختبار '+i,published:'2026-12-20T0'+i+':00:00Z'
+ }))}}}));
+ await p.locator('#reload').click();
+ await p.locator('#posts article').first().waitFor({timeout:5000});
+ assert.equal(await p.locator('#posts article p').first().textContent(),'اختبار 2');
  assert.deepEqual(errors,[]); console.log('Board passed',width);await p.close();
  }}finally{await browser.close()}
 })()

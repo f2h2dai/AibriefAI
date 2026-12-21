@@ -94,7 +94,8 @@ function render(){
  $('note').textContent=t('الأولوية للمصادر المتأخرة أو المتعذرة والمهام المعلّقة. النسبة تخص المقياس داخل كل بطاقة. الشرطة تعني أن القياس غير متاح.','Review flags indicate delayed sources, errors or pending work. Percentages use the metric inside each card. A dash indicates missing data.');
  const feed=following,area=$('posts');
  area.replaceChildren();
- const posts=Array.isArray(feed?.items)?feed.items:[];
+ const posts=Array.isArray(feed?.items)?feed.items.filter(r=>r&&Number.isFinite(Date.parse(r.published)))
+  .sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)):[];
  for(const row of posts){
   if(!/^[\w]{1,15}$/.test(row.author)||!/^https:\/\/x\.com\/\w+\/status\/\d{15,20}$/i.test(row.url)||!row.url.startsWith('https://x.com/'+row.author+'/')||!/[ء-ي]/.test(row.text))continue;
   const item=document.createElement('article'),body=document.createElement('p'),link=document.createElement('a');
@@ -103,7 +104,18 @@ function render(){
  }
  if(!area.childElementCount){
   const empty=document.createElement('p');
-  empty.textContent=({identity:'لم تتأكد هوية حساب القراءة. توقّف عرض المتابعة الزمنية.',empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'})[feed?.state]||'المتابعة الزمنية غير متاحة حاليًا.';area.append(empty);
+  const states={
+   identity:'حساب القراءة لا يطابق ⁦@1aibrief⁩.',
+   rate_limited:'بلغ قارئ X حد الطلبات. ستُعاد المحاولة في دورة الرصد التالية.',
+   reader_missing:'أداة قراءة X غير متاحة.',
+   reader_timeout:'انتهت مهلة التحقق من حساب X.',
+   reader_unavailable:'تعذّر التحقق من حساب القراءة في X.',
+   reauth:'تحتاج جلسة قراءة X إلى إعادة تسجيل الدخول.',
+   unavailable:'تم التحقق من الحساب وتعذّر جلب منشورات المتابعة.',
+   empty:'لم تتوفر ملخصات عربية لمنشورات عامة مطابقة في هذه الدورة.'
+  };
+  empty.textContent=first?'جارٍ تحميل المتابعة…':states[feed?.state]||'المتابعة الزمنية غير متاحة حاليًا.';
+  area.append(empty);
  }
  if(feed&&Number.isFinite(Date.parse(feed.checked))){
   const stamp=document.createElement('small');

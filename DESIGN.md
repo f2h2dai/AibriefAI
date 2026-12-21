@@ -1128,3 +1128,9 @@ control at inline start. Open a dark translucent dialog with menu search, nested
 topics and regions, a compact icon mode and an optional research preview on wide
 screens. Mirror the layout for Arabic. Keep the separate page drop, keyboard
 dismissal, focus restoration and reduced motion.
+
+### 2026-12-21 • Ticker and navigation
+
+Remove Regions from navigation and menu search. Keep topic filtering.
+Use a left-to-right track with Arabic groups in reading order, constant speed
+and a visible pause/resume control at every width. Start paused for reduced motion.

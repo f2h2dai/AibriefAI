@@ -133,7 +133,7 @@
  nav:dir(rtl) a:after{content:"↖"}
  nav a:hover,nav a[aria-current]{color:#78e1d4}
  #outside{position:fixed;inset:0;z-index:100;background:#0c1f3412}
- [hidden]{display:none}
+ [hidden]{display:none!important}
  @media(max-width:680px){#drop{padding:12px 20px 22px}header{padding-bottom:10px}nav{display:block;padding-top:0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}h2{grid-column:1/-1;margin:15px 0 2px}nav a{font-size:14px;min-height:42px}nav a:after{font-size:12px}}
  @media(prefers-reduced-motion:reduce){#drop,aside{transition:none}}
  </style>
@@ -179,12 +179,10 @@
    '<div class="links">'+[0,3,11].map(shortcut).join('')+
    '<a class="row" data-x-filter href="'+home+'&source=x" aria-label="'+x+'" title="'+x+'">'+row(x,'M4 17a9 9 0 1 1 4 3l-5 1zM8 12h.1M12 12h.1M16 12h.1')+'</a>'+
    category('topics',t('المواضيع','Topics'),'M3 5h18M3 12h18M3 19h18')+
-   category('regions',t('المناطق','Regions'),'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20')+
    '<a class="row stats" title="'+research+'" aria-label="'+research+'" href="'+home+'#research">'+row(research,'M3 20h18M6 16V9M12 16V3M18 16v-5')+'</a>'+
    shortcut(2)+shortcut(1)+'<p hidden>'+t('لا توجد نتائج','No results')+'</p></div><div class="foot">'+shortcut(8)+'</div>';
   if(filters){
    get('#topicOptions').innerHTML=filters.options;
-   get('#regionOptions').innerHTML=filters.places;
    const articles=[...document.querySelectorAll('#researchList .compact-story h3')];
    if(articles.length){
     const peek=document.createElement('div');
@@ -244,11 +242,11 @@
   }
   if(el.closest('summary,.find'))rail.classList.remove('mini');
   if(el.closest('.find'))get('.find input').focus();
-  const b=el.closest('[data-region],[data-topic],[data-x-filter]');
+  const b=el.closest('[data-topic],[data-x-filter]');
   if(b&&window.AIbriefFilters){
    e.preventDefault();hideSide();
-   const {region,topic}=b.dataset;
-   window.AIbriefFilters.apply(region?'region':topic?'topic':'source',region||topic||'x');
+   const {topic}=b.dataset;
+   window.AIbriefFilters.apply(topic?'topic':'source',topic||'x');
   }else if(el.closest('a'))hideSide();
  };
  function measure(){if(expanded)html.style.setProperty('--dropHeight',Math.max(0,panel.offsetHeight-get('.bar').offsetHeight)+'px')}
@@ -281,7 +279,7 @@
  window.addEventListener('pagehide',()=>{hideSide();show(false,false)});
  paint();
  const category=new URLSearchParams(location.search).get('panel');
- if(window.AIbriefFilters&&['topics','regions'].includes(category)){
+ if(window.AIbriefFilters&&category==='topics'){
   openSide();
   get('#'+category+'Menu').open=true;
  }

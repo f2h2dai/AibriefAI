@@ -1,5 +1,7 @@
 """A bounded sample of public posts. Never export the authenticated feed."""
 import json
+import shutil
+from pathlib import Path
 import re
 from datetime import timedelta
 from html import unescape
@@ -23,16 +25,43 @@ def public_text(handle, post):
     return unescape(re.sub('<[^>]+>',' ',match[1])).strip() if match else ''
 
 
+def session_profile(run):
+    """Ask the installed reader to confirm the same session without a full profile."""
+    executable=shutil.which('twitter')
+    if not executable:return None
+    python=Path(executable).resolve().with_name('python')
+    if not python.is_file():return None
+    probe="""import json
+from twitter_cli.auth import load_from_env, verify_cookies
+from twitter_cli.exceptions import AuthenticationError
+session=load_from_env()
+try:
+    profile=verify_cookies(**session) if session else {}
+    print(json.dumps({'screen_name':profile.get('screen_name')}))
+except AuthenticationError:
+    print(json.dumps({'reauth':True}))
+"""
+    result=run([str(python),'-I','-c',probe],timeout=15)
+    return None if result['returncode'] else json.loads(result['stdout'])
+
+
 def collect(run, summarize, now, lookup=public_text):
     output={'state':'reader_unavailable','items':[],'checked':now.isoformat()}
     def read(command):
         result=run(command,timeout=15)
         if result['returncode']:
-            if command[1]=='whoami':
-                if result['returncode']==127:output['state']='reader_missing'
-                elif result['returncode']==124:output['state']='reader_timeout'
-                elif re.search(r'401|unauthorized|authentication required|not authenticated|no cookies',str(result.get('stderr','')),re.I):
-                    output['state']='reauth'
+            try:
+                code=json.loads(result.get('stdout') or '{}').get('error',{}).get('code')
+            except (ValueError,AttributeError,TypeError):
+                code=None
+            if code=='not_authenticated':output['state']='reauth'
+            elif code=='rate_limited':output['state']='rate_limited'
+            elif result['returncode']==127:output['state']='reader_missing'
+            elif result['returncode']==124:output['state']='reader_timeout'
+            elif command[1]=='whoami' and code in ('api_error','not_found'):
+                profile=session_profile(run)
+                if profile and profile.get('reauth'):output['state']='reauth'
+                return profile
             return None
         obj=json.loads(result['stdout'])
         return obj.get('data',obj) if isinstance(obj,dict) else obj

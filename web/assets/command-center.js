@@ -85,14 +85,14 @@
   if (typeof document === 'undefined') return;
   const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
-  const state = {all:[], main:[], x:[], region:'', topic:'', query:'', language:'en', expanded:false, tickerPaused:false, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
+  const state = {all:[], main:[], x:[], topic:'', query:'', language:'en', expanded:false, tickerPaused:!!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
   if(new URLSearchParams(location.search).get('source')==='x')state.rawSource='x';
   const initialTopic=new URLSearchParams(location.search).get('topic');
   if(!onlyX100&&Object.hasOwn(worldTopics,initialTopic))state.topic=initialTopic;
   const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = (en,ar) => state.language==='ar'?ar:en;
   const i18n = {
-    tagline:'إشارات عالمية. أثر محلي.', intelligence:'الإحاطة', regions:'المناطق', topics:'المواضيع', research:'الأبحاث', system:'النظام',
+    tagline:'إشارات عالمية. أثر محلي.', intelligence:'الإحاطة', topics:'المواضيع', research:'الأبحاث', system:'النظام',
     eyebrow:'السعودية · ميامي · إحاطة عالمية', headline:'<strong>اعرف ما يهم</strong><br>قبل أن يضيع<br>وسط الضجيج.',
     description:'إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية.',
     attention:'إشارات تستدعي<br>الانتباه', signals:'إشارة فريدة<br>في هذه النسخة', clear:'مسح الفلاتر', actNow:'تحرّك الآن', latest:'أحدث الإشارات',
@@ -121,13 +121,11 @@
   const empty = (en='No matching signals in this snapshot.',ar='لا توجد إشارات مطابقة في هذه النسخة.') => `<p class="empty">${t(en,ar)}</p>`;
   const icon = name => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${({open:'<path d="M11 3h6v6m0-6-9 9M8 4H4v12h12v-4"/>',share:'<circle cx="5" cy="10" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="15" cy="16" r="2"/><path d="m7 9 6-4M7 11l6 4"/>',save:'<path d="M5 3h10v14l-5-3-5 3z"/>'})[name]}</svg>`;
   function menu() {
-    const places=Object.entries(regions).map(([name,v])=>`<button type="button" data-region="${esc(name)}" aria-pressed="${state.region===name}">${esc(t(name,v[1]))}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor"/></svg></button>`).join('');
     const options=Object.entries(topics).map(([name,v])=>`<button type="button" data-topic="${esc(name)}" aria-pressed="${state.topic===name}">${esc(t(name,v[1]))}</button>`).join('');
-    root.AIbriefFilters={places,options,apply};
+    root.AIbriefFilters={options,apply};
   }
   function apply(key,value){
-    if(key==='region'&&Object.hasOwn(regions,value))state.region=value;
-    else if(key==='topic'&&Object.hasOwn(topics,value))state.topic=value;
+    if(key==='topic'&&Object.hasOwn(topics,value))state.topic=value;
     else if(key==='source'&&value==='x'){state.rawSource='x';state.expanded=true;}
     else return;
     menu();render();$('latest').scrollIntoView({block:'start'});
@@ -136,7 +134,7 @@
     return `<button class="compact-story" type="button" data-story="${state.all.indexOf(s)}"><h3 dir="auto">${esc(short(title(s),150))}</h3><p dir="auto">${esc(short(summary(s),220))}</p><small><span>${esc(source(s))} · ${esc(confidence(s))}</span><time>${esc(time(eventTime(s)))}</time></small></button>`;
   }
   function render() {
-    const filtered=state.all.filter(s=>matches(s,state.region,state.topic,state.query) && (state.rawSource!=='x'||isX(s)));
+    const filtered=state.all.filter(s=>matches(s,'',state.topic,state.query) && (state.rawSource!=='x'||isX(s)));
     const actions=filtered.filter(actionable).sort((a,b)=>Number(b.action_score||b.score)-Number(a.action_score||a.score));
     const ranked=[...filtered].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
     $('actionCount').textContent=state.all.filter(actionable).length;
@@ -151,15 +149,16 @@
     const tickerItem=(s,duplicate=false)=>`<button class="signal-row" type="button" data-story="${state.all.indexOf(s)}"${duplicate?' tabindex="-1" aria-hidden="true"':''}><i class="dot"></i><span class="signal-copy"><span class="headline" dir="auto" title="${esc(headline(s))}">${esc(headline(s))}</span><span class="signal-meta"><strong>${esc(source(s))}</strong><time>${time(eventTime(s))}</time></span></span><span class="signal-arrow" aria-hidden="true">→</span></button>`;
     const tickerGroup=tickerSignals.map(s=>tickerItem(s)).join('');
     const tickerClone=tickerSignals.map(s=>tickerItem(s,true)).join('');
-    $('latestList').innerHTML=tickerSignals.length?`<div class="ticker-track${state.tickerPaused?' paused':''}"><div class="ticker-group">${tickerGroup}</div><div class="ticker-group" aria-hidden="true">${tickerClone}</div></div>`:empty();
+    const copy='<div class="ticker-group" aria-hidden="true">'+tickerClone+'</div>';
+    const repeats=Math.max(1,Math.ceil(innerWidth/(Math.max(1,tickerSignals.length)*430)));
+    $('latestList').innerHTML=tickerSignals.length?`<div class="ticker-track${state.tickerPaused?' paused':''}"><div class="ticker-group">${tickerGroup}</div>${copy.repeat(2*repeats-1)}</div>`:empty();
     $('latestCount').textContent=t(`${tickerSignals.length} live signals`,`عدد الإشارات المباشرة ${tickerSignals.length}`);
-    $('viewAll').textContent=state.tickerPaused?t('Resume','تشغيل'):t('Pause','إيقاف');
-    $('viewAll').setAttribute('aria-pressed',String(state.tickerPaused));
+    tickerControl();
     $('saudiList').innerHTML=filtered.filter(policy.saudi).slice(0,1).map(compact).join('')||empty('No Saudi signals match the current filters.','لا توجد إشارات سعودية مطابقة للفلاتر الحالية.');
     $('usList').innerHTML=ranked.filter(s=>matches(s,'United States')).slice(0,1).map(compact).join('')||empty();
     $('researchList').innerHTML=filtered.filter(s=>matches(s,'','Research')).slice(0,2).map(compact).join('')||empty();
-    $('filterbar').hidden=!(state.region||state.topic||state.query||state.rawSource==='x');
-    $('filterLabel').textContent=[state.region?t(state.region,regions[state.region][1]):'',state.topic?t(state.topic,topics[state.topic][1]):'',state.query,state.rawSource==='x'?'X':''].filter(Boolean).join(' · ')+` (${filtered.length})`;
+    $('filterbar').hidden=!(state.topic||state.query||state.rawSource==='x');
+    $('filterLabel').textContent=[state.topic?t(state.topic,topics[state.topic][1]):'',state.query,state.rawSource==='x'?'X':''].filter(Boolean).join(' · ')+` (${filtered.length})`;
     const old=!state.generated||Date.now()-Date.parse(state.generated)>48*3600000;
     $('snapshotStatus').textContent=state.failed.length?t('Some feeds unavailable','بعض المصادر غير متاحة'):old?t('Older snapshot · '+dateLabel(state.generated),'نسخة قديمة · '+dateLabel(state.generated)):t('Briefing updated · '+dateLabel(state.generated),'آخر تحديث للإحاطة · '+dateLabel(state.generated));
     if(state.saved?.length){
@@ -201,7 +200,7 @@
   document.addEventListener('click',async e=>{
     const b=e.target.closest('button');
     if(b?.dataset.topic)apply('topic',b.dataset.topic);
-    if(b?.hasAttribute('data-reset')){state.region='';state.topic='';state.query='';state.rawSource='all';$('search').value='';menu();render();}
+    if(b?.hasAttribute('data-reset')){state.topic='';state.query='';state.rawSource='all';$('search').value='';menu();render();}
     if(b?.hasAttribute('data-methodology')||b?.hasAttribute('data-about')){const method=b.hasAttribute('data-methodology');$('mobileDetailContent').innerHTML=`<h2 id="mobileDetailTitle">${method?t('Methodology','المنهجية'):t('About AIbrief','حول إحاطة')}</h2><p>${method?t('Single-source claims remain unverified. Corroborated claims require reviewed independent sources. Verified claims also require a primary source. Relevance scores do not measure truth. Counts represent unique records in the current snapshot.','الادعاءات أحادية المصدر تبقى غير مؤكدة. الدعم يحتاج مصادر مستقلة مراجعة، والتأكيد يحتاج أيضًا مصدرًا أوليًا. درجة الأهمية لا تقيس صحة الادعاء. الأعداد تمثل السجلات الفريدة في النسخة الحالية.'):t('AIbrief brings together public-source intelligence from Saudi Arabia, the United States and the world. Open any signal to inspect its original source and evidence.','تجمع إحاطة إشارات المصادر العامة من السعودية والولايات المتحدة والعالم. افتح أي إشارة لمراجعة المصدر الأصلي والأدلة.')}</p>`;if(!$('detailDialog').open)$('detailDialog').showModal();}
     if(b?.dataset.language)language(b.dataset.language);
     if(b?.hasAttribute('data-story'))select(Number(b.dataset.story));
@@ -212,7 +211,21 @@
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(other=>{if(other!==d)other.open=false;});}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
   $('search').addEventListener('input',e=>{state.query=e.target.value;render();});
-  $('viewAll').addEventListener('click',()=>{state.tickerPaused=!state.tickerPaused;render();});
+  function tickerControl(){
+    const track=$('latestList').querySelector('.ticker-track');
+    track?.classList.toggle('paused',state.tickerPaused);
+    if(track){
+      track.style.animationDuration=Math.max(6,track.offsetWidth/104)+'s';
+      if(!state.tickerPaused)$('latestList').scrollLeft=0;
+    }
+    $('viewAll').disabled=!track;
+    $('viewAll').textContent=state.tickerPaused?t('Resume','تشغيل'):t('Pause','إيقاف');
+    $('viewAll').setAttribute('aria-pressed',String(state.tickerPaused));
+  }
+  $('viewAll').addEventListener('click',()=>{state.tickerPaused=!state.tickerPaused;tickerControl();});
+  root.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{
+    if(e.matches){state.tickerPaused=true;tickerControl()}
+  });
   $('closeInspector').addEventListener('click',()=>$('workspace').classList.add('inspector-closed'));
   $('detailDialog').querySelector('.close-dialog').addEventListener('click',()=>$('detailDialog').close());
   const snapshots=new Map();
@@ -268,7 +281,7 @@
       state.all=main?.saved&&!x?.saved?policy.combine(state.x,state.main):policy.combine(state.main,state.x);
       if(world?.rows&&Date.now()-Date.parse(world.stamp)>86400000&&!world.saved)state.saved.push(['World',world.stamp]);
       if(world?.rows)state.all=policy.combine(state.all,world.rows.filter(s=>s.world&&Object.hasOwn(worldTopics,s.topic)&&Date.parse(eventTime(s))<=Date.now()));
-      const visible=state.all.filter(s=>matches(s,state.region,state.topic,state.query)&&(state.rawSource!=='x'||isX(s)));
+      const visible=state.all.filter(s=>matches(s,'',state.topic,state.query)&&(state.rawSource!=='x'||isX(s)));
       const current=visible.find(s=>s.url===previous)||[...visible].sort((a,b)=>b.score-a.score)[0];
       state.selected=current?state.all.indexOf(current):null;
       menu();render();
