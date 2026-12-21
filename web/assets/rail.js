@@ -8,7 +8,7 @@
  ['/system/','حالة النظام','System','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
  ['/board/','لوحة المهام','Tasks','M2 6l2 2 4-5M11 6h10M2 15l2 2 4-5M11 15h10M11 20h8'],
  ['/board/#timeline','المتابعة الزمنية','Timeline','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3'],
- ['/?feed=x100','موجز','Digest'],
+ ['/?feed=x100','موجز','Digest','M4 4h16v16H4zM8 8h8M8 12h8M8 16h4'],
  ['/about/','عن إحاطة','About','M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v6M12 7h.1']
  ];
  const groups=[
@@ -135,7 +135,37 @@
  /* V3 floating navigation */
  #sidebar,.peek{--lime:#224a93;color:#14233e;background:linear-gradient(145deg,#ffffffb8,#c6d9ee99 55%,#edf5fbc9);border:1px solid #ffffffbf;backdrop-filter:blur(15px) saturate(155%);-webkit-backdrop-filter:blur(15px) saturate(155%);box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px #ffffff80,inset 0 -1px 1px #637d9b55,0 12px 36px #14233e24}
  #sidebar{z-index:70;display:flex;flex-direction:column;inset-block:calc(var(--bar) + 14px) 16px;inset-inline:16px auto;margin:0;width:min(300px,100vw - 16px);height:auto;padding:8px;border-radius:22px;transition:width .32s cubic-bezier(.2,.8,.2,1)}
- #sidebar:not(.mini){background-color:#e8eff7de}
+ /* Shared frosted surface for the push-down menu and both rail widths. */
+ #sidebar,.bar,#drop{
+  color-scheme:light;color:#112746;
+  background:linear-gradient(125deg,#ffffffa8,#d1e4fa94 54%,#eff9ff9c);
+  -webkit-backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
+  backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
+  border:1px solid #ffffffb8;
+  box-shadow:inset 0 1px 1px #ffffffdb,inset 0 -1px 1px #567aa233,0 10px 30px #112a4c1a
+ }
+ .bar{box-shadow:inset 0 -1px #6687ad30,0 3px 14px #1535530d}
+ #drop{border-radius:0 0 24px 24px}
+ #outside{background:#203f641c}
+ #drop header{border-color:#29496d2b}
+ #drop em,#drop h2,#drop nav svg{color:#245290}
+ #drop h2{font-weight:650;padding-inline:10px}
+ #drop nav a{justify-content:flex-start;border-radius:12px;padding-inline:10px;font-weight:500;min-height:46px}
+ #drop nav a:after{content:none}
+ #drop nav a:is(:hover,:focus-visible,[aria-current]),#close:hover,#toggle:hover{
+  background:#ffffff85;color:#143e80;box-shadow:inset 0 0 0 1px #fff9,0 3px 9px #2543680a
+ }
+ #drop nav a[aria-current]{font-weight:700}
+ #drop nav a[aria-current]:after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;margin-inline-start:auto}
+ #close,#toggle{border-radius:24px;padding-inline:8px;min-height:42px}
+ #drop :focus-visible,.bar :focus-visible,#sidebar :focus-visible{outline:2px solid #164888;outline-offset:-2px}
+ @media(max-width:680px){
+  #drop{padding-inline:12px}
+  #drop nav section{column-gap:4px}
+  #drop nav a{gap:6px;padding-inline:6px;font-size:14px}
+  #drop nav svg{width:17px;height:17px}
+ }
+ @media(max-width:365px){#drop nav a[aria-current]:after{display:none}}
  #sidebar.mini{width:58px}
  #sidebar[inert]{visibility:hidden}
  #sidebar .links{overflow-x:hidden;scrollbar-color:#738caf7a transparent}
@@ -155,7 +185,12 @@
  .badge,#sideToggle,#toggle svg,#close svg{background:#dce9ff;color:#224782}
  .peek{background-color:#edf4fbe6}
  @media(max-width:700px){#sidebar{inset-inline-start:8px;inset-block:calc(var(--bar) + 10px) max(10px,env(safe-area-inset-bottom));padding:4px}#sidebar.mini{width:50px}}
- @supports not (backdrop-filter:blur(1px)){#sidebar,.peek{background:#e8eff7}}
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #sidebar,.bar,#drop,.peek{background:#e8eff7}
+ }
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  #sidebar,.bar,#drop,.peek{background:#edf4fb;-webkit-backdrop-filter:none;backdrop-filter:none}
+ }
  </style>
  <div class="bar"><div class="where"><span></span></div><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>
@@ -181,7 +216,7 @@
   function link(i){
    const [url,a,e,d]=items[i],target=new URL(url,location.origin);
    target.searchParams.set('lang',ar?'ar':'en');
-   return '<a aria-label="'+t(a,e)+'" title="'+t(a,e)+'" href="'+target.href+'" '+(here===url?'aria-current="page"':'')+'>'+t(a,e)+'</a>';
+   return '<a aria-label="'+t(a,e)+'" title="'+t(a,e)+'" href="'+target.href+'" '+(here===url?'aria-current="page"':'')+'>'+icon(d)+t(a,e)+'</a>';
   }
   rail.setAttribute('aria-label',side.title);
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
