@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:05:24Z",
+  "generated_at": "2026-12-22T18:25:19Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,32 +7,26 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.3333,
-  "primary_source_link_rate": 0.8333,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-22T00:05:24Z",
+  "latest_successful_run": "2026-12-22T18:25:19Z",
   "highest_ranked_signal": {
-    "id": "twitter-031",
-    "title": "@EpochAIResearch: RoboDojo-Sim (LLM + harness) measures how well AI agents can control a simulated bimanual robotic manipulation setup to complete 42 tabletop",
-    "action_score": 76.0,
-    "url": "https://x.com/EpochAIResearch/status/2135134535226675315"
+    "id": "arxiv-016",
+    "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+    "action_score": 82.0,
+    "url": "https://arxiv.org/abs/2612.35488v1"
   },
   "source_contribution": {
-    "twitter": 5,
-    "github": 5,
-    "hackernews": 1,
-    "google-news": 1
+    "arxiv": 5,
+    "github": 7
   },
   "failed_sources": [
     {
-      "source": "AcademicAgent",
-      "reason": "HTTP Error 429: Unknown Error"
-    },
-    {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 880)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 889)"
     }
   ],
-  "runtime_seconds": 55.087,
+  "runtime_seconds": 42.555,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -67,7 +61,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 5,
+    "public_x_signals": 0,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -92,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-22T00:05:24Z",
+    "planned_at": "2026-12-22T18:25:19Z",
     "production_threshold": 70.0
   }
 }
