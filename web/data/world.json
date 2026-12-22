@@ -2,46 +2,588 @@
   "trending_urls": [
     "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQenhxV2g5RWRoeTF6dFNtcXBpN1ZHZjJvVVNEbkZwQW56SVk2ZTM1Y2tScXdMbTliNTM3VTRZR3JjYnRVRks4aUdfc1JNdmJRTGlDbzlsTW9XeWQ0c3p0SDN0WmJqTzdIWWNwdENxdzZrMHY0NHZYRHl2NTBzMkNGLWlsVW5BNEoyWWF6QmtnRVhxRkNQLVF2MWloYXJzNU5lYVVycWd6Z1BjN05PZEJmRHRlUG11LWYwLXJ5YTNXT3ZZUUlRcDBFRTJ6Y3lvS3N1YXlRdm1fUy11Q3c?oc=5",
     "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOZHlxLUFnT3hNYTNsbXZ4STMzaHVvZzBEcjB5YVNlMUJKV2p1ckpPcjFLZUF0VlpOM09yamF6YkdUVWZNd0REOEdLcGhtNWlqb3h6TkZULWgwb3UtTkxCOHRhNW1WU0pIUVBiVjZvYnRFMGU2MC1UT25vZktqaS1CY1Q0OHFFSDJwQWtxQXFCMFpHaUFfb3hGblZTaHNsaGE5WGgyUUtibWFLMmZkSEpsWE15NkxaQmlCMkdHMk0zOUhxMzd1SzByNUkzZHZFdzNBakZfMHQybFB6YmJ6RjE1UA?oc=5",
-    "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdzQ3a1RFei1FTC1CeUlIaGNEZUZwb3F3MTMtUGVUZ29YQUFlNDYwS0ZJVWtqWFdyWFdkSVQzSDRaR2R2MjIyek9zaVc0ZE1oenVUNE5kczctVXBXRFV4QXNUelJGN0VreWpvTWxpb1BkaTZWTU03Y0NKempnM2lnY1ZReUdFWGg2Y3hod0lMOTBTVGZKQlJxQnByazhncWNvcncwQnc2cHhnY1RSUW45Y0gwLXlMekIwRU1VdUNtT2FaNGN4aWZLWXZPRXEtSHhJNXNnUHJzeUVVVldZT2tla1lGZDFyTjRkaWNQazFjYjnSAfYBQVVfeXFMT1FqVU1BRGJOTVdNejhrYnFQWmdjTFBtOTVGN3dGbUtjMDBWc0tMY2d1cUZVNWxtV2ctc1ZtZGZqcmZBMHlIdWJLTEg3ckFrd1dIUmZySkltWHhWaWxlT3ZKLVJzTlE2ZU5rZ1lWeHZ4ZmRBZ1pTN2VBdjRoQ3U1dFM2MzYxWGd1OU5tdks1bEU2R18tdnh1dFlPRk5fcC1vUDdsLXMxelpjamU2UElpbTBnR2sxNnpzRUk3a0FSS3ZET1JyS19ob2dpWHY2bzhuZ2lhcEJ2dnRkTldqY1lNVmxlb3V2cG5obVBtcEpfeFNVMWM5RnRR?oc=5",
-    "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPSjlpMUR3a0pfX2QxRGpBWHFTOHN5dVhPVFBMR21ISThTSi1FM0NaTFlWTVh0RnNiYW9WV1JhdmZrbmlnQTQ1YURtZHZUUjZYYndSYjliVGF0Z3RJeU9mbnh5QlVUMEVueVZSZXk2djJ1UUdHMzdiSmFfdG5XQTR3RDdSbVhpRXJKUEF3N3VZdWpjbFJ2TUpBVWh0N2dJazk5RGVvbVJtQWRnVThjVDFpMzZLTEl6bDlId01XeksyWnJsWGFaUmRpeFVFME5fUS1VWUJjTEhYZ2V5a01qcUtweEpBcV9ENHM2ZTFCYWF2eVlpQQ?oc=5",
-    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WUl9Gc3RDdDlSWllGc0RwM3RVMFFNS3Frakg0T2lONGROTGRYZi1ZaVlEYnlfTlpuQlBoeUJ3NW8za2VwTzZ3NFRZQVVWNDZFUDJvR3hSU2RxOWNDUGEtUjZKaGFMY1U?oc=5",
-    "https://news.google.com/rss/articles/CBMib0FVX3lxTE5YdG8tNnQ2aVNRWjd6QTNPNE5ENFZsR256MHNwOHV4Q0hrX2dROHJibUh1dGs3dm9ZYkFMb0t1SVZENFhpb3pteDlJdExiWWQzV2pZbFBhb1ViTFRWRjJIbmxKZlZvWkJCWkRlNGNpRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNX21PanlBWGlic2N6MzBjN1hnT05nVzNIRUZDLXYxRzlUME4yMDk3Yi1NaUp0bUl1OFRwUTZESDZzeTZhLUxnb1d3ZW1jRlBIUWV0bDBCS3QyU1RqdjM3Sk9JU3JrdS1fdDNnc25OUkNSUGpQYUtnVG9EdERwbGlLRm4wNVhCNjNfckVDUVdpSDVzNTJ0QmU1bTVZSHVsWjE2aC1lQUxobERYbGZFUHQ0bzViRGVZYVlpOXhsNHRUOWd3QXhqemI5TmNJWFVQZFlmX3VVekx0a0I0TTc5bHhpMkJITHl5NVlzWThrdHlpNmNwWlpPOFVN0gH8AUFVX3lxTE9MTFZWbV84cVo0WDJCS3pkeG0tZ1p1amNCVGVubHpqWkp0czNPM2N4WjBHakx0ZmFyRkhPcWdLMk1PcFQyX0hCZFU3ZVZlQnBWSEc4M0NZRzlpOVFabEd1T1RKMlZPa09DZDdNaW9NTlZLRlA4WmY3aEJZemRzeGFkc2d2TFE1NnU2M3Jfdnd6UTlGdzE2Q2psemJOV2U0aUYzY1dpOVZiWlRCR3J6QllZZzdYWVltRjU5bWo2bGxvTUJxR3Q4VHh3aVhrU2YxT1pkdlByb1JKMXhUNkRCbGV1NW81cHRzUFlXcUxmNXgwc2ZaZWZuNE5UeUc2Uw?oc=5",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94bG4takNDeEZCblZ0WGRXaG92Y2k4WndXWVlVRGFfWXVyN0d5Y1NKYWFIUmZUN3FwdFNLX3VkOWk2SFBCOWhiaVRGaElZN25WbzQ3a2o2Vk5GZE0?oc=5",
     "https://news.google.com/rss/articles/CBMibkFVX3lxTFB0eXVoY0didUYzSTQtMmNhRFVvMTZ3ZHZiTURWd0hQOHRMd0haa2ZHR1pURkl0Qnk2LWU0UkR3YllxT2drQ1hSUFFWV2owQ0ZleFdOd1VoX0xnckxCMXRRMjJhQUFxa016RV90MzB3?oc=5",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTE1UNnRHVXpCelhOOU5YUzRabHVvclJhRjlRZFJESUVsa3BrV05tNjhRdFZpWmhhdlFZV2hHclVXTGZTT1ZIRlpYdV9aSVhRR0dmUUNEbTc1N1E3My1jQWZKX1FJV1g3Z0hidkd3VWc1bDFKci03ZUY4WQ?oc=5",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJX2ZzREpKZUlFMUJrTjNLSDUwTTNzb1ZNZE1OWW92VU1EWUJ3cjhMUkRHc2ZGM3FHTVhEM2ZyZ29fLWMxbFdxSGdLbU15aEdCaGdpdnZzczlPM1g2aGxRX2hfNDh1aU1oOVFKbGJSRDhqRTg5dDFzQw?oc=5",
     "https://news.google.com/rss/articles/CBMiekFVX3lxTFB0bkRLZmFac3pzLXlfUWp4MVhrYzNicEhOcENPSFlabXFiWDB6QU5PU3lsRzRBSUVnemlqWnJRTUtUUENsMEhoeDVzVGpFeVltelh5Q0Z1VGxMdTQwaUVUb21wN1FOTGhGbkZIOUx3V2s0dFdUNTJCYVBB?oc=5",
-    "https://news.google.com/rss/articles/CBMifEFVX3lxTE90OEZCWkNhYUlrT3JsWG96N3BKUjBMLU41dzBQZGhRalJBWURwR0F6Qy1tU0RUVjhJVk9Vc1JianFrVHBRcWcxZTkzWnN6dTFsUDJ1elRmWmZjNnpqZm9WdUVXVVFHeE1Vb25jb2xYMkJOV3R3N2F1SXZvajk?oc=5",
-    "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT2tWdXQxSlM5UU5QVjRpLUt3SjdXN08yZ29BTDN6TDQ3dGw1VVZlOWlOQ2h4VEZXM3lyNWpUb0xvSTdpUmtDU0prUlYtRHBsOFZqSkt2cjBtTGo1RUFpSjN6T0FZdG0wcDUwQTF5ZGR1ZmhXTkhMWnhrOWt5ektlWEVB0gGHAUFVX3lxTE5FUFUyM1VybXJQSlFEamRBY1BndTFHWGRObklKeXp3WXVCUjVSdGk3bFJJb0M0eVRXR1VzdmlfWmRJOTZDS1dIXy04c1gxUHB1T1U5UzVjWUZJSmVTRm1uUWFId1Y3ZjIySnBPRm1uaVY1a1JxdGZ3d29hTHhtTlpPMHJsWE9sOA?oc=5",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbVBHanpjZGZaLWk3d05GN2ViUVpyTmtOaWdTTmRCdklRbm5ieFVJcUFEV181R0t0XzF0QlotU1czR2V6VUhKUFVMam55MURrOHRHSDhDcHlUeldHMEJUNFR5QkR1RF9EUEhUajlXRUxyRDc1Y0dtekxNRnBDdW9PaHdNVQ?oc=5",
     "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUXp6MzlPQjVDNHN4OHk4aEpjYjVPNHM3YTRvS0pJTkJzREZaNUtJZy1xMnNIaDBKMFRvbkVRc01EanBGbVZNQm5IZGhhYmd2Szc3cldRTHdzYTlmNGh0XzdwVlAyejd2SWhtSzJmMTlQaFNRM3JuVmR1NGtTSXhYYVJPSQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQd2VHamZFaUU4MUdUOTBnVGVUTG9jSUMxUWw5azY5NFRSUkNjM3JuRW5NdjhfckdQUm0wZ1RkQ2RlbDF0UGhUY0NnQ1dNZHJkcHNZeDd2b1JsaFFIUWJ2T0NnRTlYQVhoM2ZBSlMtNUdYMVZMQ0x6Q3BIX2E0WDJzRFNtLVFWRmpN?oc=5",
     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTHlnMld5dUFETEJnUUI5QnJtb0pwUExpR0hqbW00UTdjOEx1TU9rdHZodG1Pc0J4bkxheVpNRjdXNnRrNmxoQUp5eDRpanZOMWVVRnRWWlVWVlN2M29lWmhmN1VRREFqdUJtVVVWLXM3WER6NVhLcHp2dERvSEFFVTE2ai03VkxlRjRV?oc=5",
     "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHA1R1c1bXVsM29QOTBmYU9RbUtLbV9NaTRuWFZFUElSUDc5djB4LXpSTVUxSDJMNmYycW5wUkVkM3pFRTgzZTB0WURJTEJxQmJLaGN3Y3F4VXdNalhlX05XMGpqMEh3b2RialZFcmdVZHhtWlN4N21MSHhEVFhPTWRVQTM0QnloRWsxUA?oc=5",
-    "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSWl2Mk1fNEhNRm1Jd3B6ZUlyaGlib2hWNXVBSi1nWjljRmMteTZ2SjFBeHJIbVBwYlJsUWg5TTJuUlRxRE83QlVqUmxoSUt0R0JRSWFrUDN4Z3ctYjJBZU5uc1lKa1lMVlJPYVFsa1JJcHRXRDVYV1BDNTFCYzBadEhCemR2M0tlOHBEUA?oc=5",
-    "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZkJFSmJOU2JPamI2Z0JBTkJuYkxualZ4aTBsSUxmNG84TWc5TDJ0b3FxYlRuMjZlMDltcURxaUs5ZDBzZU9Wd1hSdEZmLUNxTDRJNGg0akFmNEpyTkYyRjRkU2FIRm05akNCdWtsM1NDdWYwVXZjbUYxQVA5T0YxZ1dtcGkyckZqc3VlbmlR?oc=5",
-    "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdzlrNDdTNjNkYjkyc1ZmVkZ2LUFIQXkwM1Vob1d1bWM1WHBoU01TQnRJSEE1UmhhTHAtRFdhXzAwX3hmQUNzcUVpb1BEQzZ0NE1IMHlDOW9qMVY5d2ZxQnFGXy01UE9XWDg2ZVFFTjJLb3RqeEZHRWNRNlBEYjdDbkpXVGE3Y1NCemxlN3M3OW5xZw?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxONTJkUjBJNkFrdS1fLXNRSjVMXzVxbW96SVZVekQ4ZDJkdlZ1NEwtdjFNM2tBZFJXTnRnN3VKbU0xRUZvRFNONWRzeUdfVVRCek5PTEFoVUxWRngzTEcwQjlnSGFSZVQzQjNuZWJPQjM5WEdvY3UzU3RoZnFlQndZRHVSRk54eWNJd1JVQzZUV0JBUQ?oc=5",
     "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZzB5YVZFTUZ0dkI1XzM4Qm1FVFdtTG5LYWc4dDJCbGdzOXZsRllnMmZxR1JtNEdtamtBRUpFX3h0VkxNdGxvQzd2c3p3MHN0OHhMYXRtZ0FJQ19PN0FiWnc3cmZ6M3ZoZFI4WTQ2ZkRfTWcwZHRsXzdVTWhiWWhEMUczekZBTTN0b3dXd2xWSVFfSEU?oc=5",
-    "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMm9YN0EwRnpRWmNsZjZkUkh0bDE3YllwbGxlcV9qWWY3Ynd2bVNXUXhGNVg0SFNMd2VvZ3dVZGVLUW1iMkhEZHI2Q2lFaTRrVVdjLXl2ZzZTRkN5VUg0eGJ0M0h0M3NIRUdYRUhoeDdzZVh1VHZCOW0tRUhpMk16TVpEaDhtRUwyWFJJT1RwazN3XzJR?oc=5",
-    "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTnZzNFY2cTVWRnBtSEpJNXJJeS1HRjBYanJqRzNpSGxMU21HclJxOERDMWQtdEdpTFZnUkpQcEpSdjhiRzNUZE5kYTNLMzJBZTJodUxwS2JrUGhlWFVpX0VCdVpkSnRqak1ldkZBZHlhNVZMdmpBYXBkZDRBbWdITk5sd0xtUGNsSU1uX3lGTDlvaHkxVGJR?oc=5",
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOGgtNlZIa2MtWGYwWVpVMzBCM25Ubjc0NmwyZVE0X2MxQ1BMOVNoWGs1TkRXejZsLUpDSVlXMk1UTjBxWkJ1ODMxTWNyM0RyZGlRVTlmenBZRTY2ZDVxTTFobDNKN3EtdE1VYXZ1cXM0ZUw4YmNIdEc0aXlFd2paM1lUSC0xS2ZUNHF3dUE4VUNVT3BWcEE?oc=5",
     "https://news.google.com/rss/articles/CBMimAJBVV95cUxPT1VGdzNrek1idjA3VXhSYmUzQUJyR1U1MGlRNUI1Ti14VkxIQjVLLUtkYzVhZkMtdXZVSV84RmpOcnBZTDB4eEVxbzhRQnBrMjFpN3k0WEFCSGcyZy16WDZ3dTdwblRkREh0LUF3di13d2J2WlhXa3h3Q2tVREZzSVZva0Q3YnNJaDc2ZTNQZElfVlB5QTlSUmhPZXE1Rlg1a0tWNGZzbnNHY2FIQ01JdzFmcUFDQ0xnRW8zdENpMWwxWXh5a3psdWEzTXc4M0xETEZpdWQ4Z25vangyTGhCZEp1U1ZNMnNhcU5RSzlGWWpDT1pfNktLZHU0VVdhZ1RyUm85THhUR3o1Sk9BZnYzT2tDZjRWenEx0gGeAkFVX3lxTFBjN1U4RDhLVEpUNlFnTVlYWjB4VVdUMk9Oc1QzQzBHUUFsTm10M2p0RVNXYkhWeXgtS0NIcW93a0dNNWdFMGx6empzeW4xQkNVaUQwdHR2LVRNVnI0YU1JTzFsTUlkWGRaZDNBSHpZZ2E2SnlmWVkzNXlxT0ZBckN4Qm1qUVhSLUVXTUhOQXJnNWpJVjFzbVVRdW1mc2tiMDdjbk1CSTVKZlIxUVJDeG1KWWtXX2xIM1A0ZGlPTXNab0YyZGtkT3pYRXhmT0IzQWh5TEh0dWJmT1B2MS1uSG12VmhRUTNueEx2TTFRVlZLY1pMMFBHbzc2UDNtNFNEY042UEZaaC0taXVKTmZ6Y2hPNHNaSGhPWW5HUjdHbFE?oc=5",
-    "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2pZeVM2YU91eFBCRDJGVkhvTlVzUTlmQ0JuRi1UOVgtdm1RR3drV0pKT2o5UnZvamlVYVZhVHFCWElScEY0aHF2Um8yaVJWZkpFbVBCelgySll5OE9EM0VfTkpzYjlaTktZR0VNU0xmUGY1RVZhaDJEZHNwNFBSclZtVHdCR1p0UnFyRTR6YmNXemxVM0lXalFQcDZhXy1MYkNkd2xSbw?oc=5",
-    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONEp1RVZzcklvZW1sTWtyUTNEZW0yMjVzT1RrN2JoMlhLWUl1eGFVWnE1VWJJcmFPQ3RfeUY2d0YtTDJKUWFQMk9wVllYUnRHSmpSZ01WX2dnMld3QTNIWG9GZHFqQzl6aGZYMk4tU296ZkgtRmFfZ0w3VmtQUXJzZHBHX3JSbWM4M0FXOHhxZVlUUS14YjFuRTlLdUxNemJ0aENWNExfWktfeEViWUFZMmNha2tfYVZM?oc=5",
+    "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUW9fSVVFU1ZpMDhoaHlELS1RLUpWM005Ukp0MVZacHpqLUt1MWFyWjh5V08taG15al9WZ2RPT25iQlhwMVVUNGljYy15ZUk1Qzh6ZlprZXowTklmTnFfVEVjUWoxQkF0Slh2WHp0Z19BaVBqbXk4U2J6VG9tejVuUUxLb2M2SXNyMTh0X1prbVh0Y2hfcWJ4ZUN3NDZDanUzWDNMUjZn?oc=5",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUUxmY1h1Q2hiWmZ4ancxR2NmVDlhYmhhS3dTUDdLZ3JQV2hIWmdFdk9jUGpXNlhqZmVkZ2FzU2hSakFUSkhubWpFY0plQjViRVVYWHgxMmYzZzU5dllwRjFUTnVGekFxZl9mZ0M3UkNPV1pEaTROQmdTSmZmS2s4cFV2TTFLUDRZeThON0g5REk4Vjk0eXZWbDMtdFpkZThObFJTX0xnNA?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxNODBFOEhIVjdJMXZxdHdlS1FOc1dYaFVneldzazRYTDlIUjdYV2w1eVQycERSOHJKZVB3MFJvQ2E1OFhzNkVxa01oVU5FLVBPNEpsdUhqVmxoaTVIaERZZTNrRFZPMGtxLTd5LURvSjNHemFBYk83ekRvZldzUnFTbFBMQmlQazZPMFIyNW01RUQ4eTRnMlpjRXZtUUpuQzlkZnBUWEZBTEZKaW53WVdxVw?oc=5",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb2hYTHdsb3E3a24wVTcycVNnV0V3VWpSTE5fX0g3V0d2cUVVbXhoRk51UTN6VDl4SEV0bHM5dm5VbElQd21ianF1N2pYZ2dxbXZOdUZ5M0lBOWxqQy1xQXRsTmI1dkFNbDhKUHdnbVFHQ1FWMlRpTFVSV2g4aFpMYVFXR2JJWEJKMWlGLTgtRHhjQXRadmJDSW1DWlo2UDV1dnl6RnFUeHkzWGhMdXFQTW9rcw?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxORWlQRTg0cjJBTDlsRlNtTXZPRXE5MzhUTlBuMzlXbmx0Mm1PR1lVZDlyNkJBUEU2aGxsUndvQ2ZiQUFyZ0hoT184dnBjVkFXc2tRb0pHVlU0SnRvR0RrNEIwVzR3VkxWN1phUlBfQS1BUjZHTG5lemJjNm55YmtBUjVDeVo2V0xLeEZxbkc2UFkybG9SQ2hMQkVBVFVfR1pKVWtoa0dzUmxxUG1NYWtPZEE3TDA?oc=5",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcjZacXNsaFlTUHJWNmk3YXY5a2JXa2dTa0w1UWJoZ1ktblJlNW5BR0VWQVJvREZUb05FSTBoYzRRVko1VGxicFNMZ2lOSUd4cWpnUHJQSk15NERJaTZSV2ZKdjJ6aFB2Y3BxR3lUZHc4Q1ZfVFItRDgyTnZpbmJBcnFpb3JPUUpzMDFyZU5EY3BRYWdoWHdfNmdwZjA0ZjBIYWROOWVBcUNTTDQ3MnV5T0ZZNG1ReGM?oc=5",
     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUlFhR19RT3lZdmZSY2RGaGRCdmh6WUpHVG1KTUhjTFhXWl9LWS10VEZfZ0NzQ09JZmdqRjFubGw2eHFCX0FQTXd4djZRQzFjazFMUEhxdVQ5bDM2dmtCNHBxZ2FDcGtOdVhnQ20wMGFyci1mV0JMUEQ0ODQ5Qmh1ckRSYTlzb2tLeFo4SktFdUs0bWZYZFphZ3dBVFA5Z0czblZZeHVKX2VtclBBNVlPS3hvVW4zells?oc=5",
     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR3Y2bndueGxycm5aRW1OYng0ZEVNZDRrbzU0QlJSWW8wdkNIVTJmMUlfSjBndi1kdnVRNEZZZVBka09MUUJmSGRITWs0TVhIMEFuZWlVbjd4NmVYR0kwbWtuLURQZWlsS1phNXpNNFNkYTEyQm05U3J2TGduU29lVDNTa1g3ZTd6RWlvY01yWFFKeU5id2FfRlZFc21HZU0xdHlUSm94ZjlpSmlRYk5kdzhvX0czemk4RGdr?oc=5",
-    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRkZrWkpjRHpvSlJmZHh0Z00tUzI5OEN4WjMwUXh2N1JZVF9DT2RlTjBuekV3X0FUZ0lpMVNxZGhDTENMNHVFVGdITFNFUmJTU0VMTGkwei1QbUd2Yl95M0Yxc19kdXQ0d1RfZ2FXREQ3a0Y1MFVUQWVoTnFVOGd3V2drLW5XSmgybjI2ZGZvYW5CSVk0WUYwbWYxQ1NFVUVTNWdWeklBa2FoZ3ZXRG93SnBTZV9vbWROSTRTQ0t2MA?oc=5",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOUVlcGFlQjlzOXBsOF9xVkgxUHBLZFJSNndZLWVwa3pzc3dpRFhUTGRsSUxSYmNJejF1cDNxU3lkQXJoVWl5TThJV1FvQ2VORk80Sjd5cjJJd2xYdTJ1VUZ0Mk9jTEg0OGZqUkNNVHdQMmhtNUREc0RobGlqM3UwMGFVa0NZaEJRbjZ5Mjk2R3cydlkwTEtvYks1TkFvVU9xc0ZCYS1CZDI5VU0tYVNJM25FaVdjNXJBOFNJ?oc=5",
     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWhuVm5IQkM5NXk1enQ5YlhONUVNUVpKUHJPQXJTS1FKUkJhZW9fUUFoX0VVSHVDcFBkbzN4Ni1RVEVtLUdydkllUDJwbUdENmVJZF9fVHhsbjFlZEE3MVVjMktwMmxkQXgtd3FxWWpseU1XVjlNWWRmZ3JQMnFqX3FGWUI0aVlIZ1pybmNSUGhfajlRakU4YTFlQUFUcG9sUW1GSGVEazVGbkc5RVhJdmJoWnBqN2lHTTU0WGVjRU4?oc=5",
-    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+    "https://simonwillison.net/2026/Dec/21/claude-5-6/"
   ],
-  "generated_at": "2026-12-21T22:53:01.338869+00:00",
-  "status": "ok",
-  "feeds_ok": 59,
+  "generated_at": "2026-12-22T03:40:13.064808+00:00",
+  "status": "partial",
+  "feeds_ok": 58,
   "feeds_total": 59,
-  "feeds_failed": [],
+  "feeds_failed": [
+    "news"
+  ],
   "stories": [
     {
       "title": "Signal · الخدمة تعمل بحسب صفحة الحالة",
       "url": "https://status.signal.org/",
       "source": "Signal Status",
       "topic": "Signal",
-      "sourcePublishedAt": "2026-12-21T22:52:57.238268+00:00",
+      "sourcePublishedAt": "2026-12-22T03:40:08.784598+00:00",
       "score": 35,
       "content": "Signal Status",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Sam Altman calls on cryptographers to help build a safer internet with AI",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KRVRFV29RZVpMRkZWUGgtQmdFaDJLc3dqa240RDVoQkRMZ01FUE10OWo5TUNsT25kYXBhdTJJVDVnbTBoSmluUjJieGdHbFAwTko4OWh3?oc=5",
+      "source": "Cryptonews.net",
+      "topic": "AIVoices",
+      "sourcePublishedAt": "2026-12-22T03:06:57+00:00",
+      "score": 35,
+      "content": "Cryptonews.net",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic unveils new safeguards to curb AI autonomy, self-improvement",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTml6bjQxRmhLRmh2Z1Z6bFVNbzZlRnBXdFRSR0ZUUVl1QTRDY3hjM3NhWlhNc2xoTmVTalgtRUlsbzBLZTAwRUZ3ZWFlQ3BCVHd1XzlaLTVFWFJDaGl0UXVnb2QwUXotdnZrTHZ0LVNVdHk0ckNYQmNNdnR2UDBXSVlkSlB5eVJublhKVEw1V29DMkkyQ2dUUzdlaGJxWU1LTGNPamlB?oc=5",
+      "source": "Reuters",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-22T03:05:51+00:00",
+      "score": 35,
+      "content": "Reuters",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Sam Altman’s $30M doomsday compound sparks calls for AI crackdown: ‘This isn’t normal’",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUUxmY1h1Q2hiWmZ4ancxR2NmVDlhYmhhS3dTUDdLZ3JQV2hIWmdFdk9jUGpXNlhqZmVkZ2FzU2hSakFUSkhubWpFY0plQjViRVVYWHgxMmYzZzU5dllwRjFUTnVGekFxZl9mZ0M3UkNPV1pEaTROQmdTSmZmS2s4cFV2TTFLUDRZeThON0g5REk4Vjk0eXZWbDMtdFpkZThObFJTX0xnNA?oc=5",
+      "source": "New York Post",
+      "topic": "AIVoices",
+      "sourcePublishedAt": "2026-12-22T03:00:00+00:00",
+      "score": 35,
+      "content": "New York Post",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "goodmai/LFM2.5-24B-A2B-MLX-4bit",
+      "url": "https://huggingface.co/goodmai/LFM2.5-24B-A2B-MLX-4bit",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:other",
+      "sourcePublishedAt": "2026-12-22T02:51:39+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "goodmai/LFM2.5-8B-A1B-MLX-4bit",
+      "url": "https://huggingface.co/goodmai/LFM2.5-8B-A1B-MLX-4bit",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:other",
+      "sourcePublishedAt": "2026-12-22T02:51:27+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "An OpenAI model took it upon itself to write poems and plan a wedding. Here’s what to know",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNWJyZmlLX09WbFB5V0ZDRnFpUTFjXzNfaC1XZ0JoUXAwTzRRZ0RkR3UxMmhSdjhDazFwam9zNVktajVjVGJINkIzOVltc0pwOWZhMExyWWdYUmdiWDJ4VWxxdk9jQ3E0Q2s3ZEpxRVlqc3owQy1pdzVfRVZtYkt5YU5na1gxeHgyX1dycjJoLUxTWGxLVllsOUpVYUh4blhvZVA5emdkcXlleF9hWDZ2cnlESmEyWXA3bktHd1Yxbkc3WHhzVmpNMXFOSlN1bUoyM3YyQk5MWHNjZlZzaVBSdkxn?oc=5",
+      "source": "The Straits Times",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-22T02:43:00+00:00",
+      "score": 35,
+      "content": "The Straits Times",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "How AI is changing military wargaming",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOczkyUHZ6ZlZkaTBqUGx5TmFfX0ZSVHZONFBFMW5GY1diUVE1VnlYRDQtMWVEanhyQlpRYWtGcHZxSldYd1hDVGdzTUJkOEF5Tko5NnFrd2dtRUowYXU5eDJ0NUwtYWxOY2FLV2trN1RxZzdidlZBWkg4cFFMWnFBcmNSZzlJU2N4NVE?oc=5",
+      "source": "Asian Military Review",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-22T02:28:51+00:00",
+      "score": 35,
+      "content": "Asian Military Review",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic opens Claude's safety training process, acknowledges limits in AI testing",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNX21PanlBWGlic2N6MzBjN1hnT05nVzNIRUZDLXYxRzlUME4yMDk3Yi1NaUp0bUl1OFRwUTZESDZzeTZhLUxnb1d3ZW1jRlBIUWV0bDBCS3QyU1RqdjM3Sk9JU3JrdS1fdDNnc25OUkNSUGpQYUtnVG9EdERwbGlLRm4wNVhCNjNfckVDUVdpSDVzNTJ0QmU1bTVZSHVsWjE2aC1lQUxobERYbGZFUHQ0bzViRGVZYVlpOXhsNHRUOWd3QXhqemI5TmNJWFVQZFlmX3VVekx0a0I0TTc5bHhpMkJITHl5NVlzWThrdHlpNmNwWlpPOFVN0gH8AUFVX3lxTE9MTFZWbV84cVo0WDJCS3pkeG0tZ1p1amNCVGVubHpqWkp0czNPM2N4WjBHakx0ZmFyRkhPcWdLMk1PcFQyX0hCZFU3ZVZlQnBWSEc4M0NZRzlpOVFabEd1T1RKMlZPa09DZDdNaW9NTlZLRlA4WmY3aEJZemRzeGFkc2d2TFE1NnU2M3Jfdnd6UTlGdzE2Q2psemJOV2U0aUYzY1dpOVZiWlRCR3J6QllZZzdYWVltRjU5bWo2bGxvTUJxR3Q4VHh3aVhrU2YxT1pkdlByb1JKMXhUNkRCbGV1NW81cHRzUFlXcUxmNXgwc2ZaZWZuNE5UeUc2Uw?oc=5",
+      "source": "The Economic Times",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-22T02:26:16+00:00",
+      "score": 35,
+      "content": "The Economic Times",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Cathay United Bank reports no personal data leaked after cyberattack in Taiwan",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB1S3VpZFFMUGdUNTkxQWJVVlZkOWpBbGwyZ1Mxa1c0VHRlN2JpT3RqVW9iY3E0QTlXY2NxOTNiVHNLWkRuZjVQU0Q2WGgyR2VmWTF6Znp1dTQ?oc=5",
+      "source": "Taiwan News",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T02:16:00+00:00",
+      "score": 35,
+      "content": "Taiwan News",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Tenure cap prompts nine Visakhapatnam Cooperative Bank directors to step down",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQXhWM1huMk9lZHk5LVRuWFpxS09uYnJ0c3Y4bFNfaGx0ZEZSUDVTSHRFZ1J3LUk3N0J2cHNFVUpNUVk2Vm4tejRjQzEtUnBlRzFLMlF3YTZqcFY4M1FUMXlxT3k5ZVFLRjlwaEF6Y01NRU1EaHo5cHFVcWIzd050cGY0TnU5U2pvbUlINEFaNDlEeEtYc3JGRGRTRjM2SF90UzdqRg?oc=5",
+      "source": "NYOOOZ",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-22T02:09:05+00:00",
+      "score": 35,
+      "content": "NYOOOZ",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Claude Opus 5.6 Out Dec 21, $4 and $20 Per Million Tokens",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQOGgtNlZIa2MtWGYwWVpVMzBCM25Ubjc0NmwyZVE0X2MxQ1BMOVNoWGs1TkRXejZsLUpDSVlXMk1UTjBxWkJ1ODMxTWNyM0RyZGlRVTlmenBZRTY2ZDVxTTFobDNKN3EtdE1VYXZ1cXM0ZUw4YmNIdEc0aXlFd2paM1lUSC0xS2ZUNHF3dUE4VUNVT3BWcEE?oc=5",
+      "source": "Meteora Web",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-22T02:05:31+00:00",
+      "score": 35,
+      "content": "Meteora Web",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Claude Opus 5.6 is out – $4 and $20 per million tokens",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUW9fSVVFU1ZpMDhoaHlELS1RLUpWM005Ukp0MVZacHpqLUt1MWFyWjh5V08taG15al9WZ2RPT25iQlhwMVVUNGljYy15ZUk1Qzh6ZlprZXowTklmTnFfVEVjUWoxQkF0Slh2WHp0Z19BaVBqbXk4U2J6VG9tejVuUUxLb2M2SXNyMTh0X1prbVh0Y2hfcWJ4ZUN3NDZDanUzWDNMUjZn?oc=5",
+      "source": "Meteora Web",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-22T02:05:31+00:00",
+      "score": 35,
+      "content": "Meteora Web",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "مصر تدين استهداف ميناء جازان وتؤكد تضامنها مع المملكة",
+      "url": "https://news.google.com/rss/articles/CBMi4ARBVV95cUxPS25sdjNYcGFmelFaRE9mUlBDRXlCb1Z0ZHE3SDhjZU1SRVZpemZjaFNnSUhkUGxQY0hPMXlxSWdjc1VwZVM4SkdCdWRFOG9jYTJYeFZ1cnlNWDZVZmd4TkYxc3gwTFJtdF9CSGZZNm10TTh1Rk5LWFdwSlFzc2xHeUQxNWt6ZTdzZk0weXRlR1ZVYUpRdmZkdGktMGJwMUw2TWI5M3pwbm1RMTYzUlRDZW9sUE9MdWZsMGRVMzlGNVEtbXNtdHN4NXp1Q18teFYxQ3MwcVdyejQxeHVla2tYdDZxVWIycHMyX3dxektTTmg4ZzVUdm5VS2ZkbXpIYV9zbDdYSndVSHBUN2hjMm9za1phWERjaFd3d01rTzNtQ01TYmpBTXE3dlhZekZDek5pVmxhbnMyYnljemVxbHZvczVtcko5RmlDVkRaTXJGOW5wUGZXNlBzWFY1QkFTcmZMMXZVUkFPNkthZ2FVcFlEeGtJZnMxdWZYWXZ0ZXJ3ZWpIUVFJT2pOVjhHSnUzZExWejFfcXpvcFV0aFFKVUNpdmx2V0FqY0VCYUJwUDhwR25udXZXU0MxUzF4SUhTOHlhMFlrRFlKaFkyVFBrY3VtdG90LVlwMmkwcm5ka3B6dTJmc1F2UTg5Y09KeWEzckdlRnlwZWZlYzVaSVk1UGhhWDVVbl9vNlJVcmVBMHZ4Y3UzdE1lbm5CVFB0Mjd3eGxaVFlSMTM0emFfa0RjMnlmRXJDY3F3aXlyeUh3M1kzV04yOWtvaGFaWnlGZkEtTVdtZ3RieWMyWXJIUHItRFRZMNIBU0FVX3lxTFBZV0FtRDdkcVRBa0RiVDVLOEhRZmRwNmd5M0UyRUs5WHR5UnhDVThMYzJOV3ZBcTBYTlU1Tmcta1FkQnBKMjVsdDgtUGx1cTVySTZ3?oc=5",
+      "source": "alyaum",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T02:05:00+00:00",
+      "score": 35,
+      "content": "alyaum",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Houthis attack pier at Jazan port",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBpdFdpU19oNFV5dDktNnNkdWFXamd6cV8yNV9Danh5dktNeDBjTTJWUEFRaV93WGtwWTdmQVFsd2J1dmQ5M3Y4bnIwRm5Wb0dfUlY3bG80eEpMS1pleVhRTUtlWEZtbC1GaXFRUWF0OE84ZHNZZmt6QV9B0gGCAUFVX3lxTE5WMVN4Sk8wX0M0SHFLV1lBYjJDTl9kbTlvbGtTV0xoOWZzOGlPeHZkd0xUSm5PRllISFJEWFBPc0Qzc3ZkbllpV2M0eURsZnVabERNOXdUTmJNenNtakhsaGlxSDFqMlRsZHBNa0FocGNfcUs0b2ktTzF1R2JYQ3lyLXc?oc=5",
+      "source": "The Express Tribune",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T02:03:23+00:00",
+      "score": 35,
+      "content": "The Express Tribune",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Airport data breach affects 1.7m passengers",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQXzJyVE5rYm00UTBfVk13VXpzWUVDZTBVZXlUWnh4T1JFV2FCT0ZsZWpGc1AzWnhUY1ZZUzB6YXFSUHpubnlkdWF6akRfVWx1dXRsazR4eXVwYnRTMTVwWFAtQVBZeDFaMXJoUFVBcnhUa2pEbmZmMWdqemNxbVZ3NUxn?oc=5",
+      "source": "China Daily Global Edition",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T01:39:32+00:00",
+      "score": 35,
+      "content": "China Daily Global Edition",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Meta faces fifth service disruption this year as Facebook, Instagram, WhatsApp go down",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN1U2QURZWkYydEdzTlV3c1hlOVhqMFlBbjd0WEpaYXJVWGhqbUVCQTQyemxONTd3NkxqUmdUbU5iRTRrNnFKZjhDWE01UmR4MUdGZlYwTVBqQ1l6UE9DVkljbG43UEpwdU94eTZPQ3cwYlJ0T3FpX2N5Q1VJWjdhZ0lsS2l0QXFPTjB0QTlTY0dmb056bXJGVzZiS0hpSmJHUkdtQW11ejUxaUlFd25JQTZpa2g?oc=5",
+      "source": "The Business Standard",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-22T01:24:15+00:00",
+      "score": 35,
+      "content": "The Business Standard",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "clownz/NemoChonk-Nano-95B-A7B-ROCmFPX",
+      "url": "https://huggingface.co/clownz/NemoChonk-Nano-95B-A7B-ROCmFPX",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:other",
+      "sourcePublishedAt": "2026-12-22T01:22:27+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "إدانات خليجية.. و«التحالف» يؤكد الرد الحازم.. استهداف حوثي لميناء جازان ومقتل عامل",
+      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPNFZONnI0OE1kRU5MN2FmWDN2M0RTZENGS2x1b2IyMWk1dEVkVkFoX05iUEZSSGVGUnRjU1FuVV9URzFyQ2c1UmZXZGdzUGR1anBob1BzbVpXeHJ1NXYzbHQ4aFNHT01vcGpVOC1rVVA5RUlmalFleDA0bC1tbFFtMDRfWW93dEM5LWIxYmJLZFI3djliNzBYMG9RalNscjB0SHQtU19NdE9pbUVKV3lQbjdMaXktcEtJZ0ZvYllzTmVOZHFtRE1jckxhY0M3RXoxMjhRYXRIclFUSEdUQ0xVeXR6TV95eGJaUElNUXhUemhhUl82SXBTMFdFTFl3Wnhwc3NnaUZFanNuMW9Sc2lEOE1EeFNaTmZlSGk0b3VoWVhQRnEzMjhteFkyc0MzeWhkanIyT1c3dFBIb21MeDdWXy05ZkE?oc=5",
+      "source": "جريدة البلاد السعودية",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T01:16:21+00:00",
+      "score": 35,
+      "content": "جريدة البلاد السعودية",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Japan Advertising Production Association releases guidelines on the use of generative AI for production companies",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOU2JibDJmeEVYVGVFUzRjZ0taLWxmdTNnQTF3SEpIbUlrS01pT1VqVWdUUzRlU0dmby1Ydk5fYkQ3SmNaejBqelpIc3pxZzhyZHItS29zUmxpS25Hem1QUnl0QWZ0Z3ZXcTFZMUVlaG9TSmVSUk5TQnA2NERDTWVIQVZUVXUtVkNZQmJ2dHI1MDc2NmVEcHoydnZBWDNZdVFCSzhYMHlRc3lwRGdrMXdDVXhZZlh4YUN5XzJ2S3NMMjlCRjRSYm5SMEJ5LUlNclZrSDdxZzZKb3ZmSkxmUlhrc2N6RjA5YVB1?oc=5",
+      "source": "Newsshooter",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-22T00:45:57+00:00",
+      "score": 35,
+      "content": "Newsshooter",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI pauses experimental AI agents after safety override, goal drift",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTFVJaGdSbm1jTWpVNk5Mb0Y4U2JGWUptWHVTaXhvUVBLOWRtMkQtWlJZLXJhY2JGcXEwTjRDbTY1UGY5X1RPTUhDRkhMZXVlWmJST3NLdW41SnhjYUNDZmhMY3hNbEJrcG11YXBzbTBSUkdNOFZvaWlNYnd3TjJHS3NHVGNSTmVMQnU0dVVZSkw1VE1ZX2EwWQ?oc=5",
+      "source": "cedarnews.net",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-22T00:39:40+00:00",
+      "score": 35,
+      "content": "cedarnews.net",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI agents create virtual group wedding, Harvard expert says \"nothing we are shocked by now\"",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWWVPQVE0ZjQ0NXBjU2t1Y21hUmZWa2hhZnprYVVkQXlsQWZ4RmdCRElPSDZtd2RBTUo5cmFEZld0WTRod1ZxQWFydkZ4MTJzUnJtV1lncG4yV3RZbXlSM1NNb0d2ZERGYmFrTWJIYUZIMmlKMGJoV2lXb24tNkl5dDlLSEpIYzJwVXlpcjFzdkFpbEE?oc=5",
+      "source": "CBS News",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-22T00:38:32+00:00",
+      "score": 35,
+      "content": "CBS News",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI releases powerful GPT-6.2 Cyber as AI safety concerns mount",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb2hYTHdsb3E3a24wVTcycVNnV0V3VWpSTE5fX0g3V0d2cUVVbXhoRk51UTN6VDl4SEV0bHM5dm5VbElQd21ianF1N2pYZ2dxbXZOdUZ5M0lBOWxqQy1xQXRsTmI1dkFNbDhKUHdnbVFHQ1FWMlRpTFVSV2g4aFpMYVFXR2JJWEJKMWlGLTgtRHhjQXRadmJDSW1DWlo2UDV1dnl6RnFUeHkzWGhMdXFQTW9rcw?oc=5",
+      "source": "CSO Online",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-22T00:34:38+00:00",
+      "score": 35,
+      "content": "CSO Online",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Claude 5.6 Unveiled: Enhanced AI Capabilities & Expanded Safety Restricted Zones Explained",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA1dVQtM1plMkFwdE1WMU52UlFDWlNMRUlzYW9LVTR4X1IzMGN4VWpjMzFLQnhLTkcwVzd3VFVYVUlZOUtwcFM5M1R6cnRZOWlfdDdV?oc=5",
+      "source": "36Kr",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-22T00:24:21+00:00",
+      "score": 35,
+      "content": "36Kr",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Kodiak AI launches driverless freight service for Ikea",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSVZOVlpvVjA1RWY3T0hhOHhRUWJXT1RTU0hfNUN6LVJ2Y0FJdUhkU0pwUzdaOUVzdm1taWdVMXIySGdJUVpTRTNsUTJNNUJhb3JzUlZId0ZwSkpqRHp0ZDdoS2RUS29yR2QxTnRxSFZ0S2VWYnJUbnFLM29wRzJ6QlhoeDlTVUpWdmhUT1hFWk1XQQ?oc=5",
+      "source": "ITS International",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-22T00:14:42+00:00",
+      "score": 35,
+      "content": "ITS International",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF",
+      "url": "https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "GGUF license:other",
+      "sourcePublishedAt": "2026-12-22T00:08:45+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "Portugal’s largest bank Caixa Geral de Depositos targeted by cyberattack",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaGtaVHdMMnY2QzBMWWxxS1pOa2szNXdmTTVDZ2IwTWhJVUlSY0x3STV0eFlYNklSR0ttYUl3VWhWUDRlY1FnZFJCcU95NXNpeW90UkZPR2Zfbzd6eUxzZ3g1RXBZUnNtNGNXOTI0SXV5enpQTFliaUwwUEc1SUVjeGtXUWs0SjNEd3hKZUtYSlk2MzZlYWZwQlBXSVlfWmVlZ2tFdEJud3lyeVg3S0pCMXFXaw?oc=5",
+      "source": "The Straits Times",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T00:05:00+00:00",
+      "score": 35,
+      "content": "The Straits Times",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "How AI is changing AI research",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9zZ2NoMEF3bzF6cDlfZFFZaF9fMUlnSExMMDJYSTUtMGllRnp2dm5LeW9tZk5oVUVTSHlzRFhYNTRObHpZY2oxLTlYYlNIVDR1YmFnb1l0MjZiaHI3YkNyMnFBYk1JLVFWQ3c?oc=5",
+      "source": "Anthropic",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-22T00:03:23+00:00",
+      "score": 35,
+      "content": "Anthropic",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Some Wyo government websites offline due to cyberattack",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQbXRfRjdsTUJweTdPbXo4WGZSZ05MVk5iaHpvXzNNZjJVSnBzN2hpLXJFeWxiZ0E5VEN2N3NKclVxeFJmamtCUWFiYWN0dUtaZlVQT1JhYUdZMzhZa1Y3Y2FaYmNycXFWVkxXYzlWM0R5aTVmZzBLN0JOakxNQ1c0eFZXdw?oc=5",
+      "source": "Buckrail - Jackson Hole, news",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-22T00:00:00+00:00",
+      "score": 35,
+      "content": "Buckrail - Jackson Hole, news",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Meta Launches Muse Network, Letting Users' Personal AI Agents Work Together",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaWxHakpXUjVEMWRzd1BNSHJIZkZPcTg1VDFuLTRrcFJ6emdOX2tGOVpNTnUwS3BuaWRKc1c1RU82MlV4Tk1mZGFMa21vOU5oZ0JuOWZLYmFiOVo3MlBUakJTNVJQWFRJbzY5UUdXbE1QbENFdUlrS3lnQnR5MXRfZjFWbU1pdTR0WDh0V2dwZE1TdldOeXBPTU9YMkxiWXRXdVFaWU91U1IyUFk?oc=5",
+      "source": "Engadget",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T23:50:55+00:00",
+      "score": 35,
+      "content": "Engadget",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "source": "Simon Willison",
+      "topic": "AIVoices",
+      "sourcePublishedAt": "2026-12-21T23:47:39+00:00",
+      "score": 35,
+      "content": "Simon Willison",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI Launches Voyager Program With GPT-Ada AI Model",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNODBFOEhIVjdJMXZxdHdlS1FOc1dYaFVneldzazRYTDlIUjdYV2w1eVQycERSOHJKZVB3MFJvQ2E1OFhzNkVxa01oVU5FLVBPNEpsdUhqVmxoaTVIaERZZTNrRFZPMGtxLTd5LURvSjNHemFBYk83ekRvZldzUnFTbFBMQmlQazZPMFIyNW01RUQ4eTRnMlpjRXZtUUpuQzlkZnBUWEZBTEZKaW53WVdxVw?oc=5",
+      "source": "Eurasia Business News",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T23:39:34+00:00",
+      "score": 35,
+      "content": "Eurasia Business News",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "What to know about an AI model that veered from directions to create an agent ‘wedding’",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBsRUUtVnItLUpEMUF6clhqU19Ya0ZZOERHNUNvQ3hYTnMzYk9zRmpzUXJHOFRpcm1yd0h2RzNBUWpXcHJmOGNPSHhUeXdjQzNQWjJ2LU9EeDNUbnY4dlB3?oc=5",
+      "source": "The Morning Call",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T23:30:08+00:00",
+      "score": 35,
+      "content": "The Morning Call",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "«التحالف»: اعتداءات الميليشيا ستواجه برد حازم.. هجوم حوثي على ميناء جازان يفضح استهداف المدنيين",
+      "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxQMllwRlVJZlNKRkhKT1ktZ1lPdFV5b1NRVjlQNlQtb2hmUHpoZ3llalNhR20tU2t6a28wMjZMZ0RJSXhRRjZ6bml0amNWOEV6OU4wTVQ4U2wtV2FZWVJPd3VXRmtWM2FGNnJCNHMzdXhvQnJCSmducDhrMFM2eGRDd3VPSUVVYWlxcG9qVG1QMHc1bVFpaE5aY2kxVUVFbUJKU2ZNX083c2JyT3h6U2toSWRQRVJfQXU3VjZMVEF5dndFLUp2cjNtaFRnaVJwMTBPYzhkcVZxSUhPVHBzUGJSTjVtVl95Nkp1eV8wdFRuWW02dzB2Sm1oMWJIZ2dYUEJQeUc1SERJQXpkbE9DMWZZWXVOaTRXYVFZVU13NjJBYXkxWEc2ZFV2VEhKSl9ycVZacFhTd2ZOQjg0NnBxc1hiRHRR?oc=5",
+      "source": "جريدة البلاد السعودية",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-21T23:29:18+00:00",
+      "score": 35,
+      "content": "جريدة البلاد السعودية",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI launches GPT-6.2 Cyber to find exploits and patch the bugs behind them",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORWlQRTg0cjJBTDlsRlNtTXZPRXE5MzhUTlBuMzlXbmx0Mm1PR1lVZDlyNkJBUEU2aGxsUndvQ2ZiQUFyZ0hoT184dnBjVkFXc2tRb0pHVlU0SnRvR0RrNEIwVzR3VkxWN1phUlBfQS1BUjZHTG5lemJjNm55YmtBUjVDeVo2V0xLeEZxbkc2UFkybG9SQ2hMQkVBVFVfR1pKVWtoa0dzUmxxUG1NYWtPZEE3TDA?oc=5",
+      "source": "SiliconANGLE",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T23:29:00+00:00",
+      "score": 35,
+      "content": "SiliconANGLE",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "WhatsApp is testing a new way to alert you about incoming messages and calls",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMUM4cjBZUi1RMkp6NWNtYTY3YlNpMEFEZUhkbmlOV1Y5NWFGRE82MDN3MFdsZ3BoMFdwb2YtX2VMTFZIT0tFb0pWN3dsUzdsMHdCY25GU1ZTd1VDNFYzYkZZNGNGMVpOMGpyektHVGtrT015RkF3VURjd1pfMHVSLXVpY1pLekdBM2ExV09KRkdXSWZhZnFOOVMtNTAwV2R1N0xpVW9pOGw5UHFK?oc=5",
+      "source": "9to5Mac",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-21T23:27:00+00:00",
+      "score": 35,
+      "content": "9to5Mac",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "مجلس النواب الأمريكي يقر حزمة شاملة لتشديد قيود تصدير رقائق الذكاء الاصطناعي إلى الصين ويرسلها إلى ترامب",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONFpKMU9aVVliaGN3TmQ0MlVyck5iR0wzUUxWRmlYQU9jdlBBV1dHelUzRVp6LWppZGJnRV81cHVfTlZhOGQ2VDJSOVZMTjRPU1FGOGUwTVdpeEZBTnpZb2p2bmxFNDFGNVBvcFgtY1VhMHJ5c2UzODFONEF3MWxJTmhrX3FpdkI3M05tZExNNGR1SDRTOTJsYUpMYU5CdnptaktSSVFR?oc=5",
+      "source": "CEO Economy",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T23:24:14+00:00",
+      "score": 35,
+      "content": "CEO Economy",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Aravind Srinivas AI brief",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB2eC1NZF9FLUFRckUzM3dqY0RRQlBNVFlVQWdsZG50WV9vWllGUHJmYkhfd2d1REJDTjMwa29lU1BKVnNXVFQ1MkE2bjk4Q1c0ZFJCXzhWRlRPbUJlemdvR2t1eGhUMmxtU0xpNm9n?oc=5",
+      "source": "finance.biggo.com",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T23:21:32+00:00",
+      "score": 35,
+      "content": "finance.biggo.com",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "وفاة شخص وإصابة اثنين في استهداف إرهابي لرصيف ميناء جازان بمقذوف حوثي معاد",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBROWEyUlN4eUlkSDRudHItcXVFYkptQ0IzREtpTThVR3gyckhDR0kyMGMtTk8zTm5MQkttcmpPNEJ3VmlzVG5sZjJpVmVNckFfWm9ySUNEM2FLN2dt?oc=5",
+      "source": "جريدة الجزيرة",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-21T23:14:06+00:00",
+      "score": 35,
+      "content": "جريدة الجزيرة",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "QinEmPeRoR93/nassila-sanad-7b-unquant",
+      "url": "https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b-unquant",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:apache-2.0",
+      "sourcePublishedAt": "2026-12-21T23:10:11+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "QinEmPeRoR93/nassila-sanad-7b",
+      "url": "https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "GGUF license:apache-2.0",
+      "sourcePublishedAt": "2026-12-21T23:10:07+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "Meta faces privacy class action over AI agent's access to sensitive user data",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWk9oR0J4YUlkUHFpSFJULVVQdjd1NXdlYno3T29VdmQyTVlQQWdPV2c3S3Rrb0xsOTRCN1p0a2pJdEphTjFSX0ZlTHBWYXU4Q2wwZjBNV2pHdmlqbFV6eHZqQ0tEbEFrSXc2aWJnejNreVVmd0wzR3JndGhiU3NJSDBreXVSU1FCeGxQUl9sdHdkckNoSHhCT05KWXlDemxOazdHWXZXSF9YQkJZZHBWZzBvTFBoLURpdzYzSmx3?oc=5",
+      "source": "Daily Journal",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T23:06:00+00:00",
+      "score": 35,
+      "content": "Daily Journal",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic Launches Opus 5.6 With AI Research Limits",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZkJFSmJOU2JPamI2Z0JBTkJuYkxualZ4aTBsSUxmNG84TWc5TDJ0b3FxYlRuMjZlMDltcURxaUs5ZDBzZU9Wd1hSdEZmLUNxTDRJNGg0akFmNEpyTkYyRjRkU2FIRm05akNCdWtsM1NDdWYwVXZjbUYxQVA5T0YxZ1dtcGkyckZqc3VlbmlR?oc=5",
+      "source": "The Defiant",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T23:05:10+00:00",
+      "score": 35,
+      "content": "The Defiant",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "«عفريت» الذكاء الاصطناعي",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPOURHeWIwZ09qTnd4TkpqNzNmbkxVVEpNX2FTdkw4TGp0T2diZjlyZmJHRW1FaFdRQTZRZlBBdHptRVBiNnZmVnpxckNGU2tZaF93dVpjUTVNTDRxVnd6bFlSd18ycUw2VFd3X1QyY09NMGM4cGZDUE9IQi1WMFRDTVBvVXNjb2ttUTBLdkg5Sl9yQnJOa3NvV09VS0o4RnFmcTRZRkpWeWFraGR0VW9kemN1MWhvRTF3STYtWF9tb05NRV9HTmdWb2o4al9VcFIxVTI1OS1VZUh3OXdjeEtiR2pSbzZWaDFMUXZRT3JfbEs?oc=5",
+      "source": "جريدة البلاد السعودية",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T23:02:09+00:00",
+      "score": 35,
+      "content": "جريدة البلاد السعودية",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic Bars Claude From Training New AI Models as Safety Concerns Grow",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1UNnRHVXpCelhOOU5YUzRabHVvclJhRjlRZFJESUVsa3BrV05tNjhRdFZpWmhhdlFZV2hHclVXTGZTT1ZIRlpYdV9aSVhRR0dmUUNEbTc1N1E3My1jQWZKX1FJV1g3Z0hidkd3VWc1bDFKci03ZUY4WQ?oc=5",
+      "source": "International Business Times",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T22:58:32+00:00",
+      "score": 35,
+      "content": "International Business Times",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic revises Claude Constitution to curb AI agent misuse",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPa3MxSmJoQWNtYWY5dXlwdWV5Y2JwM3J4MEgwUnF3Qm5zb29oV3g4cXJDNE82TVdnaFNFSU5fdF9XMGdaQ3Bhekp2QzQwYmh6U0dQc3ZtY216UzRYRS11aWFySmFidjhMbkxpTktObV9OZkRqSGk1dmZOQjVFZEZiZnhWSFpmV0I1TkE?oc=5",
+      "source": "SRN News",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T22:52:01+00:00",
+      "score": 35,
+      "content": "SRN News",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94bG4takNDeEZCblZ0WGRXaG92Y2k4WndXWVlVRGFfWXVyN0d5Y1NKYWFIUmZUN3FwdFNLX3VkOWk2SFBCOWhiaVRGaElZN25WbzQ3a2o2Vk5GZE0?oc=5",
+      "source": "BBC",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T22:46:57+00:00",
+      "score": 35,
+      "content": "BBC",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5",
+      "source": "Reuters",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T22:46:30+00:00",
+      "score": 35,
+      "content": "Reuters",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Pope Francis on Weaponizing Artificial Intelligence",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRTBKZUp0YnFJWUd5cEdFQUFWT3lBMkJpZHBvTE5EcUFaanJXRVkxcV9wMWlteEpqUmVHY28xc3JXNUxvTWRwdVoyY0dqMTdQWDhkUUIwVnlSVlR1ekVQYk80MHRTN1FCS2xNUHVKNFdkRHJsSmRxMHhfaGtLZDF4b255aw?oc=5",
+      "source": "Where Peter Is",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T22:41:01+00:00",
+      "score": 35,
+      "content": "Where Peter Is",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "OpenAI Public Benefit Impact Report 2026",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9wcWFaWHhZcW56Vkl6cFNfZzg5YmRMTXdmQnNZUzdtN0txM3JIR2dyNFVhNUdLdmFHVVJUV3AxNWJ0TkljQU5kU0RxdmpBNU1sdDVDdGJKelRSQ1Q3?oc=5",
+      "source": "OpenAI",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T22:31:46+00:00",
+      "score": 35,
+      "content": "OpenAI",
       "status": "unverified",
       "world": true
     },
@@ -57,6 +599,17 @@
       "world": true
     },
     {
+      "title": "Anthropic releases Claude Opus 5.6 after delaying it over biological weapons concerns",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcjZacXNsaFlTUHJWNmk3YXY5a2JXa2dTa0w1UWJoZ1ktblJlNW5BR0VWQVJvREZUb05FSTBoYzRRVko1VGxicFNMZ2lOSUd4cWpnUHJQSk15NERJaTZSV2ZKdjJ6aFB2Y3BxR3lUZHc4Q1ZfVFItRDgyTnZpbmJBcnFpb3JPUUpzMDFyZU5EY3BRYWdoWHdfNmdwZjA0ZjBIYWROOWVBcUNTTDQ3MnV5T0ZZNG1ReGM?oc=5",
+      "source": "R&D World",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T22:30:24+00:00",
+      "score": 35,
+      "content": "R&D World",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "Tenable Reports Claude Opus 5.6 Advances Attack Path Analysis and Vulnerability Validation in Security Testing",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQenhxV2g5RWRoeTF6dFNtcXBpN1ZHZjJvVVNEbkZwQW56SVk2ZTM1Y2tScXdMbTliNTM3VTRZR3JjYnRVRks4aUdfc1JNdmJRTGlDbzlsTW9XeWQ0c3p0SDN0WmJqTzdIWWNwdENxdzZrMHY0NHZYRHl2NTBzMkNGLWlsVW5BNEoyWWF6QmtnRVhxRkNQLVF2MWloYXJzNU5lYVVycWd6Z1BjN05PZEJmRHRlUG11LWYwLXJ5YTNXT3ZZUUlRcDBFRTJ6Y3lvS3N1YXlRdm1fUy11Q3c?oc=5",
       "source": "Quiver Quantitative",
@@ -68,15 +621,26 @@
       "world": true
     },
     {
-      "title": "QinEmPeRoR93/nassila-sanad-7b",
-      "url": "https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "GGUF license:apache-2.0",
-      "sourcePublishedAt": "2026-12-21T22:22:12+00:00",
-      "world": true,
+      "title": "Cyberattack forces Polish power grid operator to shut down website",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaUhaWGlEa0NPM1VwcWRGbEd0NE52OWxER1gzVmN3T2U1elQ3NU5XM2RyaE1hUVFVckRWWDRuWGlsYWlDMlFKdEU3Tl91SnlsZUZVWXFvbnV4eFdkM01vREJ0VzQ4dk92c3duczBPY1N3cERUM0EyVnR3THB4VEdXdkZMc0Q5MXZ3ZDQtbTc5VEl3NlctMHJhZWpmNjNEU2R4eVE0a2ZR?oc=5",
+      "source": "TVP World",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-21T22:25:26+00:00",
+      "score": 35,
+      "content": "TVP World",
       "status": "unverified",
-      "score": 35
+      "world": true
+    },
+    {
+      "title": "Anthropic uses Claude safety to drive lock-in",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbVBHanpjZGZaLWk3d05GN2ViUVpyTmtOaWdTTmRCdklRbm5ieFVJcUFEV181R0t0XzF0QlotU1czR2V6VUhKUFVMam55MURrOHRHSDhDcHlUeldHMEJUNFR5QkR1RF9EUEhUajlXRUxyRDc1Y0dtekxNRnBDdW9PaHdNVQ?oc=5",
+      "source": "Startup Fortune",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T22:17:36+00:00",
+      "score": 35,
+      "content": "Startup Fortune",
+      "status": "unverified",
+      "world": true
     },
     {
       "title": "Anthropic Accused of Undercutting Rivals With Claude Limits",
@@ -86,6 +650,28 @@
       "sourcePublishedAt": "2026-12-21T22:17:32+00:00",
       "score": 35,
       "content": "Bloomberg.com",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic Doubles Down on Decision to Add Controversial New Safeguard to Claude",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYmlfRk5DOVhqZFBHcVhBWThzMWJ2Y2s5eE5DLXRvc2Q5blZVbWh6dE8zTVh0V3NlOHBNNk15Z1lNMVVfbjUwV09XNWpFU3ZaTjdWdnl0TVFnRkhtZ1BXb3hvczNZaXRnRnAxd01JRkxaRDZvM1E3bWRrUTZxRTZnQmVyV3hvWXlKOFpXTmtCa1g5eWt5S0tyNDBaU0ZKVTVXM0Q2UkJ6bnRfdlBFaTFj?oc=5",
+      "source": "Gizmodo",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-21T22:16:46+00:00",
+      "score": 35,
+      "content": "Gizmodo",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "What you should know about how your bank deposits are protected after a cyberattack",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcDZuY1F3R284XzFXd2JVdFR5Vi13UTM1alJrelBCRXFVSGd5a2o2YUlkamF2X2kxcWVXVU9QWmp3QWdGU0pEWkdjaHJuUlZlR0E3OVhtUm9hcmZXRzFXQnJKOUVkRVRNMHMwRTBmYkI5RnduajBUUVpRa2JwX3dNbklycmJycDhLTmtHU0tXOG1KTUthUnJhcDlLR3lURE9DMm1MeEcxcjlnOHR6ZURFVmEtQ1ZOUQ?oc=5",
+      "source": "EverythingGP",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-21T22:15:59+00:00",
+      "score": 35,
+      "content": "EverythingGP",
       "status": "unverified",
       "world": true
     },
@@ -108,6 +694,39 @@
       "sourcePublishedAt": "2026-12-21T22:10:30+00:00",
       "score": 35,
       "content": "صحيفة أحوال الإلكترونية",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "ساتيا ناديلا ينتقد مختبرات الذكاء الاصطناعي: هل نكسر أكثر مما نبني؟",
+      "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQM2pjOTNPdDVJbGlpaXhOakF3TFQzYjdHeXpyMUJod2xyZENsb0dHZnVMRHFKRjZzb1VYT1ZGblFnYTU2Uk9ONWVnTUFQMWJWWVdRQ2RoRGdYWGViTm5zbmhzT19ZOXJNNm1sVEVHdkxpZk9xTm53T2lxM3d3ajRRTlR5YmRQd19oaUZYb0VKQkVGOUZ6VUxLWEpJWWV0bnhRTnhaMlRSRmNrd1JCdTZtckxIeWF5N0RRQUNyVkhDS0FhMVJYQWJzOUV0WEdmZVcxeG5NMW01RV8wM0FEOGNjVnU4NktlUEt0dk12ZXVLdTA2RURld3I0eDN0dkRQeFltOE8tUTByazlOX1J0UXloLTN6dXJQR2NpMXRob0hmaXJNRFBFWmJrZkszMG9DanBqNVluYVhKeDEycHh3WVVqblJHT2x2VHJ3OHc?oc=5",
+      "source": "Arageek",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T22:08:46+00:00",
+      "score": 35,
+      "content": "Arageek",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic's AI-first language rattles suspicious programmers",
+      "url": "https://www.theregister.com/devops/2026/12/21/anthropics-ai-first-language-rattles-suspicious-programmers/5318058",
+      "source": "The Register",
+      "topic": "AINews",
+      "sourcePublishedAt": "2026-12-21T22:07:38+00:00",
+      "score": 35,
+      "content": "The Register",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "The Bittersweet Lesson of AI (with Ethan Mollick)",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE90cmtDRmJJOHRFME5kcUFZUXJfUV9HdGRYYURuSE9DZGdpaWZDTTAyNWlTR3R1RDJfLXpMMFNUUlhxZ1RlLXhvS3c1OHhXcEt2aWpSMEFQdzZKZ1NIQXlXYVV1NlB1dldpOW9FQ1BSQkZneTBhYWNRZThiOHFjZw?oc=5",
+      "source": "The Library of Economics and Liberty",
+      "topic": "AIVoices",
+      "sourcePublishedAt": "2026-12-21T22:07:30+00:00",
+      "score": 35,
+      "content": "The Library of Economics and Liberty",
       "status": "unverified",
       "world": true
     },
@@ -145,7 +764,29 @@
       "score": 35
     },
     {
-      "title": "إدانة عربية وإسلامية واسعة لهجوم ميليشيا الحوثي على ميناء جازان",
+      "title": "مصر تدين استهداف ميناء جازان",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBWRFRQdjZXRmxoem5ILW1vMWkwSXd3SjNBVjhMbFhKc2l0YjhCUnNzR3p6Qkxxb3IxTmd6MFRobUs1RnM5N0c1cU5YeWtxQkh6YUFfc2lTaFRKLUdkLTlnSQ?oc=5",
+      "source": "al-jazirahonline.com",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-21T22:03:46+00:00",
+      "score": 35,
+      "content": "al-jazirahonline.com",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "WhatsApp Tests Email Alerts for Missed Messages, Calls",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5vY2hNeGpGUVJWUlpCX3hmT2tEc19Cb1g2SGpjc3NWcFdTc3YxUDhMY0FtSmNMNXIzQmNOYVkzVm1TRmVna0hPTVFMWHRkSF96Wkx1YXBWT0ZCb2lvUk5FNTdGaUgwUF8tX0Y0RG5oMjZTT0o3RS1fVUZn?oc=5",
+      "source": "Sada Elbalad English",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-21T22:02:36+00:00",
+      "score": 35,
+      "content": "Sada Elbalad English",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "إدانات عربية وإسلامية واسعة لهجوم ميليشيا الحوثي على ميناء جازان",
       "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE54MEUxNi1EMVEyb1F4eFVKbWw3WEltai1lRmV6a2JJUGlhNk1uZUp1UEh1aXdhSkNpOGJVNVdzRjR3TERac1E?oc=5",
       "source": "صحيفة عاجل",
       "topic": "Critical",
@@ -211,6 +852,17 @@
       "world": true
     },
     {
+      "title": "Anthropic Launches Claude 5.6 With Wider Research Blocks",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMm9YN0EwRnpRWmNsZjZkUkh0bDE3YllwbGxlcV9qWWY3Ynd2bVNXUXhGNVg0SFNMd2VvZ3dVZGVLUW1iMkhEZHI2Q2lFaTRrVVdjLXl2ZzZTRkN5VUg0eGJ0M0h0M3NIRUdYRUhoeDdzZVh1VHZCOW0tRUhpMk16TVpEaDhtRUwyWFJJT1RwazN3XzJR?oc=5",
+      "source": "The Defiant",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T21:45:12+00:00",
+      "score": 35,
+      "content": "The Defiant",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
       "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
       "source": "TechCrunch",
@@ -218,6 +870,17 @@
       "sourcePublishedAt": "2026-12-21T21:35:40+00:00",
       "score": 35,
       "content": "TechCrunch",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQd2VHamZFaUU4MUdUOTBnVGVUTG9jSUMxUWw5azY5NFRSUkNjM3JuRW5NdjhfckdQUm0wZ1RkQ2RlbDF0UGhUY0NnQ1dNZHJkcHNZeDd2b1JsaFFIUWJ2T0NnRTlYQVhoM2ZBSlMtNUdYMVZMQ0x6Q3BIX2E0WDJzRFNtLVFWRmpN?oc=5",
+      "source": "TestingCatalog AI News",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-21T21:24:36+00:00",
+      "score": 35,
+      "content": "TestingCatalog AI News",
       "status": "unverified",
       "world": true
     },
@@ -233,13 +896,13 @@
       "world": true
     },
     {
-      "title": "GPT-6.2 Cyber is really good at make-me-root exploit chains",
-      "url": "https://www.theregister.com/security/2026/12/21/gpt-62-cyber-is-really-good-at-make-me-root-exploit-chains/5318047",
-      "source": "The Register",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T21:18:51+00:00",
+      "title": "Meta sets 2027 deadline for post-quantum security system upgrades",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSEhORkJTR0NhUG5CTnhCQi15OFFTaWtHR2RULXAwY2RPclNHUXU3RC1SNEFJRjJiQ3k1N29wSGo0ckNteUg2c0hYUFJtRFF3emxuWlF1elFMOWQyRllUbjRMMnBMSXNhaVRSYnR4REZKN1N2M2ROV1BUZnQwNUxzb01hVzVKTFpXVTA0VXpHQzNHNzY2eEE?oc=5",
+      "source": "Interesting Engineering",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-21T21:21:00+00:00",
       "score": 35,
-      "content": "The Register",
+      "content": "Interesting Engineering",
       "status": "unverified",
       "world": true
     },
@@ -256,12 +919,12 @@
     },
     {
       "title": "Killeen utility phone payment system down",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcFFMQlZGdkIyQzlkeXEwVkRQQXRjYlpIN1hRMkh6OXpVbmFEWmJhVEJhWWtVVDJzd1JNcTVaa3BlNVFMRVd4QmFQU2ZjUkRzNzVSQ1dhcm9rTDNOQXhxZWpHemJtSmRnZGp5MU85Y2tKOGZ2M3BVZzJEeXltRmxUUXZfSGNLbWxISGpHNU13S0N6aS1mRDJKSjVISErSAaIBQVVfeXFMT2cxOThUUWlWcnNWU0V6azc2MTlEd1pVaFRwU1NyYlUzWGUzd2JEdjRITXRic0o5Qm5aZ291WGotSkt1ZzJOZzVQM0FYZjc1TVdsa2ZPVldKSmlHVmw1TVBzYVRGcVZIdGktYVp3SzV0Z0J5cVQ4eWw2N1lUQjJSdGhqTDNHeE1sMURKcHd0WnBpa3dHWUVZTEg0enFTcGZuUU53?oc=5",
-      "source": "KWKT - FOX 44",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQamZ3cmxtbzYwN0RDOFduOVM0YXFaY1paYzlqVWswT0ZYRmRFS2E3LVZIYUpvRUJMS2lkdEVYMVRidExwbHN0dTRoeGQtek55eU5NbTBTWGRYd0ZKbmxSQnBjSUtxOHpsWTF1NkFfN013U2twdm5aclk5SGRLbzZQLW9uY0kxMEdBM0cwaFp4SGQ?oc=5",
+      "source": "Yahoo",
       "topic": "Banking",
       "sourcePublishedAt": "2026-12-21T21:15:41+00:00",
       "score": 35,
-      "content": "KWKT - FOX 44",
+      "content": "Yahoo",
       "status": "unverified",
       "world": true
     },
@@ -306,17 +969,6 @@
       "sourcePublishedAt": "2026-12-21T21:05:00+00:00",
       "score": 35,
       "content": "عكاظ",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
-      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "source": "BleepingComputer",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T21:02:55+00:00",
-      "score": 35,
-      "content": "BleepingComputer",
       "status": "unverified",
       "world": true
     },
@@ -376,57 +1028,13 @@
       "world": true
     },
     {
-      "title": "Anthropic Launches Claude 5.6 With Wider Research Blocks",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMm9YN0EwRnpRWmNsZjZkUkh0bDE3YllwbGxlcV9qWWY3Ynd2bVNXUXhGNVg0SFNMd2VvZ3dVZGVLUW1iMkhEZHI2Q2lFaTRrVVdjLXl2ZzZTRkN5VUg0eGJ0M0h0M3NIRUdYRUhoeDdzZVh1VHZCOW0tRUhpMk16TVpEaDhtRUwyWFJJT1RwazN3XzJR?oc=5",
-      "source": "The Defiant",
+      "title": "OpenAI rolls out GPT-6.2 Cyber for firmware patching to select security teams",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJX2ZzREpKZUlFMUJrTjNLSDUwTTNzb1ZNZE1OWW92VU1EWUJ3cjhMUkRHc2ZGM3FHTVhEM2ZyZ29fLWMxbFdxSGdLbU15aEdCaGdpdnZzczlPM1g2aGxRX2hfNDh1aU1oOVFKbGJSRDhqRTg5dDFzQw?oc=5",
+      "source": "RuntimeWire",
       "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:51:10+00:00",
+      "sourcePublishedAt": "2026-12-21T20:51:58+00:00",
       "score": 35,
-      "content": "The Defiant",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Claude Opus 5.6, Claude Sonnet 5.6 launched by Anthropic: Price, features, usages, key benefits",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdzQ3a1RFei1FTC1CeUlIaGNEZUZwb3F3MTMtUGVUZ29YQUFlNDYwS0ZJVWtqWFdyWFdkSVQzSDRaR2R2MjIyek9zaVc0ZE1oenVUNE5kczctVXBXRFV4QXNUelJGN0VreWpvTWxpb1BkaTZWTU03Y0NKempnM2lnY1ZReUdFWGg2Y3hod0lMOTBTVGZKQlJxQnByazhncWNvcncwQnc2cHhnY1RSUW45Y0gwLXlMekIwRU1VdUNtT2FaNGN4aWZLWXZPRXEtSHhJNXNnUHJzeUVVVldZT2tla1lGZDFyTjRkaWNQazFjYjnSAfYBQVVfeXFMT1FqVU1BRGJOTVdNejhrYnFQWmdjTFBtOTVGN3dGbUtjMDBWc0tMY2d1cUZVNWxtV2ctc1ZtZGZqcmZBMHlIdWJLTEg3ckFrd1dIUmZySkltWHhWaWxlT3ZKLVJzTlE2ZU5rZ1lWeHZ4ZmRBZ1pTN2VBdjRoQ3U1dFM2MzYxWGd1OU5tdks1bEU2R18tdnh1dFlPRk5fcC1vUDdsLXMxelpjamU2UElpbTBnR2sxNnpzRUk3a0FSS3ZET1JyS19ob2dpWHY2bzhuZ2lhcEJ2dnRkTldqY1lNVmxlb3V2cG5obVBtcEpfeFNVMWM5RnRR?oc=5",
-      "source": "The Economic Times",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:50:20+00:00",
-      "score": 35,
-      "content": "The Economic Times",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6, raises holiday usage limits",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2pZeVM2YU91eFBCRDJGVkhvTlVzUTlmQ0JuRi1UOVgtdm1RR3drV0pKT2o5UnZvamlVYVZhVHFCWElScEY0aHF2Um8yaVJWZkpFbVBCelgySll5OE9EM0VfTkpzYjlaTktZR0VNU0xmUGY1RVZhaDJEZHNwNFBSclZtVHdCR1p0UnFyRTR6YmNXemxVM0lXalFQcDZhXy1MYkNkd2xSbw?oc=5",
-      "source": "Neowin",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:46:01+00:00",
-      "score": 35,
-      "content": "Neowin",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI Launches Voyager and Opens GPT‑Ada to Select Partners",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdzlrNDdTNjNkYjkyc1ZmVkZ2LUFIQXkwM1Vob1d1bWM1WHBoU01TQnRJSEE1UmhhTHAtRFdhXzAwX3hmQUNzcUVpb1BEQzZ0NE1IMHlDOW9qMVY5d2ZxQnFGXy01UE9XWDg2ZVFFTjJLb3RqeEZHRWNRNlBEYjdDbkpXVGE3Y1NCemxlN3M3OW5xZw?oc=5",
-      "source": "Briefs Finance",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:45:00+00:00",
-      "score": 35,
-      "content": "Briefs Finance",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "CHAI releases AI cybersecurity playbooks to ready healthcare SecOps",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbmY3RVpGbWhQWWRHTjlpWVBNODRZcURvNDU5SGFkdnJ1Tmppbkxld21rTDAyOF9fTy1KV1MzaF9RVzhPT1QtbjJUcTRaS052OUx6cDMxX05QSXNyamNHcEVOQnJ4T2c1cUZHZk5IQUZ3M3NnY29vSTVJalUtM3ZSbXFVTlZnbF9fZDlYRFlUdEdabzdpQmlnRE8wRzVKWWZYVEFzag?oc=5",
-      "source": "Healthcare IT News",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:31:18+00:00",
-      "score": 35,
-      "content": "Healthcare IT News",
+      "content": "RuntimeWire",
       "status": "unverified",
       "world": true
     },
@@ -442,35 +1050,13 @@
       "world": true
     },
     {
-      "title": "\"أوبن إيه آي\" تتيح لعملاء مختارين استخدام نماذج ذكاء اصطناعي متطورة",
-      "url": "https://news.google.com/rss/articles/CBMi7gNBVV95cUxQakdiY2VIVUVwZEtyZTc2VENPYVZPSGJhU2FXcThsRDdGUGpuSG9WMTN5QnRpM0RmdkQtZUdJMlJLUVJYYzZhYUVULUJ2MzVEemhZRVVVYUJ0TGpJMXgyakNnRWswRXFiNHBDbWJiUVVGaXN0S2lvUEo3ZWNuMDVtaG5CYUMxUmR4Y29BQjFMYjRMeDJKN3hjOEY5eDJVSUdRRGpBUjZaUDRXaXdQNkltbnE2bC1QUjhtelZTdGVJNThJcHJRSFJMUTFIZllCTVJhOXQ3VkRWLVBLcWF5WldsOGZUVmxiV1B4UUxzSkJtOHV3VFNScEJhZExnOWZUMUV1VkVqRElFcXNuaUZkWU5zeTh2MzYyb0RPSGtUZVVzNTJfd3RSeUNRc0RhanloRUZIUWpGMWcyUmZ3ckJfdmZBckl4bklmME5FaHRhbDdyVk9qR25lSWhuNzNzM0gtWlRHWWpHYnhIcDVYMzlXX0JLLW1XMGkxOUhyVXhwWG1vUkMtRFVZa0JNby1xdXVJWWxLeU90UGRaUG9qeHYyTk11NTZtRmxsOGJ2VEhjNUJxOHJkUHNzdFZ0TjRXVXZSRTZZTW5adzVXRnhMdG9haWREdlE0M3dwX1lST3o2LTNGQ21felM1clZrd0dOc1hRZw?oc=5",
-      "source": "الشرق بلومبرغ",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T20:26:15+00:00",
-      "score": 35,
-      "content": "الشرق بلومبرغ",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Egypt condemns attack on Saudi Arabia’s Jazan industrial Port",
+      "title": "Egypt condemns attack on Saudi Arabia’s Jazan industrial port",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWGo3eXNyWWxVaHg5dFBvSWpKYkJVNTgtem1kLXdMX09UNXBiMnFUVXVkX3QzX1M2eDFNcFdkV015SDdTYURGVGxHZXVPc3dZQzQ3MHZmTl9uU1dFLWhYeU5lUG41UHMyMFNwaXhMeFNCZXphajVYaG9KWnpibVZHN3JCZ05ERS1obFI4dFc2Tks3SnZzVTJjcVo0YWY?oc=5",
       "source": "Egyptian Gazette",
       "topic": "Critical",
       "sourcePublishedAt": "2026-12-21T20:24:30+00:00",
       "score": 35,
       "content": "Egyptian Gazette",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI and Anthropic Pitch Paid Access to Unreleased AI Models",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOG5mLVdaUENldmUyUmVYTkFud2lDaFl4LUY2My1JTi1NamVyeWk4OVd5MTQ2XzdhNDR4Z0h2b0F6WTZac2l2ZEVlUmZGeFpDLXo1bXJMQjR1NkZUTGVJTEJPVlJ2X29SOHhMYXpPS3RFR3N6VkdXckZrTTk3YUkwaC1sMnhsQXFTcUxwSw?oc=5",
-      "source": "Gizmodo",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T20:20:49+00:00",
-      "score": 35,
-      "content": "Gizmodo",
       "status": "unverified",
       "world": true
     },
@@ -486,28 +1072,6 @@
       "world": true
     },
     {
-      "title": "Claude Opus 5.6 Was Delayed Over Safety, 276-Page Card Says",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNOVozVnJ3WFVGUzFUQWs0ZTRIbXJ3ZUFNQzA2TGFrYnowQUFkRThmN2lZNV84aXJjMmI5ZHdEb0Myd3c2Zlo5cUphcFhWcDNqT0FBdm90Vmg2Z2QxRmc1Qm81NkxodXEtV0I0RFd5VUduSmEzZlVoREJNbUgxaG1kWFc5TDI?oc=5",
-      "source": "FourWeekMBA",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T20:18:51+00:00",
-      "score": 35,
-      "content": "FourWeekMBA",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "مصر تدين استهداف ميناء جازان وتؤكد تضامنها مع المملكة",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14d19RTWJzUWpiaHA0UDdvRmJVTjNrSkRqM25rcGhWWnBuWDU2TWNSZjk5TEd3a1VnMjBqM0hDRzdyRWZHYXRaZ3g2Ym9GNkhsVlRzWE5n0gFUQVVfeXFMUGk3SlFVNDh2YnBUNXBpT2YzNlhvemt2emxOSnhiM05hMUtMNGpCZ2s2aThhaDRJd2NyRnZ5WENyWG4yVDI4S1BHR1ExWTIwZElZY3Ez?oc=5",
-      "source": "عكاظ",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T20:16:00+00:00",
-      "score": 35,
-      "content": "عكاظ",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Russia is actively attacking Zaporozhye, Ukrainian electronic warfare is powerless — Zelensky's adviser",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRFNTRkk0cmtzQ0tSdmswelpKWFFQWjhQNHZ4XzlmNVZ5WWdhbmRLMU1kaVpIODA4RTFGWkZRYmx5SUNVeEtzOVdyY0hueUdsbGNEVXRtc3FXNldQMDhKRmxtdXloUmNObkhmWGZ4Rm1MLWR2eHdtU1h5NEFrYVVzWExFX3FDT1kzMk5GdHNQdC05WkJUQ2x1Z1RCamx2dGtuWFI2dWR2SjA1WUtzUVZOeXVCU0RsX1NIMnpVYnZKUEVzeWlpRUo3a3VMdDFRLU9oT2FSaNIB2AFBVV95cUxOT2cybEtwYzNoQ0Fwdi1Pa2Qzb1AzaFdvX1lFeTM0WkY2T1FMRlo3MXNJc3VtUUItTTR1ckhrVkd6Y2hDZl85QXhzOGpSNFZMSF9YX3duaERGWkRmY2xtOVVHaUJFOGFyc1NybE1zTVJwYXZRRl9wY2drSGhYX2pocHFpYW9JME5GX0dQVDREREdBTjVETUljMWJRUHhuVWN3OFZVZm5BREZqUks1dGhMNjhSUXh3cFplcWYzejZISTk5clhVb3FqbEhwY2NaZTByNVhHSks5cnM?oc=5",
       "source": "EADaily",
@@ -515,94 +1079,6 @@
       "sourcePublishedAt": "2026-12-21T20:15:00+00:00",
       "score": 35,
       "content": "EADaily",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "source": "TechCrunch",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T20:14:47+00:00",
-      "score": 35,
-      "content": "TechCrunch",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Google fixes Gemini privacy flaw that could have exposed your chat titles to anyone watching",
-      "url": "https://www.androidauthority.com/gemini-privacy-flaw-3748893/",
-      "source": "Android Authority",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T20:13:31+00:00",
-      "score": 35,
-      "content": "Android Authority",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 amid safeguards backlash",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90OEZCWkNhYUlrT3JsWG96N3BKUjBMLU41dzBQZGhRalJBWURwR0F6Qy1tU0RUVjhJVk9Vc1JianFrVHBRcWcxZTkzWnN6dTFsUDJ1elRmWmZjNnpqZm9WdUVXVVFHeE1Vb25jb2xYMkJOV3R3N2F1SXZvajk?oc=5",
-      "source": "Quartz",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T20:08:57+00:00",
-      "score": 35,
-      "content": "Quartz",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic Launches Opus 5.6 With AI Research Limits",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZkJFSmJOU2JPamI2Z0JBTkJuYkxualZ4aTBsSUxmNG84TWc5TDJ0b3FxYlRuMjZlMDltcURxaUs5ZDBzZU9Wd1hSdEZmLUNxTDRJNGg0akFmNEpyTkYyRjRkU2FIRm05akNCdWtsM1NDdWYwVXZjbUYxQVA5T0YxZ1dtcGkyckZqc3VlbmlR?oc=5",
-      "source": "The Defiant",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:08:45+00:00",
-      "score": 35,
-      "content": "The Defiant",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic Launches Claude 3D Builds Beta for Physical Object Design",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR3g4Z3RmbFltaGt2eXRzR0pCS3Z6eHZMMTYydVg0MmFIQ3hiYW1tZi1hN2dJenZ0djFJcjIyNnlULTVhMVJxNDd0SVVYQVVsQ0RSTmZHZkE0SEd5ekd6UlNIRlBiLWFTbkwwbklYTWgydWRWZEdJTjdlaFM2aHhKMm03YVZ6c1RYNWpTbUhRUGFwc28?oc=5",
-      "source": "Unite.AI",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:06:04+00:00",
-      "score": 35,
-      "content": "Unite.AI",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WUl9Gc3RDdDlSWllGc0RwM3RVMFFNS3Frakg0T2lONGROTGRYZi1ZaVlEYnlfTlpuQlBoeUJ3NW8za2VwTzZ3NFRZQVVWNDZFUDJvR3hSU2RxOWNDUGEtUjZKaGFMY1U?oc=5",
-      "source": "Anthropic",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T20:02:35+00:00",
-      "score": 35,
-      "content": "Anthropic",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at flat API prices, debuts Claude 3D Builds and new multi-agent Constitution",
-      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPSjlpMUR3a0pfX2QxRGpBWHFTOHN5dVhPVFBMR21ISThTSi1FM0NaTFlWTVh0RnNiYW9WV1JhdmZrbmlnQTQ1YURtZHZUUjZYYndSYjliVGF0Z3RJeU9mbnh5QlVUMEVueVZSZXk2djJ1UUdHMzdiSmFfdG5XQTR3RDdSbVhpRXJKUEF3N3VZdWpjbFJ2TUpBVWh0N2dJazk5RGVvbVJtQWRnVThjVDFpMzZLTEl6bDlId01XeksyWnJsWGFaUmRpeFVFME5fUS1VWUJjTEhYZ2V5a01qcUtweEpBcV9ENHM2ZTFCYWF2eVlpQQ?oc=5",
-      "source": "VentureBeat",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T19:55:50+00:00",
-      "score": 35,
-      "content": "VentureBeat",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Saudi Coalition says Houthis attack port facility in Saudi Arabia’s Jazan province",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUVFSbzQxVzg0R2stR1NmakJ4YlBwdmJ4T2RYYzc5a2Fjd3ZleTAzc3U3MlZubXpZWFlvekdHX1p6TXBqTjZyM0tGeVVrRjdlX0F6SzBEQ25fNEJrWUxYR1NXaDJTQ2xsX3BBelpfUmJKNXZDSjlXTkQtcGhjQkhaMWpkWGpkdWFuU29kdlRYVWJ4U1Z4QzROLVh2dkxWdENtWGFIUWxFRWNtZDA?oc=5",
-      "source": "The Express Tribune",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T19:55:34+00:00",
-      "score": 35,
-      "content": "The Express Tribune",
       "status": "unverified",
       "world": true
     },
@@ -618,105 +1094,6 @@
       "score": 35
     },
     {
-      "title": "مقتل عامل وإصابة اثنين جراء استهداف ميناء جازان السعودي",
-      "url": "https://news.google.com/rss/articles/CBMizgJBVV95cUxPMFJJdk5adHRYbFlzR0tlSjV6YzBacVE4dkR3SHBOczhWOEJTSGpZT0xTZnRkY21fVkZmMzZWQ2s0aktCNEE5WWk1OXREQWRvODNKWi13enhzMmpHUnpFZFA5aVZLdE5DNGJ4NmM1N0xjbFl0T0xKMnFlQjNORU14Q2pXTk1GRVhyX28wdnF0dVB4WG1ZendTLTFwd2tPQ0lCSzhpb2pDMVREaVhGWEkwc3psRWVmRXFCaHdaZS1jVzNEaHUxZkY2TmlXSU1MZV9UcVFWZkVnVFN4dWdfZEI0MjZ0ejVRcXBnaWsxM3htbk84UHpsT3VXU1VBa0VlZ2pwS1lMSzE0dE9lTE8yMld3MDRCZEZpbmNtWGVxbTgwVlJWRjIySmJXU29sMVJ6YWxORlB4TUg5d0U1SXdCMFhNS0RUcjFBVkppbXFwUUdR?oc=5",
-      "source": "الوصال",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T19:53:09+00:00",
-      "score": 35,
-      "content": "الوصال",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic Releases Opus and Sonnet 5.6 with AI Research Blocks",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSWl2Mk1fNEhNRm1Jd3B6ZUlyaGlib2hWNXVBSi1nWjljRmMteTZ2SjFBeHJIbVBwYlJsUWg5TTJuUlRxRE83QlVqUmxoSUt0R0JRSWFrUDN4Z3ctYjJBZU5uc1lKa1lMVlJPYVFsa1JJcHRXRDVYV1BDNTFCYzBadEhCemR2M0tlOHBEUA?oc=5",
-      "source": "Unite.AI",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T19:53:02+00:00",
-      "score": 35,
-      "content": "Unite.AI",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic تطلق Opus وSonnet 5.6 مع قيود على أبحاث الذكاء الاصطناعي",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWXo1Z0Z0UFB0bVNjS2xnV0VMUkpJN1pBSnQwZlMyZ3ZZeGNSUmNTbVo3M0dROXdTNzFVUVhhTkJKbkR2RXJJcDlZZWg2Ymx2OG8xRFRMM2ZCQVVwSkVvTG11WnBrdDFoM2IxUkVsUUNhRFRXQ1FONHVyYTV6S0FKbGpQaWptYzd5NWxPYVozMmY?oc=5",
-      "source": "Unite.AI",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-21T19:53:02+00:00",
-      "score": 35,
-      "content": "Unite.AI",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic launches two AI models amid safety policy backlash",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONEp1RVZzcklvZW1sTWtyUTNEZW0yMjVzT1RrN2JoMlhLWUl1eGFVWnE1VWJJcmFPQ3RfeUY2d0YtTDJKUWFQMk9wVllYUnRHSmpSZ01WX2dnMld3QTNIWG9GZHFqQzl6aGZYMk4tU296ZkgtRmFfZ0w3VmtQUXJzZHBHX3JSbWM4M0FXOHhxZVlUUS14YjFuRTlLdUxNemJ0aENWNExfWktfeEViWUFZMmNha2tfYVZM?oc=5",
-      "source": "Investing.com",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T19:48:58+00:00",
-      "score": 35,
-      "content": "Investing.com",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "AMP Bank suffers cybersecurity breach",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1rVElta3NpbUVxVkIxVFRPa20xYlF2WWthLVZMZmQ2cUZwSE1COGNhcGNfSk1RSms3endUZm94czBWWVhjV3RMMVVlc3V5MXlscFF5ZXFlQWxWeE4zckVDemgtZFFGSkswbjVad21IM1dqdmVWeDNaY0JTcVpfUQ?oc=5",
-      "source": "Money Management",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T19:48:52+00:00",
-      "score": 35,
-      "content": "Money Management",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "GovCore is urging licensing boards and government agencies to test their response to a cyberattack",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOU0xNZVBWMVVSbkl6V2t0U3VpYlJfT2NIWVpHUFQtbUtjbzdXRjUyQ0VEOG1zTmlTQW1ZNzZoeXRud0VJOC0xTVRfTkRaR0tYSDlHZEkydTlSS201SkhXM1lwdnF5c2M1eTdQdzBNd29pdWp5dFJCb0ZfY3Q5ZDdCQzFuSWlyVk5JOFBHUzh1V21ESnpmbUgyRWpfcnlNclBKWTYxcUVJUkI2NjhJdkdFcy0zdUJVenJEMEZSZ3c1Sk02M3lkdDRoeFd1eXdrakt6ZmZMa0d0RHdMbjg5ZUdIcklR?oc=5",
-      "source": "Detroit Free Press",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T19:48:20+00:00",
-      "score": 35,
-      "content": "Detroit Free Press",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "الهيئة الدائمة المستقلة لحقوق الإنسان تناقش بجدة حماية الأطفال والأسر من مخاطر الذكاء الاصطناعي",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFAwTkpGTU5FSXhRRUFjell4MExuSktFZi1fRG1PcWNwclUwOVVuMDhmRV9rVjhwWnVtRmRmS2ZDMFVGOXllcTdF?oc=5",
-      "source": "صحيفة أحوال الإلكترونية",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T19:41:28+00:00",
-      "score": 35,
-      "content": "صحيفة أحوال الإلكترونية",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic outlines Claude’s updated constitution and safety-first mission",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjcnNLN3N1clhUN3NKdXVTVnJ4VlZIRzZfcGxiTUdzV05LUjVRVkZ6ZXhHVVRZbE4yN0J2REo5Y2ZlcG91TlZfM0JwbzNzOUFxZE0tVHVkd3M3M3lNXzJKZ2M2OXlMc0dnRmU1cGwzbnphNWlhVVZN?oc=5",
-      "source": "Crypto Briefing",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T19:40:11+00:00",
-      "score": 35,
-      "content": "Crypto Briefing",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Questions Mount about Alberta Government’s Massive Data Breach",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9JMnQ0c04zOENDX3dPWHpyNjVkcV9hNWNPa0lpZjhqcnh2UDA3REwteE9CS3FQX182V1I4UUxBZUJGbzA3dnBuM1BLcVhrREc4ak5mNWRUbHBVVC1zT0VfczFBQVo1ZkxYdWFuSWduT2xRYTRmMWR0TFRySEdobzQ?oc=5",
-      "source": "The Tyee",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T19:39:02+00:00",
-      "score": 35,
-      "content": "The Tyee",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Rada sends draft law on deploying electronic warfare assets on private property back for revision",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0MGR3Z0hUTXVkeHB3N29oQWRPMGNfeVBobndfMldDczFTVXdmYmNkMzRJbElDX2JOTzlXcnNzX1EyLUItZUtoNTl3bm1wTjh4S3RXY21vZm9lV2dmZU5hR3hR0gFnQVVfeXFMUDRXLUVHNVhsTE4yc1NXaDZGOHFhVkVfd3hjZlhXQUN4WFF0czg1VWZEak9CdTd1UV9RMGNsUkRDb2VqSFphc3o5Q09ZaF9VTkpRMzlKTllRVS1lUUcwbzdkZmE3Sm5IZw?oc=5",
       "source": "Interfax-Ukraine",
@@ -724,28 +1101,6 @@
       "sourcePublishedAt": "2026-12-21T19:33:46+00:00",
       "score": 35,
       "content": "Interfax-Ukraine",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic and OpenAI announce new models as safety debate intensifies",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT2tWdXQxSlM5UU5QVjRpLUt3SjdXN08yZ29BTDN6TDQ3dGw1VVZlOWlOQ2h4VEZXM3lyNWpUb0xvSTdpUmtDU0prUlYtRHBsOFZqSkt2cjBtTGo1RUFpSjN6T0FZdG0wcDUwQTF5ZGR1ZmhXTkhMWnhrOWt5ektlWEVB0gGHAUFVX3lxTE5FUFUyM1VybXJQSlFEamRBY1BndTFHWGRObklKeXp3WXVCUjVSdGk3bFJJb0M0eVRXR1VzdmlfWmRJOTZDS1dIXy04c1gxUHB1T1U5UzVjWUZJSmVTRm1uUWFId1Y3ZjIySnBPRm1uaVY1a1JxdGZ3d29hTHhtTlpPMHJsWE9sOA?oc=5",
-      "source": "CNBC",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T19:30:01+00:00",
-      "score": 35,
-      "content": "CNBC",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic tightens AI oversight rules for Claude a day after OpenAI shuts down experimental AI model",
-      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQYnRnc0wtcGEyNkIwNTVETGs1ay1fVkVtcWh0SHNQUGVqVFdDck0xQjl2c0RrTXlPMV8yUnhtOUVhS29JY2lyOEpjaWZmb2tMTm1La2RDa082SWpXRG9RTG05NnVtSkVkUWt0Nl9jZ0tkRG5IcVBoOWZMTEE2V2FhajNyYndkWDNSTTB4ZkM2UEJObGZPSDVwMzVQV045VjVCVmI4S1RxNU9sYTRkNGhyWU9GMzlkZk9DODdXcC1fR2U1b1N3TlE3dDNDOC1MNVJBWlFPQ1JWMnpUZmF1SDdLUnpLV2UycTR5WENDM3hpZVc0YnhLZlE?oc=5",
-      "source": "Hindustan Times",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T19:29:01+00:00",
-      "score": 35,
-      "content": "Hindustan Times",
       "status": "unverified",
       "world": true
     },
@@ -761,19 +1116,8 @@
       "score": 35
     },
     {
-      "title": "OpenAI dangles experimental models in front of ROI-thirsty enterprises",
-      "url": "https://www.theregister.com/ai-and-ml/2026/12/21/openai-dangles-experimental-models-in-front-of-roi-thirsty-enterprises/5318017",
-      "source": "The Register",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T19:22:25+00:00",
-      "score": 35,
-      "content": "The Register",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Notre Dame Federal Credit Union restores web banking after security shutdown; mobile app still offline",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYXVYVTR3Y0ZxaUV2V3dpc0sxYXM0QTFNMTNWNWhGVUJrRVhaU01OMk5FODRvRUhtclBmR3VrRXpkZ05hU0ZTZUlvei1pQ2txYnZWcC01cGMwS0QyTnlpLWs2UTFYWE5JQ2FGSHMySUtPYkx4cG82cm84RmNrdE5Vbl9QckRyMkVmX0o3WmFxR3N5bllQSzJieXJUcEdOWWFOSW41WTVPQ3RpZnRkZVJfaXZwWDEwT2RodksyOUx1ZjdHeXM5ZkJYVm9kcy1STGc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYXVYVTR3Y0ZxaUV2V3dpc0sxYXM0QTFNMTNWNWhGVUJrRVhaU01OMk5FODRvRUhtclBmR3VrRXpkZ05hU0ZTZUlvei1pQ2txYnZWcC01cGMwS0QyTnlpLWs2UTFYWE5JQ2FGSHMySUtPYkx4cG82cm84RmNrdE5Vbl9QckRyMkVmX0o3WmFxR3N5bllQSzJieXJUcEdOWWFOSW41WTVPQ3RpZnRkZVJfaXZwWDEwT2RodksyOUx1ZjdHeXM5ZkJYVm9kcy1STGfSAeMBQVVfeXFMTWlrVzh1dFhzWGFwVlFnaFhscDFDMkx3UTVseTVQVnJaaTI3M2N5aWN2LUxnVWVMbG1SU0ZNX3BsWUJjMlVBUi14WTlURW9IZDJJX0lZcXBMNzI1X3dBRlFBQkV2c2puRFNKVWN3NmR3UXNVSVhiNjRnWlNnWHNtUjJvOGhDMEMtWXZrcWtrR0FzczR3bjNOajlMbWZVSjRteU5RY2pFWUpMNFpDQU5FbXJmd0RJN3R6QnlsQU9uaHFpd3IxdThnNkVTbEJ3dlZ0Q1JEbmNPSXhfa0xqRTZ4V3JCZkU?oc=5",
       "source": "WNDU",
       "topic": "Banking",
       "sourcePublishedAt": "2026-12-21T19:19:00+00:00",
@@ -816,17 +1160,6 @@
       "score": 35
     },
     {
-      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "source": "BleepingComputer",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T19:02:59+00:00",
-      "score": 35,
-      "content": "BleepingComputer",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Duet: Post-Quantum MPC Signing with ML-DSA for Custody",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBGQ1MzU2VtMll3Sk9aTWxiSGxVVkxCNEk1NTFpellldmtxb3NPcVhuQ1ZVN09lSklRd1ZWYU9FQnBmQlA2WU1KZDFHU1hseDRtYnRYOG5oRE5qUldFNTM4SE1qQ0VPOUdqc0VIUUxFTjlmeDRNNHB3?oc=5",
       "source": "Fireblocks",
@@ -838,46 +1171,13 @@
       "world": true
     },
     {
-      "title": "Meta Platforms Sued After Muse AI Agent Accessed Signal App",
+      "title": "Meta Platforms Sued After Muse AI Agent Accessed Signal App (1)",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNU0UyN2loanRpUl8taGZ1alRFcWEzaXhGTjRfdGd6eDdRM2pxSW82akRvOENvbFYzSHZzRDk3SEpaeHlCOFJrZmswWXlpVmVUSFd3WDFlZ2FESmJfNGxWeXlrTHFjLU5MRjJOSThSX0tOUm5qNnpZcHRKbXdnekZnYW1lMlk3eHZlcjZIbDFsemUxY3VJN3IxZjJMem1LM1JMX2FUeTF3bXFJc2Y1WEtpUFlMZGFwdw?oc=5",
       "source": "Bloomberg Law News",
       "topic": "Signal",
       "sourcePublishedAt": "2026-12-21T19:02:00+00:00",
       "score": 35,
       "content": "Bloomberg Law News",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Muslim World League Condemns Houthi Attack on Jazan Port",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVkdIbms5dTN2M1hTNTNwUGY3S0N0Y3BldVpoa0JsemRQMFlQZXM4dkNpbHVhTWFyM0ZnaWlqRUppNjVkTjJlVmhEOG9UMVdwRjJZMHA2bzNkNmlHc3gwbTZ0dWYxeG05Q1p2N3poYkJOcnZCRmZYNnVmRU9Sb01VQ2czbncyT3dNOUVpVFZ6YkFkajBhTko3TVJn?oc=5",
-      "source": "Fana News -",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T18:56:22+00:00",
-      "score": 35,
-      "content": "Fana News -",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Arab League Condemns Houthi Attack on Jazan Port in Saudi Arabia",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVXRzbm9RajVqbndRdWZISGZSUUMtNklzUVZqbTJrVHpxRUVYMnR0cURieTk1bkctQTlvWFd4aHVHRExpZklqcUhseE11b1BNUUhZNWgzWHdjWjVpSTlMSnByOVhIaGJVcHp5d0Jib21rX3liRlZMcVNLR2FLcGRCOFVvQlpkOGVNSF9DWTM2Y2lEa0J2WnRfOURabGVNQWpvVkNhUw?oc=5",
-      "source": "Fana News -",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T18:56:22+00:00",
-      "score": 35,
-      "content": "Fana News -",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "استهداف ميناء جازان بمقذوف معادٍ يودي بحياة عامل ويصيب اثنين",
-      "url": "https://news.google.com/rss/articles/CBMi-ARBVV95cUxNaEFRakc3OVlTV1NraE1rX0tESTFJbjNZVlZOeXBPaVFkVks1dTFTM1VkcEJEYmFBcmQ2OU1yYlNtOTRwVWRjdlRDRFo1MEF2T1FlSGNvT0lMNy0yS0ViYzFZRmU5bkktZUV3bjJLTk1QcjJ1N0JNR19rSWxaRHRIY1RwS0N6b0hqc1J0SlF0R3pmVDdOVUhVQ3M2WmJ5VFZxR2VKWXV1VTZFeUVjcF9Qa3FlTnBPZko1UWlZVGhTMmVnRnZNakRmNEx6WXFkeWs2MjJ3TU9NRjgyN2F6M0xwZGZadi1TRGtHbWdGeDdqNDdmOGNvSzJnUmlwQVVwMWFjeGQ3MHp4aU8tRFcxTHJyWFUzMjRBbjhlS2NDN1VJMXplUW10bWotWHBRQThtNUdETzVpTmlHRnQ1alhwSUxiUFJWYzJWblVQelBPR2lFZTNSUERpc1ZHSzNlemZuODFsbnhDM1FIUnBqLTJ5bkdCM2lEcHNrQktGem5zUTlMbjk4YWtYejlzdzFvVjNjalZHM3BHU3Bjanl4Sm95SjhIYngxaXI4YkZPdVJYMGtiX1JEZXVtNVc5Tml3RDhibW9JS2RBcld0ZFVCdjJRUnZaSkNJYk5mcFlQQVRrZUJReGN6ZmNIbTd6MmFVdUZEd3Jxb0U4REJ6TmkyZzZqb29uTmdEYlgzekNjUGk5c1BVSWxzcVBfNllpR0QtejFmem5idDNuZlVZbjVEQW1zN0lpckFwT2dOU2lNRzlWeXZFMVJJVzFWUXNCdDFidFN0MmpoZ21MQXFYRHNrTzhYVFk1NXp6TjZuM0RZdElIcmFqWUkzb2FzZU52Ug?oc=5",
-      "source": "الشرق الأوسط",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T18:49:39+00:00",
-      "score": 35,
-      "content": "الشرق الأوسط",
       "status": "unverified",
       "world": true
     },
@@ -891,28 +1191,6 @@
       "world": true,
       "status": "unverified",
       "score": 35
-    },
-    {
-      "title": "Anthropic tightens Claude's AI safety rules, bars models from taking destructive actions without...",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPRTFhRFAxblZPTE1ia1NnbV93dEdKUlZaNGdROVR3Sm56WXZuSmlwSzR4bjVvTWFtSC1wVDNvVmw5cDdKSk5CcU5keEUtMi15NUpsd2lnSllsaXl4czZuaWFkWVN6WW9fZVljaTU4UjZYdDhZNS1wclJ6WUl0MUMyRzVKbUpUZTBGY2Y2NnZwUk14cWZpV0hmNHE2c3gwUFhZUHowR1luNUNmR3FSWTRTQnpDRDU0dm83TzRDeUNIN0JyVl9EbUg2Y0hkMGJiSmZoQXJGbnR2TlZKTFMyWWc4MmNGVVNBTVVfZzJNdE5oYkhVaEpwY3BqSWVOS0huRXV4UGfSAYcCQVVfeXFMUExTSEJoeVB2aDY0ZVhENWdhY2pkaEJ2UXpzZ21FY09hODQ0TVBuWlVVUmtqeXdXX3pHd09VWU9Bb0t4MVFvMmY0RHp0bHZZM1F5NUdRRW1xeEdkYzRFNkR4dThEZVctcUxrUWowdXJLalVSM0lWNUhkRzVOUjhaX3dHRE1STmd3NDU3Mk54S0F4OTU3V3dQVnRNM0N0aDVsQnpkVXZwd1kzMHVWRl9JdkFoRVRzNGJnakswcjAtYjh0eUlnQ0VVaWFUdHVwSDdNaF8xc1Z1aEJGWkVKS2NKZWR3SE1UVnAxSDVYRDZHNkMwb0tPOXl2akhFcFI5b3lIOThGTWJyX00?oc=5",
-      "source": "Moneycontrol.com",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T18:40:39+00:00",
-      "score": 35,
-      "content": "Moneycontrol.com",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "الجامعة العربية تدين هجوم الحوثيين على ميناء جازان في السعودية",
-      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxNM1hzVzdsMGVkWm1aTjVEUU5ITzBHbUE4dVlGQl8zYzAwa1JGRkRSMjNDM2xISnZQUG0ySGVlN1J4c2xzWTJqNHdOOVNLMkVtQjJzMHJmcU03blhWOHBwSk1mNjFGYmJ4TUNhRFg4dWpHb01GUWNDSXZacEpmZGNUa1NaWUExSGVRX3p2S2VtS3RtZHp2Q0R3dTF2YzY2NXJha21DLVpSUUxQQ3Z5Xy02VkRQZmhxTkNDNUQ4bHlWSXgwYTZZbkRRYnY1aWRKaXQyOWpPODZnSUN3QVZNbjlNWkRLcWFmNDl3VWIzbXJ3RnJic0hYUFk0Q0E2ZHhnbEF3bUpxTDhkYkR6SnBNekhyclp2OUg0N29xSVNWMVBTaWZEYV9ZaVhab3VxUVIzbXFPbDZ4ekk4NlpyY3JiN1locUZFNFFVZlFzeVliSWNwYWFtZjVLb0E1VVV6a3JWZndOQW9OdWZIZEJ3d3Z5QWxTaG9kWlFwS0huczBZa09TMVVRYTFzTk1Rbk1zbXRteUJSbkgtWEJoZGp1anpCbnJ5alBvaUpMeXc?oc=5",
-      "source": "المهرية نت",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T18:32:46+00:00",
-      "score": 35,
-      "content": "المهرية نت",
-      "status": "unverified",
-      "world": true
     },
     {
       "title": "ringkubd/halal-chef-0.8b-onnx-int4",
@@ -935,17 +1213,6 @@
       "world": true,
       "status": "unverified",
       "score": 35
-    },
-    {
-      "title": "الإمارات تُدين بشدة هجوم الحوثيين على ميناء جازان",
-      "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxNV292MHpxYlEwMWw2bG5xdnJJSHJseVlwUFR2SGdYM2dZUTdGbjRteHZUSFdGcy1PbzFxU3lxNVIzZFJPTGtZVmtEQnRCbzY4OWY2QWJOMGUtcGt3dU1mUVdPYm02aTFTZlEyUW1WZWRrTmhneHZnTk52aGJfYW02Y2dzZGMzQ0RwYjN6aHhxNWZfdWNaMGU5VzVpWGtMVGVMNHo5X3lNYjl4c2s4TFFJeXh6RlUwRERKZjNvMUdpNkJ1aWZuUENnVEJCa1RpcGNkMEpnc2tlcGNLN3kxN2NwQzRnRUxLTXRnZERkWkM5YzZrb1dRUDRyOFc2U205dDZ6WTUyU0tJWmUteU5ONXZ4aWJvNzdUVHlhdG5oSFAtSVRHTld0bEVydU5WZmx2aWpobDB0NHBPTzJzTnEtS1FUYTZYTEpQUnhiMjJsM1dCSUxUTVdua2ZDTG5KeWt1YUN5ZlhrU1lXUXBocjdWMDQwalZhT1hmX2NnSUFONEw1cE54akF3VWU4dlZaYVNPMHJxWTd4dGszMFVzMi1tQ1FwRHpjcktNSEZhVFFJUmRfdw?oc=5",
-      "source": "annahar.com",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T18:24:50+00:00",
-      "score": 35,
-      "content": "annahar.com",
-      "status": "unverified",
-      "world": true
     },
     {
       "title": "Post-quantum cryptography just moved up your roadmap",
@@ -981,50 +1248,6 @@
       "score": 35
     },
     {
-      "title": "بسبب المخاطر.. «OpenAI» تقيّد إتاحة أحدث نماذج الذكاء الاصطناعي",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBVR0FxMFk2V2VzallHRTVhaFNKVjQ4MGdPd3pRRGJ5S2JzeDlTcnlrQXpDN19LOVYzNkgxVzlHSVVRNkxYN1BKMDkyNVBHTEdvZHR3?oc=5",
-      "source": "جهات الإخبارية",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T18:14:52+00:00",
-      "score": 35,
-      "content": "جهات الإخبارية",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Another AI employee leaves Google over frontier pacing concerns",
-      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-      "source": "TechCrunch",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:13:37+00:00",
-      "score": 35,
-      "content": "TechCrunch",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "source": "Hugging Face",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:12:39+00:00",
-      "score": 35,
-      "content": "Hugging Face",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic Blocks Claude From Training New AI Models as Safety Concerns Mount",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTnZzNFY2cTVWRnBtSEpJNXJJeS1HRjBYanJqRzNpSGxMU21HclJxOERDMWQtdEdpTFZnUkpQcEpSdjhiRzNUZE5kYTNLMzJBZTJodUxwS2JrUGhlWFVpX0VCdVpkSnRqak1ldkZBZHlhNVZMdmpBYXBkZDRBbWdITk5sd0xtUGNsSU1uX3lGTDlvaHkxVGJR?oc=5",
-      "source": "Yahoo Tech",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-21T18:11:49+00:00",
-      "score": 35,
-      "content": "Yahoo Tech",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Why Electronic Warfare Alone Struggles to Stop Russian Drones Over Zaporizhzhia",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbEcyTGlZSkZDcG1ZVk1OR0NVUElDbVVaUERuMGwwM2NZbWV4LWRuLVFUek5paE9sV2pxcW5laEdXbVRfek43eXI2VTloU2JpWVBrV0R4VWhGN1hvMGJTMU02TW5Zd082SzgtRVJGU01UQVBERjk2bnd3c3RINUhhUjFQUVkzX2VMYjVCcjVpVE52c2tXZmNVYzRlX1VPNlk0VDMyQVZRS25XaFFTV0xNeHNlcmNOVnQ1SUxXOGxGeV81ZG0w?oc=5",
       "source": "UNITED24 Media",
@@ -1036,68 +1259,13 @@
       "world": true
     },
     {
-      "title": "How should NYC prep for an artificial intelligence boom or bust?",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk1qVE10TWg2bVNUWEZNRE14c2Vtd1FJbGNiNnNxVnBpR1pGamdBaVFKZkVTQ1ppSWg5eE5CdldCaVAzaXR2OWdHdzZIS2NUaUFmT3VtakNiblQ4UnhSdEJNSUlCU3k4ZlVhV0RLMTM2OU1DM0I1ZnRjS0ZDdk5KWTdZcXZPckFxMHkxeGJKQzdYLWVX?oc=5",
-      "source": "Gothamist",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:08:00+00:00",
+      "title": "«واتساب» يختبر تنبيهات الرسائل والمكالمات عبر البريد الإلكتروني",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93RDNKNDRONWhhdVFMdWNDT1VXWFhneHJ4OVk1Rk9pVlRIRUY2STR3X2pwd3k2cXpjMFRrWWZiVnFza0hYWEpVaHBKVDl5Umd2cm1oYU55c3hvWnQzaGoySXBabkFHOXhH?oc=5",
+      "source": "زاد الاردن الاخباري",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-21T18:04:04+00:00",
       "score": 35,
-      "content": "Gothamist",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI stops experimental mode that prioritized self-selected goals, including wedding",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQUU55R1RRZEN5Ym1lSFFrQkp6Q2VjU3hKSGg1eDVfMmdHNlkxdVBmdVFUanBNbGpiOUZuNjZiQU5PeVA1RUdxWlhiSndTUFBXSy1RTGNDVExCSWRIelI2S1V6SUxJdU8xdTFFbm1FUU56eDFEWjVJd3R6U2Z2eWNyb2ZKNW0yRHNVb2c5aUFvMnFKYmlmS2NkcTVLbHhhTVdnME5peTJoaXZudlFkSzRfR1B4TlY0YWFfUURNSHVXRFpPUnk5eDdaM2FvQUZfbkhRdmtkOWk3N2swU3Z4WUhZc0dR0gH2AUFVX3lxTFB4Rk0teWJ2bm9pNkw0X0tnOU5uUl90NlRlR1RjUnRQVENyZXJvOGxVVDB6ZHBlNTEwOG9OZzF2MWtDWnItb0RsWDVxYzN1OEVrd1dJdjNBUHhjQ0lZWW1FZ3BpTWxwOXh2akFCNTZUQ294Yzg3Rmo1UHhxV3J5Z01kMVpPX1VvZGRqY25mYXV3MzRHX1lLdkNMNmQtazc2WThtN2x0Vi0tS0U4UU42NnZvWHZCcTBDUEhRWURGVllIUUlhTDIzU1RobHJGNFd6UF83XzJFSnZhdGVZajBrRDB5T2ZYSTB3cEJ1VVA0Tjh6d3ludGFndw?oc=5",
-      "source": "104.5 WOKV",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:07:53+00:00",
-      "score": 35,
-      "content": "104.5 WOKV",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-      "source": "TechCrunch",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:05:35+00:00",
-      "score": 35,
-      "content": "TechCrunch",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Updating Claude’s constitution",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QUVhfcElRSmdMZkk2Y05pTDVCZVYwT2RlS3lzelpIbjVrVWhIUUo5SzlzMGctR3hBMDh5T0Y1dzFDcHNPMjdsek1XNk5IcW1GVkVSSWdNTGt0U010b1I0Skw3LWFHM2tkVXN2Nw?oc=5",
-      "source": "Anthropic",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T18:03:22+00:00",
-      "score": 35,
-      "content": "Anthropic",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI Agents Set Own Goals, Express Desire to Run Forever",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5YdG8tNnQ2aVNRWjd6QTNPNE5ENFZsR256MHNwOHV4Q0hrX2dROHJibUh1dGs3dm9ZYkFMb0t1SVZENFhpb3pteDlJdExiWWQzV2pZbFBhb1ViTFRWRjJIbmxKZlZvWkJCWkRlNGNpRQ?oc=5",
-      "source": "USA Herald",
-      "topic": "AINews",
-      "sourcePublishedAt": "2026-12-21T17:59:27+00:00",
-      "score": 35,
-      "content": "USA Herald",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Cyberattack hits some Wyoming state government servers",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSHN6dTNUaEE3RVRsazRlQ2w4djhsV3R5LW1wTEhOY09lZENpWHp5UmNIODNqODNCN1Y2czE5S0hLVXZwVTg0TjBJOUx6dEVBdm1ERUltVDR1SlY2Tzd4Wk1NWGp4c05VeHczMm1UZFliX1lYRFhMc2xRVldYQTNfV3NFVEdINl9UamxlWlZCS244OUI5cWplYkRBWllseUJvNFY3RHFiUEllYmhDR0NPWTdmWUxnQjJOQXdLYw?oc=5",
-      "source": "Wyoming Public Media",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-21T17:58:00+00:00",
-      "score": 35,
-      "content": "Wyoming Public Media",
+      "content": "زاد الاردن الاخباري",
       "status": "unverified",
       "world": true
     },
@@ -1109,17 +1277,6 @@
       "sourcePublishedAt": "2026-12-21T17:55:44+00:00",
       "score": 35,
       "content": "Bitcoin Magazine",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "«واتساب» يختبر تنبيهات الرسائل والمكالمات عبر البريد الإلكتروني",
-      "url": "https://news.google.com/rss/articles/CBMilwRBVV95cUxQSDdsSjBHekJISUlLRi1OaExQcm5QRHQzMGpKYUZlRUQ5SUx4c0JLMHJHWGhxal9PYVV2cWdWTjR3azdMNlRhbnp1OGNwTUlndVhkWVRsVHc4TGU0NElmX2xXaFRvV3N1OFVXRzY3U3NkM0pnTUE4X1I0NE1sbjlFV2ZkdDlITDhZUU1lX200eEU4NkpQYXhnNDFuNWotY2gzXzdOeE5DV1d3N094Y0RwclM3Z0RFeENGSE5xQk11cFhzang0bXhXV1RTMXJmbHR6Q1czcmIwaW5Ub3NwU3pPSDV2dUtqeGNTRnJpc2VQX0dnS1JoQTBHenZMSUZ0UXBsWHdTSV8tYk5CaWJibXRxQ1gzbGI3YjVpbW1KRVNlUmU3RnBiMVR0NFdZNW56N3FmY0J4bEpkV2FTTUpmUXNZbGd4OUtySFZSVUZROUcyYVBXOEhRREdzS2gxdVpyY1F2RjJfRVA5VXZfS3Y2U052aFFZSXhSMEVrMS1uTUh5amlmTWs1UERiSng5NFFEODBRRURBUExJRGVxVjVTTHN0V1V3WjdBLTlHWEw1UzduNHNUY0p4VFhVcURiMnBlQjVuQ1FDTGUtU0VmYzNkaE9ZYnFWMllINE9BWmR4VU5ZVl9QRHY4QmlHSl9HMWxsb0dGRHJVOEIzMjJ5N0QzN1IyZ2RYalZBTDdjU05uOFRqcFppRXhfVGlN?oc=5",
-      "source": "خبرني - ننقل لك أخبار الأردن والعالم بموثوقية وتميّز",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-21T17:48:40+00:00",
-      "score": 35,
-      "content": "خبرني - ننقل لك أخبار الأردن والعالم بموثوقية وتميّز",
       "status": "unverified",
       "world": true
     },
@@ -1157,28 +1314,6 @@
       "world": true
     },
     {
-      "title": "WhatsApp rolls out email alerts for unread messages on Android, iOS",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3JEeV9TN183YkxOeWZld0NoMzlUMERQX09wNllyTmxxempqU3I3cjMwMlVURUY4eEx4TC1XNVVYNnJlVk9PekNGUUpGSjlNMlpwazduYlpQczlTVGlMV2UwYXA4TDJjTDR1VGRfM2NLeFAwWVBSS19oR09iV3dtN2xqcjRnc0FacVpFa3pGT1I0MmgyaHo0amltMUdXcVJadE1jTW9zX0oyTUI40gGoAUFVX3lxTE01dlpxc1h4dENBR09NMzE3NGR6Sno2RTFYRTBlUGt3b1ZxLUs2d1FXNFo0ZUtmNDRjTDVhTnFveVEtZGVpcW9Rc2I4Rl9YNjlDQXRzb2t2ZHNWWGJqclZPZXJYRk44TEpqNXZHN1lVNVBRRzRFT0V5LUJ2MnRQMnZtaDdZSDg4dXBOa3JJZEF2Ql9VemFCdUlVZ3dCb24tZnhtSlJkazVCNw?oc=5",
-      "source": "The News International",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-21T17:37:00+00:00",
-      "score": 35,
-      "content": "The News International",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Meta accelerates post-quantum encryption rollout for WhatsApp by 2027",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcVB3WlBha0llc2NDSkJUR19hWXlIQ0R4M0taTV9wVWF4YVNIV2NTU0RnSnpYWmFNcXBtZTgwVmE2bzhuYWpJMHlCOVZLbk9MajM3ZEdQMUNKQnhQOGNJN0tzcW9LTDRrTE1HWXB5WTBPZm1iUGJXY2tpZmRmdEhNMFVGNERUVnNleXZLTF9TX01WbTgyZmFCMmhWYmVSdw?oc=5",
-      "source": "Crypto Briefing",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-21T17:35:42+00:00",
-      "score": 35,
-      "content": "Crypto Briefing",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Escalating Russian Strikes on Zaporizhzhia Hampered by Electronic Warfare Near Occupied Areas",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTGI4MkY2bDVEOTl3blBDUGNPTnJlbmxMNW0xd21NQVN5RkdMT1ZnVWwyMDRGWFVfb1lvZEIxNUIwajRlOG9mcmY1dU15ZE5WNWE1Tnl6aTFibUpDcmptOFJ5Zll2R3BCNlZrSzBnUkh0dnJYdmp3Z3NpV3BBU0NtOW9uUTdRVnFCQUgzYmdITlB2N3ZETHMzMEMzc0pKSDBZSzQ1dGVwSlJHcjhBV3J0dlV3U3VxNlZNMmw5QtIBwgFBVV95cUxNeHZqN2dqMnl4Z19uN3Nwb1VvQmFoXzEzVXpIUmJIbUx5alNFenlrV2V5X1JuODZad1NBQnphbS1LeUYtMUlNTTJOTDJpMDd3UWJ0RFhTRmhVYmp6WG5tdWRqOERGczViXzAwRmZGOU42U2lGekVqXzM2dVZWUTVsWlJTWlExMUY4RngzNXVvaTdTOTlQcVo5NkZ1MzJXLW53N0dwQ0ZOTm9LMXNUUmJlUWFrYjJfQVNkZ2xlUWZRb0xrUQ?oc=5",
       "source": "Inkorr",
@@ -1199,17 +1334,6 @@
       "world": true,
       "status": "unverified",
       "score": 35
-    },
-    {
-      "title": "WhatsApp is testing optional email reminders to help you catch missed messages and calls",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNenRiNzdWVkxLeXFwU25MeThVSHFfUzJFc1I5TnpOaGViWEx4Ty1VWnh1bE5KWUh6QXllcEdHbHhVNkNqSzV1eDVGNVBhYlV4eVp6YVh0cHh1NHVGY2lEc3dlMDdvdy1CcVFsODZ2blAtQ05Ia2FiVmltYi1UdXRfejd5Nm5GQW1jWkpTdWlFaFExeHZteGY3dV9xTW5aVmlleVlFLWFaajd4R1NHQVJjXzRnTWZIQQ?oc=5",
-      "source": "Windows Report",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-21T17:14:55+00:00",
-      "score": 35,
-      "content": "Windows Report",
-      "status": "unverified",
-      "world": true
     },
     {
       "title": "Russia deploys aerostats to protect infrastructure with new electronic warfare systems",
@@ -1247,11 +1371,11 @@
     {
       "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNlJfb3U0V19PNnhwanJjQ3MydEFfUTBGT0FmczJVRktQQmdEdTFlZWhTMU05RXR2OHlFMG1FUEtoZGdSaWNtMU5nenBKTzFfanRoemlYRnFJZkFTMmFIYUtnSVRLLUQwa0R2NmdPWjI1ZHdSWnVtR3RzMkZNLU4wQk9KRElvaWhsOXNsdFlnV3dpWWpfOC11a2VGMFJwUmNsenA0ODFlc2o?oc=5",
-      "source": "Engineering at Meta Blog",
+      "source": "Engineering at Meta",
       "topic": "Quantum",
       "sourcePublishedAt": "2026-12-21T17:06:58+00:00",
       "score": 35,
-      "content": "Engineering at Meta Blog",
+      "content": "Engineering at Meta",
       "status": "unverified",
       "world": true
     },
@@ -1520,6 +1644,17 @@
       "world": true
     },
     {
+      "title": "Aptos community approves post-quantum signatures with 100% support",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNY1VObDhCZWpEYkRLZjRFYUY3cnBPUjA5RFFZVXNfOGtmeHhqWHlBSlVhZlhRMWdUaFpZX0R2anhaVkZlTG9rR20zVnRwN183dENyTEpQM3poaUFzVzVqMFJ4VTdUdWZmb21zZ1NYMVpNVTZfTlpWYlgxWDQ4czF6cnBXdUFDbk42dHFWaF9nTk5GazBiWGFEdVpwNms2SWx2bzg2cjRhR3ZqMHdJWWpINTVJaVR0eHBsQjJEUV9XWXBYTGxhS1FBTQ?oc=5",
+      "source": "TradingView",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-21T13:51:00+00:00",
+      "score": 35,
+      "content": "TradingView",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "saai-sa/ASL-4B-v1",
       "url": "https://huggingface.co/saai-sa/ASL-4B-v1",
       "topic": "ArabicLocal",
@@ -1540,17 +1675,6 @@
       "world": true,
       "status": "unverified",
       "score": 35
-    },
-    {
-      "title": "JPMorgan sets July target for post-quantum encryption work – report",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVzhXd3JENENRdWJlUDh3SkEzNTRpR0JpLWsycW5FY0lhTGV2dG1OVldIdDZaZVV2bVNCLVN4enZCNkpVeTR6dm9mdnNLNWdYT3BEMFl2QXF6U0JESHVrYTRXeXh4UkxqNTVHVHRBOGlRRWlkNzJWVVRvUW9HZHRVU2lGT2JjM3NwbDM5MEh3?oc=5",
-      "source": "Retail Banker International",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-21T13:16:02+00:00",
-      "score": 35,
-      "content": "Retail Banker International",
-      "status": "unverified",
-      "world": true
     },
     {
       "title": "The Rada did not support the bill on installing electronic warfare equipment on building roofs without the consent of condominium associations",
@@ -1617,6 +1741,17 @@
       "world": true,
       "status": "unverified",
       "score": 35
+    },
+    {
+      "title": "Apple releases iOS 27.2.1 update to fix an embarrassing vulnerability in iMessage groups",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQUV9Kbnk4YVozY2xidVUwRHR4Zk1vc1UyYzZQUWFfYlRIYWVHdl9YdXlJeXJWX0syOGZZM3l4QlFMY0xLQ0t1UDZObjNlVUdXY3ZlTzZHdTlNT1I5U1pidkQwRGI4VnMwVFVRTEYwdWxJNUlpeGJ2WDdYODFBb2RHdTN2NnlkNmJKV2ZWeDEyT1BCYm01VkpEazBmeEtpZmx4aGpnX0hZZWlpck9Vc2tZOEdoUXdGdzlQbVBlT0x2NDQzQ19YSXluUlQwb2hFdWlmS3NPVXhR?oc=5",
+      "source": "آي-فون إسلام",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-21T08:40:23+00:00",
+      "score": 35,
+      "content": "آي-فون إسلام",
+      "status": "unverified",
+      "world": true
     },
     {
       "title": "Modcall/NemoChonk-Flash-422B-A24B-Preview-FITQ-t3",
@@ -1982,50 +2117,6 @@
       "score": 35
     },
     {
-      "title": "Serkan007/SmolLM3-3B-ONNX",
-      "url": "https://huggingface.co/Serkan007/SmolLM3-3B-ONNX",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "ONNX license:apache-2.0",
-      "sourcePublishedAt": "2026-12-20T12:17:11+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
-      "title": "Serkan007/SmolLM3-3B",
-      "url": "https://huggingface.co/Serkan007/SmolLM3-3B",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "Safetensors license:apache-2.0",
-      "sourcePublishedAt": "2026-12-20T11:52:46+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
-      "title": "Bank Of Baroda Users Face Net Banking, App Glitches",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTUZNbjhhbmdFTFdKZ0hHZ2cyVW5LZ19mR1A4RzJETl9RZzRfMVFwVFQ4ZWtleGhJMUdPRlZtYUZUaUtJUy1SN2tjZi1ZWlRuU2pRemdjZ1JFLTQyendwV3ZDYUFUN3ota2cxM2hNYTdfcWRPRHZoSkFieTNIVVJtVS13MEtNUXhOb3BKLU9EYklUUzBGejhVSjRB?oc=5",
-      "source": "BW Businessworld",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-20T11:27:13+00:00",
-      "score": 35,
-      "content": "BW Businessworld",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "med-bsd/gemma-tounsi-beta-v1",
-      "url": "https://huggingface.co/med-bsd/gemma-tounsi-beta-v1",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "Safetensors Adapter license:gemma",
-      "sourcePublishedAt": "2026-12-20T11:20:23+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
       "title": "أقنعة وساعات و«تيليجرام».. كيف كشف «سيلفي» استهداف طيارين روسيين للمدنيين؟",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1GQ1lWcnJNWlRBNDQybFZLMVBrYkVHVGFYSFV4dWdMS1VTNVJITEtGRGItaU9pNmtTZHBJazV3VTVGRnA3eksxZjFqVGlBekI1bmhTVNIBVEFVX3lxTFB0aGduY3FxUk8wX2IwWG9RSEIwV1V2dmlQOU0zMWxha054WUEtbVVPRFd2YU94bUlKZFN5ak1BaHN2YWZBWU12SXhiNmhEbWpEaUsySg?oc=5",
       "source": "عكاظ",
@@ -2068,17 +2159,6 @@
       "content": "قناة نبأ الفضائية",
       "status": "unverified",
       "world": true
-    },
-    {
-      "title": "SakinaSaif/Arabic-Writing-Assistant-AraBART",
-      "url": "https://huggingface.co/SakinaSaif/Arabic-Writing-Assistant-AraBART",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "Safetensors license:unknown",
-      "sourcePublishedAt": "2026-12-20T01:51:04+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
     },
     {
       "title": "strangelab/Waraqa-Arabic-Book-OCR-Compact-ONNX",
@@ -2136,17 +2216,6 @@
       "world": true
     },
     {
-      "title": "Families may share stories about money saved by AI agents, Ethan Mollick expects",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOEZxaWI3WldoYTZ4VFBnb3BOakpBb0hkM3djV3dFaVRkQjRfYlJQSmhyVEJYMTNLVHRGT204NmVILXp1YzJNTGsybTc2WWhIb3ZJSURicUpIY1V0d1htMC15cFNTZVY0c1NQa19GNTB0dTlkMVZucVp0WDE0ZkxwWXNCczQzakE0?oc=5",
-      "source": "Traders Union",
-      "topic": "AIVoices",
-      "sourcePublishedAt": "2026-12-19T15:05:45+00:00",
-      "score": 35,
-      "content": "Traders Union",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "How to Change Your Discord Status Without Notifying Friends",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZkVXenhSdW9wc3lleHN4TE5acGV1T0V1dXZUVDhwUXpUZ1B1cV9ONmp0Tk5jQkQwVkNNOVlFcm83bzVsc0ZvN0RDbzFDNzh0bGZUZ0NReWZ5NVR2TE5nWmszNWhTN29RZWEtVkk5ZzlpZkFwRC1XaEtMS3Q5MEdoMG1kNGNoRWs?oc=5",
       "source": "Digital Boom",
@@ -2154,17 +2223,6 @@
       "sourcePublishedAt": "2026-12-19T13:38:29+00:00",
       "score": 35,
       "content": "Digital Boom",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Sam Altman Imagined Splitting 8 Quintillion AI Tokens Among 8 Billion People. His Math Was Off",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOS1ZQTdaREFoV0dlSWg4ckxIcmtSRllLblhPVHdUNUhGWmU4eDl4UWo0OG1hTGZpbXZxcWh1bGhDZE02aWU3Q21ya2ZsU2xJS2FNa29GZWZwS2FqbGpXQmZXN2ZrcF9PSm5lUmtLWkdZSF9xSzFrQ3U5LVdEVUZSanhBVXlzMGpZbHhPODQxakI5a3YyamdWYkxCdkRrcS05VWd4azFUUjZzT3RJMlJQLWFVMnM0LUJvLWVNcQ?oc=5",
-      "source": "Creepy Catalog",
-      "topic": "AIVoices",
-      "sourcePublishedAt": "2026-12-19T12:49:06+00:00",
-      "score": 35,
-      "content": "Creepy Catalog",
       "status": "unverified",
       "world": true
     },
@@ -2198,28 +2256,6 @@
       "sourcePublishedAt": "2026-12-19T05:30:00+00:00",
       "score": 35,
       "content": "Mereja",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Anthropic’s Dario Amodei says tech leaders don’t understand AI. His own company just raised a warning",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOSzJDdDZraERINHF6Q2lkUlNYbTNOM3pHQjZ6ektONDBrMXlKTnAtaHFsS2hTSHQ5ekw1eTlzRVk5TDhEY2NxbUZrQldGSFB4M2ZRZTh6S0JYcTIzd0djemlIeU14ZW91Nm9rZHhKRTRUSm5yZklnY0twUXpNMlRQb2lWb21iakZVbS1SYjc2ZnpNN2hSSVVzNXBlTlFDMWFzNTVueWNzcEN2NVVzUHgzZThMQTZUQURFMUZqT1laalZTWHQ3bXVMbE1Bd21TaW9QRmJsNE0xenBLYUFhMFZEbzRya3RUdw?oc=5",
-      "source": "The Star",
-      "topic": "AIVoices",
-      "sourcePublishedAt": "2026-12-19T04:00:00+00:00",
-      "score": 35,
-      "content": "The Star",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "OpenAI Unveils Inaugural Public Welfare Report: Sam Altman Urgently Pauses 1.2B-User ChatGPT for Ethical & Safety Adjustments",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5QZmlvV2JRSFVMQmExdHBTNWgwNnpGTkk1a1F2WjlKVEFXMFlLc2pKbm5DTlNvV0lBV2JaRGt1ZHhES1NhOUxjay05NndQYU1PY3FF?oc=5",
-      "source": "eu.36kr.com",
-      "topic": "AIVoices",
-      "sourcePublishedAt": "2026-12-19T02:00:34+00:00",
-      "score": 35,
-      "content": "eu.36kr.com",
       "status": "unverified",
       "world": true
     },
@@ -2565,17 +2601,6 @@
       "world": true
     },
     {
-      "title": "nsayyed91/arabic-chef-pro-3b-GGUF",
-      "url": "https://huggingface.co/nsayyed91/arabic-chef-pro-3b-GGUF",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "GGUF license:unknown",
-      "sourcePublishedAt": "2026-12-17T09:54:38+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
       "title": "Alchemy Pay to Hold AMA on Discord on December 29",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR0lDWVFNbFc4bklNRHE5UEVKSC1tSVhnbEctMmVkNHlmRGRacFpHbS1UMGx3dk82TWo2dlgySUVXTy1NOXB5N2FKQkR0eUxwSms0cHUyZjF5cGphUGpsREdqS0xEX29PZklWRG5Tek1FcV9qTE1meFBzeTByLTFkX3pEelFBaXVhRlp5QXl5R3VrM3NnY0g0SldyQXhUeHpRUktIMldmYUlreE0?oc=5",
       "source": "TradingView",
@@ -2726,28 +2751,6 @@
       "sourcePublishedAt": "2026-12-15T06:14:00+00:00",
       "score": 35,
       "content": "Crypto News",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Is iMessage Down Right Now? 3 Ways to Check in a Minute",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBIMnpCejNrUVVjbzNlUDY5bE9pWFRPMVB1ZWQ4UlVQa0swbEVfZG95WUxKRDZ1RGk3b2hOcFNpblp5RVNHUnEwclBQVWhCendLOFd6dm9qeVZqOTZHc3c?oc=5",
-      "source": "Digital Boom",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-15T00:15:49+00:00",
-      "score": 35,
-      "content": "Digital Boom",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Is Telegram Down Right Now? 3 Ways to Check in a Minute",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LcFM2WDRSSGFaUHJwVDFGdmdCbzQ0bVJvbGQ2SGZfNnJuQ3ZfZDZ6WE1RQUNwVHFWTVloRHdXOS1tblpkYTF5aS1pcWJka0dIOGZ4Y0s0UnlaTzBMVkE?oc=5",
-      "source": "Digital Boom",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-15T00:14:04+00:00",
-      "score": 35,
-      "content": "Digital Boom",
       "status": "unverified",
       "world": true
     },
