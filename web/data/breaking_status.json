@@ -3,6 +3,50 @@
   "cadence_minutes": 15,
   "feed": [
     {
+      "claim_key": "a8626e779334f143eb61161d6f9fb0208faabd45381a867e6348e1bebecf4829",
+      "confidence": 0,
+      "event_time": "2026-12-22T16:06:16Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-22T16:06:16Z",
+          "independence_group": null,
+          "observation_time": "2026-12-22T20:59:14Z",
+          "original_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHNpWENLWHJYVGRQWnlkRlFCdWMyYW9uZC1CeWh0dWJCdktILVd1VHk5VTFIWnhQNVlhU1gzUmM0NjZGZFlmWE9iYmNhQkhUSnFNVFVUWC01NTR4SkFzVWV0dXNPRkpfa3ZzNFdjM3dNYU1remtaVkNhWGoyUmlWNTZGczN1OTFaNC1VVHlWVWJLRkcwNzI0UW85a0hETERDVkY2NE85ZFFjeFd3SnRFYW1oQmYtZw",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHNpWENLWHJYVGRQWnlkRlFCdWMyYW9uZC1CeWh0dWJCdktILVd1VHk5VTFIWnhQNVlhU1gzUmM0NjZGZFlmWE9iYmNhQkhUSnFNVFVUWC01NTR4SkFzVWV0dXNPRkpfa3ZzNFdjM3dNYU1remtaVkNhWGoyUmlWNTZGczN1OTFaNC1VVHlWVWJLRkcwNzI0UW85a0hETERDVkY2NE85ZFFjeFd3SnRFYW1oQmYtZw"
+      ],
+      "freshness": "fresh",
+      "id": "story-f366d4b4aa7deaa33ff76af4",
+      "observed_at": "2026-12-22T20:59:14Z",
+      "reason": "Houston Hobby Airport ground stop lifted, but storms could bring more delays - Houston Chronicle Houston Chronicle",
+      "relevance_score": 15.0,
+      "saudi_relevant": false,
+      "score": 15.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-22T20:59:14Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-22T16:06:16Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHNpWENLWHJYVGRQWnlkRlFCdWMyYW9uZC1CeWh0dWJCdktILVd1VHk5VTFIWnhQNVlhU1gzUmM0NjZGZFlmWE9iYmNhQkhUSnFNVFVUWC01NTR4SkFzVWV0dXNPRkpfa3ZzNFdjM3dNYU1remtaVkNhWGoyUmlWNTZGczN1OTFaNC1VVHlWVWJLRkcwNzI0UW85a0hETERDVkY2NE85ZFFjeFd3SnRFYW1oQmYtZw",
+      "status": "x-intel",
+      "title": "Houston Hobby Airport ground stop lifted, but storms could bring more delays - Houston Chronicle",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
+    {
       "claim_key": "7b00c6184cb145e85595aeb7c97b827bb590b41024c1c92a1244b8b9426d5c62",
       "confidence": 0,
       "event_time": "2026-12-22T03:33:00Z",
@@ -2716,77 +2760,32 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "7ef0eb4ca6c4de696ceb34b68459529a12d4ad8ba7dd549bccefc5cd625d0da2",
-      "confidence": 0,
-      "event_time": "2026-12-21T01:40:20Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-21T01:40:20Z",
-          "independence_group": null,
-          "observation_time": "2026-12-21T02:39:06Z",
-          "original_url": "https://x.com/i/status/2134663585133412667",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://twitter.com/hanoverr56/status/2134663585133412667"
-      ],
-      "freshness": "fresh",
-      "id": "story-f4e538d85045b22403f07b08",
-      "observed_at": "2026-12-21T02:39:06Z",
-      "reason": "Anthropic's developer backlash has officially broken a GitHub record",
-      "relevance_score": 11.0,
-      "saudi_relevant": false,
-      "score": 11.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-21T02:39:06Z",
-      "source": "hackernews",
-      "source_published_at": "2026-12-21T01:40:20Z",
-      "source_tier": "social",
-      "source_url": "https://twitter.com/hanoverr56/status/2134663585133412667",
-      "status": "x-intel",
-      "title": "Anthropic's developer backlash has officially broken a GitHub record",
-      "webswarm_evidence_terms": [
-        "twitter.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-22T15:30:12Z",
+    "alerted_at": "2026-12-22T20:59:14Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbTk5ODc4QWs2SGNvNWZXaWxKcFBndWY2WjBFa29XRllCajZBUXEtaG9EWTgySWtYX2dmUWM5ak5BN3F4NzhnYURpcEdqOGZSenYyTGJlenhUOTlsRVJ0X3IyejRzUFY3ZXk3dXA4VGh0S2VWeUJSamFDelkxLVRRZlVRODBid2RyS3cxcVo4S2d0X2c3Uk1UUG11WEdFMUVuMElEeHU4azB6MXprVHRIdURUbmNzR0JvbHVaYndScGkxWlhocmxHS1QzcVhsdTMzNlBmTTNvWFdPYnPSAe8BQVVfeXFMT01IQ2RiREROYlBPMXVTdlVUN01aNzNTU3dsTEZSRTh0SlpUMWd1dG1NT2ppUE9TTjFoSzlfTmFPX3N6dS1QMkdwMHo4Qm5IbE5iU1ptS3hUSzZRMHFEOW56MzFfTjMzYmozanpuUzVNMTJtUHhaYUFpSzViMWtSNUo0MkNlOVNpeUlpZlVzLU5vTWlZcXNLRENPZ1lQb3Zjdjh4Skk0UlB5RUp6UzVzeko3anNHeFhvWVRwODBVRlVEWTRYcmVMeTIwMGNVdC1ZMlpyWEdubVpFbTk3X2ZMcUJNUmVrVDVGOFBoclFUTTg",
-    "title": "SEA Airport addresses backlash from weather-related ground stop, flight cancelations - KIRO 7 News Seattle"
+    "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHNpWENLWHJYVGRQWnlkRlFCdWMyYW9uZC1CeWh0dWJCdktILVd1VHk5VTFIWnhQNVlhU1gzUmM0NjZGZFlmWE9iYmNhQkhUSnFNVFVUWC01NTR4SkFzVWV0dXNPRkpfa3ZzNFdjM3dNYU1remtaVkNhWGoyUmlWNTZGczN1OTFaNC1VVHlWVWJLRkcwNzI0UW85a0hETERDVkY2NE85ZFFjeFd3SnRFYW1oQmYtZw",
+    "title": "Houston Hobby Airport ground stop lifted, but storms could bring more delays - Houston Chronicle"
   },
   "last_run": {
     "alerted_now": 1,
-    "clustered": 13,
-    "collected": 14,
+    "clustered": 8,
+    "collected": 9,
     "corroborated_count": 0,
-    "initial_collected": 14,
+    "initial_collected": 9,
     "initial_source_counts": {
-      "google-news": 9,
-      "x": 5
+      "google-news": 9
     },
-    "initial_x_relevant": 13,
+    "initial_x_relevant": 8,
     "news_fallback_collected": 0,
     "overflow_pending": 0,
     "pending_now": 0,
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 15.703,
-      "projected_minutes_per_30d": 753.73,
+      "measured_seconds": 16.694,
+      "projected_minutes_per_30d": 801.32,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -2800,7 +2799,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 12,
+    "stage1_survivors": 7,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -2829,6 +2828,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-22T15:30:12Z",
+  "updated_at": "2026-12-22T20:59:14Z",
   "version": 1
 }
