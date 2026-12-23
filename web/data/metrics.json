@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:19:47Z",
+  "generated_at": "2026-12-23T22:36:46Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 1.0,
+  "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-23T18:19:47Z",
+  "latest_successful_run": "2026-12-23T22:36:46Z",
   "highest_ranked_signal": {
-    "id": "github-010",
-    "title": "gh-account77783/coding-agent-firewall",
-    "action_score": 78.0,
-    "url": "https://github.com/gh-account77783/coding-agent-firewall"
+    "id": "github-005",
+    "title": "financeforumglrc/vani",
+    "action_score": 77.0,
+    "url": "https://github.com/financeforumglrc/vani"
   },
   "source_contribution": {
     "github": 8,
-    "arxiv": 3,
-    "hackernews": 1
+    "hackernews": 3,
+    "google-news": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1199)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1372)"
     }
   ],
-  "runtime_seconds": 43.927,
+  "runtime_seconds": 50.646,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-23T18:19:47Z",
+    "planned_at": "2026-12-23T22:36:46Z",
     "production_threshold": 70.0
   }
 }
