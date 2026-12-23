@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:46:05Z",
+  "generated_at": "2026-12-23T18:19:47Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-22T22:46:05Z",
+  "latest_successful_run": "2026-12-23T18:19:47Z",
   "highest_ranked_signal": {
-    "id": "github-013",
-    "title": "Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit",
-    "action_score": 75.0,
-    "url": "https://github.com/Obed-sketch/Esnak-Payment-Fraud-Defense-Toolkit"
+    "id": "github-010",
+    "title": "gh-account77783/coding-agent-firewall",
+    "action_score": 78.0,
+    "url": "https://github.com/gh-account77783/coding-agent-firewall"
   },
   "source_contribution": {
     "github": 8,
-    "google-news": 1,
-    "hackernews": 3
+    "arxiv": 3,
+    "hackernews": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 947)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1199)"
     }
   ],
-  "runtime_seconds": 64.13,
+  "runtime_seconds": 43.927,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-22T22:46:05Z",
+    "planned_at": "2026-12-23T18:19:47Z",
     "production_threshold": 70.0
   }
 }
