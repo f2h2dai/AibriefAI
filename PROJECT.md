@@ -94,3 +94,33 @@ Reference [OpenAI incident report, 20 December](https://openai.com/safety-alignm
 ## 2026-12-21 Riyadh · Navigation glass
 
 Shared navigation lives in web/assets/rail.js. Digest-only text handling lives in web/assets/command-center.js. Seven HTML entry points reference the new script versions. Tested both languages on phone and desktop with local snapshots. No collector, account or delivery changes. Check production asset versions after approval.
+
+## FQ21 · 2026-12-21 Riyadh
+
+The public reader, digest, guide, system and board share web/assets/fq.css and the owner's version 2 assets in web/assets/fq/. Presentation code is in web/assets/command-center.js. Retain the live Render data paths, including the real X reader status. No import from the example app's data.js or status.json. No new API, server, scheduled job or account permission. The local preview uses existing feed snapshots. Run tests/fq.cjs using TEST_URL and CHROME_PATH alongside navigation-qa, page-drop, design-review, ticker, board, system-page and digest-recovery. Verify counts with an identical snapshot. Revert this UI change as one commit if necessary.
+
+## 2026-12-24 — PR 17 reader update
+
+The reader loads liquid.js before command-center.js. Both the search field and topic actions reuse existing filters. The ticker remains under the header. The visual assets come from the three owner uploads. The city image follows the selected theme.
+
+The X drawer reads existing public snapshots. It derives post time from status IDs, filters to the last 24 hours and groups similar headlines. Ranking combines age, existing relevance and distinct authors. It can miss paraphrases or group distinct stories. It measures neither platform-wide growth nor future popularity. Refresh reuses the reader loader. Collection delays remain visible. No new X credentials, API requests or data jobs.
+
+Review on the branch with the web directory served at TEST_URL. Run tests/liquid.cjs, tests/brand.cjs and tests/ticker.cjs with Playwright and CHROME_PATH. Check both directions, focus, Escape, touch, motion settings, media, pause and resume. X grouping uses controlled test responses. Production rollout is separate.
+
+## 2026-12-24 — Neutral theme review
+
+PR 17 replaces the decorative image slots with text. Subject grouping preserves the existing spotlight selection without loading covers. The headline preview omits a leading siren emoji and ends at the first decorative divider, leaving the source record and evidence view intact. The owner photographs remain on the About link in monochrome. Shared theme tokens in fq.css also reach the navigation shadow root. Run tests/editorial.cjs with the reader server, TEST_URL and CHROME_PATH. It checks both themes at 390 and 1440 pixels, menu contrast, overflow and removal of generic artwork. No feed settings, data or collection code changed.
+
+## 2026-12-24 — Riyadh and Miami identity
+
+The active theme is the Riyadh and Miami revision in DESIGN.md. The reader reuses the skyline from identity.webp in the wide header and displays day.webp and night.webp in color according to the selected theme. The mobile header keeps the wordmark. The editorial browser test checks computed foreground and background, both photographs, navigation contrast and overflow at 390 and 1440px. All seven HTML entry points use the revised fq.css URL. No data, source settings, ranking, publishing or deployment changes.
+
+## 2026-12-24 — Glass reader restoration
+
+PR 17 uses the reader and liquid styles from 8b2ac1a, with the Riyadh skyline retained on wide headers and added to the menu. The city link uses the owner's Miami photos according to theme. The full identity is on About. The four source files selected for restoration were verified against their earlier SHA-256 checksums. No pipeline, feed configuration, ranking, workflow or deployment changes. tests/editorial.cjs checks cover decoding, the glass surface, city assets and responsive branding. tests/page-drop.cjs checks the layered glass sidebar.
+
+## 2026-12-25 — Platform privacy coverage
+
+The world collector adds four public Google News RSS searches in English and Arabic for moderation of private communications, platform reports to authorities, and location data use by apps. Snapchat and Pokémon Go are examples, not a blanket keyword subscription. Generic app headlines need a location signal. Relevant reporting is discoverable under Messaging. Explicit AI incidents are also routed to AIIssues when no more specific topic takes precedence. Topic matching never establishes whether a report was submitted by a person, an automated system, or a platform employee.
+
+Keep the existing seven-day publication window, source restrictions, deduplication, limits, schedule and unverified status. Publication date does not establish incident date. Check original records and distinguish platform notices, police statements and commentary before presenting a mechanism as confirmed. Do not ingest private messages. Regression tests use synthetic headlines and fixture dates. Production collection depends on the existing world-news workflow.

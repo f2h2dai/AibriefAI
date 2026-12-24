@@ -20,7 +20,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal(await sidebar.locator('a[href*="/system/"]').count(),0);
  await p.waitForTimeout(420);
  assert.equal((await sidebar.boundingBox()).width,300);
- assert(await sidebar.evaluate(e=>getComputedStyle(e).backgroundColor==="rgba(0, 0, 0, 0)" && getComputedStyle(e).backdropFilter.includes("blur")));
+ assert(await sidebar.evaluate(e=>{
+   const style=getComputedStyle(e);
+   return style.backgroundColor==='rgba(0, 0, 0, 0)' && style.backgroundImage.includes('linear-gradient') && style.backdropFilter.includes('blur');
+ }));
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
   await p.waitForTimeout(460);
@@ -54,7 +57,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')&&process.env.SHOTS)await p.screenshot({path:'../drop'+width+'.png'});
- await p.keyboard.press('Escape');await p.waitForTimeout(520);
+ await p.keyboard.press('Escape');
+ // Wait for the rendered transform, even on a busy compositor. Bound the wait.
+ await p.waitForFunction(y=>Math.abs(document.querySelector('#pageSheet').getBoundingClientRect().y-y)<2,start,{timeout:1600});
  assert(Math.abs((await sheet.boundingBox()).y-start)<2);
  assert.equal(await menu.getAttribute('aria-expanded'),'false');
  }

@@ -7,6 +7,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const track=p.locator('.ticker-track'),button=p.locator('#viewAll');
   await track.waitFor({timeout:4000});
   const moving=async()=>{
+   // Wait for the compositor to start before measuring the same 350 ms interval.
+   await track.evaluate(async el=>{
+     const [animation]=el.getAnimations();
+     if(!animation)throw new Error('Missing ticker animation');
+     await animation.ready;
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   });
    const x=(await track.boundingBox()).x;
    await p.waitForTimeout(350);
    return Math.abs((await track.boundingBox()).x-x)>3;

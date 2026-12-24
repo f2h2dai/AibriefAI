@@ -129,6 +129,12 @@
  nav:dir(rtl) a:after{content:"↖"}
  nav a:hover,nav a[aria-current]{color:#78e1d4}
  #outside{position:fixed;inset:0;z-index:100;background:#0c1f3412}
+ #drop .wordmark,.cap b{display:inline-flex;align-items:center;letter-spacing:0;gap:4px;color:#09293b;font-weight:800}
+ #drop .wordmark em,.cap em{font-style:normal;color:#008889}
+ #sidebar.mini .cap b{display:none}
+ #xPulse{display:flex;align-items:center;gap:5px;min-height:38px;padding-inline:11px;background:#ffffff70;color:#005e64;border:1px solid #fff;border-radius:22px;font-weight:600;white-space:nowrap}
+ .where{min-width:0}.where span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ @media(max-width:480px){.bar{gap:5px}.where{font-size:12px;flex:1}#xPulse{font-size:12px;padding-inline:6px}}
  [hidden]{display:none!important}
  @media(max-width:680px){#drop{padding:12px 20px 22px}header{padding-bottom:10px}nav{display:block;padding-top:0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}h2{grid-column:1/-1;margin:15px 0 2px}nav a{font-size:14px;min-height:42px}nav a:after{font-size:12px}}
  @media(prefers-reduced-motion:reduce){#drop,aside{transition:none}}
@@ -138,7 +144,7 @@
  /* Shared frosted surface for the push-down menu and both rail widths. */
  #sidebar,.bar,#drop{
   color-scheme:light;color:#112746;
-  background:linear-gradient(125deg,#ffffffa8,#d1e4fa94 54%,#eff9ff9c);
+  background:linear-gradient(125deg,#ffffffa8,#c7e5e994 54%,#eff9ff9c);
   -webkit-backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
   backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
   border:1px solid #ffffffb8;
@@ -148,12 +154,12 @@
  #drop{border-radius:0 0 24px 24px}
  #outside{background:#203f641c}
  #drop header{border-color:#29496d2b}
- #drop em,#drop h2,#drop nav svg{color:#245290}
+ #drop em,#drop h2,#drop nav svg{color:#006a6a}
  #drop h2{font-weight:650;padding-inline:10px}
  #drop nav a{justify-content:flex-start;border-radius:12px;padding-inline:10px;font-weight:500;min-height:46px}
  #drop nav a:after{content:none}
  #drop nav a:is(:hover,:focus-visible,[aria-current]),#close:hover,#toggle:hover{
-  background:#ffffff85;color:#143e80;box-shadow:inset 0 0 0 1px #fff9,0 3px 9px #2543680a
+  background:#ffffff85;color:#005d61;box-shadow:inset 0 0 0 1px #fff9,0 3px 9px #2543680a
  }
  #drop nav a[aria-current]{font-weight:700}
  #drop nav a[aria-current]:after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;margin-inline-start:auto}
@@ -182,7 +188,7 @@
  .find input{color:inherit}.find input::placeholder{color:#405373}
  :is(.row,summary,.options button,.cap button):is(:hover,:focus-visible),.row[aria-current],button[aria-pressed=true]{background:linear-gradient(110deg,#ffffffd9,#ffffff52);box-shadow:inset 0 0 0 1px #ffffffb8,inset 0 3px 10px #14233e0b}
  #sidebar .row[aria-current]{color:#244d9d;font-weight:700}
- .badge,#sideToggle,#toggle svg,#close svg{background:#dce9ff;color:#224782}
+ .badge,#sideToggle,#toggle svg,#close svg{background:#d8f2f0;color:#006b6c}
  .peek{background-color:#edf4fbe6}
  @media(max-width:700px){#sidebar{inset-inline-start:8px;inset-block:calc(var(--bar) + 10px) max(10px,env(safe-area-inset-bottom));padding:4px}#sidebar.mini{width:50px}}
  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -191,10 +197,12 @@
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   #sidebar,.bar,#drop,.peek{background:#edf4fb;-webkit-backdrop-filter:none;backdrop-filter:none}
  }
+ #drop .wordmark:after{content:'';width:clamp(52px,16vw,90px);aspect-ratio:1.45;background:url(/assets/fq/identity.webp) left center/224% auto no-repeat;mix-blend-mode:multiply;margin-left:6px}
+ @media(max-width:380px){#drop .wordmark{font-size:16px;gap:2px}}
  </style>
- <div class="bar"><div class="where"><span></span></div><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
+ <div class="bar"><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>
- <div id="drop" role="dialog" aria-modal="true" inert><header><strong dir="ltr">AIbrief<em>/</em></strong><button id="close"><span></span><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header><nav></nav></div>`;
+ <div id="drop" role="dialog" aria-modal="true" inert><header><strong dir="ltr" class="wordmark">AIbrief<em>/</em><span lang="ar" dir="rtl">إحاطة</span></strong><button id="close"><span></span><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header><nav></nav></div>`;
  const get=s=>root.querySelector(s);
  const panel=get('#drop'),toggle=get('#toggle'),close=get('#close'),rail=get('#sidebar');
  const side=document.createElement('button');
@@ -203,6 +211,8 @@
  function paint(){
   const ar=html.lang==='ar'||document.body.dir==='rtl',t=(a,e)=>ar?a:e;
   host.dir=ar?'rtl':'ltr';
+  get('#xPulse span').textContent=t('رصد ⁦X⁩','X signals');
+  if(!document.getElementById('pulse'))get('#xPulse').onclick=()=>location.assign('/?lang='+(ar?'ar':'en')+'#pulse');
   const params=new URLSearchParams(location.search);
   const here=params.has('topic')?'/?topic='+params.get('topic'):params.get('feed')==='x100'?'/?feed=x100':location.pathname.replace(/(?:brief|index|landing-template)\.html$/,'')+(location.hash==='#timeline'?location.hash:'');
   const entry=items.find(item=>item[0]===here)||items[0];
@@ -235,7 +245,7 @@
    const name=t(arName,enName);
    return '<a class="row '+(key==='Research'?'stats':'')+'" data-topic="'+key+'" href="'+home+'&topic='+key+'" title="'+name+'" aria-label="'+name+'">'+row(name,path)+'</a>';
   }
-  rail.innerHTML='<div class="cap"><span class="badge">'+icon('M3 18l9-14 9 14M7 14h10M12 18h.1')+'</span><b dir="ltr">AIbrief</b>'+
+  rail.innerHTML='<div class="cap"><span class="badge">'+icon('M3 18l9-14 9 14M7 14h10M12 18h.1')+'</span><b dir="ltr">AIbrief<em>/</em>إحاطة</b>'+
    '<button class="fold" title="'+fold+'" aria-label="'+fold+'">'+side.innerHTML+'</button><button class="dismiss" aria-label="'+exit+'">'+get('#close svg').outerHTML+'</button></div>'+
    '<label class="find">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'<input type="search" aria-label="'+search+'" placeholder="'+search+'"></label>'+
    '<div class="links">'+

@@ -45,7 +45,14 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8894/';
    await r.fulfill({json:data});
   });
   await p.click('#retry');await p.locator('#feedState[data-state=stale]').waitFor();
-  await p.unroute('**/data/*.json*');await p.click('#retry');
+  await p.unroute('**/data/*.json*');
+  // Recovery must supply a fresh snapshot even when the checkout is several days old.
+  await p.route('**/data/*.json*',async r=>{
+   const data=await (await r.fetch()).json();
+   data.generated_at=data.updated_at=new Date().toISOString();
+   await r.fulfill({json:data});
+  });
+  await p.click('#retry');
   await p.locator('#feedState[data-state=ready]').waitFor();
   console.log('Cold failure, empty, retry, saved fallback, stale and recovery passed');
  }finally{await browser.close()}

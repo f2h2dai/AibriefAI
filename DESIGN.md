@@ -1190,3 +1190,29 @@ The board Timeline shows Arabic summaries of independently public posts from the
 ## 2026-12-21 · Navigation glass and digest
 
 Owner-approved scope. KEEP the six destinations, sidebar topic ownership, page displacement and keyboard behavior. REFINE the bar, drawer and rail with a shared light translucent layer, backdrop blur, navy icons, a current-page marker and solid contrast and reduced-transparency fallbacks. REMOVE the bilingual account-list description under Digest. Keep archive dates and recovery controls in the existing status area.
+
+## 2026-12-21 · FQ21 version 2
+
+The requested reference is the owner's Site version 2, source c75d745ad7e9e5c5d6c55e8d128e944f7ffbb660. Use its local Noto Sans Arabic, mark, pale blue canvas, glass navigation, dark photographic cover, responsive 3/2/1 story cards, saved list, guide typography and operational tiles. Retain the push-down destinations, evidence dialog, source links, ticker and monitoring controls. Keep panels opaque. A cover is decorative and never evidence. Only use branded illustrations when the title names that brand. Never copy the reference's example data or its static session status.
+
+The spotlight selects up to five existing filtered results, preferring the interface script and distinct artwork. Do not mutate feed order, evidence labels, scores or source filters. No autoplay. Controls and touch gestures advance slides. The digest retains its separate archive state. Local bookmarks share the existing aibrief-saved key.
+
+## 2026-12-24 — Reader navigation and identity
+
+Owner-requested revision on PR 17. KEEP the topic keys, evidence labels, original links, pause control, page drawer and keyboard search. REFINE the bilingual wordmark with a teal slash, the Riyadh image on About, and a day/night photograph linking to About. Keep the moving headlines directly beneath the header. REPLACE the resting search field with four shortcuts and one moving glass lens. REMOVE duplicate search chrome while typing.
+
+The same surface widens for the existing input. On pointer or keyboard travel, interpolate the lens position and width, stretch along the travel axis and settle within 520 ms. Recompute geometry after font loading, resize and direction changes. Refract the background only. Keep a blur and highlight fallback. Respect reduced motion, increased contrast and reduced transparency. The X panel opens from the reading edge or its labelled button. Distinguish recency, multiple accounts and evidence quality.
+
+## 2026-12-24 — Neutral editorial reader
+
+This owner-approved revision supersedes the lavender and blue palette and the illustrated reader treatment above. KEEP the original feed order, language preference, source links, ticker, interaction geometry and spring. REFINE glass with transparent neutral surfaces, refraction, a fine rim and contrast fallbacks. REPLACE colored story covers with type, publisher, time and evidence. REMOVE synthetic thumbnails, hue rotation, decorative canvas gradients and ticker glow.
+
+Use the shared fq.css tokens across the reader and the navigation shadow tree. Paper sits on #FAFAF9 with #171717 ink, #646464 secondary text and #E5E5E5 rules. In dark mode use #141414 and #202020 surfaces with #F5F5F5 ink. The brand slash may carry color. Preserve meaningful warning states. The two city photographs belong to the About link and carry no claim about a story. Only use source-specific news imagery when provenance is available.
+
+## 2026-12-24 — Riyadh and Miami identity
+
+This revision replaces the neutral reader palette and monochrome photograph rule above. KEEP the type-led stories, evidence hierarchy, clear glass, ticker and motion. REFINE the bilingual masthead with the owner's Riyadh skyline at 1280px and above. REPLACE gray surfaces with porcelain #F5F5F2 and midnight #102638. Use petroleum #245364 for interactive surfaces, silver #BEC8CE for secondary information on navy, and champagne #B89B72 for small accents. Never rely on champagne alone for text or status. REMOVE the grayscale filter from the two Miami photographs. Keep them on the About link with a navy scrim behind its text. They do not illustrate individual stories.
+
+## 2026-12-24 — Restored glass reader with city branding
+
+The owner selected the illustrated screenshot from 8b2ac1a. This supersedes the two later theme experiments. KEEP the navigation lens, expanding search, mobile drawer, bilingual logo and ticker. RESTORE the pale glass palette, dark illustrated lead, colorful thumbnail grid, and original day/night Miami footer. The decorative covers are not evidence. REFINE the masthead with a crop of the supplied Riyadh skyline alongside selectable text on large screens and inside the menu on mobile. Keep the complete artwork on About. Remove the monochrome and porcelain theme overrides.

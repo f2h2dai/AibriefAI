@@ -3,6 +3,37 @@ from datetime import datetime, timezone
 from aibrief.world import classify, build, parse, feeds
 
 class World(unittest.TestCase):
+    def test_app_surveillance(self):
+        for headline in ('Snapchat joke brings police to school',
+                         'Snapchat reported threatening private story to FBI',
+                         'بلاغ من سناب شات للشرطة عن قصة خاصة',
+                         'Police purchase location data from mobile apps',
+                         'Pokémon Go faces privacy questions over location tracking',
+                         'تطبيق يتتبع موقع المستخدمين دون موافقة'):
+            self.assertEqual(classify(headline), 'Messaging', headline)
+        for headline in ('Snapchat AI flagged a private post to FBI',
+                         'AI scans private chats for threats','Snapchat AI moderation flags private messages',
+                         'الذكاء الاصطناعي يرصد رسائل خاصة ويرسل بلاغا للشرطة'):
+            self.assertEqual(classify(headline), 'AIIssues', headline)
+        for headline in ('Snapchat makeup tutorial','Pokémon Go community day','Mobile app scans receipts',
+                         'Police arrest suspect after school incident','Snapchat stock rises on privacy news'):
+            self.assertIsNone(classify(headline), headline)
+        self.assertEqual(classify('Signal Messenger privacy report'), 'Signal')
+        self.assertEqual(classify('Police request end-to-end encrypted WhatsApp messages'),'E2EE')
+
+    def test_surveillance_feeds(self):
+        from urllib.parse import unquote_plus
+        queries=[unquote_plus(url) for kind,url in feeds() if kind=='news']
+        for term in ('Snapchat','سناب شات','location data','بيانات الموقع'):
+            self.assertTrue(any(term in q and 'when:7d' in q for q in queries),term)
+        now=datetime(2026,12,25,tzinfo=timezone.utc)
+        raw=b'<rss><channel><item><title>Snapchat AI flags a private story for police</title><link>https://news.google.com/rss/articles/b</link><pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        rows=parse(raw,'news',now)
+        self.assertEqual(rows[0]['status'],'unverified')
+        self.assertEqual(rows[0]['topic'],'AIIssues')
+        self.assertEqual(len(build(rows,rows,now)),1)
+        self.assertFalse(parse(raw.replace(b'24 Dec 2026',b'29 Jan 2025'),'news',now))
+
     def test_agent_drift(self):
         for title in ('OpenAI halts experiment after AI agents pursue own goals',
                       'Unexpected goal drift during use of an internal model outside its approved safety case',
