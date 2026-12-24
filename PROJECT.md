@@ -106,3 +106,7 @@ The reader loads liquid.js before command-center.js. Both the search field and t
 The X drawer reads existing public snapshots. It derives post time from status IDs, filters to the last 24 hours and groups similar headlines. Ranking combines age, existing relevance and distinct authors. It can miss paraphrases or group distinct stories. It measures neither platform-wide growth nor future popularity. Refresh reuses the reader loader. Collection delays remain visible. No new X credentials, API requests or data jobs.
 
 Review on the branch with the web directory served at TEST_URL. Run tests/liquid.cjs, tests/brand.cjs and tests/ticker.cjs with Playwright and CHROME_PATH. Check both directions, focus, Escape, touch, motion settings, media, pause and resume. X grouping uses controlled test responses. Production rollout is separate.
+
+## 2026-12-24 — Neutral theme review
+
+PR 17 replaces the decorative image slots with text. Subject grouping preserves the existing spotlight selection without loading covers. The headline preview omits a leading siren emoji and ends at the first decorative divider, leaving the source record and evidence view intact. The owner photographs remain on the About link in monochrome. Shared theme tokens in fq.css also reach the navigation shadow root. Run tests/editorial.cjs with the reader server, TEST_URL and CHROME_PATH. It checks both themes at 390 and 1440 pixels, menu contrast, overflow and removal of generic artwork. No feed settings, data or collection code changed.

@@ -1,22 +1,22 @@
 .glass-slot{position:relative;flex:1 1 395px;min-width:0;max-width:710px;margin-inline:auto;height:56px;isolation:isolate}
-.liquid{position:absolute;inset:0;margin:auto;width:min(446px,94%);height:54px;border-radius:32px;color:var(--ink);background:linear-gradient(115deg,#ffffffc9,#b6dce652 48%,#f1ffff94);box-shadow:0 8px 24px #103a4b13,0 1px 3px #123d4a20,inset 0 1px 1px #fff,inset 1px 0 2px #fff9,inset 0 -1px 2px #5283964a;backdrop-filter:blur(14px) saturate(155%);-webkit-backdrop-filter:blur(14px) saturate(155%)}
+.liquid{position:absolute;inset:0;margin:auto;width:min(446px,94%);height:54px;border-radius:32px;color:var(--ink);background:var(--glass);box-shadow:0 3px 14px var(--shade),inset 0 1px var(--rim);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .liquid.finding{width:100%}
 .liquid-items,.finder{position:absolute;inset:5px;display:flex;align-items:center;transition:opacity .17s,transform .28s cubic-bezier(.2,.8,.26,1.1)}
 .liquid button{display:grid;place-items:center;flex:1;min-width:0;z-index:1;position:relative;height:44px;padding:0 6px;border-radius:26px;font-size:14px;font-weight:600;white-space:nowrap}
 .liquid button[aria-pressed=true]{color:var(--accent)}
 .liquid :is(#findOpen,#findClose){flex:0 0 44px;font-size:24px}
 .liquid svg{width:21px;height:21px}
-.lens{position:absolute;top:0;height:100%;border-radius:26px;pointer-events:none;transform-origin:left center;background:linear-gradient(158deg,#fff9,#88dcd740 68%,#fff7);box-shadow:inset 0 2px 2px #fffffff5,inset 0 -2px 2px #fff9,inset 2px 0 2px #fff9,inset -2px 0 4px #17546635,0 2px 8px #1537462b;backdrop-filter:blur(5px) saturate(185%);-webkit-backdrop-filter:blur(5px) saturate(185%)}
+.lens{position:absolute;top:0;height:100%;border-radius:26px;pointer-events:none;transform-origin:left center;background:var(--lens);box-shadow:inset 0 1px 2px var(--rim),0 1px 4px var(--shade);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .finder{opacity:0;pointer-events:none;transform:scale(.87)}
 .finding .finder{opacity:1;pointer-events:auto;transform:none}
 .finding .liquid-items{opacity:0;pointer-events:none;transform:scale(.85)}
 #pageSheet .liquid .searchbox{width:auto;max-width:none;margin:0;border:0;background:none;padding-inline:16px 0;box-shadow:none;color:inherit}
 #pageSheet .liquid input{font-size:16px;outline:none}
-.liquid.finding:focus-within{box-shadow:0 0 0 2px #028487,0 7px 22px #08778621,inset 0 2px 2px #fff}
-#pulse{position:fixed;margin:0;inset-block:0;inset-inline:0 auto;height:100dvh;max-height:none;width:min(405px,92vw);max-width:none;box-sizing:border-box;border:1px solid #ffffff95;border-start-end-radius:26px;border-end-end-radius:26px;padding:24px 19px max(30px,env(safe-area-inset-bottom));color:var(--ink);background:#f4fbfddb;backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);box-shadow:0 0 54px #02152238;overscroll-behavior:contain;--edge:-100%;touch-action:pan-y}
+.liquid.finding:focus-within{box-shadow:0 0 0 2px var(--ink),0 7px 22px var(--shade),inset 0 2px 2px #fff}
+#pulse{position:fixed;margin:0;inset-block:0;inset-inline:0 auto;height:100dvh;max-height:none;width:min(405px,92vw);max-width:none;box-sizing:border-box;border:1px solid var(--rim);border-start-end-radius:26px;border-end-end-radius:26px;padding:24px 19px max(30px,env(safe-area-inset-bottom));color:var(--ink);background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 0 54px var(--shade);overscroll-behavior:contain;--edge:-100%;touch-action:pan-y}
 #pulse:dir(rtl){--edge:100%}
 #pulse[open]{animation:pulseIn .42s cubic-bezier(.18,.82,.21,1.04)}
-#pulse::backdrop{background:#0624363d}
+#pulse::backdrop{background:rgb(0 0 0 / 20%)}
 html:has(#pulse[open]){overflow:hidden}
 @keyframes pulseIn{from{transform:translateX(var(--edge))}}
 #pulse header{display:flex;justify-content:space-between;align-items:center}
@@ -28,15 +28,13 @@ html:has(#pulse[open]){overflow:hidden}
 #pulse h3{font-size:16px;line-height:1.65;margin:5px 0}
 #pulse a{display:block;text-align:start;color:var(--accent);font-size:13px;padding:9px 0}
 #pulse .again{padding:0 20px;margin-top:10px}
-[data-theme=dark] :is(.liquid,#pulse){background:#102e3bec}
-[data-theme=dark] .lens{background:#127b8066}
 @media(max-width:1110px){#pageSheet .topbar{flex-wrap:wrap}.glass-slot{order:6;flex-basis:100%;max-width:none;grid-column:1/-1;width:100%}#todayLabel{display:none}#pageSheet #savedList{margin-inline-start:auto}}
 @media(max-width:760px){.liquid{width:98%}.liquid button{font-size:clamp(11px,3vw,14px);padding:0 2px}.liquid :is(#findOpen,#findClose){flex-basis:36px}.finder kbd{display:none}}
 @media(prefers-reduced-motion:reduce){#pulse[open],.liquid *{animation:none;transition:none}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#pulse,.liquid,.lens{background:var(--paper);backdrop-filter:none}.lens{outline:2px solid var(--accent)}}
 @supports (backdrop-filter:url(#lens-optics)){
- .liquid{backdrop-filter:var(--optics,blur(0px)) blur(10px) saturate(150%)}
- .lens{backdrop-filter:var(--optics,blur(0px)) blur(1px) saturate(190%)}
+ .liquid{backdrop-filter:var(--optics,blur(0px)) blur(10px)}
+ .lens{backdrop-filter:var(--optics,blur(0px)) blur(1px)}
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
  .liquid,.lens{backdrop-filter:none;-webkit-backdrop-filter:none}

@@ -222,14 +222,14 @@
     }
   }
   // Presentation only. Every slide maps back to the visible, already ranked list.
-  const displayTitle=s=>String(title(s)).replace(/[ـ_━─]{3,}/g,' ').trim()||title(s);
-  function art(s){
+  const displayTitle=s=>String(title(s)).replace(/^\s*🚨️?\s*/u,'').split(/[ـ_━─]{3,}/,1)[0].trim()||title(s);
+  function subjectGroup(s){
     const name=title(s);
-    if(/\bapple\b|ماك بوك|آبل/i.test(name))return 'm4';
-    if(/openai|chatgpt|أوبن إي آي/i.test(name))return 'story0';
-    if(/robot|روبوت/i.test(name))return 'story3';
-    if(/cyber|privacy|breach|security|تشفير|اختراق|أمن|تجسس|spyware|privacy|surveillance/i.test(name+' '+s.topic))return 'story1';
-    return 'story2';
+    if(/\bapple\b|ماك بوك|آبل/i.test(name))return 'apple';
+    if(/openai|chatgpt|أوبن إي آي/i.test(name))return 'openai';
+    if(/robot|روبوت/i.test(name))return 'robotics';
+    if(/cyber|privacy|breach|security|تشفير|اختراق|أمن|تجسس|spyware|privacy|surveillance/i.test(name+' '+s.topic))return 'security';
+    return 'other';
   }
   const shelf=document.createElement('button');
   shelf.id='savedList';
@@ -297,7 +297,7 @@
     const text=summary(s);
     const repeated=String(text).slice(0,55)===String(title(s)).slice(0,55);
     stage.setAttribute('aria-label',t('Featured stories','أبرز الإشارات'));
-    stage.innerHTML=`<img alt="" src="/assets/fq/${art(s)}.webp" fetchpriority="high">
+    stage.innerHTML=`
       <div class="copy" aria-live="polite">
       <small><bdi>${esc(source(s))}</bdi> · ${esc(dateLabel(eventTime(s)))} · ${esc(confidence(s))}</small>
       <h2 dir="auto">${esc(short(displayTitle(s),120))}</h2>
@@ -324,11 +324,11 @@
     const last=slides[slide];
     slides=[];
     if(!onlyX100){
-      // Prefer localized headlines and distinct covers without sorting or mutating the feed.
+      // Prefer localized headlines and distinct subjects without sorting or mutating the feed.
       const local=featured.filter(s=>/[ء-ي]/.test(title(s))===(state.language==='ar'));
-      const covers=new Set();
+      const groups=new Set();
       for(const s of [...local,...featured]){
-        if(!covers.has(art(s))){slides.push(s);covers.add(art(s))}
+        if(!groups.has(subjectGroup(s))){slides.push(s);groups.add(subjectGroup(s))}
         if(slides.length===5)break;
       }
       for(const s of featured){
@@ -357,7 +357,7 @@
     $('actionStatus').textContent=actions.length+' '+t('items require attention','إشارات تستدعي الانتباه')+' · '+filtered.length+' '+t('total signals','إشارة ضمن النتائج');
     const featured=onlyX100?ranked:[...new Set([...actions,...ranked])].slice(0,state.limit);
     renderStage(ranked);
-    $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story">${pin(s)}<img class="illustration" loading="lazy" alt="" src="/assets/fq/${art(s)}.webp"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(displayTitle(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
+    $('actionList').innerHTML=(!filtered.length?empty():'')+featured.map((s,i)=>`<article class="story">${pin(s)}<span class="number">${String(i+1).padStart(2,'0')}</span><div class="story-body"><div class="story-meta"><span>${esc(source(s))} / ${esc(topicName(s.topic||'AI'))}</span><time>${time(eventTime(s))}</time></div><h3 dir="auto">${esc(short(displayTitle(s),145))}</h3><p dir="auto">${esc(short(summary(s),190))}</p><div class="chips"><span class="chip ${actionable(s)?'red':''}">${t(actionable(s)?'Action required':'Review',actionable(s)?'يتطلب إجراءً':'للمراجعة')}</span><span class="chip">${t('Reviewed evidence','أدلة مراجعة')} ${reviewedCount(s)}</span><span class="chip teal">${esc(confidence(s))}</span><button type="button" class="read" data-story="${state.all.indexOf(s)}">${t('Read briefing →','قراءة الإحاطة ←')}</button></div></div></article>`).join('');
     refreshShelf();
     const latest=[...filtered].sort((a,b)=>(Date.parse(eventTime(b))||0)-(Date.parse(eventTime(a))||0));
     const tickerSignals=Object.hasOwn(worldTopics,state.topic)?latest:latest.slice(0,12);

@@ -27,7 +27,7 @@
  html{--bar:calc(56px + env(safe-area-inset-top,0px))}
  html:has(#siteRail){padding-block-start:var(--bar);scroll-padding-block-start:calc(var(--bar) + 10px)}
  html:has(#siteRail){--rail-space:88px}
- body:has(#siteRail){box-sizing:border-box;padding-inline-start:var(--rail-space);background-color:#e8eff7}
+ body:has(#siteRail){box-sizing:border-box;padding-inline-start:var(--rail-space);background-color:var(--paper)}
  @media(max-width:700px){html:has(#siteRail){--rail-space:66px}}
  #pageSheet .searchbox{margin-inline-start:auto}
  @media(max-width:500px){
@@ -64,10 +64,10 @@
 
  svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
  #sideToggle,.cap button,.badge{display:grid;place-items:center;border-radius:10px;width:40px;height:40px;flex:none}
- #sideToggle,.badge{color:#152618;background:linear-gradient(140deg,#d4ffac,#8ad65d);box-shadow:inset 0 1px 2px #fff8}
+ #sideToggle,.badge{color:#152618;background:var(--glass);box-shadow:inset 0 1px 2px #fff8}
  #sidebar,.peek{
-  color:#fff;--lime:#b5f986;background:linear-gradient(145deg,#342f2bbf,#141718d6),#13121054;
-  -webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%);
+  color:#fff;--lime:#b5f986;background:var(--glass);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
   border:1px solid #ffffff4a;box-shadow:inset 0 1px 2px #fff5,0 14px 46px #08091045;border-radius:24px
  }
  #sidebar{position:fixed;inset:0;inset-inline-end:auto;margin:auto 12px;padding:10px;width:min(318px,100vw - 24px);max-width:none;height:min(736px,100dvh - 32px);max-height:none;overflow:visible;transition:width var(--ease)}
@@ -129,8 +129,8 @@
  nav:dir(rtl) a:after{content:"↖"}
  nav a:hover,nav a[aria-current]{color:#78e1d4}
  #outside{position:fixed;inset:0;z-index:100;background:#0c1f3412}
- #drop .wordmark,.cap b{display:inline-flex;align-items:center;letter-spacing:0;gap:4px;color:#09293b;font-weight:800}
- #drop .wordmark em,.cap em{font-style:normal;color:#008889}
+ #drop .wordmark,.cap b{display:inline-flex;align-items:center;letter-spacing:0;gap:4px;color:var(--ink);font-weight:800}
+ #drop .wordmark em,.cap em{font-style:normal;color:var(--brand)}
  #sidebar.mini .cap b{display:none}
  #xPulse{display:flex;align-items:center;gap:5px;min-height:38px;padding-inline:11px;background:#ffffff70;color:#005e64;border:1px solid #fff;border-radius:22px;font-weight:600;white-space:nowrap}
  .where{min-width:0}.where span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -139,22 +139,22 @@
  @media(max-width:680px){#drop{padding:12px 20px 22px}header{padding-bottom:10px}nav{display:block;padding-top:0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}h2{grid-column:1/-1;margin:15px 0 2px}nav a{font-size:14px;min-height:42px}nav a:after{font-size:12px}}
  @media(prefers-reduced-motion:reduce){#drop,aside{transition:none}}
  /* V3 floating navigation */
- #sidebar,.peek{--lime:#224a93;color:#14233e;background:linear-gradient(145deg,#ffffffb8,#c6d9ee99 55%,#edf5fbc9);border:1px solid #ffffffbf;backdrop-filter:blur(15px) saturate(155%);-webkit-backdrop-filter:blur(15px) saturate(155%);box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px #ffffff80,inset 0 -1px 1px #637d9b55,0 12px 36px #14233e24}
+ #sidebar,.peek{--lime:#224a93;color:#14233e;background:var(--glass);border:1px solid #ffffffbf;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px #ffffff80,inset 0 -1px 1px #637d9b55,0 12px 36px #14233e24}
  #sidebar{z-index:70;display:flex;flex-direction:column;inset-block:calc(var(--bar) + 14px) 16px;inset-inline:16px auto;margin:0;width:min(300px,100vw - 16px);height:auto;padding:8px;border-radius:22px;transition:width .32s cubic-bezier(.2,.8,.2,1)}
  /* Shared frosted surface for the push-down menu and both rail widths. */
  #sidebar,.bar,#drop{
   color-scheme:light;color:#112746;
-  background:linear-gradient(125deg,#ffffffa8,#c7e5e994 54%,#eff9ff9c);
-  -webkit-backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
-  backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
   border:1px solid #ffffffb8;
   box-shadow:inset 0 1px 1px #ffffffdb,inset 0 -1px 1px #567aa233,0 10px 30px #112a4c1a
  }
  .bar{box-shadow:inset 0 -1px #6687ad30,0 3px 14px #1535530d}
  #drop{border-radius:0 0 24px 24px}
  #outside{background:#203f641c}
- #drop header{border-color:#29496d2b}
- #drop em,#drop h2,#drop nav svg{color:#006a6a}
+ #drop header{border-color:var(--line)}
+ #drop em,#drop h2,#drop nav svg{color:var(--ink)}
  #drop h2{font-weight:650;padding-inline:10px}
  #drop nav a{justify-content:flex-start;border-radius:12px;padding-inline:10px;font-weight:500;min-height:46px}
  #drop nav a:after{content:none}
@@ -174,29 +174,38 @@
  @media(max-width:365px){#drop nav a[aria-current]:after{display:none}}
  #sidebar.mini{width:58px}
  #sidebar[inert]{visibility:hidden}
- #sidebar .links{overflow-x:hidden;scrollbar-color:#738caf7a transparent}
+ #sidebar .links{overflow-x:hidden;scrollbar-color:var(--line) transparent}
  #sidebar .row,#sidebar summary{min-height:44px;gap:14px;margin-bottom:4px}
  #sidebar .row svg,#sidebar summary svg{width:21px;height:21px}
- #sidebar .fold{position:static;background:#ffffff70;color:inherit;width:40px;height:40px}
+ #sidebar .fold{position:static;background:var(--lens);color:inherit;width:40px;height:40px}
  #sidebar.mini :is(.find,.cap .badge){display:none}
  #sidebar.mini .cap{justify-content:center}
  #sidebar.mini summary:after{display:none}
  #sidebar.mini .row,#sidebar.mini summary{width:100%}
  .mini .foot{margin-top:auto}
- #sidebar .find,.options,.foot{border-color:#bdccdf}
+ #sidebar .find,.options,.foot{border-color:var(--line)}
  #sidebar .find{color:inherit;background:#ffffff91}
  .find input{color:inherit}.find input::placeholder{color:#405373}
- :is(.row,summary,.options button,.cap button):is(:hover,:focus-visible),.row[aria-current],button[aria-pressed=true]{background:linear-gradient(110deg,#ffffffd9,#ffffff52);box-shadow:inset 0 0 0 1px #ffffffb8,inset 0 3px 10px #14233e0b}
+ :is(.row,summary,.options button,.cap button):is(:hover,:focus-visible),.row[aria-current],button[aria-pressed=true]{background:var(--glass);box-shadow:inset 0 0 0 1px #ffffffb8,inset 0 3px 10px #14233e0b}
  #sidebar .row[aria-current]{color:#244d9d;font-weight:700}
  .badge,#sideToggle,#toggle svg,#close svg{background:#d8f2f0;color:#006b6c}
  .peek{background-color:#edf4fbe6}
  @media(max-width:700px){#sidebar{inset-inline-start:8px;inset-block:calc(var(--bar) + 10px) max(10px,env(safe-area-inset-bottom));padding:4px}#sidebar.mini{width:50px}}
  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #sidebar,.bar,#drop,.peek{background:#e8eff7}
+  #sidebar,.bar,#drop,.peek{background:var(--paper)}
  }
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  #sidebar,.bar,#drop,.peek{background:#edf4fb;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #sidebar,.bar,#drop,.peek{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
  }
+ /* Inherit the reader theme across the shadow boundary. */
+ #sidebar,.bar,#drop,.peek{color-scheme:inherit;color:var(--ink);--lime:var(--ink);border-color:var(--line);box-shadow:inset 0 1px var(--rim),0 4px 16px var(--shade)}
+ #sidebar :is(button,summary,.row,.badge),#sidebar .row[aria-current],#drop :is(a,h2,svg,em),#toggle,#toggle svg,#close,#close svg,#xPulse,.where,.where span{color:var(--ink)}
+ #drop nav a:is(:hover,:focus-visible,[aria-current]),#close:hover,#toggle:hover,#sidebar :is(.row,summary,button):hover,#sidebar .row[aria-current],#sidebar button[aria-pressed=true]{color:var(--ink);background:var(--lens);box-shadow:none}
+ #xPulse,#sidebar .find,#toggle svg,#close svg,.badge,#sideToggle{background:var(--paper);border-color:var(--line);box-shadow:none}
+ #sidebar .find input::placeholder{color:var(--muted)}
+ #drop :focus-visible,.bar :focus-visible,#sidebar :focus-visible{outline-color:var(--ink)}
+ #outside{background:var(--shade)}
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#sidebar,.bar,#drop,.peek{background:var(--paper)}}
  </style>
  <div class="bar"><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>
