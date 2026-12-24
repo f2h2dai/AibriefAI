@@ -1216,3 +1216,7 @@ This revision replaces the neutral reader palette and monochrome photograph rule
 ## 2026-12-24 — Restored glass reader with city branding
 
 The owner selected the illustrated screenshot from 8b2ac1a. This supersedes the two later theme experiments. KEEP the navigation lens, expanding search, mobile drawer, bilingual logo and ticker. RESTORE the pale glass palette, dark illustrated lead, colorful thumbnail grid, and original day/night Miami footer. The decorative covers are not evidence. REFINE the masthead with a crop of the supplied Riyadh skyline alongside selectable text on large screens and inside the menu on mobile. Keep the complete artwork on About. Remove the monochrome and porcelain theme overrides.
+
+## 2026-12-25 — Riyadh on the first screen
+
+The owner requested the skyline on the front page. Replace the 1280px restriction with an always-visible crop of identity.webp beside the selectable bilingual name. On screens up to 620px center the brand above the controls. Keep the menu identity, About artwork, Miami footer and reader unchanged.

@@ -8,7 +8,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const covers=p.locator('#spotlight img,.story img');
  assert.equal(await covers.count(),1+await p.locator('.story').count());
  await covers.evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
- if(width===1440)assert(await p.locator('.topbar .brand').evaluate(el=>getComputedStyle(el,'::after').backgroundImage.includes('identity.webp')));
+ assert(await p.locator('.topbar .brand').evaluate(el=>{
+   const skyline=getComputedStyle(el,'::after');
+   return skyline.backgroundImage.includes('identity.webp') && parseFloat(skyline.width)>=80 && el.getBoundingClientRect().bottom<=innerHeight;
+ }));
  for(const dark of [false,true]){
  if(dark)await p.click('#theme');
  const palette=await p.evaluate(()=>[getComputedStyle(document.body).backgroundColor,getComputedStyle(document.querySelector('.lens')).background]);

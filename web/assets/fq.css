@@ -172,9 +172,28 @@ html[dir=ltr] #spotlight .steps{left:auto;right:24px}
  [data-theme=dark] .city:before{background-position:center 69%}
 }
 
-/* Crop the skyline from the owner wordmark, keeping the text selectable. */
-@media(min-width:1280px){
- #pageSheet .topbar>.brand{position:relative;padding-inline-end:105px}
- #pageSheet .topbar>.brand:after{content:"";position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:98px;height:68px;background:url(fq/identity.webp) left center/220px auto no-repeat;mix-blend-mode:multiply}
- [data-theme=dark] #pageSheet .topbar>.brand:after{filter:invert(1) grayscale(1);mix-blend-mode:screen}
+/* The skyline stays next to the selectable wordmark before the menu opens. */
+#pageSheet .topbar>.brand{
+ --sky:98px;position:relative;padding-inline-end:calc(var(--sky) + 9px);
+ min-height:calc(var(--sky) * .77);isolation:isolate
+}
+#pageSheet .topbar>.brand:after{
+ content:"";position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
+ width:var(--sky);aspect-ratio:1.34;background:url(fq/identity.webp) left top/222% auto no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 84%,transparent);
+ mix-blend-mode:multiply
+}
+[data-theme=dark] #pageSheet .topbar>.brand:after{filter:invert(1) grayscale(1);mix-blend-mode:screen}
+@media(min-width:1111px) and (max-width:1279px){#todayLabel{display:none}}
+@media(max-width:620px){
+ #pageSheet .topbar{grid-template-columns:1fr auto auto 1fr;gap:6px 10px}
+ #pageSheet .topbar>.brand{
+  grid-column:1/-1;justify-self:center;--sky:clamp(80px,28vw,134px);
+  background:var(--paper);border-radius:14px;padding-block:4px;padding-inline-start:8px
+ }
+ #pageSheet .topbar .wordmark{font-size:clamp(17px,5.5vw,25px)}
+ #pageSheet .topbar .brand small{font-size:clamp(10px,2.8vw,13px)}
+ #pageSheet .topbar #savedList{grid-column:1;justify-self:end;margin:0}
+ #pageSheet .topbar .language{grid-column:3/5;justify-self:start;margin:0}
+ #pageSheet .topbar #theme{margin:0}
 }
