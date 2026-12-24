@@ -114,3 +114,7 @@ PR 17 replaces the decorative image slots with text. Subject grouping preserves 
 ## 2026-12-24 — Riyadh and Miami identity
 
 The active theme is the Riyadh and Miami revision in DESIGN.md. The reader reuses the skyline from identity.webp in the wide header and displays day.webp and night.webp in color according to the selected theme. The mobile header keeps the wordmark. The editorial browser test checks computed foreground and background, both photographs, navigation contrast and overflow at 390 and 1440px. All seven HTML entry points use the revised fq.css URL. No data, source settings, ranking, publishing or deployment changes.
+
+## 2026-12-24 — Glass reader restoration
+
+PR 17 uses the reader and liquid styles from 8b2ac1a, with the Riyadh skyline retained on wide headers and added to the menu. The city link uses the owner's Miami photos according to theme. The full identity is on About. The four source files selected for restoration were verified against their earlier SHA-256 checksums. No pipeline, feed configuration, ranking, workflow or deployment changes. tests/editorial.cjs checks cover decoding, the glass surface, city assets and responsive branding. tests/page-drop.cjs checks the layered glass sidebar.

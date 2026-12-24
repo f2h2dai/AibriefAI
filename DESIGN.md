@@ -1212,3 +1212,7 @@ Use the shared fq.css tokens across the reader and the navigation shadow tree. P
 ## 2026-12-24 — Riyadh and Miami identity
 
 This revision replaces the neutral reader palette and monochrome photograph rule above. KEEP the type-led stories, evidence hierarchy, clear glass, ticker and motion. REFINE the bilingual masthead with the owner's Riyadh skyline at 1280px and above. REPLACE gray surfaces with porcelain #F5F5F2 and midnight #102638. Use petroleum #245364 for interactive surfaces, silver #BEC8CE for secondary information on navy, and champagne #B89B72 for small accents. Never rely on champagne alone for text or status. REMOVE the grayscale filter from the two Miami photographs. Keep them on the About link with a navy scrim behind its text. They do not illustrate individual stories.
+
+## 2026-12-24 — Restored glass reader with city branding
+
+The owner selected the illustrated screenshot from 8b2ac1a. This supersedes the two later theme experiments. KEEP the navigation lens, expanding search, mobile drawer, bilingual logo and ticker. RESTORE the pale glass palette, dark illustrated lead, colorful thumbnail grid, and original day/night Miami footer. The decorative covers are not evidence. REFINE the masthead with a crop of the supplied Riyadh skyline alongside selectable text on large screens and inside the menu on mobile. Keep the complete artwork on About. Remove the monochrome and porcelain theme overrides.

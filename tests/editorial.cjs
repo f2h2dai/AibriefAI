@@ -5,15 +5,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
  await p.goto(process.env.TEST_URL+'?lang='+(width===390?'ar':'en'));
  await p.waitForSelector('.story');
- assert.equal(await p.locator('#spotlight img,.story img').count(),0);
+ const covers=p.locator('#spotlight img,.story img');
+ assert.equal(await covers.count(),1+await p.locator('.story').count());
+ await covers.evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));
+ if(width===1440)assert(await p.locator('.topbar .brand').evaluate(el=>getComputedStyle(el,'::after').backgroundImage.includes('identity.webp')));
  for(const dark of [false,true]){
  if(dark)await p.click('#theme');
- const colors=await p.evaluate(()=>{
- const css=s=>getComputedStyle(document.querySelector(s));
- return [css('body').backgroundColor,css('.story h3').color,css('body').backgroundImage,
- ...['.liquid','.lens','#spotlight'].map(s=>css(s).backgroundImage)];
- });
- assert.deepEqual(colors,[dark?'rgb(16, 38, 56)':'rgb(245, 245, 242)',dark?'rgb(245, 245, 242)':'rgb(16, 38, 56)','none','none','none','none']);
+ const palette=await p.evaluate(()=>[getComputedStyle(document.body).backgroundColor,getComputedStyle(document.querySelector('.lens')).background]);
+ assert.equal(palette[0],dark?'rgb(9, 28, 41)':'rgb(244, 249, 250)');
+ if(dark)assert(palette[1].includes('rgba(18, 123, 128, 0.4)'));else assert.match(palette[1],/linear-gradient/);
  const photo=await p.locator('.city').evaluate(el=>{
    const css=getComputedStyle(el,'::before');
    return [css.filter,css.backgroundImage];
@@ -22,7 +22,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(photo[1].includes(dark?'night.webp':'day.webp'));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.click("#toggle");await p.waitForSelector("#drop .wordmark");
- assert.equal(await p.locator("#drop .wordmark").evaluate(el=>getComputedStyle(el).color),colors[1]);
+ assert.equal(await p.locator("#drop .wordmark").evaluate(el=>getComputedStyle(el,'::after').backgroundImage.includes('identity.webp')),true);
  await p.keyboard.press("Escape");
  }
  console.log(width,'light and dark passed');await p.close()

@@ -20,11 +20,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal(await sidebar.locator('a[href*="/system/"]').count(),0);
  await p.waitForTimeout(420);
  assert.equal((await sidebar.boundingBox()).width,300);
- // The tint belongs to a single neutral translucent surface, without a gradient layer.
  assert(await sidebar.evaluate(e=>{
    const style=getComputedStyle(e);
-   const [r,g,b,a]=style.backgroundColor.match(/[0-9.]+/g).map(Number);
-   return r===g && g===b && a>0 && a<1 && style.backgroundImage==='none' && style.backdropFilter.includes('blur');
+   return style.backgroundColor==='rgba(0, 0, 0, 0)' && style.backgroundImage.includes('linear-gradient') && style.backdropFilter.includes('blur');
  }));
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
