@@ -38,13 +38,31 @@ AGENT_DRIFT = (
     r'انحراف (?:الأهداف|أهداف|الهدف)|أهداف[ًا]* (?:خاصة بهم|ذاتية)|تجاوز الصلاحيات|خروج.{0,24}عن السيطرة'
 )
 
+# Public reporting about platforms. A match makes no claim about the detection method.
+PLATFORM = (r'\b(?:snapchat|instagram|tiktok|facebook|social media|pok[eé]mon go|'
+            r'private (?:messages?|chats?|stories|story|posts?)|direct messages?|group chats?)\b|'
+            r'سناب\s*شات|إنستغرام|انستغرام|تيك توك|رسائل خاصة|محادثات خاصة|بوكيمون')
+OVERSIGHT = (r'\b(?:police|fbi|law enforcement|arrest\w*|surveillance|privacy|geofenc\w*|'
+             r'location (?:data|tracking|history|sharing)|automated moderation|ai moderation|content moderation|location-based ads|'
+             r'scan(?:s|ned|ning)?|flagged|flags|monitoring|false positives?|data brokers?)\b|'
+             r'شرطة|بلاغ|اعتقال|مراقبة|خصوصية|رصد|تتبع|بيانات الموقع|مسح الرسائل|فحص الرسائل|إشراف آلي|الإشراف الآلي')
+
+LOCATION = r'location (?:data|tracking|history|sharing)|geofenc\w*|location-based ads|بيانات الموقع|تتبع الموقع|يتتبع موقع|تتبع موقع|مشاركة الموقع'
+APP_CONTEXT = r'\bapps?\b|تطبيق(?:ات)?'
+
+def app_oversight(text):
+    return bool((re.search(PLATFORM,text) and re.search(OVERSIGHT,text))
+                or (re.search(APP_CONTEXT,text) and re.search(LOCATION,text)))
+
 def classify(title):
     s=title.lower()
     if re.search(ARABIC,s):
         if re.search(OCR,s):return 'ArabicOCR'
         if re.search(LOCAL,s) and re.search(LANGUAGE,s):return 'ArabicLocal'
-    if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|threaten|تهدد|يهدد|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
+    oversight=app_oversight(s)
+    if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
         return None
+    if not oversight and re.search(r'threaten|تهدد|يهدد',s):return None
     if re.search(r'\bsignal\b.{0,38}(desktop|android|ios|contact|metadata|delet|messag|encrypt|messenger|privacy|app\b|chat|calls|stickers|update|group|outage)|(?:messag|encrypted|app\b|chat|whatsapp).{0,30}\bsignal\b|سيغنال|سيجنال|سيگنال',s) and not re.search(r'traffic signal|signal strength|radio signal|signal processing',s):
         return 'Signal'
     if re.search(r'post.quantum|quantum.{0,32}(crypt|key distribution|secure|safe|resistant)|\bpqc\b|\bqkd\b|تشفير.{0,22}كم[وي]|توزيع المفاتيح الكم',s):
@@ -67,6 +85,8 @@ def classify(title):
         return None
     if re.search(E2EE,s):
         return 'E2EE'
+    if oversight or (re.search(APPS,s) and re.search(OVERSIGHT,s)):
+        return 'AIIssues' if re.search(AI,s) else 'Messaging'
     if re.search(AI,s):
         if re.search(ISSUE,s):return 'AIIssues'
         if re.search(r'إطلاق النار|يدعو إلى إطلاق|fund announces|dividend|stock price',s):
@@ -113,6 +133,8 @@ def feeds():
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '(Snapchat OR Instagram OR TikTok OR "private messages" OR "private chats") (police OR FBI OR "automated moderation" OR "AI moderation" OR "AI flagged" OR "AI scans" OR surveillance)',
+            '(apps OR "Pokémon Go" OR "social media") ("location data" OR "location tracking" OR geofence OR "location-based ads") (privacy OR police OR surveillance OR "data brokers")',
             '("AI agents" OR "OpenAI agents" OR "internal model") ("goal drift" OR "own goals" OR "misalignment" OR "unauthorized access" OR "rogue agents" OR "group wedding")',
             '"Arabic OCR" OR "Arabic document recognition" OR "Arabic handwriting recognition"',
             '("Arabic LLM" OR "Arabic language model") (local OR GGUF OR Ollama OR fine-tuning)',
@@ -137,6 +159,8 @@ def feeds():
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
         ('ar','SA',[
+            '("سناب شات" OR سنابشات OR "رسائل خاصة" OR "محادثات خاصة") (الشرطة OR بلاغ OR مراقبة OR "الذكاء الاصطناعي")',
+            '(تطبيقات OR تطبيق OR بوكيمون) ("بيانات الموقع" OR "تتبع الموقع") (الخصوصية OR مراقبة OR الشرطة)',
             '("وكلاء الذكاء الاصطناعي" OR "وكيل ذكاء اصطناعي") ("انحراف الأهداف" OR "تجاوز الصلاحيات" OR "عن السيطرة" OR "أهداف ذاتية")',
                     '("التعرف الضوئي" OR "استخراج النصوص" OR OCR) (العربية OR عربي)',
                     '("نموذج لغوي عربي" OR "نماذج عربية") (محلي OR "مفتوح الأوزان" OR Ollama)',

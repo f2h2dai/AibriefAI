@@ -92,3 +92,12 @@ test('Arabic document and local model coverage requires Arabic context',()=>{
   assert(!V.matches({title:'Arabic OCR offline'},'','ArabicLocal'));
   assert(V.matches({world:true,topic:'ArabicLocal',title:'lab/model'},'','ArabicLocal'));
 });
+
+test('public reports of app surveillance appear under messaging without implying encryption',()=>{
+  for(const title of ['Snapchat AI flags a private story for police','سناب شات يبلغ الشرطة عن رسالة خاصة','Police buy app location data','AI scans private chats']){
+    assert(V.matches({title},'','Messaging'),title);
+    assert(!V.matches({title},'','E2EE'));
+  }
+  assert(!V.matches({title:'Pokémon Go community day'},'','Messaging'));
+  assert(!V.matches({title:'Snapchat celebrity makeup tutorial'},'','Messaging'));
+});

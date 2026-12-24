@@ -118,3 +118,9 @@ The active theme is the Riyadh and Miami revision in DESIGN.md. The reader reuse
 ## 2026-12-24 — Glass reader restoration
 
 PR 17 uses the reader and liquid styles from 8b2ac1a, with the Riyadh skyline retained on wide headers and added to the menu. The city link uses the owner's Miami photos according to theme. The full identity is on About. The four source files selected for restoration were verified against their earlier SHA-256 checksums. No pipeline, feed configuration, ranking, workflow or deployment changes. tests/editorial.cjs checks cover decoding, the glass surface, city assets and responsive branding. tests/page-drop.cjs checks the layered glass sidebar.
+
+## 2026-12-25 — Platform privacy coverage
+
+The world collector adds four public Google News RSS searches in English and Arabic for moderation of private communications, platform reports to authorities, and location data use by apps. Snapchat and Pokémon Go are examples, not a blanket keyword subscription. Generic app headlines need a location signal. Relevant reporting is discoverable under Messaging. Explicit AI incidents are also routed to AIIssues when no more specific topic takes precedence. Topic matching never establishes whether a report was submitted by a person, an automated system, or a platform employee.
+
+Keep the existing seven-day publication window, source restrictions, deduplication, limits, schedule and unverified status. Publication date does not establish incident date. Check original records and distinguish platform notices, police statements and commentary before presenting a mechanism as confirmed. Do not ingest private messages. Regression tests use synthetic headlines and fixture dates. Production collection depends on the existing world-news workflow.

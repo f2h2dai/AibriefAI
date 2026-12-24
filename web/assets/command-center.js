@@ -38,6 +38,14 @@
     'Computer Vision': [/computer vision|imagery|image|satellite|رؤية حاسوبية|صور|أقمار/i, 'الرؤية الحاسوبية'],
     Drones: [/drone|uav|مسير|طائرة/i, 'الطائرات المسيّرة'],
   };
+  // Mirror the world collector for cross-listing and public X results.
+  const socialPlatform = /\b(?:snapchat|instagram|tiktok|facebook|social media|pok[eé]mon go|private (?:messages?|chats?|stories|story|posts?)|direct messages?|group chats?)\b|سناب\s*شات|إنستغرام|انستغرام|تيك توك|رسائل خاصة|محادثات خاصة|بوكيمون/i;
+  const oversight = /\b(?:police|fbi|law enforcement|arrest\w*|surveillance|privacy|geofenc\w*|location (?:data|tracking|history|sharing)|automated moderation|ai moderation|content moderation|location-based ads|scan(?:s|ned|ning)?|flagged|flags|monitoring|false positives?|data brokers?)\b|شرطة|بلاغ|اعتقال|مراقبة|خصوصية|رصد|تتبع|بيانات الموقع|مسح الرسائل|فحص الرسائل|إشراف آلي|الإشراف الآلي/i;
+  const locationUse = /location (?:data|tracking|history|sharing)|geofenc\w*|location-based ads|بيانات الموقع|تتبع الموقع|يتتبع موقع|تتبع موقع|مشاركة الموقع/i;
+  const appContext = /\bapps?\b|تطبيق(?:ات)?/i;
+  const appOversight = text =>
+    (socialPlatform.test(text) && oversight.test(text)) ||
+    (appContext.test(text) && locationUse.test(text));
   const corpus = s => ['title','content','text','reason','brief_en','brief_ar','region','country','market','topic','source'].map(k=>s[k]||'').join(' ');
   const isX = s => /^(x|twitter|birdclaw|x\/twitter)$/i.test(s.source||'') || /^https:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(s.source_url||s.url||'');
   const eventTime = s => s.event_time || s.sourcePublishedAt || s.source_published_at || s.published_at || s.createdAt;
@@ -56,6 +64,7 @@
     if(['EW','CryptoIncidents','AIVoices'].includes(topic))return s.topic===topic||worldTopics[topic][0].test(corpus(s)+' '+(s.source_url||s.url||''));
     if(topic==='AITrending')return s.world===true && s.trending===true && Date.now()-Date.parse(eventTime(s))<=48*3600000;
     if(topic==='AINews' && s.world)return ['AINews','AIReleases','AIIssues','AIVoices'].includes(s.topic);
+    if(topic==='Messaging' && appOversight(corpus(s)))return true;
     if(topic==='E2EE'||topic==='Messaging'||topic==='Signal')return s.topic===topic||worldTopics[topic][0].test(corpus(s));
     if(s.world)return s.topic===topic;
     return (!topic.startsWith('AI')||aiNews.test(corpus(s)))&&worldTopics[topic][0].test(corpus(s));
