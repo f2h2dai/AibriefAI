@@ -110,3 +110,7 @@ Review on the branch with the web directory served at TEST_URL. Run tests/liquid
 ## 2026-12-24 — Neutral theme review
 
 PR 17 replaces the decorative image slots with text. Subject grouping preserves the existing spotlight selection without loading covers. The headline preview omits a leading siren emoji and ends at the first decorative divider, leaving the source record and evidence view intact. The owner photographs remain on the About link in monochrome. Shared theme tokens in fq.css also reach the navigation shadow root. Run tests/editorial.cjs with the reader server, TEST_URL and CHROME_PATH. It checks both themes at 390 and 1440 pixels, menu contrast, overflow and removal of generic artwork. No feed settings, data or collection code changed.
+
+## 2026-12-24 — Riyadh and Miami identity
+
+The active theme is the Riyadh and Miami revision in DESIGN.md. The reader reuses the skyline from identity.webp in the wide header and displays day.webp and night.webp in color according to the selected theme. The mobile header keeps the wordmark. The editorial browser test checks computed foreground and background, both photographs, navigation contrast and overflow at 390 and 1440px. All seven HTML entry points use the revised fq.css URL. No data, source settings, ranking, publishing or deployment changes.

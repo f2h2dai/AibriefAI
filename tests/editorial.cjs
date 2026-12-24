@@ -13,7 +13,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  return [css('body').backgroundColor,css('.story h3').color,css('body').backgroundImage,
  ...['.liquid','.lens','#spotlight'].map(s=>css(s).backgroundImage)];
  });
- assert.deepEqual(colors,[dark?'rgb(20, 20, 20)':'rgb(250, 250, 249)',dark?'rgb(245, 245, 245)':'rgb(23, 23, 23)','none','none','none','none']);
+ assert.deepEqual(colors,[dark?'rgb(16, 38, 56)':'rgb(245, 245, 242)',dark?'rgb(245, 245, 242)':'rgb(16, 38, 56)','none','none','none','none']);
+ const photo=await p.locator('.city').evaluate(el=>{
+   const css=getComputedStyle(el,'::before');
+   return [css.filter,css.backgroundImage];
+ });
+ assert.equal(photo[0],'none');
+ assert(photo[1].includes(dark?'night.webp':'day.webp'));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.click("#toggle");await p.waitForSelector("#drop .wordmark");
  assert.equal(await p.locator("#drop .wordmark").evaluate(el=>getComputedStyle(el).color),colors[1]);
