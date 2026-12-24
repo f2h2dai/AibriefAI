@@ -98,3 +98,11 @@ Shared navigation lives in web/assets/rail.js. Digest-only text handling lives i
 ## FQ21 · 2026-12-21 Riyadh
 
 The public reader, digest, guide, system and board share web/assets/fq.css and the owner's version 2 assets in web/assets/fq/. Presentation code is in web/assets/command-center.js. Retain the live Render data paths, including the real X reader status. No import from the example app's data.js or status.json. No new API, server, scheduled job or account permission. The local preview uses existing feed snapshots. Run tests/fq.cjs using TEST_URL and CHROME_PATH alongside navigation-qa, page-drop, design-review, ticker, board, system-page and digest-recovery. Verify counts with an identical snapshot. Revert this UI change as one commit if necessary.
+
+## 2026-12-24 — PR 17 reader update
+
+The reader loads liquid.js before command-center.js. Both the search field and topic actions reuse existing filters. The ticker remains under the header. The visual assets come from the three owner uploads. The city image follows the selected theme.
+
+The X drawer reads existing public snapshots. It derives post time from status IDs, filters to the last 24 hours and groups similar headlines. Ranking combines age, existing relevance and distinct authors. It can miss paraphrases or group distinct stories. It measures neither platform-wide growth nor future popularity. Refresh reuses the reader loader. Collection delays remain visible. No new X credentials, API requests or data jobs.
+
+Review on the branch with the web directory served at TEST_URL. Run tests/liquid.cjs, tests/brand.cjs and tests/ticker.cjs with Playwright and CHROME_PATH. Check both directions, focus, Escape, touch, motion settings, media, pause and resume. X grouping uses controlled test responses. Production rollout is separate.

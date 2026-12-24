@@ -21,17 +21,20 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AIbrief", "url": "https://aibriefai.onrender.com/", "description": "AIbrief brings together signals on AI and infrastructure. Track releases, outages and research with links to the sources.", "inLanguage": ["en", "ar"], "alternateName": "إحاطة"}</script>
   <link rel="stylesheet" href="assets/command-center.css?v=20261221-digest">
   <script src="evidence-policy.js?v=20261002b" defer></script>
-  <script src="assets/command-center.js?v=21f2" defer></script>
-<script src="/assets/rail.js?v=20261221-frost" defer></script><link rel="stylesheet" href="/assets/fq.css?v=21f2"></head>
+  <link rel="stylesheet" href="assets/liquid.css?v=24">
+  <script src="assets/liquid.js?v=24" defer></script>
+  <script src="assets/command-center.js?v=21brand" defer></script>
+<script src="/assets/rail.js?v=21brand" defer></script><link rel="stylesheet" href="/assets/fq.css?v=21brand"></head>
 <body>
   <a class="skip" href="#home" data-i18n="skip">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="#home"><strong>AIbrief<em>/</em><span lang="ar">إحاطة</span></strong><small data-i18n="tagline">Global Signals. Local Impact.</small></a>
+    <a class="brand" href="#home"><strong dir="ltr" class="wordmark">AIbrief<em>/</em><span lang="ar" dir="rtl">إحاطة</span></strong><small data-i18n="tagline">Global Signals. Local Impact.</small></a>
     <span id="todayLabel"></span>
     <label class="searchbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 5 5" stroke="currentColor" stroke-width="1.5"/></svg><input id="search" type="search" placeholder="Search AIbrief..." aria-label="Search intelligence"><kbd>⌘ K</kbd></label>
     <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode">◐</button><div class="language" aria-label="Language"><button type="button" data-language="en" aria-pressed="true" class="active">EN</button><span aria-hidden="true">|</span><button type="button" data-language="ar" aria-pressed="false">عربي</button></div><span class="avatar" aria-hidden="true">F</span>
   </header>
   <main id="home" tabindex="-1">
+          <section class="panel" id="latest"><div class="section-title"><h2 data-i18n="latest">Latest Signals</h2><button class="view" id="viewAll" type="button" data-i18n="viewAll">View all →</button></div><div id="latestList"></div><p class="list-count" id="latestCount"></p></section>
     <section class="hero" aria-labelledby="headline">
       <div class="hero-copy">
         <h1 id="headline" data-i18n="headline">Your daily briefing on AI and technology</h1>
@@ -61,7 +64,6 @@
       <div class="main-content">
         <div class="top-columns">
           <section class="panel" id="act-now" tabindex="-1"><div class="section-title"><h2 data-i18n="actNow">Briefing</h2><span class="count"><span id="actionStatus"></span></span></div><div id="actionList" aria-live="polite"><p class="empty">Loading briefing…</p></div><button id="more" hidden></button></section>
-          <section class="panel" id="latest"><div class="section-title"><h2 data-i18n="latest">Latest Signals</h2><button class="view" id="viewAll" type="button" data-i18n="viewAll">View all →</button></div><div id="latestList"></div><p class="list-count" id="latestCount"></p></section>
         </div>
         <div class="regional">
           <section class="panel" id="security"><div class="section-title"><h2 data-i18n="security">Cybersecurity</h2><button class="view" type="button" data-topic="Cybersecurity" data-i18n="viewAll">View all →</button></div><div id="securityList"></div></section>
@@ -72,7 +74,7 @@
       <aside class="inspector" id="inspector" aria-label="Signal details"><div class="inspector-inner"><div class="inspector-top"><strong data-i18n="signal">Signal</strong><button class="icon-button" id="closeInspector" type="button" aria-label="Close signal details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5"/></svg></button></div><div id="detailContent"><p class="empty">Select a signal to inspect its evidence.</p></div></div></aside>
     </div>
   </main>
-  <footer class="footer"><a class="brand" href="#home"><strong>AIbrief<em>/</em><span lang="ar">إحاطة</span></strong><small data-i18n="tagline">Global Signals. Local Impact.</small></a><div class="footer-links"><button type="button" data-sources data-i18n="sources">Sources</button><button type="button" data-methodology data-i18n="methodology">Methodology</button><a href="system/" data-i18n="systemStatus">System Status</a><button type="button" data-about data-i18n="about">About</button></div></footer>
+  <footer class="footer"><a class="brand city" href="/about/"><strong dir="ltr" class="wordmark">AIbrief<em>/</em><span lang="ar" dir="rtl">إحاطة</span></strong><small data-i18n="tagline">Global Signals. Local Impact.</small><span data-i18n="cityLink">About AIbrief →</span></a><div class="footer-links"><button type="button" data-sources data-i18n="sources">Sources</button><button type="button" data-methodology data-i18n="methodology">Methodology</button><a href="system/" data-i18n="systemStatus">System Status</a><button type="button" data-about data-i18n="about">About</button></div></footer>
   <dialog id="detailDialog" class="detail-dialog" aria-labelledby="mobileDetailTitle"><button class="icon-button close-dialog" type="button" aria-label="Close signal details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5"/></svg></button><div id="mobileDetailContent"></div></dialog>
 <noscript><p lang="ar" dir="rtl">إحاطة تجمع إشارات الذكاء الاصطناعي والبنية التحتية. <a href="/about/">عن إحاطة ومنهجية الرصد</a></p></noscript>
 </body>
