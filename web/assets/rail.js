@@ -214,7 +214,7 @@
  #sidebar:not(.mini){backdrop-filter:none;-webkit-backdrop-filter:none}
  #sidebar:not(.mini)::after{content:'';position:absolute;inset:0;z-index:-2;border-radius:inherit;backdrop-filter:blur(34px) saturate(.55);-webkit-backdrop-filter:blur(34px) saturate(.55)}
  #sidebar:not(.mini){display:grid;grid-template-columns:57px minmax(0,1fr);grid-template-rows:74px minmax(0,1fr);padding:0;gap:0;background:rgb(21 26 27 / 62%)}
- #sidebar:not(.mini)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(/assets/fq/day.webp) center/cover;filter:blur(32px) saturate(.6);clip-path:inset(0 round 18px);opacity:.24}
+ #sidebar:not(.mini)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(/assets/fq/day.webp) center/cover;filter:blur(14px) saturate(.55) brightness(.62);clip-path:inset(0 round 18px);opacity:.54}
  #sidebar.mini :is(.prefs,.sideTitle,.tools,.latestRow,kbd,#storiesPane){display:none}
  #sidebar .fold,#sidebar.mini .fold{color:#11191c;background:#fafafa;border-radius:11px}
  #sidebar .cap{padding:0;justify-content:center}
@@ -243,7 +243,7 @@
  .prefs button:after{content:'';box-sizing:border-box;margin-inline-start:auto;width:35px;height:21px;border-radius:14px;background:radial-gradient(circle at 10px 50%,white 8px,transparent 9px),#ffffff42}
  .prefs [aria-checked=true]:after{transform:scaleX(-1);background-color:#997637}
  #sidebar.clear:not(.mini){background:rgb(20 25 26 / 49%)}
- #sidebar.clear:not(.mini)::before{opacity:.1}
+ #sidebar.clear:not(.mini)::before{opacity:.35;filter:blur(7px) saturate(.5) brightness(.55)}
  #sidebar.focus:not(.mini){box-shadow:0 0 0 200vmax #06090ddd}
  #storiesPane{position:absolute;inset-inline-start:calc(100% + 12px);top:0;width:334px;padding:12px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:rgb(28 34 36 / 76%);border:1px solid #ffffff45;border-radius:18px;box-shadow:0 14px 28px #0003,inset 0 1px #ffffff20;backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);animation:appear .2s}
  .paneHead{display:flex;gap:8px;align-items:center;border-bottom:1px solid #fff2;padding:0 8px 10px;margin-bottom:8px;font-size:18px}

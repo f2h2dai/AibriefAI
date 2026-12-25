@@ -136,3 +136,7 @@ Owner requested coordinated ticker ends and upper navigation. Shared palette tok
 ## 2026-12-25 — Sidebar and editorial scope
 
 The drawer uses the reader's own story controls and illustrations. Clear glass and focus mode last for the page session. Editorial scope is independent of evidence status. AIbriefEvidence.inScope screens Arabic and English story text and nested quotations for Saudi political allegations and conflict terms before display, including cached reader feeds, digest and board timeline. The rule is conservative and lexicon-based. It may exclude neutral material or miss indirect references. It does not modify source JSON, collectors, external posting or historic exports. Review scope changes with both inclusion and exclusion fixtures.
+
+## 2026-12-25 — Combined edition
+
+The owner approved publishing the editorial reader, monitoring desk and glass sidebar together. Keep the topic drawer and editorial scope from PR 19. Use tests/edition.cjs to verify reader geometry, ticker background, night mode and monitoring contrast at 390 and 1440 pixels. No data collection or scheduling changes.

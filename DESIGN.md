@@ -1228,3 +1228,7 @@ Use navy #122b3e for the ticker, slate #21394c at both ends and sand #d5b985 for
 ## 2026-12-25 — Glass topic drawer
 
 Owner reference IMG_5729. KEEP the header, city branding, ticker, reader, and compact topic shortcuts. REFINE the expanded sidebar into a charcoal glass icon strip and topic list, with a white selected row. REPLACE the research hover excerpt with a keyboard-accessible preview of up to four visible stories. REMOVE decorative hover flares from active rows. Mirror for Arabic. At 700px and below, show the preview in place with a return action. Respect motion and transparency preferences.
+
+## 2026-12-25 — Approved combined edition
+
+KEEP the Riyadh identity, routes, glass menu and moving ticker. REPLACE the lead text overlay with separated artwork and copy on warm paper, using a stacked mobile composition. REFINE the phone story list with smaller images. Use charcoal and sand for monitoring, timeline and reader night mode. The menu keeps Miami beneath frosted controls. REMOVE multicolour tint rotations from visible generic illustrations.
