@@ -129,8 +129,31 @@ html[dir=ltr] #spotlight .steps{left:auto;right:24px}
 #pageSheet .wordmark span{letter-spacing:0;font-family:Ihata,sans-serif;font-size:.92em}
 #pageSheet .brand small{display:block;margin:0;color:var(--muted);font-size:12px;line-height:1.65;white-space:nowrap}
 #pageSheet .topbar>.brand{flex-basis:auto;align-items:center}
-#home #latest{margin:0 0 18px;border-radius:16px;background:#092739}
-#home #latest .section-title h2,#home .hero-copy .primary,#pageSheet .detail-actions a.primary{background:#006d70;color:white}
+/* Shared masthead, glass controls and ticker. Keep editorial artwork independent. */
+:root{
+ --mast-ink:#122b3e;--mast-end:#21394c;--mast-rule:#425967;
+ --mast-silver:#dce5eb;--mast-sand:#d5b985;
+ --mast-text:var(--mast-ink);--mast-paper:#f8fafb;
+ --mast-glass:rgb(249 250 251 / 88%);--mast-tint:rgb(18 43 62 / 10%);
+ --mast-rim:rgb(255 255 255 / 88%);--mast-shadow:rgb(18 43 62 / 12%);
+ --mast-logo:multiply;--mast-filter:none;
+}
+:root[data-theme=dark]{
+ --mast-text:var(--mast-silver);--mast-paper:var(--mast-ink);
+ --mast-glass:rgb(18 43 62 / 92%);--mast-tint:rgb(220 229 235 / 20%);
+ --mast-rim:rgb(220 229 235 / 24%);--mast-shadow:rgb(0 0 0 / 20%);
+ --mast-logo:screen;--mast-filter:invert(1) grayscale(1);
+}
+#pageSheet .topbar{--accent:var(--mast-text);--blue:var(--mast-text)}
+#home #latest{margin:0 0 18px;border-radius:16px;background:var(--mast-ink)}
+#home #latest .section-title :is(h2,.view){background:var(--mast-end);color:white}
+#home #latest .section-title h2{border-inline-end:1px solid var(--mast-rule)}
+#home #latest :is(.view,.signal-row){border-color:var(--mast-rule)}
+#home #latest .section-title h2:before,#home #latest .signal-row .dot{background:var(--mast-sand);box-shadow:none}
+#home #latest :is(.signal-meta strong,.signal-meta time,.signal-arrow){color:var(--mast-silver)}
+#home #latest .signal-row:hover{background:var(--mast-end)}
+#home #latest .view:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+#home .hero-copy .primary,#pageSheet .detail-actions a.primary{background:#006d70;color:white}
 #pageSheet .footer{display:block;border:0;padding:0;margin:32px auto 0}
 #pageSheet .city{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:224px;border-radius:24px;align-items:flex-start;padding:26px 6%;background:#082a39;text-decoration:none}
 .city:before,.city:after{content:'';position:absolute;inset:0;z-index:-1}

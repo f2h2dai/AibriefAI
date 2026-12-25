@@ -1220,3 +1220,7 @@ The owner selected the illustrated screenshot from 8b2ac1a. This supersedes the 
 ## 2026-12-25 — Riyadh on the first screen
 
 The owner requested the skyline on the front page. Replace the 1280px restriction with an always-visible crop of identity.webp beside the selectable bilingual name. On screens up to 620px center the brand above the controls. Keep the menu identity, About artwork, Miami footer and reader unchanged.
+
+## 2026-12-25 — Navigation and ticker palette
+
+Use navy #122b3e for the ticker, slate #21394c at both ends and sand #d5b985 for the status dot. Keep the navigation lens neutral and translucent in both themes. Use the same family on the upper bar and open menu. Keep the original logo accent, photography, motion and reduced-motion behavior.

@@ -14,9 +14,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }));
  for(const dark of [false,true]){
  if(dark)await p.click('#theme');
- const palette=await p.evaluate(()=>[getComputedStyle(document.body).backgroundColor,getComputedStyle(document.querySelector('.lens')).background]);
- assert.equal(palette[0],dark?'rgb(9, 28, 41)':'rgb(244, 249, 250)');
- if(dark)assert(palette[1].includes('rgba(18, 123, 128, 0.4)'));else assert.match(palette[1],/linear-gradient/);
+ const palette=await p.evaluate(()=>{
+   const css=s=>getComputedStyle(document.querySelector(s));
+   const rail=document.querySelector('#siteRail').shadowRoot;
+   return {
+     lens:css('.lens').backgroundColor,
+     ends:['#latest h2','#viewAll'].map(s=>css(s).backgroundColor),
+     layers:[css('.lens'),css('.liquid'),...['.bar','#drop'].map(s=>getComputedStyle(rail.querySelector(s)))].map(x=>x.backgroundImage)
+   };
+ });
+ assert.equal(palette.lens,dark?'rgba(220, 229, 235, 0.2)':'rgba(18, 43, 62, 0.1)');
+ assert.deepEqual(palette.ends,Array(2).fill('rgb(33, 57, 76)'));
+ assert.deepEqual(palette.layers,Array(4).fill('none'));
  const photo=await p.locator('.city').evaluate(el=>{
    const css=getComputedStyle(el,'::before');
    return [css.filter,css.backgroundImage];

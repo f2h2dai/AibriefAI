@@ -128,3 +128,7 @@ Keep the existing seven-day publication window, source restrictions, deduplicati
 ## 2026-12-25 — Responsive masthead
 
 The Riyadh skyline appears beside the bilingual name above search without opening the drawer. The reader, digest and landing template reference the same version of fq.css. tests/editorial.cjs checks the visible skyline on mobile and desktop. Manual browser checks include 320, 390, 620, 621, 768, 1111 and 1440 CSS pixels in both languages. No collection, data or ranking changes.
+
+## 2026-12-25 — Header palette
+
+Owner requested coordinated ticker ends and upper navigation. Shared palette tokens reach the menu shadow root. Updated asset versions across seven templates. No changes to feeds, collection, imagery or ranking. Editorial tests cover computed colors in both themes. Local ticker, liquid navigation, branding, page drop, design review and evidence UI checks passed. Release pending.
