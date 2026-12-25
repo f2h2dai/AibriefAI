@@ -142,7 +142,7 @@
  #sidebar,.peek{--lime:#224a93;color:#14233e;background:linear-gradient(145deg,#ffffffb8,#c6d9ee99 55%,#edf5fbc9);border:1px solid #ffffffbf;backdrop-filter:blur(15px) saturate(155%);-webkit-backdrop-filter:blur(15px) saturate(155%);box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px #ffffff80,inset 0 -1px 1px #637d9b55,0 12px 36px #14233e24}
  #sidebar{z-index:70;display:flex;flex-direction:column;inset-block:calc(var(--bar) + 14px) 16px;inset-inline:16px auto;margin:0;width:min(300px,100vw - 16px);height:auto;padding:8px;border-radius:22px;transition:width .32s cubic-bezier(.2,.8,.2,1)}
  /* Shared frosted surface for the push-down menu and both rail widths. */
- #sidebar,.bar,#drop{
+ #sidebar{
   color-scheme:light;color:#112746;
   background:linear-gradient(125deg,#ffffffa8,#c7e5e994 54%,#eff9ff9c);
   -webkit-backdrop-filter:blur(24px) saturate(145%) brightness(1.12);
@@ -150,16 +150,23 @@
   border:1px solid #ffffffb8;
   box-shadow:inset 0 1px 1px #ffffffdb,inset 0 -1px 1px #567aa233,0 10px 30px #112a4c1a
  }
- .bar{box-shadow:inset 0 -1px #6687ad30,0 3px 14px #1535530d}
+ .bar,#drop{
+  color-scheme:inherit;color:var(--mast-text);background:var(--mast-glass);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--mast-tint);
+  box-shadow:inset 0 1px var(--mast-rim),0 4px 16px var(--mast-shadow)
+ }
+ #drop .wordmark,#drop nav svg,#drop h2,#xPulse,#toggle,#close,.bar .where span{color:var(--mast-text)}
+ #xPulse{background:transparent;border-color:var(--mast-tint)}
+ #drop header{border-color:var(--mast-tint)}
+ #drop nav a[aria-current]:after{background:var(--mast-text)}
  #drop{border-radius:0 0 24px 24px}
  #outside{background:#203f641c}
- #drop header{border-color:#29496d2b}
- #drop em,#drop h2,#drop nav svg{color:#006a6a}
  #drop h2{font-weight:650;padding-inline:10px}
  #drop nav a{justify-content:flex-start;border-radius:12px;padding-inline:10px;font-weight:500;min-height:46px}
  #drop nav a:after{content:none}
  #drop nav a:is(:hover,:focus-visible,[aria-current]),#close:hover,#toggle:hover{
-  background:#ffffff85;color:#005d61;box-shadow:inset 0 0 0 1px #fff9,0 3px 9px #2543680a
+  background:var(--mast-tint);color:var(--mast-text);box-shadow:none
  }
  #drop nav a[aria-current]{font-weight:700}
  #drop nav a[aria-current]:after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;margin-inline-start:auto}
@@ -188,16 +195,19 @@
  .find input{color:inherit}.find input::placeholder{color:#405373}
  :is(.row,summary,.options button,.cap button):is(:hover,:focus-visible),.row[aria-current],button[aria-pressed=true]{background:linear-gradient(110deg,#ffffffd9,#ffffff52);box-shadow:inset 0 0 0 1px #ffffffb8,inset 0 3px 10px #14233e0b}
  #sidebar .row[aria-current]{color:#244d9d;font-weight:700}
- .badge,#sideToggle,#toggle svg,#close svg{background:#d8f2f0;color:#006b6c}
+ .badge,#sideToggle{background:#d8f2f0;color:#006b6c}
+ #toggle svg,#close svg{background:var(--mast-tint);color:var(--mast-text)}
+ #drop :focus-visible,.bar :focus-visible{outline-color:var(--mast-text)}
  .peek{background-color:#edf4fbe6}
  @media(max-width:700px){#sidebar{inset-inline-start:8px;inset-block:calc(var(--bar) + 10px) max(10px,env(safe-area-inset-bottom));padding:4px}#sidebar.mini{width:50px}}
  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  #sidebar,.bar,#drop,.peek{background:#e8eff7}
+  #sidebar,.peek{background:#e8eff7}.bar,#drop{background:var(--mast-paper)}
  }
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  #sidebar,.bar,#drop,.peek{background:#edf4fb;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bar,#drop{background:var(--mast-paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #sidebar,.peek{background:#edf4fb;-webkit-backdrop-filter:none;backdrop-filter:none}
  }
- #drop .wordmark:after{content:'';width:clamp(52px,16vw,90px);aspect-ratio:1.45;background:url(/assets/fq/identity.webp) left center/224% auto no-repeat;mix-blend-mode:multiply;margin-left:6px}
+ #drop .wordmark:after{content:'';width:clamp(52px,16vw,90px);aspect-ratio:1.45;background:url(/assets/fq/identity.webp) left center/224% auto no-repeat;mix-blend-mode:var(--mast-logo);filter:var(--mast-filter);margin-left:6px}
  @media(max-width:380px){#drop .wordmark{font-size:16px;gap:2px}}
  </style>
  <div class="bar"><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>

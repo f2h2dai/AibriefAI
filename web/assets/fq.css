@@ -129,8 +129,31 @@ html[dir=ltr] #spotlight .steps{left:auto;right:24px}
 #pageSheet .wordmark span{letter-spacing:0;font-family:Ihata,sans-serif;font-size:.92em}
 #pageSheet .brand small{display:block;margin:0;color:var(--muted);font-size:12px;line-height:1.65;white-space:nowrap}
 #pageSheet .topbar>.brand{flex-basis:auto;align-items:center}
-#home #latest{margin:0 0 18px;border-radius:16px;background:#092739}
-#home #latest .section-title h2,#home .hero-copy .primary,#pageSheet .detail-actions a.primary{background:#006d70;color:white}
+/* Shared masthead, glass controls and ticker. Keep editorial artwork independent. */
+:root{
+ --mast-ink:#122b3e;--mast-end:#21394c;--mast-rule:#425967;
+ --mast-silver:#dce5eb;--mast-sand:#d5b985;
+ --mast-text:var(--mast-ink);--mast-paper:#f8fafb;
+ --mast-glass:rgb(249 250 251 / 88%);--mast-tint:rgb(18 43 62 / 10%);
+ --mast-rim:rgb(255 255 255 / 88%);--mast-shadow:rgb(18 43 62 / 12%);
+ --mast-logo:multiply;--mast-filter:none;
+}
+:root[data-theme=dark]{
+ --mast-text:var(--mast-silver);--mast-paper:var(--mast-ink);
+ --mast-glass:rgb(18 43 62 / 92%);--mast-tint:rgb(220 229 235 / 20%);
+ --mast-rim:rgb(220 229 235 / 24%);--mast-shadow:rgb(0 0 0 / 20%);
+ --mast-logo:screen;--mast-filter:invert(1) grayscale(1);
+}
+#pageSheet .topbar{--accent:var(--mast-text);--blue:var(--mast-text)}
+#home #latest{margin:0 0 18px;border-radius:16px;background:var(--mast-ink)}
+#home #latest .section-title :is(h2,.view){background:var(--mast-end);color:white}
+#home #latest .section-title h2{border-inline-end:1px solid var(--mast-rule)}
+#home #latest :is(.view,.signal-row){border-color:var(--mast-rule)}
+#home #latest .section-title h2:before,#home #latest .signal-row .dot{background:var(--mast-sand);box-shadow:none}
+#home #latest :is(.signal-meta strong,.signal-meta time,.signal-arrow){color:var(--mast-silver)}
+#home #latest .signal-row:hover{background:var(--mast-end)}
+#home #latest .view:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+#home .hero-copy .primary,#pageSheet .detail-actions a.primary{background:#006d70;color:white}
 #pageSheet .footer{display:block;border:0;padding:0;margin:32px auto 0}
 #pageSheet .city{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:224px;border-radius:24px;align-items:flex-start;padding:26px 6%;background:#082a39;text-decoration:none}
 .city:before,.city:after{content:'';position:absolute;inset:0;z-index:-1}
@@ -172,9 +195,28 @@ html[dir=ltr] #spotlight .steps{left:auto;right:24px}
  [data-theme=dark] .city:before{background-position:center 69%}
 }
 
-/* Crop the skyline from the owner wordmark, keeping the text selectable. */
-@media(min-width:1280px){
- #pageSheet .topbar>.brand{position:relative;padding-inline-end:105px}
- #pageSheet .topbar>.brand:after{content:"";position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:98px;height:68px;background:url(fq/identity.webp) left center/220px auto no-repeat;mix-blend-mode:multiply}
- [data-theme=dark] #pageSheet .topbar>.brand:after{filter:invert(1) grayscale(1);mix-blend-mode:screen}
+/* The skyline stays next to the selectable wordmark before the menu opens. */
+#pageSheet .topbar>.brand{
+ --sky:98px;position:relative;padding-inline-end:calc(var(--sky) + 9px);
+ min-height:calc(var(--sky) * .77);isolation:isolate
+}
+#pageSheet .topbar>.brand:after{
+ content:"";position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
+ width:var(--sky);aspect-ratio:1.34;background:url(fq/identity.webp) left top/222% auto no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 6%,#000 84%,transparent);
+ mix-blend-mode:multiply
+}
+[data-theme=dark] #pageSheet .topbar>.brand:after{filter:invert(1) grayscale(1);mix-blend-mode:screen}
+@media(min-width:1111px) and (max-width:1279px){#todayLabel{display:none}}
+@media(max-width:620px){
+ #pageSheet .topbar{grid-template-columns:1fr auto auto 1fr;gap:6px 10px}
+ #pageSheet .topbar>.brand{
+  grid-column:1/-1;justify-self:center;--sky:clamp(80px,28vw,134px);
+  background:var(--paper);border-radius:14px;padding-block:4px;padding-inline-start:8px
+ }
+ #pageSheet .topbar .wordmark{font-size:clamp(17px,5.5vw,25px)}
+ #pageSheet .topbar .brand small{font-size:clamp(10px,2.8vw,13px)}
+ #pageSheet .topbar #savedList{grid-column:1;justify-self:end;margin:0}
+ #pageSheet .topbar .language{grid-column:3/5;justify-self:start;margin:0}
+ #pageSheet .topbar #theme{margin:0}
 }

@@ -124,3 +124,11 @@ PR 17 uses the reader and liquid styles from 8b2ac1a, with the Riyadh skyline re
 The world collector adds four public Google News RSS searches in English and Arabic for moderation of private communications, platform reports to authorities, and location data use by apps. Snapchat and Pokémon Go are examples, not a blanket keyword subscription. Generic app headlines need a location signal. Relevant reporting is discoverable under Messaging. Explicit AI incidents are also routed to AIIssues when no more specific topic takes precedence. Topic matching never establishes whether a report was submitted by a person, an automated system, or a platform employee.
 
 Keep the existing seven-day publication window, source restrictions, deduplication, limits, schedule and unverified status. Publication date does not establish incident date. Check original records and distinguish platform notices, police statements and commentary before presenting a mechanism as confirmed. Do not ingest private messages. Regression tests use synthetic headlines and fixture dates. Production collection depends on the existing world-news workflow.
+
+## 2026-12-25 — Responsive masthead
+
+The Riyadh skyline appears beside the bilingual name above search without opening the drawer. The reader, digest and landing template reference the same version of fq.css. tests/editorial.cjs checks the visible skyline on mobile and desktop. Manual browser checks include 320, 390, 620, 621, 768, 1111 and 1440 CSS pixels in both languages. No collection, data or ranking changes.
+
+## 2026-12-25 — Header palette
+
+Owner requested coordinated ticker ends and upper navigation. Shared palette tokens reach the menu shadow root. Updated asset versions across seven templates. No changes to feeds, collection, imagery or ranking. Editorial tests cover computed colors in both themes. Local ticker, liquid navigation, branding, page drop, design review and evidence UI checks passed. Release pending.
