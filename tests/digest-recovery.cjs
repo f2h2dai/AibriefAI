@@ -28,7 +28,7 @@ const base=process.env.TEST_URL||'http://localhost:8882/';
   assert.equal(await page.locator('.story').count(),1);
   assert((await page.textContent('#actionList')).includes(ar));
   assert(!/الأرشيف/.test(await page.textContent('#snapshotStatus')));
-  await page.click('#sideToggle');await page.click('#sidebar [data-topic=Research]');
+  await page.click('#sideToggle');await page.click('#topicsMenu summary');await page.click('#sidebar [data-topic=Research]');
   await page.waitForURL('**/*topic=Research*');
   assert(!page.url().includes('x100'));
   await page.evaluate(()=>localStorage.clear());

@@ -52,7 +52,28 @@
  html.dropOpen{overflow:hidden;overflow-anchor:none}
  #pageSheet{transition:transform .44s cubic-bezier(.22,.8,.22,1)}
  html.dropOpen #pageSheet{transform:translateY(var(--dropHeight))}
- @media(prefers-reduced-motion:reduce){#pageSheet{transition:none}}`;
+ @media(prefers-reduced-motion:reduce){#pageSheet{transition:none}}
+/* Shared reading surface. Keep editorial, timeline and system content intact. */
+html:has(#siteRail){--bar:calc(68px + env(safe-area-inset-top,0px));--rail-space:0px}
+html body:has(#siteRail){padding-inline-start:0}
+html.sideOpen{overflow:hidden}
+html.sideOpen body:before{content:'';position:fixed;inset:0;background:#37444f url(/assets/fq/day.webp) center 48%/cover no-repeat;z-index:66}
+html.sideOpen[data-theme=dark] body:before{background-image:url(/assets/fq/night.webp)}
+html.sideOpen #pageSheet{visibility:hidden}
+html:has(#siteRail) body{background-image:none}
+#pageSheet:has(#home) .topbar{border-bottom:1px solid var(--line)}
+#pageSheet #home #latest{margin-top:12px}
+#pageSheet:has(#layout) :is(#planner,#timeline,.task,#metrics>div){background-color:#232a30;border-color:#465059;border-radius:17px}
+#pageSheet:has(#layout) :is(#desk,#layout,#cards,#rows){background-color:#14191d}
+#pageSheet #timeline #posts article{background-color:#2a3036;border:1px solid #ffffff30;padding:16px;border-radius:16px;margin-block:12px}
+body:has(#siteRail):not(:has(#home,#layout)){background:#eef1f3;color:#192934}
+#pageSheet:not(:has(#home,#layout)) main{background:#ffffffad;border:1px solid #fff;border-radius:22px;padding:clamp(16px,4vw,30px);margin-block:18px}
+#pageSheet:not(:has(#home,#layout)) a{color:#264e60}
+#pageSheet:has(#home) :is(.summary-strip,.inspector,.compact-story){border-color:var(--line)}
+@media(max-width:700px){
+ #pageSheet #latest .signal-row{width:calc(100vw - 126px)}
+}
+`;
  document.head.append(style);
  const html=document.documentElement;
  let expanded=false;
@@ -260,14 +281,71 @@
   #sidebar,#sidebar:not(.mini),#sidebar.clear:not(.mini),#storiesPane{background:#242c30}
   #sidebar::before,#sidebar::after,#clearGlass{display:none}
  }
+ /* Shared city glass header and full-height reading drawer. */
+ :host{font-family:Arial,Ihata,system-ui,sans-serif}
+ .bar{background:rgba(33,46,59,.84);color:white;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-color:#ffffff29;box-shadow:none}
+ .bar .where,#toggle span,#toggle svg,#xPulse span{display:none}
+ .bar #toggle{position:absolute;left:50%;transform:translateX(-50%);color:white;direction:ltr;font-size:clamp(18px,5.4vw,23px);font-weight:700;gap:5px;white-space:nowrap}
+ #toggle em{color:#e7d3b2;font-style:normal}
+ .bar #topSearch,.bar #xPulse{position:absolute;inset-inline-end:12px;display:grid;place-items:center;width:42px;height:42px;border:0;padding:0;color:white}
+ .bar #xPulse{inset-inline-end:54px}
+ #storiesPane .storyItem img[src$="story2.webp"]{filter:grayscale(1) sepia(.14)}
+ .bar #topSearch svg{width:23px;height:23px}
+ .bar:has(+ #sidebar:not(.mini)) #xPulse{display:none}
+ .bar :focus-visible{outline-color:white}
+ #sidebar.mini{z-index:85;inset-block:calc(env(safe-area-inset-top,0px) + 11px) auto;inset-inline:12px auto;width:46px;height:46px;margin:0;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+ #sidebar.mini .links{display:none}
+ #sidebar.mini .cap{padding:0}
+ #sidebar.mini #sideToggle{background:none;color:white;box-shadow:none;height:46px;width:46px}
+ #sidebar.mini #sideToggle svg{width:24px;height:24px}
+ #sidebar:not(.mini){
+  inset-block:calc(var(--bar) + 11px) max(12px,env(safe-area-inset-bottom));
+  inset-inline:clamp(10px,2vw,22px) auto;width:min(360px,86.5vw);
+  grid-template-columns:18% minmax(0,1fr);grid-template-rows:76px minmax(0,1fr);
+  border-radius:24px;box-shadow:0 12px 32px #11171c33,inset 0 1px #fff2;
+  background:rgb(31 37 43 / 80%);transition:none;
+ }
+ #sidebar.clear:not(.mini){background:rgb(34 39 44 / 58%)}
+ #sidebar:not(.mini)::before{display:none}
+ #sidebar:not(.mini)::after{backdrop-filter:blur(32px) saturate(.52);-webkit-backdrop-filter:blur(32px) saturate(.52)}
+ #sidebar:not(.mini) .cap{border-start-start-radius:23px}
+ #sidebar .tools{gap:14px;padding-top:6px;border-end-start-radius:23px}
+ #sidebar .tools button.selected{background:#ffffff26}
+ #sidebar:not(.mini) .links{border:0;padding-inline:13px}
+ #sidebar .find{margin-inline:13px;font-size:15px}
+ #sidebar kbd{display:none}
+ .sideTitle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 9px 19px;text-align:start;font-size:20px}
+ #sidebar .links>small,#sidebar .prefs>small{font-size:12px;padding:19px 10px 12px;color:#f3f3f3}
+ #sidebar :is(.row,summary,.prefs button){font-size:16px;padding-inline:12px;min-height:49px;gap:13px}
+ #sidebar .row.current{color:#171717;background:#fafafa;font-weight:700}
+ #sidebar .row.current svg{color:inherit}
+ #sidebar .row.current:hover{background:#eee;color:#171717}
+ #sidebar .prefs [aria-checked=true]:after{background-color:#bc965f}
+ #sidebar.focus:not(.mini){box-shadow:0 0 0 200vmax #080a0dee}
+ #sidebar .options{margin-inline-start:6px}
+ #sidebar .options .row{font-size:14px;white-space:normal}
+ #sidebar .prefs{margin-top:12px}
+ #sidebar:not(.mini) .fold svg{width:23px;height:23px}
+ @media(max-width:365px),(max-height:760px){
+  #sidebar :is(.row,summary,.prefs button){min-height:42px;font-size:14px;gap:8px;padding-inline:8px}
+  #sidebar .links>small,#sidebar .prefs>small{padding-block:10px 6px}
+  .sideTitle{padding-bottom:9px}
+  .bar #xPulse{inset-inline-end:40px;width:34px}
+  .bar #topSearch{inset-inline-end:2px}
+ }
+ @media(max-width:740px){#sidebar #storiesPane{inset:0;width:auto;height:100%;background:#252e32;z-index:2}}
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  #sidebar:not(.mini),#sidebar.clear:not(.mini),.bar{background:#242c30}
+ }
  </style>
- <div class="bar"><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
+ <div class="bar"><button id="topSearch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop">AIbrief <em>/</em> <b lang="ar" dir="rtl">إحاطة</b><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>
  <div id="drop" role="dialog" aria-modal="true" inert><header><strong dir="ltr" class="wordmark">AIbrief<em>/</em><span lang="ar" dir="rtl">إحاطة</span></strong><button id="close"><span></span><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header><nav></nav></div>`;
  const get=s=>root.querySelector(s);
  const panel=get('#drop'),toggle=get('#toggle'),close=get('#close'),rail=get('#sidebar');
  const side=document.createElement('button');
  side.id='sideToggle';side.className='fold';side.type='button';
+ rail.classList.add('clear');
  side.setAttribute('aria-controls','sidebar');side.setAttribute('aria-expanded','false');
  function paint(){
   const ar=html.lang==='ar'||document.body.dir==='rtl',t=(a,e)=>ar?a:e;
@@ -278,7 +356,7 @@
   const here=params.has('topic')?'/?topic='+params.get('topic'):params.get('feed')==='x100'?'/?feed=x100':location.pathname.replace(/(?:brief|index|landing-template)\.html$/,'')+(location.hash==='#timeline'?location.hash:'');
   const entry=items.find(item=>item[0]===here)||items[0];
   get('.where span').textContent=location.pathname.endsWith('/404.html')?'404':t(entry[1],entry[2]);
-  side.title=t('الشريط الجانبي','Sidebar');
+  side.title=rail.classList.contains('mini')?t('الشريط الجانبي','Sidebar'):t('إغلاق القائمة','Close menu');
   side.setAttribute('aria-label',side.title);
   get('#toggle span').textContent=t('القائمة','Menu');
   toggle.title=t('القائمة','Menu');toggle.setAttribute('aria-label',toggle.title);
@@ -315,7 +393,7 @@
    topic('ArabicLocal','النماذج المحلية','Local models','M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3')+
    topic('Cybersecurity','الأمن السيبراني','Cybersecurity','M12 3 21 7v6q0 5-9 9-9-4-9-9V7z')+
    '<a class="row" data-x-filter href="'+home+'&source=x" aria-label="'+x+'" title="'+x+'">'+row(x,'M4 17a9 9 0 1 1 4 3l-5 1zM8 12h.1M12 12h.1M16 12h.1')+'</a>'+
-   category('topics',t('بقية المواضيع','More topics'),'M3 5h18M3 12h18M3 19h18')+
+   category('topics',t('الموضوعات','Topics'),'M3 5h18M3 12h18M3 19h18')+
    '<p hidden>'+t('لا توجد نتائج','No results')+'</p></div>';
 
 
@@ -330,29 +408,52 @@
   const latest=t('أخبار الواجهة','Featured stories'),prefs=t('التفضيلات','Preferences');
   const arrow='<i class="arrow">'+icon('M9 6l6 6-6 6')+'</i>';
   const layers='M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5';
+  const grid=items[1][3],bookmark='M6 3h12v18l-6-4-6 4Z';
   const tool=(name,title,d)=>'<button id="'+name+'" title="'+title+'" aria-label="'+title+'">'+icon(d)+'</button>';
   const pref=(id,key,title,d)=>'<button role="switch" id="'+id+'" aria-checked="'+rail.classList.contains(key)+'">'+row(title,d)+'</button>';
+  const overview=t('نظرة عامة','Overview'),saved=t('المحفوظات','Saved'),timeline=t(items[3][1],items[3][2]);
   get('.cap').replaceChildren(side);
-  side.innerHTML=icon('M5 6h14M5 12h10M5 18h5');
-  get('.find').insertAdjacentHTML('beforeend','<kbd>⌘K</kbd>');
   const links=get('.links');
   const hasStories=!!document.querySelector('.story');
-  links.insertAdjacentHTML('beforebegin','<div class="tools">'+tool('findMenu',search,'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+
-   (hasStories?tool('newsTool',latest,layers):'')+tool('allTopics',t('المواضيع','Topics'),'M4 5h16M4 12h16M4 19h16')+
-   tool('preferences',prefs,'M3 8h5m4 0h9M3 16h10m4 0h4M8 5h4v6H8zM13 13h4v6h-4z')+'</div>');
-  links.insertAdjacentHTML('afterbegin','<div class="sideTitle">'+t('إحاطة','AIbrief')+'</div><small>'+t('المواضيع','TOPICS')+'</small>'+
-   (hasStories?'<button class="row latestRow" id="previewButton" aria-controls="storiesPane" aria-expanded="false">'+row(latest,layers)+arrow+'</button>':''));
+  const featured=hasStories&&!params.get('topic')&&!params.get('feed')&&!params.get('source');
+  const action=(id,label,path,active=false,more=false)=>'<button class="row'+(active?' current':'')+'" id="'+id+'">'+row(label,path)+(more?arrow:'')+'</button>';
+  links.insertAdjacentHTML('beforebegin','<div class="tools">'+tool('overviewTool',overview,grid)+tool('newsTool',latest,layers)+tool('timeTool',timeline,items[3][3])+tool('saveTool',saved,bookmark)+tool('preferences',prefs,'M3 8h5m4 0h9M3 16h10m4 0h4M8 5h4v6H8zM13 13h4v6h-4z')+'</div>');
+  links.insertAdjacentHTML('afterbegin','<button class="sideTitle">'+t('إحاطة','AIbrief')+icon('M7 10l5 5 5-5')+'</button><small>'+t('مساحة القراءة','Reading space')+'</small>'+
+   action('overviewRow',overview,grid)+action('previewButton',latest,layers,featured,true)+
+   action('timelineRow',timeline,items[3][3],here===items[3][0])+action('digestRow',t('موجز','Digest'),items[4][3],params.get('feed')==='x100')+action('savedRow',saved,bookmark));
+  if(featured)get('#newsTool').classList.add('selected');
+  if(here===items[3][0])get('#timeTool').classList.add('selected');
+  if(filters){
+   const options=get('#topicOptions');
+   for(const link of [...links.querySelectorAll(':scope > [data-topic],:scope > [data-x-filter]')])options.append(link);
+  }else for(const link of links.querySelectorAll(':scope > [data-topic],:scope > [data-x-filter]'))link.remove();
+  const goto=url=>()=>{hideSide();location.assign(url)};
+  get('#overviewTool').onclick=get('#overviewRow').onclick=goto(home);
+  get('#timeTool').onclick=get('#timelineRow').onclick=goto('/board/'+home.slice(1)+'#timeline');
+  get('#digestRow').onclick=goto(home+'&feed=x100');
+  get('#saveTool').onclick=get('#savedRow').onclick=()=>{
+   hideSide();const button=document.getElementById('savedList');
+   if(button)button.click();else location.assign(home+'&panel=saved');
+  };
+  get('.sideTitle').onclick=()=>show(true);
+  get('#topSearch').title=t('بحث','Search');
+  get('#topSearch').setAttribute('aria-label',get('#topSearch').title);
+  get('#topSearch').onclick=()=>{
+   hideSide();const open=document.getElementById('findOpen');
+   if(!open)return location.assign(home+'&panel=search');
+   open.scrollIntoView({block:'center'});open.click();document.getElementById('search').focus();
+  };
+  get('#xPulse').setAttribute('aria-label',get('#xPulse span').textContent);
+  if(!hasStories)get('#newsTool').onclick=get('#previewButton').onclick=goto(home+'#act-now');
   links.insertAdjacentHTML('beforeend','<div class="prefs"><small>'+prefs+'</small>'+
    pref('clearGlass','clear',t('زجاج شفاف','Clear glass'),'M12 2Q4 12 5 16a7 7 0 0 0 14 0Q20 12 12 2Z')+
    pref('focusMode','focus',t('وضع التركيز','Focus mode'),'M20 16A10 10 0 0 1 8 3a10 10 0 1 0 12 13Z')+'</div>');
-  get('#findMenu').onclick=()=>get('.find input').focus();
   get('#preferences').onclick=()=>get('.prefs button:not([hidden]):last-child').focus();
-  get('#allTopics').onclick=()=>{const summary=get('#topicsMenu summary');if(summary)get('#topicsMenu').open=true;(summary||get('.links .row:not([hidden])')||get('.find input')).focus()};
   for(const [id,key] of [['clearGlass','clear'],['focusMode','focus']]){
    get('#'+id).onclick=e=>e.currentTarget.setAttribute('aria-checked',String(rail.classList.toggle(key)));
   }
   if(hasStories){
-   const preview=get('#previewButton');
+   const preview=get('#previewButton');preview.classList.add('latestRow');preview.setAttribute('aria-controls','storiesPane');preview.setAttribute('aria-expanded','false');
    rail.insertAdjacentHTML('beforeend','<div id="storiesPane" hidden><div class="paneHead"><b>'+latest+'</b><span></span>'+tool('backToMenu',exit,'M6 6l12 12M18 6L6 18')+'</div><div id="storyList"></div><button id="showAll">'+t('عرض الكل','View all')+arrow+'</button></div>');
    get('#backToMenu').onclick=()=>closePreview(true);
    get('#showAll').onclick=()=>{hideSide();document.querySelector('.story')?.scrollIntoView({block:'center'})};
@@ -375,12 +476,13 @@
     syncPane();get('#backToMenu').focus({preventScroll:true});
    };
   }
+  side.innerHTML=icon(rail.classList.contains('mini')?'M4 6h16M4 12h10M4 18h6':'M6 6l12 12M18 6L6 18');
   const current=[...rail.querySelectorAll('[data-topic]')].find(b=>b.dataset.topic===params.get('topic'));
   if(current)get('.where span').textContent=current.textContent;
   if(params.get('source')==='x')get('.where span').textContent=x;
   get('nav').innerHTML=groups.map(([a,e,ids])=>'<section><h2>'+t(a,e)+'</h2>'+ids.map(i=>link(i)).join('')+'</section>').join('');
  }
- const narrow=matchMedia('(max-width:700px)');
+ const narrow=matchMedia('(max-width:740px)');
  function syncPane(){
   const covered=narrow.matches&&get('#storiesPane')?.hidden===false;
   for(const el of rail.children)if(el.id!=='storiesPane')el.inert=covered;
@@ -395,7 +497,7 @@
  }
  function openSide(){
   paint();
-  rail.classList.remove('mini');
+  rail.classList.remove('mini');sheet.inert=true;side.setAttribute('aria-label',host.dir==='rtl'?'إغلاق القائمة':'Close menu');side.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   get('.fold').setAttribute('aria-expanded','true');
   rail.scrollTop=0;
   html.classList.add('sideOpen');
@@ -403,7 +505,7 @@
  }
  function hideSide(){
   if(rail.classList.contains('mini'))return;
-  closePreview();rail.classList.add('mini');
+  closePreview();rail.classList.add('mini');sheet.inert=false;side.setAttribute('aria-label',host.dir==='rtl'?'الشريط الجانبي':'Sidebar');side.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>';
   get('.fold').setAttribute('aria-expanded','false');
   rail.querySelectorAll('details').forEach(d=>d.open=false);
   rail.querySelector('.links').scrollTop=0;
@@ -436,12 +538,12 @@
   for(const d of rail.querySelectorAll('details')){
    const all=match(d.querySelector('summary'));
    d.removeAttribute('name');
-   for(const b of d.querySelectorAll('button'))b.hidden=!all&&!match(b);
-   d.hidden=!all&&!d.querySelector('button:not([hidden])');
+   for(const b of d.querySelectorAll('button,a'))b.hidden=!all&&!match(b);
+   d.hidden=!all&&!d.querySelector(':is(button,a):not([hidden])');
    d.open=!!q&&!d.hidden;
    if(!q)d.name='category';
   }
-  get('.links p').hidden=!!rail.querySelector('.row:not([hidden]),details:not([hidden])');
+  get('.links p').hidden=!!get('.links').querySelector(':scope > .row:not([hidden]),details:not([hidden])');
  };
  rail.onclick=e=>{
   const el=e.target;
@@ -501,6 +603,10 @@
  window.addEventListener('pagehide',()=>{hideSide();show(false,false)});
  paint();
  const category=new URLSearchParams(location.search).get('panel');
+ if(category==='search'||category==='saved'){
+  const params=new URL(location.href);params.searchParams.delete('panel');history.replaceState(null,'',params);
+  if(category==='search')get('#topSearch').click();else document.getElementById('savedList')?.click();
+ }
  if(window.AIbriefFilters&&category==='topics'){
   openSide();
   get('#'+category+'Menu').open=true;

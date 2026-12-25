@@ -2,6 +2,12 @@
 
 تُسجّل التواريخ بتوقيت الرياض. يحتفظ سجل Git بتحديثات البيانات الدورية.
 
+## ٢٥ ديسمبر ٢٠٢٦ — التنقل الزجاجي ومعاينة الخبر
+
+- تحديث web/assets/rail.js والترويسة والقائمة في web/{index,brief,landing-template,404}.html وweb/{board,system,about}/index.html.
+- إضافة معاينة النص المتاح بالمرور على الخبر في web/assets/command-center.js وweb/assets/reader-preview.css. بقي فتح التفاصيل بالضغط واللمس، مع رابط المصدر عند نقص النص.
+- تحديث DESIGN.md وPROJECT.md واختبارات tests/{glass-shell,hover-reader,drawer,page-drop,digest-recovery,navigation-qa,world-topics}.cjs. اجتازت محليًا اختبارات المسارات السبعة، واللغتين، والموضوعات، والمعاينة والنص الطويل والاسترجاع. النشر ينتظر الدمج.
+
 ## ٢٥ ديسمبر ٢٠٢٦ — ألوان الرئيسية فقط
 
 - ربط web/index.html بملف web/assets/home-colors.css وتحديث لون الخلفية المتوقع في tests/edition.cjs. وثّق القرار في DESIGN.md وPROJECT.md.
