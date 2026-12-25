@@ -217,6 +217,13 @@ x-governance:
   requireVisualRegressionReview: true
 ---
 
+## 2026-12-25 · React Liquid Glass
+
+KEEP — Keep the page order, bilingual labels, source actions, native reader dialog, photography, and ticker.
+REFINE — Preserve the homepage palette on feed refresh. Lay out the Arabic options in reading order on the library’s left-origin track.
+REPLACE — Use Liquid Glass 4.3.2 for topic selection, search buttons and field, and drawer preferences. Use the package optics and motion. Keep the static controls as fallback when the script is unavailable.
+
+
 ## Overview
 
 ### Purpose

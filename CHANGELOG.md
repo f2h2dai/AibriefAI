@@ -2,6 +2,14 @@
 
 تُسجّل التواريخ بتوقيت الرياض. يحتفظ سجل Git بتحديثات البيانات الدورية.
 
+
+## 2026-12-25 · React Liquid Glass
+
+أضفنا أزرار البحث وحقله ومرشحات الأخبار ومفاتيح القائمة عبر React. بقيت إدارة البحث والتصفية في التطبيق الحالي. أعدنا ربط ألوان الصفحة الرئيسية بالقالب.
+
+- المسارات تشمل `ui/` و`web/{index,landing-template,brief,404}.html` وملفات `index.html` لصفحات about وboard وsystem، وملفات `web/assets/{command-center,liquid,rail}.js` و`web/assets/ihata-glass.*` و`tests/{react-glass,liquid,editorial}.cjs` و`PROJECT.md` و`DESIGN.md`.
+- اجتاز التعديل فحص الأنواع والبناء واختبارات البحث والتفضيلات بالعربية والإنجليزية على 390 و1440 بكسل وفحوص أدلة المصادر. لم تتغير ملفات البيانات أو الوكلاء. الدمج والنشر معلّقان.
+
 ## ٢٥ ديسمبر ٢٠٢٦ — التنقل الزجاجي ومعاينة الخبر
 
 - تحديث web/assets/rail.js والترويسة والقائمة في web/{index,brief,landing-template,404}.html وweb/{board,system,about}/index.html.

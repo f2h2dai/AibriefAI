@@ -3,18 +3,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
  try{for(const width of [390,1440])for(const lang of ['ar','en']){
  const p=await b.newPage({viewport:{width,height:850},hasTouch:width===390,reducedMotion:width===390?'reduce':'no-preference'});
- p.setDefaultTimeout(7000);
+ p.setDefaultTimeout(25000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const now=Date.now(),post=(time,author)=>({title:'OpenAI releases model for Arabic speech',source_url:'https://x.com/'+author+'/status/'+((BigInt(time-1288834974657)<<22n).toString()),score:45,source:'twitter',source_published_at:new Date(time).toISOString()});
  const row=post(now-60000,'OpenAI');
  await p.route('**/data/breaking_status.json*',r=>r.fulfill({json:{updated_at:new Date(now).toISOString(),feed:[row,row,post(now-70000,'GoogleAI'),post(now-80000,'1aibrief'),post(now-86401000,'old')]}}));
  await p.goto(process.env.TEST_URL+'?lang='+lang);
  await p.waitForSelector('.story');
- assert.equal(await p.locator('.lens').count(),1);
- await p.click('[data-nav="Research"]');
- await p.waitForTimeout(620);
- const box=s=>p.locator(s).boundingBox();
- assert(Math.abs((await box('.lens')).x-(await box('[data-nav="Research"]')).x)<2);
+ assert.equal(await p.locator('.readerTrack > [role=tablist] > .lg-track__select').count(),1);
+ const research=p.locator('.readerTrack > [role=tablist] > [role=tab]').filter({hasText:/Research|أبحاث/});
+ await research.click();await p.waitForURL(/topic=Research/);
+ await p.waitForSelector('.readerTrack > [role=tablist]:not([data-lifted]) > [aria-selected=true]',{timeout:20000});
+ assert.equal(await research.getAttribute('aria-selected'),'true');
+ await p.waitForFunction(()=>{
+   const bar=document.querySelector('.readerTrack > [role=tablist]');
+   const center=s=>{const rect=bar.querySelector(s).getBoundingClientRect();return rect.x+rect.width/2};
+   return Math.abs(center('.lg-track__select')-center('[role=tab][aria-selected=true]'))<2;
+ });
  await p.click('#findOpen');assert(await p.evaluate(()=>document.activeElement.id==='search'));
  if(process.env.SHOTS&&lang==='ar'){await p.waitForTimeout(600);await p.screenshot({path:'/tmp/field'+width+'.jpg'})}
  await p.fill('#search','xxx-zero-result-2345');

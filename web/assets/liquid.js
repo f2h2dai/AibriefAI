@@ -1,9 +1,15 @@
 'use strict';
-window.mountLiquid=function({state,t,apply,reset,onlyX100,load,confidence}){
+window.mountLiquid=function({state,t,apply,reset,onlyX100,load,confidence,search}){
  const input=document.getElementById('search'),field=input.closest('label');
  const slot=document.createElement('div');
  slot.className='glass-slot';
  field.replaceWith(slot);
+ if(window.ihataGlass){
+   const update=window.ihataGlass.mount(slot,{state,t,apply,reset,onlyX100,search});
+   const pulse=mountPulse({t,state,load,confidence,onlyX100});
+   return ()=>{update();pulse()};
+ }
+ // Retain the static control path if the optional React bundle fails to load.
  slot.innerHTML=`<nav class="liquid">
  <div class="liquid-items"><i class="lens" aria-hidden="true"></i>
  <button data-nav=""></button><button data-nav="AITrending"></button>

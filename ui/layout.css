@@ -1,0 +1,25 @@
+.readerBar {
+  --lg-font: Arial, Ihata, sans-serif;
+  --lg-accent:var(--accent);
+  position:relative;
+  width:min(100%,510px);
+  margin:auto;
+  padding-block:6px;
+}
+.readerTopics:not([hidden]),.readerFind {
+  display:flex;gap:9px;align-items:center;
+}
+.readerTrack,.readerFind .lg-input{flex:1;min-width:0}
+.readerTrack .lg-track{width:100%;--lg-item-w:0px;--lg-item-h:36px}
+.readerTrack .lg-track__item{padding-inline:2px}
+.readerFind[data-open=false]{position:absolute;inset:6px 0;visibility:hidden}
+.readerFind[data-open=false] input{visibility:visible;position:absolute;inset:0;width:1px;height:1px;clip-path:inset(50%);pointer-events:none}
+.readerBar .lg-input input{font-size:16px}
+.readerBar .lg-button{flex:none}
+.glassPrefs {margin-block:16px;--lg-font:Arial,Ihata,sans-serif;color:white}
+.glassPrefs .choice{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px}
+.glassPrefs .lg-switch{flex:none;direction:ltr}
+@media(max-width:480px){.readerTrack .lg-track{font-size:clamp(11px,3.3vw,14px)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glassPrefs .choice:first-of-type{display:none}}
+.glassPrefs .choice{color:white}
+.glass-slot{background:linear-gradient(105deg,transparent,var(--home-soft,rgba(100,120,140,.14)),transparent)}

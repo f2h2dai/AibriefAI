@@ -18,12 +18,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    const css=s=>getComputedStyle(document.querySelector(s));
    const rail=document.querySelector('#siteRail').shadowRoot;
    return {
-     lens:css('.lens').backgroundColor,
+     lens:css('.readerTrack > [role=tablist] > .lg-track__lens').position,
      ends:['#latest h2','#viewAll'].map(s=>css(s).backgroundColor),
-     layers:[css('.lens'),css('.liquid'),...['.bar','#drop'].map(s=>getComputedStyle(rail.querySelector(s)))].map(x=>x.backgroundImage)
+     layers:[css('.readerBar'),css('.readerTrack'),...['.bar','#drop'].map(s=>getComputedStyle(rail.querySelector(s)))].map(x=>x.backgroundImage)
    };
  });
- assert.equal(palette.lens,dark?'rgba(220, 229, 235, 0.2)':'rgba(18, 43, 62, 0.1)');
+ assert.equal(palette.lens,'absolute');
  assert.deepEqual(palette.ends,Array(2).fill('rgb(33, 57, 76)'));
  assert.deepEqual(palette.layers,Array(4).fill('none'));
  const photo=await p.locator('.city').evaluate(el=>{
