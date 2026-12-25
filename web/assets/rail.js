@@ -209,6 +209,57 @@
  }
  #drop .wordmark:after{content:'';width:clamp(52px,16vw,90px);aspect-ratio:1.45;background:url(/assets/fq/identity.webp) left center/224% auto no-repeat;mix-blend-mode:var(--mast-logo);filter:var(--mast-filter);margin-left:6px}
  @media(max-width:380px){#drop .wordmark{font-size:16px;gap:2px}}
+ /* The icon strip stays attached to the reader. Only the preview floats. */
+ #sidebar{overflow:visible;isolation:isolate;border-radius:18px;background:rgb(27 33 36 / 76%);color:#fff;border:1px solid #ffffff45;box-shadow:0 12px 32px #121b2529,inset 0 1px #ffffff30;backdrop-filter:blur(32px) saturate(.65);-webkit-backdrop-filter:blur(32px) saturate(.65);--lime:white}
+ #sidebar:not(.mini){backdrop-filter:none;-webkit-backdrop-filter:none}
+ #sidebar:not(.mini)::after{content:'';position:absolute;inset:0;z-index:-2;border-radius:inherit;backdrop-filter:blur(34px) saturate(.55);-webkit-backdrop-filter:blur(34px) saturate(.55)}
+ #sidebar:not(.mini){display:grid;grid-template-columns:57px minmax(0,1fr);grid-template-rows:74px minmax(0,1fr);padding:0;gap:0;background:rgb(21 26 27 / 62%)}
+ #sidebar:not(.mini)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(/assets/fq/day.webp) center/cover;filter:blur(32px) saturate(.6);clip-path:inset(0 round 18px);opacity:.24}
+ #sidebar.mini :is(.prefs,.sideTitle,.tools,.latestRow,kbd,#storiesPane){display:none}
+ #sidebar .fold,#sidebar.mini .fold{color:#11191c;background:#fafafa;border-radius:11px}
+ #sidebar .cap{padding:0;justify-content:center}
+ #sidebar.mini .cap{padding-bottom:12px}
+ #sidebar:not(.mini) .cap,#sidebar .tools{background:#0002;border-inline-end:1px solid #ffffff24;border-start-start-radius:17px;height:100%}
+ #sidebar.mini .tools{display:none}
+ #sidebar .tools{grid-area:2/1;border-radius:0;border-end-start-radius:17px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;overflow:auto}
+ .tools button,#backToMenu{border-radius:10px;display:grid;place-items:center;min-height:42px;width:42px}
+ .tools button:last-child{margin-top:auto}
+ #sidebar .find{margin:0 12px;min-height:40px;align-self:center;gap:7px;padding:0 9px;background:#10161944;border:1px solid #ffffff20;border-radius:10px}
+ .find input::placeholder{color:#fffd}
+ kbd{font:12px system-ui;padding:2px 5px;border-radius:5px;background:#ffffff1f;direction:ltr}
+ #sidebar:not(.mini) .links{grid-area:2/2;padding:0 11px 15px;min-height:0;border-top:1px solid #ffffff21}
+ .sideTitle{padding:16px 9px;font-size:19px;font-weight:600;border-bottom:1px solid #ffffff21;letter-spacing:0}
+ #sidebar small{font-size:12px;color:#ebedeb;display:block}
+ .links>small,.prefs>small{padding:16px 10px 10px}
+ #sidebar.mini small{display:none}
+ #sidebar .row,#sidebar summary,#sidebar .options button,.prefs button,.storyItem,#showAll{border-radius:10px;font-size:14px;gap:10px;font-weight:500}
+ #sidebar :is(.row,summary,.options button,.tools button,.prefs button,.storyItem,#showAll,#backToMenu):is(:hover,:focus-visible){background:#ffffff21;box-shadow:none;color:white}
+ #sidebar :is(.row[aria-current],.latestRow[aria-expanded=true],.options button[aria-pressed=true]){background:#f8f9f8;color:#121819;box-shadow:0 3px 8px #0001}
+ #sidebar :is(.row,summary,button) svg{color:inherit;width:19px;height:19px}
+ #sidebar #previewButton[aria-expanded=true]:is(:hover,:focus-visible),#sidebar #previewButton[aria-expanded=true]{color:#181c1e;background:#fafafa}
+ #sidebar :focus-visible{outline:2px solid #d5b985}
+ .prefs{border-top:1px solid #fff3;margin-top:14px}
+ .prefs button,#showAll,.storyItem{width:100%;display:flex;align-items:center;padding:10px;min-height:44px;text-align:start}
+ .prefs button:after{content:'';box-sizing:border-box;margin-inline-start:auto;width:35px;height:21px;border-radius:14px;background:radial-gradient(circle at 10px 50%,white 8px,transparent 9px),#ffffff42}
+ .prefs [aria-checked=true]:after{transform:scaleX(-1);background-color:#997637}
+ #sidebar.clear:not(.mini){background:rgb(20 25 26 / 49%)}
+ #sidebar.clear:not(.mini)::before{opacity:.1}
+ #sidebar.focus:not(.mini){box-shadow:0 0 0 200vmax #06090ddd}
+ #storiesPane{position:absolute;inset-inline-start:calc(100% + 12px);top:0;width:334px;padding:12px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:rgb(28 34 36 / 76%);border:1px solid #ffffff45;border-radius:18px;box-shadow:0 14px 28px #0003,inset 0 1px #ffffff20;backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);animation:appear .2s}
+ .paneHead{display:flex;gap:8px;align-items:center;border-bottom:1px solid #fff2;padding:0 8px 10px;margin-bottom:8px;font-size:18px}
+ .paneHead span{color:#fffb;font-size:15px}
+ #backToMenu,.arrow{margin-inline-start:auto}
+ .storyItem img{width:46px;height:46px;object-fit:cover;border-radius:9px}
+ .storyItem span{min-width:0;flex:1}
+ .storyItem b{font-weight:550;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-align:match-parent}
+ .storyItem small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+ #showAll{border-top:1px solid #fff3;margin-top:18px;border-radius:0;padding-top:16px}
+ :host([dir=rtl]) .arrow{transform:rotate(180deg)}
+ @media(max-width:700px){#storiesPane{inset:0;width:auto;background:#252e32;z-index:2;bottom:auto}#sidebar:has(#storiesPane:not([hidden])) #storiesPane{height:100%}}
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  #sidebar,#sidebar:not(.mini),#sidebar.clear:not(.mini),#storiesPane{background:#242c30}
+  #sidebar::before,#sidebar::after,#clearGlass{display:none}
+ }
  </style>
  <div class="bar"><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop"><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>
@@ -249,14 +300,13 @@
    return filters?'<details name="category" id="'+id+'Menu"><summary title="'+title+'" aria-label="'+title+'">'+content+'</summary><div class="options" id="'+id.slice(0,-1)+'Options"></div></details>':
     '<a class="row" href="'+home+'&panel='+id+'" title="'+title+'" aria-label="'+title+'">'+content+'</a>';
   }
-  const search=t('بحث في القائمة','Search menu'),fold=t('طي أو توسيع','Collapse or expand'),exit=t('إغلاق','Close');
+  const search=t('بحث في القائمة','Search menu'),exit=t('إغلاق','Close');
   const x=t('منشورات X','X posts');
   function topic(key,arName,enName,path){
    const name=t(arName,enName);
    return '<a class="row '+(key==='Research'?'stats':'')+'" data-topic="'+key+'" href="'+home+'&topic='+key+'" title="'+name+'" aria-label="'+name+'">'+row(name,path)+'</a>';
   }
-  rail.innerHTML='<div class="cap"><span class="badge">'+icon('M3 18l9-14 9 14M7 14h10M12 18h.1')+'</span><b dir="ltr">AIbrief<em>/</em>إحاطة</b>'+
-   '<button class="fold" title="'+fold+'" aria-label="'+fold+'">'+side.innerHTML+'</button><button class="dismiss" aria-label="'+exit+'">'+get('#close svg').outerHTML+'</button></div>'+
+  rail.innerHTML='<div class="cap"></div>'+
    '<label class="find">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'<input type="search" aria-label="'+search+'" placeholder="'+search+'"></label>'+
    '<div class="links">'+
    topic('AINews','أخبار الذكاء الاصطناعي','AI news','M4 4h16v16H4zM8 9h8M8 14h5')+
@@ -267,8 +317,8 @@
    '<a class="row" data-x-filter href="'+home+'&source=x" aria-label="'+x+'" title="'+x+'">'+row(x,'M4 17a9 9 0 1 1 4 3l-5 1zM8 12h.1M12 12h.1M16 12h.1')+'</a>'+
    category('topics',t('بقية المواضيع','More topics'),'M3 5h18M3 12h18M3 19h18')+
    '<p hidden>'+t('لا توجد نتائج','No results')+'</p></div>';
-  get('.fold').replaceWith(side);
-  side.innerHTML=icon('M4 6h16M4 12h16M4 18h16');
+
+
   if(filters){
    get('#topicOptions').innerHTML=filters.options;
    for(const shortcut of rail.querySelectorAll('a[data-topic]')){
@@ -276,21 +326,72 @@
     if(option?.getAttribute('aria-pressed')==='true')shortcut.setAttribute('aria-current','true');
     option?.remove();
    }
-   const articles=[...document.querySelectorAll('#researchList .compact-story h3')];
-   if(articles.length){
-    const peek=document.createElement('div');
-    peek.className='peek';
-    peek.textContent=t('أبحاث معروضة','Research on display');
-    const count=document.createElement('strong');
-    count.textContent=articles.length;
-    peek.append(count,articles[0].textContent.slice(0,105));
-    rail.append(peek);
-   }
+  }
+  const latest=t('أخبار الواجهة','Featured stories'),prefs=t('التفضيلات','Preferences');
+  const arrow='<i class="arrow">'+icon('M9 6l6 6-6 6')+'</i>';
+  const layers='M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5';
+  const tool=(name,title,d)=>'<button id="'+name+'" title="'+title+'" aria-label="'+title+'">'+icon(d)+'</button>';
+  const pref=(id,key,title,d)=>'<button role="switch" id="'+id+'" aria-checked="'+rail.classList.contains(key)+'">'+row(title,d)+'</button>';
+  get('.cap').replaceChildren(side);
+  side.innerHTML=icon('M5 6h14M5 12h10M5 18h5');
+  get('.find').insertAdjacentHTML('beforeend','<kbd>⌘K</kbd>');
+  const links=get('.links');
+  const hasStories=!!document.querySelector('.story');
+  links.insertAdjacentHTML('beforebegin','<div class="tools">'+tool('findMenu',search,'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+
+   (hasStories?tool('newsTool',latest,layers):'')+tool('allTopics',t('المواضيع','Topics'),'M4 5h16M4 12h16M4 19h16')+
+   tool('preferences',prefs,'M3 8h5m4 0h9M3 16h10m4 0h4M8 5h4v6H8zM13 13h4v6h-4z')+'</div>');
+  links.insertAdjacentHTML('afterbegin','<div class="sideTitle">'+t('إحاطة','AIbrief')+'</div><small>'+t('المواضيع','TOPICS')+'</small>'+
+   (hasStories?'<button class="row latestRow" id="previewButton" aria-controls="storiesPane" aria-expanded="false">'+row(latest,layers)+arrow+'</button>':''));
+  links.insertAdjacentHTML('beforeend','<div class="prefs"><small>'+prefs+'</small>'+
+   pref('clearGlass','clear',t('زجاج شفاف','Clear glass'),'M12 2Q4 12 5 16a7 7 0 0 0 14 0Q20 12 12 2Z')+
+   pref('focusMode','focus',t('وضع التركيز','Focus mode'),'M20 16A10 10 0 0 1 8 3a10 10 0 1 0 12 13Z')+'</div>');
+  get('#findMenu').onclick=()=>get('.find input').focus();
+  get('#preferences').onclick=()=>get('.prefs button:not([hidden]):last-child').focus();
+  get('#allTopics').onclick=()=>{const summary=get('#topicsMenu summary');if(summary)get('#topicsMenu').open=true;(summary||get('.links .row:not([hidden])')||get('.find input')).focus()};
+  for(const [id,key] of [['clearGlass','clear'],['focusMode','focus']]){
+   get('#'+id).onclick=e=>e.currentTarget.setAttribute('aria-checked',String(rail.classList.toggle(key)));
+  }
+  if(hasStories){
+   const preview=get('#previewButton');
+   rail.insertAdjacentHTML('beforeend','<div id="storiesPane" hidden><div class="paneHead"><b>'+latest+'</b><span></span>'+tool('backToMenu',exit,'M6 6l12 12M18 6L6 18')+'</div><div id="storyList"></div><button id="showAll">'+t('عرض الكل','View all')+arrow+'</button></div>');
+   get('#backToMenu').onclick=()=>closePreview(true);
+   get('#showAll').onclick=()=>{hideSide();document.querySelector('.story')?.scrollIntoView({block:'center'})};
+   get('#newsTool').onclick=preview.onclick=()=>{
+    const pane=get('#storiesPane');
+    if(!pane.hidden)return closePreview(true);
+    const stories=[...document.querySelectorAll('.story')];
+    get('.paneHead span').textContent=stories.length;
+    const list=get('#storyList');list.replaceChildren();
+    for(const story of stories.slice(0,4)){
+     const button=document.createElement('button');button.className='storyItem';
+     button.innerHTML='<img alt=""><span><b dir="auto"></b><small dir="auto"></small></span>'+arrow;
+     button.querySelector('img').src=story.querySelector('img').src;
+     button.querySelector('b').textContent=story.querySelector('h3').textContent;
+     button.querySelector('small').textContent=story.querySelector('.story-meta span').textContent;
+     button.onclick=()=>{hideSide();story.querySelector('[data-story]').click()};
+     list.append(button);
+    }
+    pane.hidden=false;preview.setAttribute('aria-expanded','true');
+    syncPane();get('#backToMenu').focus({preventScroll:true});
+   };
   }
   const current=[...rail.querySelectorAll('[data-topic]')].find(b=>b.dataset.topic===params.get('topic'));
   if(current)get('.where span').textContent=current.textContent;
   if(params.get('source')==='x')get('.where span').textContent=x;
   get('nav').innerHTML=groups.map(([a,e,ids])=>'<section><h2>'+t(a,e)+'</h2>'+ids.map(i=>link(i)).join('')+'</section>').join('');
+ }
+ const narrow=matchMedia('(max-width:700px)');
+ function syncPane(){
+  const covered=narrow.matches&&get('#storiesPane')?.hidden===false;
+  for(const el of rail.children)if(el.id!=='storiesPane')el.inert=covered;
+ }
+ narrow.addEventListener('change',syncPane);
+ function closePreview(restore=false){
+  const pane=get('#storiesPane');
+  if(!pane||pane.hidden)return;
+  pane.hidden=true;syncPane();
+  get('#previewButton').setAttribute('aria-expanded','false');
+  if(restore)get('#previewButton').focus();
  }
  function openSide(){
   paint();
@@ -302,7 +403,7 @@
  }
  function hideSide(){
   if(rail.classList.contains('mini'))return;
-  rail.classList.add('mini');
+  closePreview();rail.classList.add('mini');
   get('.fold').setAttribute('aria-expanded','false');
   rail.querySelectorAll('details').forEach(d=>d.open=false);
   rail.querySelector('.links').scrollTop=0;
@@ -318,10 +419,17 @@
  document.addEventListener('pointerdown',e=>{
   if(!e.composedPath().includes(rail)&&!e.composedPath().includes(side))hideSide();
  });
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hideSide()});
+ document.addEventListener('keydown',e=>{
+  if(expanded||rail.classList.contains('mini'))return;
+  if(e.key==='Escape'){if(get('#storiesPane')?.hidden===false)closePreview(true);else hideSide()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+   e.preventDefault();closePreview();get('.find input').focus();
+  }
+ });
  rail.oncancel=e=>{e.preventDefault();hideSide()};
  rail.onpointermove=e=>e.target.closest('.row,summary')?.style.setProperty('--x',e.clientX-rail.getBoundingClientRect().left+'px');
  rail.oninput=e=>{
+  closePreview();
   const q=e.target.value.trim().toLowerCase();
   const match=el=>el.textContent.toLowerCase().includes(q);
   for(const el of rail.querySelectorAll('.row'))el.hidden=!match(el);

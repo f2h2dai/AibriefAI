@@ -37,6 +37,20 @@
       content: s.content || s.text || s.reason || '', evidence_status: status(s),
       score: Math.min(cap, Math.max(0, Number.isFinite(base) ? base : 0)), saudi_relevant: saudi(s)};
   }
+  // Editorial scope only. Never change evidence status or rewrite a source.
+  function inScope(row) {
+    if(!row || typeof row!=='object')return false;
+    const strings=[];
+    const collect=value=>{
+      if(typeof value==='string')strings.push(value);
+      else if(value && typeof value==='object')Object.values(value).forEach(collect);
+    };
+    collect(row);
+    const text=strings.join(' ').normalize('NFKC').replace(/[\p{M}\p{Cf}ـ]/gu,'').replace(/[إأآ]/g,'ا').replace(/[_-]/g,' ');
+    const subject=/\b(?:saudis?|saudi arabia|ksa|riyadh|mbs|saudiarabia|bin salman|house of saud)\b|السعود|الرياض(?![ةي])|[ال]لمملكة(?! المتحدة| المغربية| الاردنية)|بن سلمان|ال سعود|🇸🇦/i;
+    const politics=/\b(?:politic\w*|regime|propaganda|diplomat\w*|sanctions?|conflict|confrontation|war|yemen|invasion|military|airstrikes?|strikes?|aggression|coalition|dissidents?|allegations against|denounc\w*|condemnation|critic\w* of|scandal|torture|dictator\w*|rights allegations|human rights|rights abuses?|terrorism|activists?|crackdown|arrests?|detain\w*|repress\w*|persecution|executions?|corrupt\w*|censorship|spyware|espionage|alleg\w*|accus\w*|blam\w*|criticiz\w*|criticism|condemn\w*|boycott\w*|against saudi\w*|anti saudi\w*)\b|سياسي|اتهام|يتهم|تتهم|ادعاء|مزاعم|زعم|انتقاد|ينتقد|ضد السعود|معاداة|مقاطعة|دبلوماسي|عقوبات|صراع|مواجهة|الحرب|اليمن|عدوان|عسكري|غارات|قصف|حقوق الانسان|انتهاك|ارهاب|معارضين|قمع|اعتقال|اعدام|فساد|تجسس|ادانة|تنديد|تحريض|تشويه|اساءة|تشهير|اعتداء|استبداد|تعذيب|فضيحة|ادانوا|يدين|تدين/i;
+    return !(subject.test(text)&&politics.test(text));
+  }
   function combine(...feeds) {
     const seen = new Set(), result = [];
     for (const s of feeds.flat()) {
@@ -48,5 +62,5 @@
     }
     return result;
   }
-  root.AIbriefEvidence = {url, status, saudi, normalize, combine};
+  root.AIbriefEvidence = {url, status, saudi, normalize, combine, inScope};
 })(typeof window !== 'undefined' ? window : globalThis);

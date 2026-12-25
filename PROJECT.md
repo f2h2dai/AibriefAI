@@ -132,3 +132,7 @@ The Riyadh skyline appears beside the bilingual name above search without openin
 ## 2026-12-25 — Header palette
 
 Owner requested coordinated ticker ends and upper navigation. Shared palette tokens reach the menu shadow root. Updated asset versions across seven templates. No changes to feeds, collection, imagery or ranking. Editorial tests cover computed colors in both themes. Local ticker, liquid navigation, branding, page drop, design review and evidence UI checks passed. Release pending.
+
+## 2026-12-25 — Sidebar and editorial scope
+
+The drawer uses the reader's own story controls and illustrations. Clear glass and focus mode last for the page session. Editorial scope is independent of evidence status. AIbriefEvidence.inScope screens Arabic and English story text and nested quotations for Saudi political allegations and conflict terms before display, including cached reader feeds, digest and board timeline. The rule is conservative and lexicon-based. It may exclude neutral material or miss indirect references. It does not modify source JSON, collectors, external posting or historic exports. Review scope changes with both inclusion and exclusion fixtures.

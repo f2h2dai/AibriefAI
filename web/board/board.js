@@ -102,7 +102,7 @@ function render(){
  document.querySelector('nav a').href='../?lang='+(ar?'ar':'en');
  const feed=homeFeed,area=$('posts');
  area.replaceChildren();
- const posts=Array.isArray(feed?.items)?feed.items.filter(r=>r&&Number.isFinite(Date.parse(r.published)))
+ const posts=Array.isArray(feed?.items)?feed.items.filter(r=>window.AIbriefEvidence?.inScope(r)&&Number.isFinite(Date.parse(r.published)))
   .sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)):[];
  const seen=new Set();
  for(const row of posts){
