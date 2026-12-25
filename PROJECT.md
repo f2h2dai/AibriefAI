@@ -140,3 +140,7 @@ The drawer uses the reader's own story controls and illustrations. Clear glass a
 ## 2026-12-25 — Combined edition
 
 The owner approved publishing the editorial reader, monitoring desk and glass sidebar together. Keep the topic drawer and editorial scope from PR 19. Use tests/edition.cjs to verify reader geometry, ticker background, night mode and monitoring contrast at 390 and 1440 pixels. No data collection or scheduling changes.
+
+## 2026-12-25 — Homepage color review
+
+Only web/index.html imports the color overrides. No changes to shared styles, scripts, feeds, or the other pages. Compared 36 element bounds per viewport, language and theme with the stylesheet disabled and enabled. All eight combinations matched at 390 and 1440 pixels.

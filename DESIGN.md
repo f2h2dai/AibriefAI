@@ -1232,3 +1232,7 @@ Owner reference IMG_5729. KEEP the header, city branding, ticker, reader, and co
 ## 2026-12-25 — Approved combined edition
 
 KEEP the Riyadh identity, routes, glass menu and moving ticker. REPLACE the lead text overlay with separated artwork and copy on warm paper, using a stacked mobile composition. REFINE the phone story list with smaller images. Use charcoal and sand for monitoring, timeline and reader night mode. The menu keeps Miami beneath frosted controls. REMOVE multicolour tint rotations from visible generic illustrations.
+
+## 2026-12-25 — Homepage colors only
+
+KEEP the production layout, glass navigation, ticker, illustrations and type. REFINE only the homepage palette. Use mist #f1f5f6, ink #122b3e, petroleum #194556 and bronze #886431. Use sand #dcc29a for the night reading action. The index alone imports home-colors.css.
