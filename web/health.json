@@ -1,19 +1,19 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-25T17:59:53Z",
+  "generated_at": "2026-12-25T22:30:27Z",
   "signals": 12,
-  "approved": 12,
+  "approved": 9,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 0,
-    "groq": 6,
-    "rule-based": 6
+    "gemini": 1,
+    "groq": 8,
+    "rule-based": 3
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.97,
+  "max_source_age_days": 0.51,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "agents": [
@@ -60,67 +60,67 @@
   ],
   "events": [
     {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1179)"
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
+      "level": "info",
+      "agent": "NewsAgent",
+      "message": "Collected 9 early public-news signals."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "AgentReachConnector",
+      "message": "Agent-Reach returned no optional social results."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "GeminiRouter",
+      "message": "Gemini TimeoutError: The read operation timed out"
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "error",
+      "agent": "GroqRouter",
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 845)"
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 955)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1201)"
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1082)"
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "GroqRouter",
       "message": "Groq rate limit reached; remaining signals use rule-based fallback."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "NotificationAgent",
-      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": true,
-  "notification_sent": true,
-  "notification_reason": "sent"
+  "notification_enabled": false,
+  "notification_sent": false,
+  "notification_reason": "not morning run"
 }

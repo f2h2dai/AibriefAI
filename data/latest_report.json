@@ -1,146 +1,146 @@
 {
   "project": "AIbrief",
-  "generated_at": "2026-12-25T17:59:53Z",
+  "generated_at": "2026-12-25T22:30:27Z",
   "signals": 12,
-  "approved": 12,
-  "held": 0,
-  "errors": 4,
+  "approved": 9,
+  "held": 3,
+  "errors": 2,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
-    "gemini": 0,
-    "groq": 6,
-    "rule-based": 6
+    "gemini": 1,
+    "groq": 8,
+    "rule-based": 3
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.97,
+  "max_source_age_days": 0.51,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "events": [
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "GeminiRouter",
-      "message": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+      "message": "Gemini TimeoutError: The read operation timed out"
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1462)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 845)"
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1179)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1201)"
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 955)"
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1082)"
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "warning",
       "agent": "GroqRouter",
       "message": "Groq rate limit reached; remaining signals use rule-based fallback."
     },
     {
-      "time": "2026-12-25T17:59:53Z",
+      "time": "2026-12-25T22:30:27Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2026-12-25T17:59:53Z",
-      "level": "info",
-      "agent": "NotificationAgent",
-      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": true,
-  "notification_sent": true,
-  "notification_reason": "sent"
+  "notification_enabled": false,
+  "notification_sent": false,
+  "notification_reason": "not morning run"
 }
