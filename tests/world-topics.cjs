@@ -19,6 +19,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await p.locator('.ticker-group:first-child .signal-row').count(),counts.Signal);
   await p.locator('[data-reset]').click();
   await p.locator('#sideToggle').click();
+  await p.locator('#topicsMenu summary').click();
   await p.locator('#sidebar [data-x-filter]').click();
   assert.match(await p.locator('#filterLabel').innerText(),/X/);
   assert.deepEqual(errors,[]); console.log(width,counts);await p.close();

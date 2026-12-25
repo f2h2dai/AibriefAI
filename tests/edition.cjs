@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  for(const path of ['','board/','system/']){
  await page.goto(process.env.TEST_URL+path+'?lang=ar');
  await page.waitForSelector(path?'#desk':'#spotlight img');
- assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),path?'rgb(16, 21, 25)':'rgb(250, 249, 245)');
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),path?'rgb(16, 21, 25)':'rgb(241, 245, 246)');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  if(!path){
  assert.equal(await page.locator('#latest').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(18, 43, 62)');

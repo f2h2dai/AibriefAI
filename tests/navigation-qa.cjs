@@ -29,7 +29,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   }
   await click('[data-reset]');
   await p.fill('#search','nothing-match-29382');
-  await click('#sideToggle');await click('#sidebar [data-x-filter]');
+  await click('#sideToggle');await click('#topicsMenu summary');await click('#sidebar [data-x-filter]');
   counts.X=await p.textContent('#filterLabel');assert.equal(await p.inputValue('#search'),'');
   await click('#filters [data-topic=Research]');
   assert(!/X/.test(await p.textContent('#filterLabel')));

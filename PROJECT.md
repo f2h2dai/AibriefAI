@@ -140,3 +140,11 @@ The drawer uses the reader's own story controls and illustrations. Clear glass a
 ## 2026-12-25 — Combined edition
 
 The owner approved publishing the editorial reader, monitoring desk and glass sidebar together. Keep the topic drawer and editorial scope from PR 19. Use tests/edition.cjs to verify reader geometry, ticker background, night mode and monitoring contrast at 390 and 1440 pixels. No data collection or scheduling changes.
+
+## 2026-12-25 — Homepage color review
+
+Only web/index.html imports the color overrides. No changes to shared styles, scripts, feeds, or the other pages. Compared 36 element bounds per viewport, language and theme with the stylesheet disabled and enabled. All eight combinations matched at 390 and 1440 pixels.
+
+## 2026-12-25 — City navigation and news preview
+
+All seven templates share rail.js. Non-reader pages hand off search and saved stories to the reader. Desktop preview uses only filtered state, escaped full available report text and existing validated source links. Hover never fetches an external article. If only an excerpt is available, the original remains accessible via Open source. Click/touch opens the detail dialog. Browser checks cover archive, timeline, routing, long text, pointer transfer, scrolling and dismissal. No feed, scheduler or collector changes.

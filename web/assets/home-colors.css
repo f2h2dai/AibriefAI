@@ -1,0 +1,38 @@
+/* Homepage only. Preserve glass, photography, geometry and motion. */
+:root:not([data-theme=dark]):has(#home) {
+  --bg:#f1f5f6;
+  --paper:#fff;
+  --ink:#122b3e;
+  --muted:#485e6a;
+  --line:#cbd7dc;
+  --accent:#245666;
+  --mast-glass:rgb(248 251 252 / 92%);
+  --home-mark:#886431;
+  --home-soft:#e0e9ed;
+  --home-button:#194556;
+  --home-on-button:#fff;
+}
+:root[data-theme=dark]:has(#home) {
+  --ink:#edf3f5;
+  --paper:#192329;
+  --muted:#bac9d1;
+  --line:#384a54;
+  --accent:#ddc39b;
+  --home-mark:#ddc39b;
+  --home-soft:#25353e;
+  --home-button:#dcc29a;
+  --home-on-button:#122b3e;
+}
+#pageSheet .topbar .wordmark em,
+#spotlight small { color:var(--home-mark) }
+#spotlight .copy [data-story],
+#pageSheet #filters button[aria-pressed=true] {
+  background-color:var(--home-button);
+  color:var(--home-on-button);
+}
+#home .chip:not(.red),
+#home .filterbar {
+  background-color:var(--home-soft);
+  color:var(--ink);
+}
+#home #spotlight button:is(:hover,:focus-visible) { outline-color:var(--accent) }

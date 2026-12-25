@@ -19,10 +19,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(await sidebar.isVisible());
  assert.equal(await sidebar.locator('a[href*="/system/"]').count(),0);
  await p.waitForTimeout(420);
- assert.equal((await sidebar.boundingBox()).width,300);
+ assert.equal((await sidebar.boundingBox()).width,Math.min(360,Math.floor(width*.865*64)/64));
  assert(await sidebar.evaluate(e=>{
    const style=getComputedStyle(e);
-   return style.backgroundColor==='rgba(21, 26, 27, 0.62)' && style.backgroundImage==='none' && getComputedStyle(e,'::after').backdropFilter.includes('blur');
+   return style.backgroundColor==='rgba(34, 39, 44, 0.58)' && style.backgroundImage==='none' && getComputedStyle(e,'::after').backdropFilter.includes('blur');
  }));
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
@@ -37,7 +37,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert(await sidebar.locator('.stats').isVisible());
   assert(!await sidebar.locator('[data-topic=Signal]').isVisible());
   await sidebar.locator('input').fill('');
-  await sidebar.locator('.stats').hover();
+  await sidebar.locator("summary").click();await sidebar.locator(".stats").hover();
   await p.waitForTimeout(320);
  }
  if(path.startsWith('?')&&process.env.SHOTS)await p.screenshot({path:'../menu'+width+'.png'});
@@ -45,7 +45,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.waitForTimeout(420);
  assert((await sidebar.boundingBox()).width<=58);
  assert((await menu.boundingBox()).y<60);
- assert.match(await menu.innerText(),/Menu|القائمة/);
+ assert.match(await menu.innerText(),/AIbrief/);
  if(path.startsWith("?")&&process.env.SHOTS)await p.screenshot({path:"../closed"+width+".png"});
  const start=(await sheet.boundingBox()).y;
  await menu.click();await p.waitForTimeout(530);

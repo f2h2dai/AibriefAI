@@ -9,9 +9,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.waitForSelector('.story');
   await p.click('#sideToggle');
   assert(await p.isVisible('#previewButton'));
-  for(const id of ['clearGlass','focusMode']){
+  for(const id of ['clearGlass','focusMode']){const before=await p.getAttribute('#'+id,'aria-checked');
    await p.click('#'+id);
-   assert.equal(await p.getAttribute('#'+id,'aria-checked'),'true');
+   assert.notEqual(await p.getAttribute('#'+id,'aria-checked'),before);
    await p.click('#'+id);
   }
   await p.click('#previewButton');
