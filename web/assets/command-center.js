@@ -534,7 +534,7 @@
       usable.forEach(s=>s.trending=hot.has(s.url));
     }
     const failures=Array.isArray(value.events)?value.events.filter(e=>e?.agent==='XInfluencerAgent'&&e.message==='X100 batch unavailable.').length:0;
-    return {rows:usable,x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
+    return {rows:usable.filter(policy.inScope),x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
   }
   async function readFeed(path,key,slot=key){
     const id='aibrief:public:v1:'+slot;

@@ -22,7 +22,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal((await sidebar.boundingBox()).width,300);
  assert(await sidebar.evaluate(e=>{
    const style=getComputedStyle(e);
-   return style.backgroundColor==='rgba(0, 0, 0, 0)' && style.backgroundImage.includes('linear-gradient') && style.backdropFilter.includes('blur');
+   return style.backgroundColor==='rgba(21, 26, 27, 0.62)' && style.backgroundImage==='none' && getComputedStyle(e,'::after').backdropFilter.includes('blur');
  }));
  assert(await sidebar.evaluate(e=>e.scrollWidth<=e.clientWidth));
  if(path.startsWith('?')){
