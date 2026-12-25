@@ -1,35 +1,32 @@
 {
-  "generated_at": "2026-12-24T22:31:01Z",
+  "generated_at": "2026-12-25T17:59:53Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.1667,
-  "primary_source_link_rate": 0.9167,
+  "source_failure_rate": 0.3333,
+  "primary_source_link_rate": 1.0,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-24T22:31:01Z",
+  "latest_successful_run": "2026-12-25T17:59:53Z",
   "highest_ranked_signal": {
-    "id": "arxiv-013",
-    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-    "action_score": 76.75,
-    "url": "https://arxiv.org/abs/2612.39766v1"
+    "id": "github-008",
+    "title": "ambuj90/real-estate-dual-ai-agent-n8n",
+    "action_score": 78.5,
+    "url": "https://github.com/ambuj90/real-estate-dual-ai-agent-n8n"
   },
   "source_contribution": {
-    "github": 8,
-    "twitter": 1,
-    "google-news": 1,
-    "hackernews": 1,
-    "arxiv": 1
+    "github": 6,
+    "arxiv": 6
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 852)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1462)"
     }
   ],
-  "runtime_seconds": 85.549,
+  "runtime_seconds": 19.176,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -64,7 +61,7 @@
     }
   ],
   "public_signal_watch": {
-    "public_x_signals": 1,
+    "public_x_signals": 0,
     "rejected": 0,
     "policy": {
       "public_content_only": true,
@@ -89,7 +86,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-24T22:31:01Z",
+    "planned_at": "2026-12-25T17:59:53Z",
     "production_threshold": 70.0
   }
 }
