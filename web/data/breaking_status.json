@@ -1,5 +1,5 @@
 {
-  "alerted_count": 13,
+  "alerted_count": 12,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -577,50 +577,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "2f6ff7bda172d7e1f40e6963a3c8016f9e6ba49a20cdf3e0aa6189e2969bd1c2",
-      "confidence": 0,
-      "event_time": "2026-12-22T21:48:07Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-22T21:48:07Z",
-          "independence_group": null,
-          "observation_time": "2026-12-23T01:05:02Z",
-          "original_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYlptcEtkWE5ySEl0TUsxZ0ZFRnJHUUd4amhZSVg2YlpkME42UFB4T2lYd1VrQjhUSHhGVkRLYzJlZVRveG9tNjZTcFZuWkpWZlhPNFBrNUFqbk91YVZ4d1ZORG1wZWNEeHZVbmw3VWRNaTQtdEtOYVBSTmpSdU9STzZwbnVjcHQwZUYyOXZjdHVoVVUyaklJdFF5NnBaVjBhc0gwZVh4TUEzOFM5eS1sa1BWZDk2YktkbXZmT0hzWGQ2T3dYcTc4MWxiRjlhSE04",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYlptcEtkWE5ySEl0TUsxZ0ZFRnJHUUd4amhZSVg2YlpkME42UFB4T2lYd1VrQjhUSHhGVkRLYzJlZVRveG9tNjZTcFZuWkpWZlhPNFBrNUFqbk91YVZ4d1ZORG1wZWNEeHZVbmw3VWRNaTQtdEtOYVBSTmpSdU9STzZwbnVjcHQwZUYyOXZjdHVoVVUyaklJdFF5NnBaVjBhc0gwZVh4TUEzOFM5eS1sa1BWZDk2YktkbXZmT0hzWGQ2T3dYcTc4MWxiRjlhSE04"
-      ],
-      "freshness": "fresh",
-      "id": "story-97724cbc323b0495f556cbe2",
-      "observed_at": "2026-12-23T01:05:02Z",
-      "reason": "Houston weather impacts travel: Ground stop issued at Bush Intercontinental Airport - Click2Houston Click2Houston",
-      "relevance_score": 15.0,
-      "saudi_relevant": false,
-      "score": 15.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-23T01:05:02Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-22T21:48:07Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYlptcEtkWE5ySEl0TUsxZ0ZFRnJHUUd4amhZSVg2YlpkME42UFB4T2lYd1VrQjhUSHhGVkRLYzJlZVRveG9tNjZTcFZuWkpWZlhPNFBrNUFqbk91YVZ4d1ZORG1wZWNEeHZVbmw3VWRNaTQtdEtOYVBSTmpSdU9STzZwbnVjcHQwZUYyOXZjdHVoVVUyaklJdFF5NnBaVjBhc0gwZVh4TUEzOFM5eS1sa1BWZDk2YktkbXZmT0hzWGQ2T3dYcTc4MWxiRjlhSE04",
-      "status": "x-intel",
-      "title": "Houston weather impacts travel: Ground stop issued at Bush Intercontinental Airport - Click2Houston",
-      "webswarm_evidence_terms": [
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     }
   ],
   "last_alert": {
@@ -630,7 +586,7 @@
     "title": "Equipment outage in Atlanta causes over 1,600 Delta flight delays - ABC News - Breaking News, Latest News and Videos"
   },
   "last_run": {
-    "alerted_now": 1,
+    "alerted_now": 0,
     "clustered": 8,
     "collected": 9,
     "corroborated_count": 0,
@@ -645,8 +601,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 16.739,
-      "projected_minutes_per_30d": 803.49,
+      "measured_seconds": 20.326,
+      "projected_minutes_per_30d": 975.63,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -684,11 +640,11 @@
       "twitter_cookie_present": true
     },
     "x_collector_status": "healthy",
-    "x_intel_published": 1
+    "x_intel_published": 0
   },
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-25T23:25:02Z",
+  "updated_at": "2026-12-26T03:12:05Z",
   "version": 1
 }
