@@ -217,6 +217,13 @@ x-governance:
   requireVisualRegressionReview: true
 ---
 
+## 2026-12-26 · واجهة الرياض
+
+KEEP — Retain the skyline, bilingual wordmark, search, language, glass filters and moving news ticker.
+REFINE — Default to dark on first visit and honor the stored theme. Keep the story preview clear of the bottom menu.
+REPLACE — Use a lead story and text rows beside six topic shortcuts, or three below the lead on phones. Align the icon, label, total and chevron separately. Place feed statistics in a disclosure.
+
+
 ## 2026-12-25 · React Liquid Glass
 
 KEEP — Keep the page order, bilingual labels, source actions, native reader dialog, photography, and ticker.
