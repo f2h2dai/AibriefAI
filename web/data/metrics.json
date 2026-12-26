@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T22:30:27Z",
+  "generated_at": "2026-12-26T17:01:35Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.8333,
+  "primary_source_link_rate": 0.9167,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-25T22:30:27Z",
+  "latest_successful_run": "2026-12-26T17:01:35Z",
   "highest_ranked_signal": {
-    "id": "github-009",
-    "title": "NetVar1337/NetVar1337",
-    "action_score": 79.25,
-    "url": "https://github.com/NetVar1337/NetVar1337"
+    "id": "arxiv-013",
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "action_score": 76.75,
+    "url": "https://arxiv.org/abs/2612.41450v1"
   },
   "source_contribution": {
     "github": 8,
-    "google-news": 1,
-    "hackernews": 3
+    "hackernews": 2,
+    "arxiv": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 845)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 2 column 9 (char 10)"
     }
   ],
-  "runtime_seconds": 51.064,
+  "runtime_seconds": 25.271,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-25T22:30:27Z",
+    "planned_at": "2026-12-26T17:01:35Z",
     "production_threshold": 70.0
   }
 }
