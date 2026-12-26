@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const rows=p.locator('#filters button:visible');
  assert.equal(await rows.count(),width<=760?3:6);
  assert.equal(await p.getAttribute('html','data-theme'),'dark');
- assert(await p.locator('#spotlight img').evaluate(i=>i.naturalWidth>0&&i.src.includes('research-desk')));
+ assert(await p.locator('#spotlight img').evaluate(i=>i.naturalWidth>0&&i.src.includes('/assets/briefing/')));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  const pos=await p.locator('#filters button:visible').evaluateAll(rs=>rs.map(r=>[...r.children].map(el=>Math.round(el.getBoundingClientRect().x))));
  assert(pos.every(x=>x.length===4&&String(x)===String(pos[0])));

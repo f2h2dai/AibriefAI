@@ -333,26 +333,57 @@
   stage.hidden=true;
   $('workspace').prepend(stage);
   let slides=[],slide=0,startX;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motion.matches;
+  try{paused ||= localStorage.getItem('brief-playback')==='off'}catch{}
+  function coverFor(s){
+    const subject=title(s)+' '+s.topic;
+    if(/robot|روبوت/i.test(subject))return 'robotics';
+    if(/semiconductor|chip|gpu|nvidia|رقائق|معالج|شريحة/i.test(subject))return 'wafer';
+    if(/cyber|security|privacy|اختراق|أمن|تشفير/i.test(subject))return 'langley';
+    if(/network|fiber|اتصالات|شبكات/i.test(subject))return 'story1';
+    if(/outage|incident|عطل|انقطاع/i.test(subject))return 'story3';
+    if(/cloud|data cent|سحاب|مراكز البيانات/i.test(subject))return 'story0';
+    if(/compute|infrastructure|بنية تحتية/i.test(subject))return 'story2';
+    return ['silicon-valley','story0','story2','story3'][state.all.indexOf(s)%4]||'story0';
+  }
+  function advanceBrief(){
+    if(paused||slides.length<2||stage.hidden||document.hidden||scrollY>20||
+      stage.matches(':focus-within')||document.querySelector('dialog[open],#drop.open,#actionList:focus-within,input:focus')||
+      window.getSelection()?.toString()||matchMedia('(hover:hover)').matches&&stage.querySelector('button:hover'))return;
+    showSlide(slide+1);
+  }
+  motion.addEventListener('change',e=>{if(e.matches){paused=true;showSlide(slide)}});
+  setInterval(advanceBrief,10000);
   function showSlide(index){
     if(!slides.length)return;
     slide=(index+slides.length)%slides.length;
     const s=slides[slide],focus=stage.contains(document.activeElement)?document.activeElement.dataset.key:null;
     const label=t('Read story','اقرأ الخبر');
     stage.setAttribute('aria-label',t('Featured stories','أبرز الإشارات'));
-    stage.innerHTML=`<img alt="" src="/assets/research-desk.png" fetchpriority="high">
-      <div class="copy" aria-live="polite">
-      <small><bdi>${esc(source(s))}</bdi></small>
+    stage.innerHTML=`<img alt="" src="/assets/briefing/${coverFor(s)}.webp" fetchpriority="high">
+      <div class="copy" aria-live="${paused?'polite':'off'}">
+      <small><bdi>${esc(source(s))}</bdi> · ${esc(confidence(s))}${Number.isFinite(Date.parse(eventTime(s)))?' · '+esc(dateLabel(eventTime(s))):''}</small>
       <h2 dir="auto">${esc(short(displayTitle(s),120))}</h2>
+      <p class="briefLine" dir="auto">${esc(short(summary(s)||topicName(s.topic||'AI'),125))}</p>
       <button data-key="read" data-story="${state.all.indexOf(s)}">${label} <span aria-hidden="true">${t('→','←')}</span></button> ${pin(s)}
       </div>`+(slides.length>1?`<div class="steps" dir="ltr">
       <button data-key="prev" data-step="-1" aria-label="${t('Previous','السابق')}">‹</button>
-      ${slides.map((_,i)=>`<button data-key="${i}" data-slide="${i}" aria-label="${t('Story ','إشارة ')}${i+1}" aria-pressed="${i===slide}"></button>`).join('')}
+      <button data-key="pause" aria-label="${paused?t('Play briefing','تشغيل الموجز'):t('Pause briefing','إيقاف الموجز')}" aria-pressed="${paused}">${paused?'▶':'Ⅱ'}</button>
+      ${slides.slice(Math.max(0,Math.min(slide-2,slides.length-5)),Math.max(5,Math.min(slide+3,slides.length))).map((item)=>{const i=slides.indexOf(item);return `<button data-key="${i}" data-slide="${i}" aria-label="${t('Story ','إشارة ')}${i+1}" aria-pressed="${i===slide}"></button>`}).join('')}
       <button data-key="next" data-step="1" aria-label="${t('Next','التالي')}">›</button></div>`:'');
     refreshShelf();
     if(focus)stage.querySelector('[data-key="'+focus+'"]')?.focus({preventScroll:true});
   }
   stage.onclick=e=>{
     const b=e.target.closest('button');
+    if(b?.dataset.key==='pause'){
+      paused=!paused;
+      try{localStorage.setItem('brief-playback',paused?'off':'on')}catch{}
+      showSlide(slide);
+      if(!paused)stage.querySelector('[data-key="pause"]').blur();
+      return;
+    }
     if(!b&&!window.getSelection()?.toString())select(state.all.indexOf(slides[slide]));
     if(b?.hasAttribute('data-step')){showSlide(slide+Number(b.dataset.step));render()}
     if(b?.hasAttribute('data-slide')){showSlide(Number(b.dataset.slide));render()}
@@ -370,13 +401,10 @@
       const local=featured.filter(s=>/[ء-ي]/.test(title(s))===(state.language==='ar'));
       const covers=new Set();
       for(const s of [...local,...featured]){
-        if(!covers.has(art(s))){slides.push(s);covers.add(art(s))}
+        if(!covers.has(coverFor(s))){slides.push(s);covers.add(coverFor(s))}
         if(slides.length===5)break;
       }
-      for(const s of featured){
-        if(slides.length===5)break;
-        if(!slides.includes(s))slides.push(s);
-      }
+      slides=[...new Set([...slides,...local,...featured])];
     }
     stage.hidden=!slides.length;
     if(stage.hidden)stage.replaceChildren();

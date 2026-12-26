@@ -89,3 +89,5 @@ html[dir=ltr] #pageSheet #home #spotlight .steps{right:18px;left:auto}
 #pageSheet #home .hero-copy{padding:0;margin:0}
 body:not(.digest-view) #pageSheet #home .hero{position:absolute;clip-path:inset(50%);width:40px;height:1px;overflow:hidden}
 body:not(.digest-view) #home .hero-copy :is(p,a){display:none}
+#pageSheet #home #spotlight .copy .briefLine{display:block;color:var(--ink);font-size:16px;line-height:1.75;margin:5px 0 14px;overflow-wrap:anywhere}
+#pageSheet #home #spotlight .steps [data-key=pause]{color:white;min-width:34px;font-size:15px;background:none;border:0}

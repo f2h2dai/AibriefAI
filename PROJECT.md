@@ -158,3 +158,6 @@ Only web/index.html imports the color overrides. No changes to shared styles, sc
 ## 2026-12-25 — City navigation and news preview
 
 All seven templates share rail.js. Non-reader pages hand off search and saved stories to the reader. Desktop preview uses only filtered state, escaped full available report text and existing validated source links. Hover never fetches an external article. If only an excerpt is available, the original remains accessible via Open source. Click/touch opens the detail dialog. Browser checks cover archive, timeline, routing, long text, pointer transfer, scrolling and dismissal. No feed, scheduler or collector changes.
+
+## Home briefing · 2026-12-26
+Production uses the existing eligible feed and source links. Rotate the lead every ten seconds when idle. Keep the ticker independent. Some sources only provide a headline and category. The eight generated illustrations are thematic and do not document the events. No preview fixtures or feed files are deployed by this change.

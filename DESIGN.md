@@ -1254,3 +1254,6 @@ KEEP the production layout, glass navigation, ticker, illustrations and type. RE
 ## 2026-12-25 — Site-wide city glass navigation and inline reader
 
 The owner's supplied Miami drawer supersedes the homepage-only scope. KEEP the editorial photos, Riyadh masthead, ticker, topic filters, system pages and source policy. REPLACE the persistent side strip with a compact menu trigger and centered wordmark in the shared frosted header. REFINE the expanded drawer using the Miami backdrop, graphite glass, white active row and sand switches. Use logical edges in both languages. Present mouse previews as scrollable nonmodal reading surfaces. Retain tap and keyboard activation, Escape and explicit close.
+
+## 2026-12-26 · Hands-free home briefing
+KEEP the production navigation, skyline logo, ticker, topics, list, source links and evidence policy. REFINE the existing spotlight with a ten-second reading cycle, a short source excerpt when available, evidence status and a persistent pause control. REPLACE its fixed desk image with topic illustrations. No city branding in editorial image slots. Respect reduced motion.
