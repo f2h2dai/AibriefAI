@@ -1,5 +1,5 @@
 {
-  "alerted_count": 10,
+  "alerted_count": 9,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -423,48 +423,6 @@
       "webswarm_evidence_terms": [],
       "webswarm_mode": "",
       "webswarm_node": ""
-    },
-    {
-      "claim_key": "b6ac7c0eb9d97b44d5f5ceb568b62e593a2316f8228f23495c86dc9e719e8af9",
-      "confidence": 0,
-      "event_time": "2026-12-21T10:29:19Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-21T10:29:19Z",
-          "independence_group": null,
-          "observation_time": "2026-12-23T20:18:49Z",
-          "original_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSGtmU3BzdllUMng4SXBOQzk1TWdnOFRTLUZQNkJManhIb1RQNXFNRWh3b3JNZnlhcVhydlNUa1VCWDc2Z01Lem5vOVZ3eFhKRUt0ZmdjLV9rbTFjRUNjLVJOSTBycmlGbVRZMjRodUhWWVpfaEt1Ny1jUWQybW5kd0U4MVZEYUdZa3dhT0d0NlfSAZYBQVVfeXFMTzhqZl81M2hodnN2dl8xYjFWay01bXNZRnF1aWdTejdKZUxGZ2lWa3pNWldIdlAwMC1YVjhZSUFHaTNHdnozUmZ0YkI0OHZJOFNmRVYtU1BneldYTHZTclZ4d0NZR1ZSdlhMbnJrY3VFd0pGUXNBdEw2T05relZIbFRDbkJ3UGYyNDhwTS1naEt3WDBTR1h3",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSGtmU3BzdllUMng4SXBOQzk1TWdnOFRTLUZQNkJManhIb1RQNXFNRWh3b3JNZnlhcVhydlNUa1VCWDc2Z01Lem5vOVZ3eFhKRUt0ZmdjLV9rbTFjRUNjLVJOSTBycmlGbVRZMjRodUhWWVpfaEt1Ny1jUWQybW5kd0U4MVZEYUdZa3dhT0d0NlfSAZYBQVVfeXFMTzhqZl81M2hodnN2dl8xYjFWay01bXNZRnF1aWdTejdKZUxGZ2lWa3pNWldIdlAwMC1YVjhZSUFHaTNHdnozUmZ0YkI0OHZJOFNmRVYtU1BneldYTHZTclZ4d0NZR1ZSdlhMbnJrY3VFd0pGUXNBdEw2T05relZIbFRDbkJ3UGYyNDhwTS1naEt3WDBTR1h3"
-      ],
-      "freshness": "stale",
-      "id": "story-7c60dc88cf2f8985ddf4377b",
-      "observed_at": "2026-12-23T20:18:49Z",
-      "reason": "Timeline of the FAA nationwide ground stop: How it developed - ABC News - Breaking News, Latest News and Videos ABC News - Breaking News, Latest News and Videos",
-      "relevance_score": 15.0,
-      "saudi_relevant": false,
-      "score": 15.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-23T20:18:49Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-21T10:29:19Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSGtmU3BzdllUMng4SXBOQzk1TWdnOFRTLUZQNkJManhIb1RQNXFNRWh3b3JNZnlhcVhydlNUa1VCWDc2Z01Lem5vOVZ3eFhKRUt0ZmdjLV9rbTFjRUNjLVJOSTBycmlGbVRZMjRodUhWWVpfaEt1Ny1jUWQybW5kd0U4MVZEYUdZa3dhT0d0NlfSAZYBQVVfeXFMTzhqZl81M2hodnN2dl8xYjFWay01bXNZRnF1aWdTejdKZUxGZ2lWa3pNWldIdlAwMC1YVjhZSUFHaTNHdnozUmZ0YkI0OHZJOFNmRVYtU1BneldYTHZTclZ4d0NZR1ZSdlhMbnJrY3VFd0pGUXNBdEw2T05relZIbFRDbkJ3UGYyNDhwTS1naEt3WDBTR1h3",
-      "status": "x-intel",
-      "title": "Timeline of the FAA nationwide ground stop: How it developed - ABC News - Breaking News, Latest News and Videos",
-      "webswarm_evidence_terms": [],
-      "webswarm_mode": "",
-      "webswarm_node": ""
     }
   ],
   "last_alert": {
@@ -489,8 +447,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 14.105,
-      "projected_minutes_per_30d": 677.04,
+      "measured_seconds": 14.369,
+      "projected_minutes_per_30d": 689.69,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -533,6 +491,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-26T19:55:20Z",
+  "updated_at": "2026-12-26T23:14:04Z",
   "version": 1
 }
