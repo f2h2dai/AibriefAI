@@ -24,7 +24,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.equal(new URL(p.url()).searchParams.get('topic'),key);
    const n=Number((await p.textContent('#filterLabel')).match(/[(](\d+)[)]$/)[1]);
    counts[key]=n;
-   assert.equal(await p.locator('.story').count(),Math.min(6,n),key);
+   assert.equal(await p.locator('.story').count(),Math.min(6,Math.max(0,n-1)),key);
    if(!n){empty++;assert(await p.isVisible('#actionList .empty'));assert(await p.isVisible('[data-reset]'))}
   }
   await click('[data-reset]');
@@ -42,6 +42,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert((await p.textContent('dialog .detail-actions + p')).trim());
   }
   await close();
+  await click('#readerStats summary');
   for(const sel of ['[data-sources]','[data-methodology]','[data-about]',...await p.locator('[data-metric]:not([data-metric=updatedTime])').evaluateAll(bs=>bs.map(b=>'[data-metric="'+b.dataset.metric+'"]'))]){
    await click(sel);assert(await p.isVisible('dialog[open] h2'),sel);
    if(sel==='[data-sources]'){await click('dialog [data-story]');assert(await p.isVisible('dialog a.primary'))}

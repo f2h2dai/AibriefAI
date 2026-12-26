@@ -4,6 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  try{for(const width of [390,1440]){
  const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
  for(const path of ['','board/','system/']){
+ if(!path)await page.addInitScript(()=>localStorage.setItem('brief-theme','light'));
  await page.goto(process.env.TEST_URL+path+'?lang=ar');
  await page.waitForSelector(path?'#desk':'#spotlight img');
  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),path?'rgb(16, 21, 25)':'rgb(241, 245, 246)');

@@ -2,6 +2,7 @@
  document.documentElement.dataset.theme ||= document.getElementById('layout')?'dark':'light';
  const host=document.createElement('div');
  host.id='siteRail';
+ host.classList.toggle('reader',!!document.getElementById('home'));
  const root=host.attachShadow({mode:'open'});
  document.body.prepend(host);
  const items=[
@@ -338,6 +339,20 @@ body:has(#siteRail):not(:has(#home,#layout)){background:#eef1f3;color:#192934}
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   #sidebar:not(.mini),#sidebar.clear:not(.mini),.bar{background:#242c30}
  }
+ /* The reader has its own masthead and search. Keep other routes within reach. */
+ :host(.reader) .bar{
+  inset:auto auto calc(10px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);
+  padding:0;width:148px;height:48px;border-radius:24px;background:#21394c;
+ }
+ :host(.reader) .bar #topSearch{display:none}
+ :host(.reader) .bar #toggle{font-size:0;gap:0;width:44px;height:44px;justify-content:center;padding:0}
+ :host(.reader) #toggle :is(em,b){display:none}
+ :host(.reader) #toggle svg{display:block;width:22px;height:22px;transform:rotate(180deg)}
+ :host(.reader) .bar #xPulse{inset-inline-end:5px}
+ :host(.reader) #sidebar.mini{inset:auto auto calc(11px + env(safe-area-inset-bottom)) 50%;transform:translateX(25px)}
+ :host(.reader:dir(ltr)) #sidebar.mini{transform:translateX(-71px)}
+ :host(.reader:dir(rtl)) #sidebar.mini{transform:translateX(25px)}
+ :host(.reader) .bar:has(+ #sidebar:not(.mini)){visibility:hidden}
  </style>
  <div class="bar"><button id="topSearch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button><div class="where"><span></span></div><button id="xPulse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg><span></span></button><button id="toggle" aria-expanded="false" aria-controls="drop">AIbrief <em>/</em> <b lang="ar" dir="rtl">إحاطة</b><span></span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><aside id="sidebar" class="mini"></aside>
  <div id="outside" hidden></div>

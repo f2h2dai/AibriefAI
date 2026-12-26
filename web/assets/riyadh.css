@@ -1,0 +1,91 @@
+/* Keep the original skyline masthead, segmented control and ticker. */
+html:has(#home){padding-block-start:env(safe-area-inset-top,0px)!important}
+#pageSheet:has(#home){padding-bottom:84px}
+#home #workspace,#home #workspace:not(.inspector-closed){
+ display:grid;grid-template-columns:29% minmax(0,1fr);
+ grid-template-areas:"topics lead" "topics feed";gap:26px 4%;align-items:start;
+}
+#pageSheet #home #workspace .topic-rail{grid-area:topics;display:block}
+#workspace .topic-rail h2{display:block;margin:8px 12px 14px;font-size:20px}
+#home #filters{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;overflow:visible;padding:0}
+#pageSheet #home #filters button{
+ display:grid;grid-template-columns:21px minmax(0,1fr) 35px 16px;align-items:center;
+ width:100%;gap:12px;min-height:58px;border:0;border-radius:12px;padding:8px 12px;
+ background:none;color:var(--ink);text-align:start;white-space:normal;font-size:16px;font-weight:400
+}
+#pageSheet #home #filters button span{color:inherit;background:none;padding:0;font:inherit;text-align:start}
+#filters bdi{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+#filters button svg:last-child{width:16px}
+[dir=ltr] :is(#filters button,.story .read) svg:last-child{transform:scaleX(-1)}
+#pageSheet #home #filters button[aria-pressed=true]{background:var(--home-soft)}
+#pageSheet #home #filters button:hover,#home .story:hover{background:var(--home-soft)}
+#pageSheet #home #filters:not(.expanded) button:nth-child(n+7){display:none}
+#allTopics{color:var(--ink);min-height:48px;text-align:start;padding:10px 12px;font-size:15px}
+#allTopics:hover{text-decoration:underline}
+#pageSheet #home #spotlight:not([hidden]){
+ grid-area:lead;align-items:center;grid-template-columns:minmax(0,1fr) 46%;
+ gap:28px;padding:0;border:none;min-height:285px;margin:0;cursor:pointer
+}
+#pageSheet #home #spotlight img{width:100%;height:285px;min-height:0;object-fit:cover;border-radius:16px}
+#pageSheet #home #spotlight .copy{padding:0;align-self:center}
+#pageSheet #home #spotlight h2{font-size:clamp(23px,2.1vw,31px);line-height:1.55;overflow-wrap:anywhere;margin:12px 0}
+#pageSheet #home #spotlight small{color:var(--muted)}
+#pageSheet #home #spotlight [data-story]{background:var(--ink);color:var(--bg);height:46px;border-radius:10px}
+#pageSheet #home #spotlight .steps{position:absolute;bottom:10px;inset-inline:auto;left:12px;right:auto;background:#10191ecc;border-radius:10px}
+html[dir=ltr] #pageSheet #home #spotlight .steps{right:12px;left:auto}
+#home #spotlight .steps [data-step]{color:white;border:none;width:32px;margin:0}
+#home #spotlight .steps [data-slide]{width:19px}
+#home #spotlight .steps [data-slide]:after{background:#fff8;width:6px}
+#home #spotlight .steps [aria-pressed=true]:after{background:white;width:14px}
+#pageSheet #home :is(.summary-strip,.inspector,#tracking),body:not(.digest-view) #act-now>.section-title,body:not(.digest-view) #home #feedState[data-state=ready]{display:none}
+#pageSheet #home #feedState{border:0}
+#home #feedState:is([data-state=stale],[data-state=partial],[data-state=saved]){order:5}
+#pageSheet #home .main-content{grid-area:feed;min-width:0}
+body:not(.digest-view) #home #actionList{display:block}
+body:not(.digest-view) #pageSheet #actionList .story{display:flex;flex-direction:row;align-items:center;padding:0;gap:0}
+body:not(.digest-view) #pageSheet #actionList .story:hover{background:var(--home-soft)}
+body:not(.digest-view) #pageSheet #actionList .story-body{padding:0;min-width:0}
+#pageSheet #actionList .story [hidden]{display:none}
+#pageSheet #actionList .story h3{margin:0}
+body:not(.digest-view) #pageSheet #actionList .story [data-pin]{position:static;flex:none;background:none;border:0}
+body:not(.digest-view) #pageSheet #actionList .story .read{display:flex;align-items:center;justify-content:space-between;
+ width:100%;min-height:70px;gap:12px;font-weight:400;font-size:18px;line-height:1.6;color:var(--ink);
+ text-align:start;padding:12px;background:none;white-space:normal;overflow-wrap:anywhere}
+.story .read svg{flex:none}
+#home #workspace:has(#spotlight[hidden]){grid-template-areas:"topics feed"}
+body.digest-view #home #workspace:has(#spotlight[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"feed"}
+#home:has(#feedState[data-state=loading]) #workspace{display:none}
+#home #feedState[data-state=loading]{display:block;min-height:420px}
+#home #feedState[data-state=loading]:before{content:"";display:block;height:285px;border-radius:16px;background:var(--home-soft)}
+@media(max-width:760px){
+ #pageSheet #home #workspace,#pageSheet #home #workspace:has(#spotlight[hidden]){
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "topics" "feed";gap:16px}
+ #pageSheet #home #spotlight:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+ #pageSheet #home #spotlight img{height:135px;aspect-ratio:auto}
+ #pageSheet #home #spotlight h2{font-size:19px;margin:4px 0}
+ #pageSheet #home #spotlight .steps{top:88px;bottom:auto}
+ #pageSheet #home #spotlight .steps button{height:38px;min-height:38px}
+ #pageSheet #home #spotlight .copy [data-story]{height:40px;min-height:40px;padding:0 14px;margin:0;font-size:14px}
+ #pageSheet #home #spotlight .copy [data-pin]{margin-top:0}
+ #pageSheet #home #filters:not(.expanded) button:nth-child(n+4){display:none}
+ #pageSheet #home #filters button{min-height:50px;font-size:15px;gap:8px}
+ #pageSheet #home .topic-rail h2{font-size:18px;margin:0 12px 8px}
+ body:not(.digest-view) #pageSheet #actionList .story .read{min-height:58px;font-size:15px}
+ #home #feedState[data-state=loading]:before{height:135px}
+}
+#home #readerStats{order:6;margin-block:18px}
+#readerStats summary{cursor:pointer;min-height:44px;padding:10px 0}
+#pageSheet #home #readerStats[open] .summary-strip{display:grid}
+#readerStats .trend{position:relative;min-height:120px;width:auto;margin:12px 0}
+#pageSheet #home .top-columns,#pageSheet #home #actionList,#pageSheet #home #act-now{background:none;border:none;border-radius:0;box-shadow:none}
+body:not(.digest-view) #pageSheet #home #actionList .story{background:none;border-radius:0;box-shadow:none}
+body:not(.digest-view) #pageSheet #home #actionList .story:hover{background:var(--home-soft)}
+#pageSheet #home #spotlight .steps{bottom:18px;left:18px;top:auto}
+html[dir=ltr] #pageSheet #home #spotlight .steps{right:18px;left:auto}
+@media(max-width:760px){
+ #pageSheet #home #spotlight .steps{top:86px;bottom:auto}
+}
+#pageSheet #home .hero{display:block;min-height:0;margin:0;padding:0}
+#pageSheet #home .hero-copy{padding:0;margin:0}
+body:not(.digest-view) #pageSheet #home .hero{position:absolute;clip-path:inset(50%);width:40px;height:1px;overflow:hidden}
+body:not(.digest-view) #home .hero-copy :is(p,a){display:none}

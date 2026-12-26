@@ -9,8 +9,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await tabs.count(),4,'React glass topics');
   assert.equal(await p.locator('head link[href*="ihata-glass.css"]').count(),1);
   const snap=async id=>{if(process.env.SHOTS&&lang==='ar'){await p.waitForTimeout(400);await p.screenshot({path:'/mnt/data/AIbrief-Liquid-'+width+'-'+id+'.png'})}};
-  for(const mode of ['Light','Dark']){
-   if(mode==='Dark')await p.click('#theme');
+  for(const mode of ['Dark','Light']){
+   if(mode==='Light')await p.click('#theme');
    await snap(mode);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert(await tabs.first().evaluate(el=>{

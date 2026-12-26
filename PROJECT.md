@@ -3,6 +3,11 @@
 Review date 2026-12-21, Riyadh. Branch `design/glass-review-20261221`. Production is unchanged. The product brief, style references, exceptions and earlier decisions are consolidated in [DESIGN.md](DESIGN.md#2026-12-21--editorial-workspace-and-glass-v3-review). The isolated branch uses the existing static runtime and the public snapshot files from `1a6ab2fffd06673584c580a1fa3a48e44d608931`.
 
 
+## 2026-12-26 · واجهة الرياض
+
+تستخدم واجهة الرياض بيانات الرصد نفسها. تظهر صورة المكتب كغلاف تحريري، وتبقى صورة الرياض بجوار شعار إحاطة. تعتمد الأعداد على دالة المطابقة الحالية. لا تُنسخ أرقام المعاينة أو تاريخها إلى الواجهة. يحفظ الموقع اختيار المظهر ويبدأ بالداكن للزائر الجديد. تبقى القائمة الجانبية وقائمة الصفحات ورصد إكس متاحة من أسفل الشاشة.
+
+
 ## 2026-12-25 · React Liquid Glass
 
 تعمل الواجهة داخل الصفحات الثابتة. لبناء ملفات العرض محليًا شغّل `cd ui && npm ci && npm run typecheck && npm run build`. أدرج ملفات `web/assets/ihata-glass.*` مع المصدر لأن المضيف يقدّم مجلد الويب مباشرة. يحمّل مدخل React الأنماط مرة واحدة، وتستخدم القائمة داخل Shadow DOM الملف نفسه. أبقِ القالب والصفحة الرئيسية متزامنين عند تحديث الأصول.
