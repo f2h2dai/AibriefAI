@@ -1,5 +1,5 @@
 {
-  "alerted_count": 6,
+  "alerted_count": 5,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -247,51 +247,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "e5463994892ad842469b8b61d6fc3d223ce9f1ff4de0244d82738af38f25c91c",
-      "confidence": 0,
-      "event_time": "2026-12-24T14:30:21Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-24T14:30:21Z",
-          "independence_group": null,
-          "observation_time": "2026-12-25T00:09:21Z",
-          "original_url": "https://x.com/i/status/2136107215517835727",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/Vikram6072/status/2136107215517835727"
-      ],
-      "freshness": "fresh",
-      "id": "story-f053b3802b44f8956b70a507",
-      "observed_at": "2026-12-25T00:09:21Z",
-      "reason": "Your downstream service becomes slow. Multiple services start retrying failed requests. Suddenly, the struggling service receives even more traffic. This is called a retry storm. How can you prevent it? - Use exponential backoff. - Add randomized jitter. - Set retry limits. - Def",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-25T00:09:21Z",
-      "source": "x",
-      "source_published_at": "2026-12-24T14:30:21Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/Vikram6072/status/2136107215517835727",
-      "status": "x-intel",
-      "title": "Your downstream service becomes slow. Multiple services start retrying failed requests. Suddenly, the struggling service receives even more traffic. This is cal",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     }
   ],
   "last_alert": {
@@ -309,15 +264,15 @@
     "initial_source_counts": {
       "google-news": 9
     },
-    "initial_x_relevant": 8,
+    "initial_x_relevant": 7,
     "news_fallback_collected": 0,
     "overflow_pending": 0,
     "pending_now": 0,
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 17.913,
-      "projected_minutes_per_30d": 859.83,
+      "measured_seconds": 19.69,
+      "projected_minutes_per_30d": 945.14,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -331,7 +286,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 7,
+    "stage1_survivors": 6,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -360,6 +315,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-27T09:25:58Z",
+  "updated_at": "2026-12-27T16:26:02Z",
   "version": 1
 }
