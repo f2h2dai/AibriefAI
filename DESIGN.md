@@ -1257,3 +1257,6 @@ The owner's supplied Miami drawer supersedes the homepage-only scope. KEEP the e
 
 ## 2026-12-26 · Hands-free home briefing
 KEEP the production navigation, skyline logo, ticker, topics, list, source links and evidence policy. REFINE the existing spotlight with a ten-second reading cycle, a short source excerpt when available, evidence status and a persistent pause control. REPLACE its fixed desk image with topic illustrations. No city branding in editorial image slots. Respect reduced motion.
+
+## 2026-12-27 · Magazine home, version 9
+The owner selected the ninth edition of the preview (007922a2) for the home page after comparing it to PR 23. KEEP the skyline mark, ticker, language, theme and production evidence gate. REPLACE the PR 23 homepage with the magazine spread, two side stories, illustrated summaries, covers and reader font controls. REFINE the preview for dynamic sources, undated items, variable story counts and durable bookmarks. REMOVE sample articles and simulated status. Preserve the topic reader at /reader.html and existing query links.

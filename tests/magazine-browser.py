@@ -1,0 +1,53 @@
+import os
+from playwright.sync_api import sync_playwright
+base=os.getenv('TEST_URL','http://127.0.0.1:8087/')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROME_PATH','/tmp/chromium'),args=['--no-sandbox','--disable-gpu'])
+ for w in (390,1440,320,1024):
+  for lang in ('ar','en'):
+   a=b.new_page(viewport={'width':w,'height':930},reduced_motion='reduce')
+   errors=[]
+   a.on('pageerror',lambda e:errors.append(str(e)))
+   a.set_default_timeout(5000)
+   a.goto(base+'?lang='+lang)
+   a.wait_for_selector('#hero h2')
+   assert a.evaluate('stories.length>5 && document.documentElement.scrollWidth<=innerWidth')
+   assert a.evaluate("root.lang") == lang
+   assert a.locator('.feature:visible').count()==5
+   a.evaluate("Promise.all(Array.from(document.images,i=>i.decode()))")
+   a.locator('[data-act=next]').press('Enter')
+   assert a.evaluate('slide===1')
+   a.locator('#headlines button').first.click()
+   assert a.evaluate("document.querySelector('dialog h2').textContent === rawTitle(stories[Number(document.querySelector('#headlines button').dataset.act.slice(4))].row)")
+   a.click('[data-act=larger]')
+   assert a.evaluate("readingSize===21")
+   a.click('dialog .mark')
+   assert a.evaluate("saved.length===1")
+   a.keyboard.press('Escape')
+   for cat in ['agents','research','security','chips','all']:
+    a.locator('[data-act=cat'+cat+']').press('Enter')
+    assert a.locator('.sectionPhoto').count()==int(cat!='all')
+   a.click('.lens');a.fill('input[type=search]','GitHub')
+   a.wait_for_selector('#matches button');a.keyboard.press('Escape')
+   a.click('.drawer');a.wait_for_selector('aside.open');a.keyboard.press('Escape')
+   a.click('[data-act=theme]');a.reload();a.wait_for_selector('#hero h2')
+   assert a.evaluate("saved.length===1&&!dark")
+   for route in ['trending','releases','research','security','saved','news','home']:
+    a.evaluate("location.hash='"+route+"'")
+    a.wait_for_function("page==='"+route+"'")
+   assert not errors,errors
+   print('passed',lang,w,flush=True);a.close()
+ a=b.new_page()
+ a.set_default_timeout(10000)
+ a.goto(base);a.wait_for_selector('#hero h2')
+ a.wait_for_function('slide===1',timeout=14500)
+ a.click('[data-act=ticker]')
+ assert a.evaluate("!playing")
+ a.reload();a.wait_for_selector('#hero h2')
+ assert a.evaluate('!playing')
+ a.route('**/data/*.json',lambda r:r.abort());a.reload();a.wait_for_selector('.stale');a.wait_for_selector('#hero h2')
+ a.unroute('**/data/*.json');a.click('[data-act=retry]');a.wait_for_selector('.stale',state='detached')
+ print('rotation and cache recovery passed',flush=True)
+ a.goto(base+'?topic=Research');a.wait_for_selector('#spotlight h2')
+ assert '/reader.html' in a.url
+ print('reader route passed',flush=True)

@@ -89,6 +89,53 @@
   }
   root.AIbriefView = {x100Rows,corpus, isX, eventTime, fresh, reviewedCount, actionable, matches};
   if (typeof document === 'undefined') return;
+  const originalLink=s=>policy.url(s.source_url)||policy.url(s.url)||policy.url(s.primary_source_url);
+  const snapshots=new Map();
+  function validate(value,key){
+    const rows=Array.isArray(value)?value:value?.[key];
+    if(!Array.isArray(rows))return null;
+    const usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
+      [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
+      originalLink(s) &&
+      (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
+    if(!usable.length&&rows.length)return null;
+    if(key==='stories' && Array.isArray(value.trending_urls)){
+      const hot=new Set(value.trending_urls);
+      usable.forEach(s=>s.trending=hot.has(s.url));
+    }
+    const failures=Array.isArray(value.events)?value.events.filter(e=>e?.agent==='XInfluencerAgent'&&e.message==='X100 batch unavailable.').length:0;
+    return {rows:usable.filter(policy.inScope),x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
+  }
+  async function readFeed(path,key,slot=key){
+    const id='aibrief:public:v1:'+slot;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(path,{cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw Error('Feed unavailable');
+      const value=await response.json(),data=validate(value,key);
+      if(!data||!data.rows.length){
+        if(data&&!snapshots.has(slot)){
+          let cached;
+          try{cached=validate(JSON.parse(localStorage.getItem(id)),key)}catch{}
+          if(!cached?.rows.length)return data;
+        }
+        throw Error('Empty or invalid feed');
+      }
+      snapshots.set(slot,data);
+      try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,x100:data.x100,generated_at:data.stamp}));}catch{}
+      return data;
+    }catch{
+      let saved=snapshots.get(slot);
+      if(!saved)try{saved=validate(JSON.parse(localStorage.getItem(id)),key);}catch{}
+      if(!saved)return null;
+      return {x100:saved.x100,stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
+    }finally{clearTimeout(timeout);}
+  }
+  if(document.documentElement.dataset.magazine){
+    Object.assign(root.AIbriefView,{readFeed,originalLink,topics,worldTopics});
+    return;
+  }
   const onlyX100=new URLSearchParams(location.search).get('feed')==='x100';
   const $ = id => document.getElementById(id);
   const state = {ready:false,limit:6,all:[], main:[], x:[], topic:'', query:'', language:'en', expanded:false, tickerPaused:!!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches, selected:null, generated:null, xGenerated:null, failed:[], rawSource:'all'};
@@ -161,7 +208,7 @@
   }
   const labels={AI:'AI',AIVoices:'AI commentary',AINews:'AI news',AITrending:'Trending AI',AIReleases:'AI releases',AIIssues:'AI incidents',ArabicOCR:'Arabic OCR',ArabicLocal:'Local Arabic models',EW:'Electronic warfare',CryptoIncidents:'Encryption incidents',Critical:'Critical infrastructure',E2EE:'End-to-end encryption',Quantum:'Quantum technology'};
   const topicName=k=>k==='AI'?t('AI','الذكاء الاصطناعي'):Object.hasOwn(topics,k)?t(labels[k]||k,topics[k][1]):k;
-  const originalLink=s=>policy.url(s.source_url)||policy.url(s.url)||policy.url(s.primary_source_url);
+
   const stats=document.createElement('details');
   stats.id='readerStats';
   const statsLabel=document.createElement('summary');
@@ -654,48 +701,6 @@
   });
   $('closeInspector').addEventListener('click',()=>$('workspace').classList.add('inspector-closed'));
   $('detailDialog').querySelector('.close-dialog').addEventListener('click',()=>$('detailDialog').close());
-  const snapshots=new Map();
-  function validate(value,key){
-    const rows=Array.isArray(value)?value:value?.[key];
-    if(!Array.isArray(rows))return null;
-    const usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
-      [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
-      originalLink(s) &&
-      (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
-    if(!usable.length&&rows.length)return null;
-    if(key==='stories' && Array.isArray(value.trending_urls)){
-      const hot=new Set(value.trending_urls);
-      usable.forEach(s=>s.trending=hot.has(s.url));
-    }
-    const failures=Array.isArray(value.events)?value.events.filter(e=>e?.agent==='XInfluencerAgent'&&e.message==='X100 batch unavailable.').length:0;
-    return {rows:usable.filter(policy.inScope),x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
-  }
-  async function readFeed(path,key,slot=key){
-    const id='aibrief:public:v1:'+slot;
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),8000);
-    try{
-      const response=await fetch(path,{cache:'no-store',signal:controller.signal});
-      if(!response.ok)throw Error('Feed unavailable');
-      const value=await response.json(),data=validate(value,key);
-      if(!data||!data.rows.length){
-        if(data&&!snapshots.has(slot)){
-          let cached;
-          try{cached=validate(JSON.parse(localStorage.getItem(id)),key)}catch{}
-          if(!cached?.rows.length)return data;
-        }
-        throw Error('Empty or invalid feed');
-      }
-      snapshots.set(slot,data);
-      try{localStorage.setItem(id,JSON.stringify({[key]:data.rows,x100:data.x100,generated_at:data.stamp}));}catch{}
-      return data;
-    }catch{
-      let saved=snapshots.get(slot);
-      if(!saved)try{saved=validate(JSON.parse(localStorage.getItem(id)),key);}catch{}
-      if(!saved)return null;
-      return {x100:saved.x100,stamp:saved.stamp,rows:saved.rows.map(s=>({...s,savedSnapshot:true})),saved:true};
-    }finally{clearTimeout(timeout);}
-  }
   let loading=false;
   let initialScroll=true;
   async function load(){

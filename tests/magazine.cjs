@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),fs=require('node:fs')
+const html=fs.readFileSync('web/index.html','utf8')
+assert.match(html,/data-magazine="9"/)
+for(const file of ['brief','landing-template'])assert.equal(html,fs.readFileSync('web/'+file+'.html','utf8'))
+for(const file of ['app','editorial','feeds'])assert(!/status\.json['"]\s*\)|من الأرشيف|2024-05-13|const briefText/.test(fs.readFileSync('web/assets/magazine/'+file+'.js','utf8')))
+console.log('Magazine entry points and fixture checks passed')
