@@ -257,22 +257,23 @@
   },
   "last_run": {
     "alerted_now": 0,
-    "clustered": 8,
-    "collected": 9,
+    "clustered": 30,
+    "collected": 30,
     "corroborated_count": 0,
-    "initial_collected": 9,
+    "initial_collected": 30,
     "initial_source_counts": {
-      "google-news": 9
+      "arxiv": 10,
+      "hackernews": 20
     },
-    "initial_x_relevant": 7,
+    "initial_x_relevant": 0,
     "news_fallback_collected": 0,
     "overflow_pending": 0,
     "pending_now": 0,
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 19.69,
-      "projected_minutes_per_30d": 945.14,
+      "measured_seconds": 154.674,
+      "projected_minutes_per_30d": 7424.34,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -286,7 +287,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 6,
+    "stage1_survivors": 0,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -309,12 +310,12 @@
       "ct0_present": true,
       "twitter_cookie_present": true
     },
-    "x_collector_status": "healthy",
+    "x_collector_status": "degraded",
     "x_intel_published": 0
   },
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-27T16:26:02Z",
+  "updated_at": "2026-12-27T20:51:17Z",
   "version": 1
 }
