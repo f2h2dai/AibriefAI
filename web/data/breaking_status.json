@@ -1,5 +1,5 @@
 {
-  "alerted_count": 9,
+  "alerted_count": 6,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -204,51 +204,6 @@
       "webswarm_node": "grok_project_maven"
     },
     {
-      "claim_key": "e1f66969706a9ce571d113466a3f22c5301266fcc89bd545be74fe43eb17c3d1",
-      "confidence": 0,
-      "event_time": "2026-12-24T04:30:40Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-24T04:30:40Z",
-          "independence_group": null,
-          "observation_time": "2026-12-25T00:09:21Z",
-          "original_url": "https://x.com/i/status/2135956297140887921",
-          "primary": false,
-          "publisher": "x.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/yourclouddude/status/2135956297140887921"
-      ],
-      "freshness": "fresh",
-      "id": "story-af394db457909393448b3697",
-      "observed_at": "2026-12-25T00:09:21Z",
-      "reason": "How AWS handles an entire Availability Zone going down. Imagine your application is serving 100,000 users. Suddenly, an entire Availability Zone becomes unavailable. Servers stop responding. Database connections fail. Thousands of requests are interrupted. Yet, a well-architected",
-      "relevance_score": 40.0,
-      "saudi_relevant": false,
-      "score": 40.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-25T00:09:21Z",
-      "source": "x",
-      "source_published_at": "2026-12-24T04:30:40Z",
-      "source_tier": "social",
-      "source_url": "https://x.com/yourclouddude/status/2135956297140887921",
-      "status": "x-intel",
-      "title": "How AWS handles an entire Availability Zone going down. Imagine your application is serving 100,000 users. Suddenly, an entire Availability Zone becomes unavail",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
       "claim_key": "40f25dfd9f4523f1d7046cafb3f107325f7797db1a2b16a49658023903e81417",
       "confidence": 0,
       "event_time": "2026-12-24T22:31:01Z",
@@ -337,92 +292,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "a6a841a5a209bd40d326905f58c696be12e3d8070556cc1ed4c2693853d3d7f8",
-      "confidence": 0,
-      "event_time": "2026-12-24T04:02:36Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-24T04:02:36Z",
-          "independence_group": null,
-          "observation_time": "2026-12-24T06:42:45Z",
-          "original_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE83REVvQjZNNGpKZFpnV0hIV2FwbUlKaHJ3aWFfaUYzTnpkTnI5ZEQxUjA2VmlHUjBPUFFJaFRnUzlfOUZZaWdJby1NTU9vN05wclp2ZnVXODFNOHM3Zm9MZW14MGpVOXNVQy0xeC01Z2R3Y3dUeTBRRFZBYw",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMie0FVX3lxTE83REVvQjZNNGpKZFpnV0hIV2FwbUlKaHJ3aWFfaUYzTnpkTnI5ZEQxUjA2VmlHUjBPUFFJaFRnUzlfOUZZaWdJby1NTU9vN05wclp2ZnVXODFNOHM3Zm9MZW14MGpVOXNVQy0xeC01Z2R3Y3dUeTBRRFZBYw"
-      ],
-      "freshness": "fresh",
-      "id": "story-c793332470e1807a7720fe38",
-      "observed_at": "2026-12-24T06:42:45Z",
-      "reason": "Power outage at RDU Airport catches holiday travelers off guard - WRAL WRAL",
-      "relevance_score": 45.0,
-      "saudi_relevant": false,
-      "score": 45.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-24T06:42:45Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-24T04:02:36Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE83REVvQjZNNGpKZFpnV0hIV2FwbUlKaHJ3aWFfaUYzTnpkTnI5ZEQxUjA2VmlHUjBPUFFJaFRnUzlfOUZZaWdJby1NTU9vN05wclp2ZnVXODFNOHM3Zm9MZW14MGpVOXNVQy0xeC01Z2R3Y3dUeTBRRFZBYw",
-      "status": "x-intel",
-      "title": "Power outage at RDU Airport catches holiday travelers off guard - WRAL",
-      "webswarm_evidence_terms": [
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "df0838ebde1409d8dc37d044fcd59174ad6ef8775481bb25ff453787840f9af8",
-      "confidence": 0,
-      "event_time": "2026-12-13T08:00:00Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-13T08:00:00Z",
-          "independence_group": null,
-          "observation_time": "2026-12-24T06:42:45Z",
-          "original_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZ3pBTjJ1djlablFVLWhaYWhvb2xMLXFNcEp3Q1ZBV1R1RWhsbUVTQWhiSUtzNHlMSFJQWEpXNkVDUTRNVFRZUDFQNDlBODNyZFh2ZlMxNGFjdWZPVEN4SUtsV1BGYU90cVU0bGRLZEw2SXR2ekZybzFjX3pGVlQ1QzZPcE5ZSmRfMGlXNE14UklHdGNreG9Ka2h4SDh0SVNjR2lETTB1Y1c2NmZNZC11Q1RPbGJaal9hZC03NzZ5Qzhfb0JBRFE",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZ3pBTjJ1djlablFVLWhaYWhvb2xMLXFNcEp3Q1ZBV1R1RWhsbUVTQWhiSUtzNHlMSFJQWEpXNkVDUTRNVFRZUDFQNDlBODNyZFh2ZlMxNGFjdWZPVEN4SUtsV1BGYU90cVU0bGRLZEw2SXR2ekZybzFjX3pGVlQ1QzZPcE5ZSmRfMGlXNE14UklHdGNreG9Ka2h4SDh0SVNjR2lETTB1Y1c2NmZNZC11Q1RPbGJaal9hZC03NzZ5Qzhfb0JBRFE"
-      ],
-      "freshness": "stale",
-      "id": "story-ce7403f5bc036a398ea52612",
-      "observed_at": "2026-12-24T06:42:45Z",
-      "reason": "Microsoft restores Azure storage after outage disrupts flights, school software and business apps - GeekWire GeekWire",
-      "relevance_score": 45.0,
-      "saudi_relevant": false,
-      "score": 45.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-24T06:42:45Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-13T08:00:00Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZ3pBTjJ1djlablFVLWhaYWhvb2xMLXFNcEp3Q1ZBV1R1RWhsbUVTQWhiSUtzNHlMSFJQWEpXNkVDUTRNVFRZUDFQNDlBODNyZFh2ZlMxNGFjdWZPVEN4SUtsV1BGYU90cVU0bGRLZEw2SXR2ekZybzFjX3pGVlQ1QzZPcE5ZSmRfMGlXNE14UklHdGNreG9Ka2h4SDh0SVNjR2lETTB1Y1c2NmZNZC11Q1RPbGJaal9hZC03NzZ5Qzhfb0JBRFE",
-      "status": "x-intel",
-      "title": "Microsoft restores Azure storage after outage disrupts flights, school software and business apps - GeekWire",
-      "webswarm_evidence_terms": [],
-      "webswarm_mode": "",
-      "webswarm_node": ""
     }
   ],
   "last_alert": {
@@ -447,8 +316,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 17.92,
-      "projected_minutes_per_30d": 860.15,
+      "measured_seconds": 17.913,
+      "projected_minutes_per_30d": 859.83,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -491,6 +360,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-27T02:34:16Z",
+  "updated_at": "2026-12-27T09:25:58Z",
   "version": 1
 }
