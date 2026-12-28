@@ -20,7 +20,11 @@ with sync_playwright() as p:
      getComputedStyle(e.querySelector('strong')).whiteSpace==='normal' && e.scrollHeight<=e.clientHeight+1)""")
    assert a.evaluate("!playing && readingDelay('خبر')===10000 && readingDelay('خبر '.repeat(30))===14000 && readingDelay('word '.repeat(90))===22000")
    assert a.locator('.feature:visible').count()==5
-   a.evaluate("Promise.all(Array.from(document.images,i=>i.decode()))")
+   # Chrome may defer offscreen images indefinitely, even when decode() is pending.
+   a.evaluate("Array.from(document.images,i=>{i.loading='eager'})")
+   a.wait_for_function("Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)",timeout=10000)
+   a.evaluate("""Promise.race([Promise.all(Array.from(document.images,i=>i.decode())).then(()=>true),
+     new Promise((_,reject)=>setTimeout(()=>reject(Error('Image decode timeout')),10000))])""")
    a.locator('[data-act=next]').press('Enter')
    assert a.evaluate('slide===1')
    a.locator('#headlines button').first.click()
