@@ -57,8 +57,8 @@ function byLanguage(){
   used.add(r[4])
  }
  for(let i=5;i<stories.length;i++){
-  const r=stories[i],recentPhotos=stories.slice(i-2,i).map(v=>v[4])
-  r[4]=[r.picture,...options[r[3]],'story0','story1','story2','story3'].find(v=>!recentPhotos.includes(v))
+  const r=stories[i],recentPhotos=stories.slice(i-5,i).map(v=>v[4])
+  r[4]=[r.picture,...options[r[3]],'story0','story1','story2','story3','wafer','robotics'].find(v=>!recentPhotos.includes(v))
  }
 }
 function bookmarks(){

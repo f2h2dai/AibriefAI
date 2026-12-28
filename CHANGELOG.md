@@ -2,6 +2,10 @@
 
 تُسجّل التواريخ بتوقيت الرياض. يحتفظ سجل Git بتحديثات البيانات الدورية.
 
+## 2026-12-28 · جمع تغطيات الحدث
+
+ربط مصادر فحص كلود ببطاقة واحدة في web/assets/magazine وweb/assets/command-center.js مع الحفاظ على نسخة التغذية وعمر بيانات النماذج الثلاثة. تحديث مراجع الواجهة في index وbrief وreader وlanding-template. التحقق عبر tests/magazine.cjs واختبار المتصفح.
+
 ## 2026-12-28 · حدود فحص المجلة
 
 ربط .github/workflows/impeccable.yml بحدود agent_quality_gates في config/agent_limits.yaml وإجراء التحقق قبل الفحص. أضيفت مصطلحات معرّفات الأجهزة إلى aibrief/world.py وaibrief/breaking_monitor.py. نجح فحص الحدود واختبار الرصد محليًا.

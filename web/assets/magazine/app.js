@@ -103,7 +103,7 @@ function citations(i){
   const url=policy.url(ref.original_url)
   if(!url||urls.has(url))continue
   urls.add(url)
-  entries.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname==='x.com'&&/^https:\/\/x\.com\/\w+\/status\//i.test(ref.original_url)?'@'+new URL(ref.original_url).pathname.split('/')[1]:new URL(url).hostname)}</a>`)
+  entries.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ref.publisher|| (new URL(url).hostname==='x.com'&&/^https:\/\/x\.com\/\w+\/status\//i.test(ref.original_url)?'@'+new URL(ref.original_url).pathname.split('/')[1]:new URL(url).hostname))}</a>`)
  }
  return entries.length?`<details><summary>${t('روابط الأدلة','Evidence links')} (${entries.length})</summary>${entries.join(' · ')}</details>`:''
 }

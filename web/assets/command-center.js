@@ -94,12 +94,11 @@
   function validate(value,key){
     const rows=Array.isArray(value)?value:value?.[key];
     if(!Array.isArray(rows))return null;
-    let usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
+    const usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
       [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
       originalLink(s) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
     if(!usable.length&&rows.length)return null;
-    if(key==='stories' && root.IhataCopy)usable=root.IhataCopy.include(usable,Date.now());
     if(key==='stories' && Array.isArray(value.trending_urls)){
       const hot=new Set(value.trending_urls);
       usable.forEach(s=>s.trending=hot.has(s.url));
@@ -108,6 +107,11 @@
     return {rows:usable.filter(policy.inScope),x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
   }
   async function readFeed(path,key,slot=key){
+    const data=await readSnapshot(path,key,slot);
+    if(!data||key!=='stories'||!root.IhataCopy)return data;
+    return {...data,rows:root.IhataCopy.include(data.rows,Date.now()).filter(policy.inScope)};
+  }
+  async function readSnapshot(path,key,slot){
     const id='aibrief:public:v1:'+slot;
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),8000);

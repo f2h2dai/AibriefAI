@@ -10,11 +10,54 @@
   brief_en:'Anthropic’s Addy Osmani said the test targeted account reselling and did not read chats. What was collected remains unclear. Researchers found that Umber Finch could inspect device identifiers, antivirus status and counts of keyboard and mouse events. The analysis does not establish which data left users’ devices.',
   evidence:[{original_url:'https://x.com/LuminaBench/status/2137338478006243753'},{original_url:'https://x.com/addyosmani/status/2137276318526148657'}]
  }
+ // Published on 27 December. Keep these reader picks within the normal model freshness window.
+ const picks=[
+  {
+    "title": "Outlier-Ai/Outlier-Quick-26B-MLX-4bit",
+    "url": "https://huggingface.co/Outlier-Ai/Outlier-Quick-26B-MLX-4bit",
+    "topic": "ArabicLocal",
+    "source": "Hugging Face Models",
+    "content": "Safetensors Eval-tag license:apache-2.0",
+    "sourcePublishedAt": "2026-12-27T01:47:33+00:00",
+    "world": true,
+    "status": "unverified",
+    "score": 35
+  },
+  {
+    "title": "loay/pg-ocr-multilingual-v1",
+    "url": "https://huggingface.co/loay/pg-ocr-multilingual-v1",
+    "topic": "ArabicOCR",
+    "source": "Hugging Face Models",
+    "content": "ONNX CPU license:apache-2.0",
+    "sourcePublishedAt": "2026-12-26T21:10:40+00:00",
+    "world": true,
+    "status": "unverified",
+    "score": 35
+  },
+  {
+    "title": "loay/pg-ocr-arabic-v1",
+    "url": "https://huggingface.co/loay/pg-ocr-arabic-v1",
+    "topic": "ArabicOCR",
+    "source": "Hugging Face Models",
+    "content": "ONNX CPU license:apache-2.0",
+    "sourcePublishedAt": "2026-12-26T21:10:30+00:00",
+    "world": true,
+    "status": "unverified",
+    "score": 35
+  }
+]
  function include(rows,now){
+  if(!rows.length)return []
+  const urls=new Set(rows.map(r=>r.url))
+  const items=rows.concat(picks.filter(r=>!urls.has(r.url)&&now>=Date.parse(r.sourcePublishedAt)&&now-Date.parse(r.sourcePublishedAt)<=30*86400000))
   const age=now-Date.parse(bulletin.sourcePublishedAt)
-  const others=rows.filter(r=>r.url!==bulletin.url||r.content!==bulletin.content)
-  if(age<0||age>7*86400000||!others.length)return others
-  return [bulletin,...others.filter(r=>r.url!==bulletin.url)]
+  const others=items.filter(r=>r.url!==bulletin.url||r.content!==bulletin.content)
+  if(age<0||age>7*86400000)return others
+  const related=r=>r.topic==='AIIssues'&&/umber[- ]finch|claude resellers.*privacy|claude desktop.*(?:device[- ](?:check|scanning)|telemetry test)|hidden check in claude desktop/i.test(r.title)
+  const reports=others.filter(related)
+  const evidence=[...bulletin.evidence,...reports.map(r=>({original_url:r.url,publisher:r.source}))]
+  const story={...bulletin,evidence,trending:reports.some(r=>r.trending)}
+  return [story,...others.filter(r=>r.url!==bulletin.url&&!related(r))]
  }
  const topics={
   AIIssues:['خصوصية أدوات الذكاء الاصطناعي وسلامتها','AI privacy and safety'],
