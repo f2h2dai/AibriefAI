@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:54:36Z",
+  "generated_at": "2026-12-28T21:45:05Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,25 +9,25 @@
   "source_failure_rate": 0.25,
   "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-27T21:54:36Z",
+  "latest_successful_run": "2026-12-28T21:45:05Z",
   "highest_ranked_signal": {
-    "id": "github-011",
-    "title": "ekwon84/Olist",
-    "action_score": 77.5,
-    "url": "https://github.com/ekwon84/Olist"
+    "id": "github-008",
+    "title": "sickn33/agentic-awesome-skills",
+    "action_score": 75.0,
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
   },
   "source_contribution": {
     "github": 8,
-    "google-news": 1,
-    "hackernews": 3
+    "google-news": 2,
+    "hackernews": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1143)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 910)"
     }
   ],
-  "runtime_seconds": 135.695,
+  "runtime_seconds": 45.06,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-27T21:54:36Z",
+    "planned_at": "2026-12-28T21:45:05Z",
     "production_threshold": 70.0
   }
 }
