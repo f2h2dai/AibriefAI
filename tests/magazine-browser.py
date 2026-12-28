@@ -13,6 +13,12 @@ with sync_playwright() as p:
    a.wait_for_selector('#hero h2')
    assert a.evaluate('stories.length>5 && document.documentElement.scrollWidth<=innerWidth')
    assert a.evaluate("root.lang") == lang
+   assert a.evaluate("""[...document.querySelectorAll('.wireItems strong,.wireItems small,.feature small,.feature time,.eyebrow')].filter(e=>e.offsetWidth).every(e=>
+     parseFloat(getComputedStyle(e).fontSize)>=14 && e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1)""")
+   assert a.evaluate("""[...document.querySelectorAll('.wireItems button')].filter(e=>e.offsetWidth).every(e=>
+     e.querySelector('strong').textContent===rawTitle(stories[+e.dataset.act.slice(4)].row) &&
+     getComputedStyle(e.querySelector('strong')).whiteSpace==='normal' && e.scrollHeight<=e.clientHeight+1)""")
+   assert a.evaluate("!playing && readingDelay('خبر')===10000 && readingDelay('خبر '.repeat(30))===14000 && readingDelay('word '.repeat(90))===22000")
    assert a.locator('.feature:visible').count()==5
    a.evaluate("Promise.all(Array.from(document.images,i=>i.decode()))")
    a.locator('[data-act=next]').press('Enter')
@@ -27,7 +33,7 @@ with sync_playwright() as p:
    for cat in ['agents','research','security','chips','all']:
     a.locator('[data-act=cat'+cat+']').press('Enter')
     assert a.locator('.sectionPhoto').count()==int(cat!='all')
-   a.click('.lens');a.fill('input[type=search]','GitHub')
+   a.click('.lens');a.fill('input[type=search]',a.evaluate('rawTitle(stories[0].row).slice(0,10)'))
    a.wait_for_selector('#matches button');a.keyboard.press('Escape')
    a.click('.drawer');a.wait_for_selector('aside.open');a.keyboard.press('Escape')
    a.click('[data-act=theme]');a.reload();a.wait_for_selector('#hero h2')
@@ -40,7 +46,7 @@ with sync_playwright() as p:
  a=b.new_page()
  a.set_default_timeout(10000)
  a.goto(base);a.wait_for_selector('#hero h2')
- a.wait_for_function('slide===1',timeout=14500)
+ a.wait_for_function('slide===1',timeout=25500)
  a.click('[data-act=ticker]')
  assert a.evaluate("!playing")
  a.reload();a.wait_for_selector('#hero h2')

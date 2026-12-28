@@ -40,3 +40,11 @@ For each change to code, configuration, content or design, update CHANGELOG.md i
 Use the Riyadh date, explain what changed, list affected paths and verification, and distinguish
 remaining work from delivered changes. Routine automated feed snapshots retain their own Git history.
 Never include credentials or private logs.
+
+## Magazine reading checks · 2026-12-28
+The owner authorized full ticker lines, legible source metadata and adaptive reading time on
+the v9 home page. Keep the existing mark, ticker, source policy and article routes intact.
+Use Impeccable to review the reading task before proposing visual changes. Run
+`npm ci --prefix tools/impeccable --ignore-scripts` and `node tools/impeccable/check.cjs`.
+Review new findings individually. Do not relax the baseline or change the identity automatically.
+Check Arabic and English at 320, 390, 1024 and 1440 px, reduced motion, pause and keyboard access.

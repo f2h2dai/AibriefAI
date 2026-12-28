@@ -21,7 +21,7 @@ function drawWire(){
  const order=stories.map((_,i)=>i).sort((a,b)=>Number(/[ء-ي]/.test(stories[b][5][en])===!en)-Number(/[ء-ي]/.test(stories[a][5][en])===!en)||stories[b][1].localeCompare(stories[a][1]))
  $('.wireItems').innerHTML=[0,1,2].slice(0,stories.length).map(j=>{
  const i=order[(offset+j)%order.length], [s,d,,,,title]=stories[i]
- return `<button data-act="read${i}"><i></i><span><strong dir="auto">${title[en]}</strong><small><bdi>${s}</bdi> · ${date(d)}</small></span></button>`
+ return `<button data-act="read${i}"><i></i><span><strong dir="auto">${stories[i].full||title[en]}</strong><small><bdi>${s}</bdi> · ${date(d)}</small></span></button>`
  }).join('')
 }
 function briefLine(i){return stories[i][6][en]||label(stories[i][3])}
@@ -33,16 +33,35 @@ function advanceBrief(){
 }
 function startWire(){
  if(!$('[data-act=ticker]'))return
- clearInterval(timer)
+ clearTimeout(timer)
  const control=$('[data-act=ticker]')
  control.innerHTML=icon(playing?'pause':'play')
  control.title=playing?t('إيقاف العرض التلقائي','Pause autoplay'):t('تشغيل العرض التلقائي','Start autoplay')
  control.setAttribute('aria-label',control.title)
- if(playing&&stories.length>1)timer=setInterval(()=>{
- if(document.hidden||box.open||rail.classList.contains('open')||$('.wireItems').matches(':hover,:focus-within'))return
- offset=(offset+1)%stories.length;drawWire();advanceBrief()
- },10000)
+ scheduleBrief()
 }
+function readingDelay(text){
+ const words=(text.match(/\S+/gu)||[]).length
+ return Math.min(22000,Math.max(10000,2000+400*words))
+}
+function scheduleBrief(){
+ clearTimeout(timer)
+ if(!playing||stories.length<2||document.hidden)return
+ const lead=Array.from(document.querySelectorAll('#hero h2,#hero .briefLine'),e=>e.textContent).join(' ')
+ const lines=Array.from(document.querySelectorAll('.wireItems strong')).filter(e=>e.offsetWidth)
+ const delay=Math.max(readingDelay(lead),...lines.map(e=>readingDelay(e.textContent)))
+ timer=setTimeout(()=>{
+  if(!playing)return
+  if(!box.open&&!rail.classList.contains('open')&&!$('.wireItems').matches(':hover,:focus-within')){
+   offset=(offset+1)%stories.length
+   drawWire()
+   advanceBrief()
+  }
+  scheduleBrief()
+ },delay)
+}
+document.addEventListener('visibilitychange',scheduleBrief)
+
 motion.addEventListener('change',()=>{if(motion.matches){playing=false;startWire()}})
 function editorialGrid(){
  const labels=['all','research','chips','agents','security']

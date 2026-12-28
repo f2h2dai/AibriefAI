@@ -46,12 +46,12 @@ page=location.hash.slice(1);if(!Object.hasOwn(names(),page))page='home'
 root.lang=t('ar','en');root.dir=t('rtl','ltr');root.classList.toggle('dark',dark)
 document.title=label(page)+' | '+t('إحاطة','AibriefAI')
 $('header').innerHTML=masthead()
-drawWire();startWire()
+drawWire()
 rail.innerHTML=btn('menu',t('القائمة','Menu'),'menu')+'<nav>'+['home','news','topics','timeline','research','security','saved','about','system'].map(k=>`<a href="${route(k)}" aria-label="${label(k)}" title="${label(k)}" ${k===page?'aria-current="page"':''}>${icon(k)}<span>${label(k)}</span><span class="navCount" data-count="${k}">${navCount(k)}</span></a>`).join('')+'</nav>'
 expand(false)
 $('main').innerHTML=page==='home'?editorialGrid():['releases','trending'].includes(page)?collection():`<div class="heading"><h1>${page==='home'?t('مختارات التقنية','Tech highlights'):label(page)}</h1><div class="filters"></div></div><div id="cards"></div>`
 if(Object.hasOwn(covers,page)) $(".heading").outerHTML=sectionCover(page,'h1')
-feed()
+feed();startWire()
 if(stale)$('main').insertAdjacentHTML('afterbegin',`<div class="stale" role="status">${t('بعض المصادر متأخرة أو غير متاحة','Some feeds are delayed or unavailable')} <button data-act="retry">${t('إعادة التحميل','Retry')}</button></div>`)
 
 }
@@ -129,10 +129,10 @@ if(a==='larger'||a==='smaller')scaleText(a==='larger'?2:-2)
 if(a==='retry'){signature='';refresh()}
 if(a.startsWith('save')){toggleMark(i);if(page==='releases'||page==='trending')render();else feed();if(box.open)read(i)}
 if(a.startsWith('cat')){filter=a.slice(3);feed();$('[aria-pressed=true][data-act]')?.focus({preventScroll:true})}
-if(a==='prev'||a==='next'||a.startsWith('go')){slide=a.startsWith('go')?i:(slide+(a==='next'?1:stories.length-1))%stories.length;feed();$('#hero [data-act="'+a+'"]')?.focus({preventScroll:true})}
+if(a==='prev'||a==='next'||a.startsWith('go')){slide=a.startsWith('go')?i:(slide+(a==='next'?1:stories.length-1))%stories.length;feed();scheduleBrief();$('#hero [data-act="'+a+'"]')?.focus({preventScroll:true})}
 })
 box.addEventListener('click',e=>{if(e.target===box){let b=box.getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX>b.right||e.clientX<b.left)box.close()}})
-window.onhashchange=()=>{clearInterval(timer);box.close();filter='all';render();scrollTo(0,0)}
+window.onhashchange=()=>{clearTimeout(timer);box.close();filter='all';render();scrollTo(0,0)}
 document.onkeydown=e=>{if(e.key==='Escape'&&box.open){e.preventDefault();box.close();return}if(e.key==='Escape'&&rail.classList.contains('open')){expand(false);$('.drawer').focus()};if(stories.length&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}}
 let start
 document.addEventListener('touchstart',e=>start=e.target.closest('#hero')?e.touches[0].clientX:null,{passive:true})

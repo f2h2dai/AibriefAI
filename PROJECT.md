@@ -165,3 +165,19 @@ Production uses the existing eligible feed and source links. Rotate the lead eve
 ## 2026-12-27 · Production magazine
 The three landing files share the magazine shell. Source design 007922a2a472127237c7e5dc8e2c8b7d617a2e56. The home page reuses the command center feed validation, cache and evidence policy. Article URLs identify bookmarks. Production system, timeline, and about links go to their existing routes. The previous reader is available at /reader.html. Legacy topic and digest query links select that reader. The magazine uses the production assets under /assets/briefing and /assets/fq. No demo stories or preview credentials are needed.
 Run node tests/magazine.cjs and node tests/test_evidence_ui.cjs from the repository root. Serve web and set TEST_URL and CHROME_PATH for python tests/magazine-browser.py. The browser test expects the December feed mix with GitHub and five or more records.
+
+## 2026-12-28 · Design review
+Run from the repository root with Node 22. The site has no runtime dependency on Impeccable.
+
+```sh
+npm ci --prefix tools/impeccable --ignore-scripts
+node tools/impeccable/check.cjs install
+node tools/impeccable/check.cjs all
+node tools/impeccable/check.cjs
+```
+
+The optional install command downloads the upstream Codex project bundle without hooks.
+The detector is locked separately to 4.13.21. The full site report is informational.
+The magazine check fails on new rule types, count increases per rule or scanner failure.
+Counts do not identify substitutions within a rule. Inspect the output during review.
+The browser suite needs a published multi-story snapshot and Chrome.

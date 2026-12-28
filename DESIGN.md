@@ -1260,3 +1260,10 @@ KEEP the production navigation, skyline logo, ticker, topics, list, source links
 
 ## 2026-12-27 · Magazine home, version 9
 The owner selected the ninth edition of the preview (007922a2) for the home page after comparing it to PR 23. KEEP the skyline mark, ticker, language, theme and production evidence gate. REPLACE the PR 23 homepage with the magazine spread, two side stories, illustrated summaries, covers and reader font controls. REFINE the preview for dynamic sources, undated items, variable story counts and durable bookmarks. REMOVE sample articles and simulated status. Preserve the topic reader at /reader.html and existing query links.
+
+## 2026-12-28 · Magazine reading
+KEEP the v9 brand, editorial photographs, evidence labels, topic reader, language and pause controls.
+REFINE the ticker so the entire escaped headline wraps inside its column. Keep source and date
+text at 14 CSS pixels or larger. REPLACE fixed timing with a reading estimate based on the longer
+of the lead with summary and each visible headline. Allow 2 seconds plus 400 ms per word, bounded
+to 10–22 seconds. This is a starting estimate pending reader feedback. Preserve reduced motion.
