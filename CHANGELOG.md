@@ -2,6 +2,10 @@
 
 تُسجّل التواريخ بتوقيت الرياض. يحتفظ سجل Git بتحديثات البيانات الدورية.
 
+## 2026-12-28 · حدود فحص المجلة
+
+ربط .github/workflows/impeccable.yml بحدود agent_quality_gates في config/agent_limits.yaml وإجراء التحقق قبل الفحص. أضيفت مصطلحات معرّفات الأجهزة إلى aibrief/world.py وaibrief/breaking_monitor.py. نجح فحص الحدود واختبار الرصد محليًا.
+
 ## 2026-12-28 · وصف البطاقات ورصد خصوصية التطبيقات
 
 - إضافة شرح ومعرّف للبطاقات وتدوير الصور في web/assets/magazine وربطها بملفات web/index.html وbrief.html وlanding-template.html وreader.html وweb/assets/command-center.js. يميّز العرض بين النص المتاح والسياق والعنوان المنفرد.

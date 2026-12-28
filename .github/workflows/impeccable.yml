@@ -7,6 +7,8 @@ on:
     paths: ['web/assets/magazine/**', 'web/*.html', 'tools/impeccable/**', 'tests/magazine*', 'DESIGN.md', '.github/workflows/impeccable.yml']
 permissions:
   contents: read
+env:
+  AGENT_LIMIT_ID: agent_quality_gates
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python3 scripts/check_agent_limits.py --agent "$AGENT_LIMIT_ID" --all-workflows
       - uses: actions/setup-node@v4
         with:
           node-version: 22
