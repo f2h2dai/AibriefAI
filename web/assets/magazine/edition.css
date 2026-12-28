@@ -284,3 +284,8 @@ html .wireItems strong[dir=auto]{text-align:inherit}
 .glance small{display:block;color:var(--gold)}
 .reader .actions a{overflow-wrap:anywhere;min-width:0}
 .reader details{padding:12px;margin-top:12px}
+
+.story .deck,.assetId{display:block;overflow-wrap:anywhere;color:var(--muted);line-height:1.75;margin-block-start:.45rem}
+.story .deck{font-size:1rem;font-weight:400;text-align:start}
+.assetId{font-size:.9rem;font-weight:500;text-align:left;unicode-bidi:isolate}
+.story strong,.story small{white-space:normal;overflow-wrap:anywhere}

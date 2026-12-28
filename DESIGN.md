@@ -1267,3 +1267,9 @@ REFINE the ticker so the entire escaped headline wraps inside its column. Keep s
 text at 14 CSS pixels or larger. REPLACE fixed timing with a reading estimate based on the longer
 of the lead with summary and each visible headline. Allow 2 seconds plus 400 ms per word, bounded
 to 10–22 seconds. This is a starting estimate pending reader feedback. Preserve reduced motion.
+
+## 2026-12-28 · Reading beyond identifiers
+KEEP the layout, evidence gate and original URLs. REFINE cards, reader and ticker titles.
+Show purpose and source text before repository identifiers. Distinguish headline interpretation
+and background from reports. Retain unknowns when no abstract is supplied. Do not infer benchmarks
+or tested compatibility from model tags. Preserve access to the full identifier and source.

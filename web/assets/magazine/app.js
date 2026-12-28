@@ -60,7 +60,8 @@ if(!$('#hero'))return
 const [source,d,url,c,img,title,sub]=stories[slide]
 $('#hero').innerHTML=`<img class="cover" alt="" src="/assets/briefing/${photo(img)}.webp"><div class="copy"><div class="eyebrow"><bdi>${source}</bdi> <b>·</b> ${date(d)} · ${statusFor(slide)}</div><h2 dir="auto">${title[en]}</h2><p dir="auto" class="briefLine">${briefLine(slide)}</p><div class="actions"><button data-act="read${slide}">${t('اقرأ الخبر','Read story')}</button>${mark(slide)}</div></div><div class="controls" dir="ltr">${btn('left',t('السابق','Previous'),'prev')}${stories.map((_,i)=>i).slice(Math.max(0,Math.min(slide-2,stories.length-5)),Math.max(5,slide+3)).map(i=>`<button aria-label="${i+1}" data-act="go${i}" class="dot ${slide===i?'active':''}"></button>`).join('')}${btn('right',t('التالي','Next'),'next')}</div>`
 }
-function card(i){const [s,d,u,c,img,title]=stories[i];return `<article><button class="story" data-act="read${i}"><img loading="lazy" alt="" src="/assets/briefing/${photo(img)}.webp"><small><bdi>${s}</bdi> · <time>${date(d)}</time></small><strong dir="auto">${title[en]}</strong></button>${mark(i)}</article>`}
+function identifier(i){return stories[i].identifier?`<bdi class="assetId" dir="ltr">${stories[i].identifier}</bdi>`:''}
+function card(i){const [s,d,u,c,img,title]=stories[i];return `<article><button class="story" data-act="read${i}"><img loading="lazy" alt="" src="/assets/briefing/${photo(img)}.webp"><small><bdi>${s}</bdi> · <time>${date(d)}</time></small><strong dir="auto">${title[en]}</strong><span class="deck" dir="auto">${briefLine(i)}</span>${identifier(i)}</button>${mark(i)}</article>`}
 function feed(){
 const counter=$('[data-count="saved"]')
 if(counter)counter.textContent=saved.length
@@ -102,11 +103,11 @@ function citations(i){
   const url=policy.url(ref.original_url)
   if(!url||urls.has(url))continue
   urls.add(url)
-  entries.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname)}</a>`)
+  entries.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname==='x.com'&&/^https:\/\/x\.com\/\w+\/status\//i.test(ref.original_url)?'@'+new URL(ref.original_url).pathname.split('/')[1]:new URL(url).hostname)}</a>`)
  }
  return entries.length?`<details><summary>${t('روابط الأدلة','Evidence links')} (${entries.length})</summary>${entries.join(' · ')}</details>`:''
 }
-function read(i){let [s,d,u,c,img,title,sub,body]=stories[i];openBox(`<img class="detail" src="/assets/briefing/${photo(img)}.webp" alt=""><div class="body reader"><div class="typebar"><small>${label(c)} · ${date(d)}</small><button data-act="smaller" aria-label="${t('تصغير الخط','Smaller text')}" dir="ltr">A−</button><button data-act="larger" aria-label="${t('تكبير الخط','Larger text')}" dir="ltr">A+</button></div><h2 dir="auto">${stories[i].full}</h2><p dir="auto">${sub[en]?body[en]:''}</p><small>${statusFor(i)}</small>${citations(i)}<small class="credit">${t("صورة توضيحية مولّدة","AI-generated illustration")}</small><div class="actions"><a href="${u}" target="_blank" rel="noopener noreferrer">${t('المصدر','Source')} · ${s}</a>${mark(i)}</div><button class="continue" data-act="nextStory${(i+1)%stories.length}"><small>${t('الخبر التالي','Next story')}</small><strong>${stories[(i+1)%stories.length][5][en]}</strong></button></div>`)
+function read(i){let [s,d,u,c,img,title,sub,body]=stories[i];openBox(`<img class="detail" src="/assets/briefing/${photo(img)}.webp" alt=""><div class="body reader"><div class="typebar"><small>${label(c)} · ${date(d)}</small><button data-act="smaller" aria-label="${t('تصغير الخط','Smaller text')}" dir="ltr">A−</button><button data-act="larger" aria-label="${t('تكبير الخط','Larger text')}" dir="ltr">A+</button></div><h2 dir="auto">${stories[i].full}</h2>${identifier(i)}<p dir="auto">${sub[en]?body[en]:''}</p><small>${statusFor(i)}</small>${citations(i)}<small class="credit">${t("صورة توضيحية مولّدة","AI-generated illustration")}</small><div class="actions"><a href="${u}" target="_blank" rel="noopener noreferrer">${t('المصدر','Source')} · ${s}</a>${mark(i)}</div><button class="continue" data-act="nextStory${(i+1)%stories.length}"><small>${t('الخبر التالي','Next story')}</small><strong>${stories[(i+1)%stories.length][5][en]}</strong></button></div>`)
  scaleText(0)
  box.querySelector('.close').focus({preventScroll:true})
 }

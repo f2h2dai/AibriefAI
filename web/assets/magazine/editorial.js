@@ -79,7 +79,7 @@ function magazineStory(i){
  <img src="/assets/briefing/${photo(img)}.webp" alt="" loading="lazy" width="360" height="234">
  <span><small>${label(category)}</small><strong dir="auto">${title[en]}</strong>
  ${summary[en]?`<span class="briefLine" dir="auto">${briefLine(i)}</span>`:''}
- <small><bdi>${source}</bdi> · <time>${date(d)}</time> · ${statusFor(i)}</small></span></button></article>`
+ ${identifier(i)}<small><bdi>${source}</bdi> · <time>${date(d)}</time> · ${statusFor(i)}</small></span></button></article>`
 }
 function collection(){
  const items=stories.map((_,i)=>i).filter(i=>view.matches(stories[i].row,'',page==='releases'?'AIReleases':'AITrending'))

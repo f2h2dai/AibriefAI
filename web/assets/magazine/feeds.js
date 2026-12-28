@@ -21,21 +21,15 @@ function convertRow(s){
  const when=Date.parse(view.eventTime(s))
  const [group,image]=classify(s)
  const src=/^https?:/.test(plain(s.source))?new URL(url).hostname:plain(s.source)||new URL(url).hostname
- const body=plain(s.content)
- let ar=plain(s.x100?.summary_ar||s.brief_ar).replace(/^(?:العنوان|ملخص قائم على القواعد):\s*/,'')
- if(ar.startsWith(name))ar=ar.slice(name.length).trim()
- ar=ar.replace(/^(?:ملخص|المحتوى|الملخص):\s*/,'').trim()
- const summaries=[ar,plain(s.brief_en)].map(v=>v||([body,plain(s.reason)].find(x=>x&&x!==src&&x!==name))||'')
- for(const [j,v] of summaries.entries()){
-  if(v.startsWith(name)||v===src||/^https?:/i.test(v)||v===name.split(' - ')[0])summaries[j]=''
- }
+ const copy=[false,true].map(lang=>IhataCopy.describe(s,lang))
  const row=[esc(clip(src,58)),Number.isFinite(when)?new Date(when).toISOString():'',esc(url),group,image,
-  [esc(clip(name,120)),esc(clip(name,120))],summaries.map(v=>esc(clip(v,136))),
-  summaries.map(v=>esc(v||name))]
+  copy.map(v=>esc(clip(v.title,120))),copy.map(v=>esc(clip(v.body,210))),copy.map(v=>esc(v.body))]
+ row.headings=copy.map(v=>esc(v.title))
+ row.identifier=esc(copy[0].identifier)
  row.row=s
  row.key=url
  row.full=esc(name)
- row.search=normalize(view.corpus(s))
+ row.search=normalize([view.corpus(s),...copy.map(v=>v.title+' '+v.body)].join(' '))
  row.picture=image
  return row
 }
@@ -48,10 +42,11 @@ function byLanguage(){
  function rank(r){
   const localized=/[ء-ي]/.test(r[5][en]+' '+r[6][en])===!en
   const tech=/AI|LLM|Arabic|Quantum|Signal|Messaging|E2EE/.test(r.row.topic)
-  return (localized?8:0)+(Date.parse(r[1])>=recent?4:0)+(tech?2:0)+(r[6][en]?1:0)
+  const priority=r.row.topic==='AIIssues'&&Date.parse(r[1])>=recent&&/Umber Finch|device check|telemetry|fingerprinting|فحص الجهاز|بصمة الجهاز/i.test(view.corpus(r.row))
+  return (priority?32:0)+(localized?8:0)+(Date.parse(r[1])>=recent?4:0)+(tech?2:0)+(r[6][en]?1:0)
  }
  stories.sort((a,b)=>rank(b)-rank(a)||b.row.score-a.row.score||b[1].localeCompare(a[1]))
- for(const r of stories)r[4]=r.picture
+ for(const r of stories){r[4]=r.picture;r.full=r.headings[en]}
  const used=new Set()
  const options={agents:['story3','story0','robotics','story2'],research:['story0','story2','robotics','story3'],security:['story1','story3','story0'],network:['story1','story0'],chips:['wafer','story2'],infra:['story0','story2']}
  for(let i=0;i<Math.min(stories.length,5);i++){
@@ -60,6 +55,10 @@ function byLanguage(){
   const r=stories[i]
   r[4]=[r.picture,...options[r[3]]].find(x=>!used.has(x))||r.picture
   used.add(r[4])
+ }
+ for(let i=5;i<stories.length;i++){
+  const r=stories[i],recentPhotos=stories.slice(i-2,i).map(v=>v[4])
+  r[4]=[r.picture,...options[r[3]],'story0','story1','story2','story3'].find(v=>!recentPhotos.includes(v))
  }
 }
 function bookmarks(){

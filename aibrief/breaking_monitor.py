@@ -70,6 +70,7 @@ DEFAULT_AI_INTEL_NEWS_QUERIES = [
     '"geospatial intelligence" AI "Middle East"',
 ]
 DEFAULT_X_QUERY_FAMILIES = [
+    '(from:LuminaBench OR Claude OR Anthropic OR ChatGPT OR Gemini OR Copilot OR "AI agent") (telemetry OR privacy OR fingerprinting OR "device check" OR "encrypted scanner" OR spyware OR "data collection") -filter:retweets',
     '(outage OR "service disruption" OR degraded OR unavailable) (cloud OR network OR telecom OR DNS OR routing)',
     '("ground stop" OR "system outage" OR cancellations OR delays) (FAA OR airline OR airport OR aviation)',
     '"Grok Gov" OR "Grok Gov Model" OR "Project Maven" OR "Pentagon AI" OR "DoD AI"',

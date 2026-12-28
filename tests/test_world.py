@@ -226,3 +226,14 @@ class ArabicWatch(unittest.TestCase):
                      siblings=[{'rfilename':'adapter_model.safetensors'}])[0]
         self.assertEqual(adapter['topic'],'ArabicLocal')
         self.assertIn('Adapter',adapter['content'])
+
+class DevicePrivacy(unittest.TestCase):
+    def test_device_privacy(self):
+        from aibrief.breaking_monitor import x_search_queries, is_x_intel_candidate
+        from urllib.parse import unquote_plus
+        for title in ['Claude Desktop hidden device check', 'ChatGPT desktop telemetry', 'Gemini device fingerprinting', 'فحص الجهاز في تطبيق كلود']:
+            self.assertEqual(classify(title),'AIIssues')
+        self.assertNotEqual(classify('New hardware scanner for documents'),'AIIssues')
+        self.assertIn('from:LuminaBench',' '.join(x_search_queries({})))
+        self.assertIn('fingerprinting',' '.join(unquote_plus(url) for _,url in feeds()))
+        self.assertTrue(is_x_intel_candidate(dict(source='x',title='Anthropic hidden encrypted scanner in Claude Desktop Umber Finch',url='https://x.com/LuminaBench/status/2137338478006243753'),{}))

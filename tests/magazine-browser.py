@@ -16,7 +16,7 @@ with sync_playwright() as p:
    assert a.evaluate("""[...document.querySelectorAll('.wireItems strong,.wireItems small,.feature small,.feature time,.eyebrow')].filter(e=>e.offsetWidth).every(e=>
      parseFloat(getComputedStyle(e).fontSize)>=14 && e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1)""")
    assert a.evaluate("""[...document.querySelectorAll('.wireItems button')].filter(e=>e.offsetWidth).every(e=>
-     e.querySelector('strong').textContent===rawTitle(stories[+e.dataset.act.slice(4)].row) &&
+     e.querySelector('strong').textContent===IhataCopy.describe(stories[+e.dataset.act.slice(4)].row,en).title &&
      getComputedStyle(e.querySelector('strong')).whiteSpace==='normal' && e.scrollHeight<=e.clientHeight+1)""")
    assert a.evaluate("!playing && readingDelay('خبر')===10000 && readingDelay('خبر '.repeat(30))===14000 && readingDelay('word '.repeat(90))===22000")
    assert a.locator('.feature:visible').count()==5
@@ -28,7 +28,7 @@ with sync_playwright() as p:
    a.locator('[data-act=next]').press('Enter')
    assert a.evaluate('slide===1')
    a.locator('#headlines button').first.click()
-   assert a.evaluate("document.querySelector('dialog h2').textContent === rawTitle(stories[Number(document.querySelector('#headlines button').dataset.act.slice(4))].row)")
+   assert a.evaluate("document.querySelector('dialog h2').textContent === IhataCopy.describe(stories[Number(document.querySelector('#headlines button').dataset.act.slice(4))].row,en).title")
    a.click('[data-act=larger]')
    assert a.evaluate("readingSize===21")
    a.click('dialog .mark')
@@ -45,6 +45,10 @@ with sync_playwright() as p:
    for route in ['trending','releases','research','security','saved','news','home']:
     a.evaluate("location.hash='"+route+"'")
     a.wait_for_function("page==='"+route+"'")
+    if route in ('news','releases','trending','research','security'):
+     assert a.evaluate("""[...document.querySelectorAll('.story')].every(b=>
+       b.querySelector('strong').textContent.trim() && b.querySelector('.deck').textContent.trim() &&
+       b.scrollWidth<=b.clientWidth+1)"""),(lang,w,route)
    assert not errors,errors
    print('passed',lang,w,flush=True);a.close()
  a=b.new_page()

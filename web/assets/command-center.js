@@ -94,11 +94,12 @@
   function validate(value,key){
     const rows=Array.isArray(value)?value:value?.[key];
     if(!Array.isArray(rows))return null;
-    const usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
+    let usable=rows.filter(s=>s && (s.source!=='Signal Status'||Date.now()-Date.parse(eventTime(s))<3600000) && !s.duplicate_of && s.source!=='fallback' &&
       [s.title,s.text,s.content,s.reason].some(x=>typeof x==='string'&&x.trim()) &&
       originalLink(s) &&
       (!s.evidence||Array.isArray(s.evidence)&&s.evidence.every(e=>e&&typeof e==='object')));
     if(!usable.length&&rows.length)return null;
+    if(key==='stories' && root.IhataCopy)usable=root.IhataCopy.include(usable,Date.now());
     if(key==='stories' && Array.isArray(value.trending_urls)){
       const hot=new Set(value.trending_urls);
       usable.forEach(s=>s.trending=hot.has(s.url));
@@ -155,7 +156,8 @@
   };
   const original = new Map([...document.querySelectorAll('[data-i18n]')].map(e=>[e,e.innerHTML]));
   const source = s => ({github:'GitHub',arxiv:'arXiv',hackernews:'HN',twitter:'X',x:'X',birdclaw:'X','google-news':'News'}[s.source]||s.source||'Source');
-  const title = s => s.source==='Signal Status'&&state.language==='en'?'Signal · Service status':s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+topicName(s.x100.topic) : s.title || s.text || t('Source update','تحديث المصدر');
+  const editorialText=s=>root.IhataCopy && !s.x100 && s.source!=='Signal Status' && (s.world||s.source==='github') ? root.IhataCopy.describe(s,state.language==='en') : null;
+  const title = s => editorialText(s)?.title || (s.source==='Signal Status'&&state.language==='en'?'Signal · Service status':s.x100 && state.language==='ar' ? 'بحسب @'+s.x100.author+' · '+topicName(s.x100.topic) : s.title || s.text || t('Source update','تحديث المصدر'));
   function modelSummary(s){
     const tags=String(s.content).split(' ');
     const licence=tags.find(x=>x.startsWith('license:'))?.slice(8);
@@ -166,7 +168,7 @@
       tags.includes('Eval-tag')&&t('Evaluation tag from publisher','وسم تقييم من الناشر'),
       t('Arabic quality and local execution untested','لم نختبر جودة العربية أو التشغيل المحلي')].filter(Boolean).join(' · ');
   }
-  const summary = s => s.source==='Hugging Face Models' ? modelSummary(s) : s.world && Object.hasOwn(worldTopics,s.topic) ? topicName(s.topic)+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'';
+  const summary = s => editorialText(s)?.body || (s.source==='Hugging Face Models' ? modelSummary(s) : s.world && Object.hasOwn(worldTopics,s.topic) ? topicName(s.topic)+' · '+t('Source report','بحسب المصدر') : s.x100 && state.language==='ar' ? s.x100.summary_ar : policy.status(s)==='unverified' ? (s.content||s.text||s.reason||s.brief_en||'') : (state.language==='ar'?s.brief_ar||s.brief_en:s.brief_en||s.brief_ar)||s.content||s.reason||'');
   const short = (value,n=200) => String(value||'').length>n?String(value).slice(0,n)+'…':String(value||'');
   const label = status => t(status, {unverified:'غير مؤكد',corroborated:'مدعوم بمصادر مستقلة',verified:'مؤكد'}[status]||status);
   const confidence = s => label(policy.status(s));

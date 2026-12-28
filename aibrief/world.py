@@ -54,6 +54,10 @@ def app_oversight(text):
     return bool((re.search(PLATFORM,text) and re.search(OVERSIGHT,text))
                 or (re.search(APP_CONTEXT,text) and re.search(LOCATION,text)))
 
+DEVICE_PRIVACY = (r'\b(?:telemetry|spyware|fingerprinting|(?:hardware|device|bios) (?:id|checks?|scans?|identifiers?)|'
+                  r'(?:hidden|encrypted) (?:scanner|check)|umber finch|keystroke counts?|account farms?|data collection)\b|'
+                  r'بصمة الجهاز|فحص (?:الأجهزة|الجهاز)|جمع بيانات|بيانات الجهاز|تتبع المستخدم|برمجيات تجسس')
+
 def classify(title):
     s=title.lower()
     if re.search(ARABIC,s):
@@ -73,6 +77,8 @@ def classify(title):
         return 'Critical'
     if re.search(EW,s):return 'EW'
     if re.search(KEYS,s) and re.search(INCIDENT,s):return 'CryptoIncidents'
+    if re.search(DEVICE_PRIVACY,s) and re.search(AI+r'|كلود|جيميني|كوبايلوت|أنثروبيك',s):
+        return 'AIIssues'
     if re.search(AGENT_DRIFT,s) and (
         (re.search(AI,s) and re.search(r'\bagents?\b|وكلاء|وكيل|\bmodel\b|نموذج',s))
         or ('goal drift' in s and 'internal model' in s)
@@ -133,6 +139,7 @@ def feeds():
         yield os, 'https://github.com/signalapp/Signal-'+os+'/releases.atom'
     for lang,country,queries in [
         ('en','US',[
+            '(Claude OR Anthropic OR ChatGPT OR Gemini OR Copilot OR "AI agent") (telemetry OR fingerprinting OR spyware OR "device check" OR "hidden scanner" OR "data collection")',
             '(Snapchat OR Instagram OR TikTok OR "private messages" OR "private chats") (police OR FBI OR "automated moderation" OR "AI moderation" OR "AI flagged" OR "AI scans" OR surveillance)',
             '(apps OR "Pokémon Go" OR "social media") ("location data" OR "location tracking" OR geofence OR "location-based ads") (privacy OR police OR surveillance OR "data brokers")',
             '("AI agents" OR "OpenAI agents" OR "internal model") ("goal drift" OR "own goals" OR "misalignment" OR "unauthorized access" OR "rogue agents" OR "group wedding")',
@@ -159,6 +166,7 @@ def feeds():
             '(attack OR strike OR sabotage OR cyberattack) ("power grid" OR refinery OR pipeline OR "water treatment" OR "critical infrastructure" OR "power plant" OR port)']),
         ('en','IN',['("banking services" OR "mobile banking" OR "payment system") (outage OR down OR disruption)']),
         ('ar','SA',[
+            '(كلود OR جيميني OR ChatGPT OR "الذكاء الاصطناعي") ("فحص الجهاز" OR "بصمة الجهاز" OR "جمع بيانات" OR "برمجيات تجسس")',
             '("سناب شات" OR سنابشات OR "رسائل خاصة" OR "محادثات خاصة") (الشرطة OR بلاغ OR مراقبة OR "الذكاء الاصطناعي")',
             '(تطبيقات OR تطبيق OR بوكيمون) ("بيانات الموقع" OR "تتبع الموقع") (الخصوصية OR مراقبة OR الشرطة)',
             '("وكلاء الذكاء الاصطناعي" OR "وكيل ذكاء اصطناعي") ("انحراف الأهداف" OR "تجاوز الصلاحيات" OR "عن السيطرة" OR "أهداف ذاتية")',
