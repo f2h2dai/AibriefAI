@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
 
 from aibrief.breaking_monitor import (is_x_intel_candidate, normalize_x_record,
                                       parse_source_timestamp, source_published_timestamp)
@@ -39,10 +41,12 @@ def clean(value, limit=160):
     return ' '.join(line.split()[:22])[:limit].strip()
 
 
-def excerpt(value):
+def excerpt(value, article=False):
     for line in str(value or '')[:10000].splitlines():
-        text = clean(line.strip(' #*'))
-        if len(text) >= 40 and not re.search(r'[\[\]{}|]|^[-!$>]', text):
+        if re.search(r'^(?:#|title:|image credit|published time|photo:|author:|copyright)|[│`]',line.strip(),re.I):
+            continue
+        text = clean(re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',line).replace('**','').strip(' #*'))
+        if len(text) >= (88 if article else 40) and not re.search(r'[\[\]{}|]|^[-!$>]', text):
             return text
     return ''
 
@@ -94,22 +98,54 @@ def enrich(task):
         stars = raw.get('stargazers_count')
         if type(stars) is int and stars>=0:
             info['stars'] = stars
-    quote = excerpt(item.get('text'))
+    quote = excerpt(item.get('text'),channel=='web')
     if quote:
         info['excerpt'] = quote
     return info
+
+
+def public_feed(channel, now):
+    if channel=='twitter':
+        since = int((now-timedelta(hours=48)).timestamp())
+        endpoint = 'https://hn.algolia.com/api/v1/search_by_date?tags=story&query=x.com&restrictSearchableAttributes=url&hitsPerPage=100&numericFilters=created_at_i%3E'+str(since)
+        try:
+            with urlopen(endpoint,timeout=8) as response:
+                hits = json.loads(response.read(1000000))['hits']
+            return [dict(title=h.get('title'),url=str(h.get('url')).split('?')[0]) for h in hits
+                    if isinstance(h,dict) and AI.search(str(h.get('title')))][:10]
+        except (ValueError,KeyError,OSError,TypeError):
+            return []
+    urls = (['https://www.reddit.com/r/LocalLLaMA/new/.rss'] if channel=='reddit' else
+            ['https://www.youtube.com/feeds/videos.xml?channel_id='+key for key in
+             ('UCP7jMXSY2xbc3KCAE0MHQ-A','UCXZCJLdBC09xxGZ6gcdrc6A')])
+    out = []
+    for url in urls:
+        try:
+            req = Request(url,headers={'User-Agent':'AibriefAI/1.0 (+https://aibriefai.onrender.com/)'})
+            with urlopen(req,timeout=8) as response:
+                root = ET.fromstring(response.read(750000))
+            for entry in root.findall('{*}entry')[:12]:
+                link = entry.find('{*}link')
+                if link is not None:
+                    out.append(dict(url=link.get('href'),title=entry.findtext('{*}title'),
+                                    published_at=entry.findtext('{*}published'),
+                                    text=entry.findtext('.//{*}description')))
+        except (OSError,ET.ParseError,ValueError):
+            continue
+    return out
 
 
 def discover(channel, now):
     flags = [] if channel=='youtube' else ['--backend','public-web']
     items = call(channel,'search',QUERIES[channel],'--limit','6',*flags)
     stories = {}
-    for item in items:
+    fallback = public_feed(channel,now)
+    for item in items+fallback:
         match = re.fullmatch(POSTS[channel],str(item.get('url')), re.ASCII)
         if not match:
             continue
         url = BASE[channel]+match[1]
-        if channel=='youtube':
+        if channel=='youtube' and not item.get('published_at'):
             details = call(channel,'read',url)
             if not details:
                 continue
@@ -126,6 +162,14 @@ def discover(channel, now):
             date = parse_source_timestamp(item.get('published_at'))
         if not date or not now-timedelta(hours=48)<=date<=now or not AI.search(title):
             continue
+        if channel=='twitter' and item in fallback:
+            # Index titles are discovery hints only. Require the original public post.
+            original = call('web','read',url)
+            if not original:
+                continue
+            title = content = excerpt(original[0].get('text'))
+            if not title or not AI.search(title):
+                continue
         if channel=='youtube':
             subs = call(channel,'subtitle',url,'--lang','ar,en')
             if subs:
@@ -135,7 +179,9 @@ def discover(channel, now):
         stories[url] = dict(title=title,url=url,source=SOURCES[channel],world=True,
                             content=content or title,sourcePublishedAt=date.isoformat(),
                             status='unverified',topic='AINews',score=35)
-    return len(items),list(stories.values())
+        if len(stories)>=4:
+            break
+    return len(items)+len(fallback),list(stories.values())
 
 
 def collect(rows, old, now):
