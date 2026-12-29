@@ -93,7 +93,7 @@ async function refresh(){
    stale=true
    if(!stories.length){$('main').innerHTML=emptyState();return}
   }
-  const version=String(stale)+JSON.stringify(feeds.map(f=>[f?.stamp,f?.saved,f?.rows.length]))
+  const version=String(stale)+JSON.stringify(feeds.map(f=>[f?.stamp,f?.reachStamp,f?.saved,f?.rows.length]))
   if(signature===version&&stories.length)return
   signature=version
   const previous=stories[slide]?.key

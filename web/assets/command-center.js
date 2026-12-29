@@ -106,10 +106,41 @@
     const failures=Array.isArray(value.events)?value.events.filter(e=>e?.agent==='XInfluencerAgent'&&e.message==='X100 batch unavailable.').length:0;
     return {rows:usable.filter(policy.inScope),x100:value.x100?{...value.x100,failed:value.x100.batches?.failed??value.x100.failed??failures}:null,stamp:value.generated_at||value.updated_at||null};
   }
+  let reachRequest;
+  function reachSnapshot(){
+    if(!reachRequest){
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),2500);
+      reachRequest=fetch('/data/reach.json',{cache:'no-store',signal:controller.signal})
+        .then(r=>r.ok?r.json():null).catch(()=>null)
+        .finally(()=>{clearTimeout(timeout);reachRequest=null});
+    }
+    return reachRequest;
+  }
   async function readFeed(path,key,slot=key){
-    const data=await readSnapshot(path,key,slot);
-    if(!data||key!=='stories'||!root.IhataCopy)return data;
-    return {...data,rows:root.IhataCopy.include(data.rows,Date.now()).filter(policy.inScope)};
+    const [data,extra]=await Promise.all([readSnapshot(path,key,slot),
+      slot==='signals'||slot==='stories'?reachSnapshot():null]);
+    if(!data)return data;
+    const now=Date.now();
+    const recent=value=>Date.parse(value)<=now&&now-Date.parse(value)<=48*3600000;
+    let rows=data.rows;
+    if(key==='stories'&&root.IhataCopy)rows=root.IhataCopy.include(rows,now);
+    const stamp=recent(extra?.generated_at)?extra.generated_at:null;
+    if(stamp){
+      if(key==='stories'&&Array.isArray(extra.stories)){
+        const incoming=extra.stories.filter(s=>s?.world===true&&s.status==='unverified'&&
+          s.topic==='AINews'&&recent(s.sourcePublishedAt)&&typeof s.title==='string'&&
+          /^https:\/\/(?:x\.com\/\w+\/status\/\d+|www\.reddit\.com\/r\/\w+\/comments\/\w+|www\.youtube\.com\/watch\?v=[\w-]{11})$/.test(s.url));
+        rows=rows.concat(incoming.map(({url,title,source,content,sourcePublishedAt})=>({
+          url,title,source,content,sourcePublishedAt,score:35,world:true,status:'unverified',topic:'AINews'
+        })));
+      }
+      rows=rows.map(s=>{
+        const reach=extra.enrichments?.[s.url];
+        return recent(reach?.observed)&&policy.inScope({...s,reach})?{...s,reach}:s;
+      });
+    }
+    return {...data,reachStamp:stamp,rows:rows.filter(policy.inScope)};
   }
   async function readSnapshot(path,key,slot){
     const id='aibrief:public:v1:'+slot;

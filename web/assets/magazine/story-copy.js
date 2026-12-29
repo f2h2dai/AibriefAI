@@ -76,7 +76,7 @@
   const src=clean(s.source)
   const name=id.split('/').pop()
   let title=en&&s.title_en?clean(s.title_en):id
-  const details=[en?s.brief_en:s.x100?.summary_ar||s.brief_ar,s.description,s.content,s.text,s.reason]
+  const details=[en?s.brief_en:s.x100?.summary_ar||s.brief_ar,s.description,s.content,s.text,s.reason,s.reach?.excerpt]
    .map(clean).map(v=>v.replace(/^(?:العنوان|ملخص قائم على القواعد|موجز استخباري|يجز استخباري|إيجاز استخباري مفتوح المصدر|تحليل مستودع المشروع|OSINT Brief|Summary|ملخص|المحتوى|الملخص)\s*:\s*/i,''))
    .map(v=>v.startsWith(id)?v.slice(id.length).replace(/^[-–—: ·]+/,''):v)
    .filter(v=>v&&v!==src&&v!==id.split(' - ')[0]&&!/^https?:/i.test(v))
@@ -111,6 +111,8 @@
     [/agent security/i,'أمن وكلاء الذكاء الاصطناعي','AI agent security']
    ].find(([pattern])=>pattern.test(clean(s.content)))
    title=(task?task[en?2:1]:pick('مستودع برمجي','Code repository'))+' · '+name
+   const meta=[clean(s.reach?.language),clean(s.reach?.license),Number.isSafeInteger(s.reach?.stars)?s.reach.stars+pick(' نجمة',' stars'):''].filter(Boolean)
+   if(meta.length)body=[body,meta.join(' · ')].filter(Boolean).join(' — ')
    if(!body)body=pick('نشر '+id.split('/')[0]+' المستودع دون وصف لوظيفته في بيانات المصدر.',id.split('/')[0]+' provided no project description in this feed.')
   }
   if(!body){

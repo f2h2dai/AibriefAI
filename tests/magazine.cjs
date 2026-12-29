@@ -31,3 +31,7 @@ const grouped=include([{title:'Claude Desktop hidden device check',topic:'AIIssu
 assert.equal(grouped.length,4)
 assert.equal(grouped[0].evidence.at(-1).publisher,'Example')
 assert.equal(include(rows,stamp+32*86400000).filter(x=>x.url===rows[0].url).length,0)
+const enriched={source:'GitHub',title:'org/tool',url:'https://github.com/org/tool',reach:{language:'Python',license:'MIT',stars:0,excerpt:'Offline document extraction for local applications.'}}
+assert.match(describe(enriched,false).body,/Offline.*Python.*MIT.*0 نجمة/)
+assert.match(describe({...enriched,brief_ar:'ملخص المشروع'},false).body,/^ملخص المشروع/)
+assert.equal(describe({title:'News',content:'News',reach:{excerpt:'More details'}},true).body,'More details')

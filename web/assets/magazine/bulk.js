@@ -87,6 +87,11 @@ const bulk=(()=>{
   const s=c.row.row
   const info=IhataCopy.describe(s,en)
   const fields=[[t('المصدر','Source'),c.row[0]],[t('التاريخ','Date'),date(c.row[1])],[t('التحقق','Evidence'),statusFor(c.i)]]
+  if(s.reach&&s.url?.startsWith('https://github.com/')){
+   for(const [key,label] of [['language',t('لغة البرمجة','Language')],['license',t('الترخيص','License')],['stars',t('النجوم','Stars')]]){
+    if(s.reach[key]!=null)fields.push([label,esc(s.reach[key])])
+   }
+  }
   if(s.source==='Hugging Face Models'){
    const tags=String(s.content||'').split(' ')
    const unknown=t('غير مذكور','Not listed')
