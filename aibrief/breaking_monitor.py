@@ -2494,7 +2494,7 @@ def run_monitor_cycle(
     collected = security_gateway.filter_public_candidates(collected)
     initial_collected = list(collected)
     initial_source_counts = candidate_source_counts(initial_collected)
-    initial_x_relevant = sum(1 for candidate in initial_collected if is_website_intel_candidate(candidate, env))
+    initial_x_relevant = sum(1 for candidate in initial_collected if is_x_intel_candidate(candidate, env))
     corroborated_count = sum(1 for candidate in initial_collected if candidate.get("evidence_status") == "corroborated")
     clustered = cluster_story_candidates(pending_reconsider + collected)
     if notify_mode == "website":
@@ -2549,7 +2549,7 @@ def run_monitor_cycle(
             "corroborated_count": corroborated_count,
             "clustered": len(clustered),
             "stage1_survivors": len(survivors),
-            "x_intel_published": len(alerted_now),
+            "x_intel_published": sum(is_x_intel_candidate(c, env) for c in batch),
             "news_fallback_collected": news_fallback_collected,
             "x_auth": x_auth_summary(env),
             "webswarm": plan_public_summary(env),

@@ -1,0 +1,79 @@
+name: Agent Reach
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent-reach.yml', 'aibrief/reach.py', 'tests/test_reach.py']
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  AGENT_LIMIT_ID: sentinel_scan
+concurrency:
+  group: public-agent-reach
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/check_agent_limits.py --agent "$AGENT_LIMIT_ID" --all-workflows
+          python3 -m unittest discover -s tests -p 'test_reach.py'
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/reach"
+          export PATH="$RUNNER_TEMP/reach/bin:$PATH"
+          python -m pip install --disable-pip-version-check 'git+https://github.com/Panniantong/Agent-Reach.git@6b0b283ef90c6078ba1e49d84bfd8b1b24b05722'
+          python -m pip show agent-reach
+          python -m aibrief.reach
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-reach
+          path: web/data/reach.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-reach
+          path: ${{ runner.temp }}/snapshot
+      - run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path(os.environ['RUNNER_TEMP'])/'snapshot'/'reach.json'
+          assert path.is_file() and not path.is_symlink() and path.stat().st_size < 150000
+          data = json.loads(path.read_text())
+          assert set(data) == {'generated_at','channels','stories','enrichments'}
+          assert isinstance(data['stories'],list) and isinstance(data['enrichments'],dict)
+          assert all(s['status']=='unverified' and s['world'] is True for s in data['stories'])
+          pathlib.Path('web/data/reach.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- web/data/reach.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update public Agent Reach snapshot [skip ci]' -- web/data/reach.json
+          for try in 1 2 3; do
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:main && exit 0
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1
