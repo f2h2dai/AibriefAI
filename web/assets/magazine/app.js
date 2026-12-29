@@ -62,7 +62,8 @@ $('#hero').innerHTML=`<img class="cover" alt="" src="/assets/briefing/${photo(im
 }
 function identifier(i){return stories[i].identifier?`<bdi class="assetId" dir="ltr">${stories[i].identifier}</bdi>`:''}
 function card(i){const [s,d,u,c,img,title]=stories[i];return `<article><button class="story" data-act="read${i}"><img loading="lazy" alt="" src="/assets/briefing/${photo(img)}.webp"><small><bdi>${s}</bdi> · <time>${date(d)}</time></small><strong dir="auto">${title[en]}</strong><span class="deck" dir="auto">${briefLine(i)}</span>${identifier(i)}</button>${mark(i)}</article>`}
-function feed(){
+function feed(){drawFeed();bulk.mount()}
+function drawFeed(){
 const counter=$('[data-count="saved"]')
 if(counter)counter.textContent=saved.length
 if(!$('#cards'))return
@@ -154,7 +155,7 @@ document.body.append(glance)
 let hovering
 function hideGlance(){clearTimeout(hovering);glance.hidden=true}
 document.addEventListener('pointerover',event=>{
- if(event.pointerType!=='mouse'||box.open||!matchMedia('(hover:hover)').matches)return
+ if(bulk.active||event.pointerType!=='mouse'||box.open||!matchMedia('(hover:hover)').matches)return
  const button=event.target.closest('main button[data-act^=read],.wireItems button')
  if(!button||button.contains(event.relatedTarget))return
  hideGlance()

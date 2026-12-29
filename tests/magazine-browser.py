@@ -49,6 +49,13 @@ with sync_playwright() as p:
      assert a.evaluate("""[...document.querySelectorAll('.story')].every(b=>
        b.querySelector('strong').textContent.trim() && b.querySelector('.deck').textContent.trim() &&
        b.scrollWidth<=b.clientWidth+1)"""),(lang,w,route)
+   a.locator('.bulkStart').press('Enter')
+   a.locator('[data-bulk-pick]').first.press('Enter')
+   assert a.locator('[data-bulk=compare]').is_disabled()
+   a.locator('[data-bulk-pick]').nth(1).press('Enter')
+   assert a.locator('[data-bulk=compare]').is_enabled()
+   assert a.evaluate("""document.documentElement.scrollWidth<=innerWidth && document.querySelector('#bulkBar').scrollWidth<=document.querySelector('#bulkBar').clientWidth""")
+   a.keyboard.press('Escape')
    assert not errors,errors
    print('passed',lang,w,flush=True);a.close()
  a=b.new_page()
@@ -65,3 +72,38 @@ with sync_playwright() as p:
  a.goto(base+'?topic=Research');a.wait_for_selector('#spotlight h2')
  assert '/reader.html' in a.url
  print('reader route passed',flush=True)
+ a=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+ a.set_default_timeout(4000)
+ a.goto(base+'?lang=ar#news')
+ a.wait_for_selector('.story')
+ assert not a.locator('#bulkBar').is_visible()
+ first=a.locator('.story').first
+ rect=first.bounding_box()
+ a.mouse.move(rect['x']+70,rect['y']+80)
+ a.mouse.down()
+ a.wait_for_selector('#bulkBar')
+ a.mouse.up()
+ assert not a.locator('dialog').is_visible()
+ a.locator('.story').nth(1).tap()
+ assert a.locator('[data-bulk-pick][aria-pressed=true]').count()==2
+ for action in ['summary','compare']:
+  a.click('[data-bulk='+action+']')
+  assert a.locator('dialog .bulkEntry').count()==2
+  a.keyboard.press('Escape')
+ a.click('[data-bulk=more]')
+ a.click('[data-bulk=group]')
+ assert a.locator('dialog .bulkEntry').count()==2
+ a.keyboard.press('Escape')
+ a.click('[data-bulk=save]')
+ assert a.evaluate('saved.length===2')
+ a.reload();a.wait_for_selector('.story')
+ assert a.evaluate('saved.length===2')
+ a.locator('.bulkStart').press('Enter')
+ a.locator('[data-bulk-pick]').first.press('Space')
+ a.click('[data-bulk=all]')
+ assert a.locator('[data-bulk-pick][aria-pressed=true]').count()==a.locator('.story').count()
+ a.keyboard.press('Escape')
+ assert not a.locator('#bulkBar').is_visible()
+ a.locator('.story').first.click()
+ assert a.locator('dialog .reader').is_visible()
+ print('bulk selection, comparison, summary, grouping, persistence and cancel passed',flush=True)

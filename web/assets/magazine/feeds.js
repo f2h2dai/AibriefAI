@@ -82,7 +82,7 @@ async function refresh(){
  busy=true
  try{
   const feeds=await Promise.all([view.readFeed('/data/signals.json','signals'),view.readFeed('/data/breaking_status.json','feed'),view.readFeed('/data/world.json','stories')])
-  if(box.open||rail.classList.contains('open'))return
+  if(bulk.active||box.open||rail.classList.contains('open'))return
   const [main,x,world]=feeds
   const now=Date.now()
   const core=view.x100Rows(main?.rows||[],main?.x100,false)

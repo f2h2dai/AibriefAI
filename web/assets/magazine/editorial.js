@@ -52,7 +52,7 @@ function scheduleBrief(){
  const delay=Math.max(readingDelay(lead),...lines.map(e=>readingDelay(e.textContent)))
  timer=setTimeout(()=>{
   if(!playing)return
-  if(!box.open&&!rail.classList.contains('open')&&!$('.wireItems').matches(':hover,:focus-within')){
+  if(!bulk.active&&!box.open&&!rail.classList.contains('open')&&!$('.wireItems').matches(':hover,:focus-within')){
    offset=(offset+1)%stories.length
    drawWire()
    advanceBrief()

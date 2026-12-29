@@ -1273,3 +1273,10 @@ KEEP the layout, evidence gate and original URLs. REFINE cards, reader and ticke
 Show purpose and source text before repository identifiers. Distinguish headline interpretation
 and background from reports. Retain unknowns when no abstract is supplied. Do not infer benchmarks
 or tested compatibility from model tags. Preserve access to the full identifier and source.
+
+## 2026-12-29 · Magazine selection
+KEEP the existing light and dark palettes, imagery, navigation, story reader and evidence states.
+REFINE cards with explicit selection, long press and keyboard support. The floating bar appears
+only after selection. Freeze rotation while choosing stories. Scope select-all to the visible
+collection. Use the existing brass action color and panel tokens. Show source excerpts and
+reported metadata only. Keep export and sharing under reader control.
