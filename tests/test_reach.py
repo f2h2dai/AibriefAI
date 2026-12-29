@@ -8,7 +8,7 @@ URL = 'https://github.com/org/tool'
 ROWS = [{'url':URL}]
 
 
-@patch.object(r,"public_feed",lambda channel,now:[])
+@patch.object(r,"public_feed",lambda channel,now,items:[])
 class ReachTests(TestCase):
     def test_allowlist(self):
         self.assertEqual(r.targets(ROWS*2+[{'url':url} for url in

@@ -43,7 +43,7 @@ def clean(value, limit=160):
 
 def excerpt(value, article=False):
     for line in str(value or '')[:10000].splitlines():
-        if re.search(r'^(?:#|title:|image credit|published time|photo:|author:|copyright)|[│`]',line.strip(),re.I):
+        if re.search(r'^(?:#|title:|image credit|published time|photo:|author:|copyright|archetype:)|star this repo|[│`]',line.strip(),re.I):
             continue
         text = clean(re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',line).replace('**','').strip(' #*'))
         if len(text) >= (88 if article else 40) and not re.search(r'[\[\]{}|]|^[-!$>]', text):
@@ -60,8 +60,11 @@ def call(channel, action, target, *flags):
             result = json.loads(proc.stdout)
             if isinstance(result, dict) and result.get('ok') is True and isinstance(result.get('items'), list):
                 return [v for v in result['items'][:8] if isinstance(v,dict)]
+            error = result.get('error') if isinstance(result,dict) else None
+            code = error.get('code') if isinstance(error,dict) else ''
+            print(channel,action,code if re.fullmatch('[A-Z_]{2,32}',str(code)) else 'NO_RESULT')
         except (OSError, ValueError, subprocess.TimeoutExpired):
-            pass
+            print(channel,action,'NO_RESPONSE')
     return []
 
 
@@ -104,7 +107,7 @@ def enrich(task):
     return info
 
 
-def public_feed(channel, now):
+def public_feed(channel, now, items):
     if channel=='twitter':
         since = int((now-timedelta(hours=48)).timestamp())
         endpoint = 'https://hn.algolia.com/api/v1/search_by_date?tags=story&query=x.com&restrictSearchableAttributes=url&hitsPerPage=100&numericFilters=created_at_i%3E'+str(since)
@@ -118,8 +121,15 @@ def public_feed(channel, now):
     urls = (['https://www.reddit.com/r/LocalLLaMA/new/.rss'] if channel=='reddit' else
             ['https://www.youtube.com/feeds/videos.xml?channel_id='+key for key in
              ('UCP7jMXSY2xbc3KCAE0MHQ-A','UCXZCJLdBC09xxGZ6gcdrc6A')])
+    if channel=='youtube':
+        # Retrieve upload dates from the channels returned by flat playlist search.
+        for item in items:
+            raw = item.get('raw')
+            key = raw.get('channel_id') if isinstance(raw,dict) else None
+            if re.fullmatch(r'UC[\w-]{22}',str(key),re.ASCII):
+                urls.append('https://www.youtube.com/feeds/videos.xml?channel_id='+key)
     out = []
-    for url in urls:
+    for url in dict.fromkeys(urls):
         try:
             req = Request(url,headers={'User-Agent':'AibriefAI/1.0 (+https://aibriefai.onrender.com/)'})
             with urlopen(req,timeout=8) as response:
@@ -130,7 +140,8 @@ def public_feed(channel, now):
                     out.append(dict(url=link.get('href'),title=entry.findtext('{*}title'),
                                     published_at=entry.findtext('{*}published'),
                                     text=entry.findtext('.//{*}description')))
-        except (OSError,ET.ParseError,ValueError):
+        except (OSError,ET.ParseError,ValueError) as error:
+            print(channel,'feed',getattr(error,'code','NO_RESPONSE'))
             continue
     return out
 
@@ -139,12 +150,17 @@ def discover(channel, now):
     flags = [] if channel=='youtube' else ['--backend','public-web']
     items = call(channel,'search',QUERIES[channel],'--limit','6',*flags)
     stories = {}
-    fallback = public_feed(channel,now)
-    for item in items+fallback:
+    if not items and channel in ('twitter','reddit'):
+        site = 'x.com' if channel=='twitter' else 'reddit.com/r/LocalLLaMA'
+        items = call('web','search',f'site:{site} AI model release {now:%B %Y}','--limit','8')
+    fallback = public_feed(channel,now,items)
+    for item in fallback+items:
         match = re.fullmatch(POSTS[channel],str(item.get('url')), re.ASCII)
         if not match:
             continue
         url = BASE[channel]+match[1]
+        if url in stories:
+            continue
         if channel=='youtube' and not item.get('published_at'):
             details = call(channel,'read',url)
             if not details:
@@ -160,7 +176,7 @@ def discover(channel, now):
             title = content or title
         else:
             date = parse_source_timestamp(item.get('published_at'))
-        if not date or not now-timedelta(hours=48)<=date<=now or not AI.search(title):
+        if not date or not now-timedelta(hours=48)<=date<=now or not AI.search(title+' '+content):
             continue
         if channel=='twitter' and item in fallback:
             # Index titles are discovery hints only. Require the original public post.
