@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:45:05Z",
+  "generated_at": "2026-12-29T01:30:41Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -9,12 +9,12 @@
   "source_failure_rate": 0.25,
   "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-28T21:45:05Z",
+  "latest_successful_run": "2026-12-29T01:30:41Z",
   "highest_ranked_signal": {
-    "id": "github-008",
-    "title": "sickn33/agentic-awesome-skills",
-    "action_score": 75.0,
-    "url": "https://github.com/sickn33/agentic-awesome-skills"
+    "id": "github-006",
+    "title": "SLMAgentsLab/SLMAgents",
+    "action_score": 74.25,
+    "url": "https://github.com/SLMAgentsLab/SLMAgents"
   },
   "source_contribution": {
     "github": 8,
@@ -24,10 +24,10 @@
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 910)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1045)"
     }
   ],
-  "runtime_seconds": 45.06,
+  "runtime_seconds": 62.82,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-28T21:45:05Z",
+    "planned_at": "2026-12-29T01:30:41Z",
     "production_threshold": 70.0
   }
 }
