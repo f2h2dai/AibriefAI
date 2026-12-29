@@ -347,13 +347,13 @@
     "title": "Miami International Airport Security Threat Prompts FAA Ground Stop - WIOD"
   },
   "last_run": {
-    "alerted_now": 1,
-    "clustered": 8,
-    "collected": 9,
+    "alerted_now": 0,
+    "clustered": 6,
+    "collected": 7,
     "corroborated_count": 0,
-    "initial_collected": 9,
+    "initial_collected": 7,
     "initial_source_counts": {
-      "google-news": 9
+      "google-news": 7
     },
     "initial_x_relevant": 0,
     "news_fallback_collected": 0,
@@ -362,8 +362,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 19.372,
-      "projected_minutes_per_30d": 929.85,
+      "measured_seconds": 21.228,
+      "projected_minutes_per_30d": 1018.95,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -377,7 +377,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 6,
+    "stage1_survivors": 3,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -406,6 +406,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-29T16:46:27Z",
+  "updated_at": "2026-12-29T22:31:18Z",
   "version": 1
 }
