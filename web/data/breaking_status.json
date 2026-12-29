@@ -1,7 +1,51 @@
 {
-  "alerted_count": 6,
+  "alerted_count": 7,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "1eb9c482e88c69b254aa548b268afd17f4db925d2b71e5354fccabae11b9c2d1",
+      "confidence": 0,
+      "event_time": "2026-12-28T18:09:23Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-28T18:09:23Z",
+          "independence_group": null,
+          "observation_time": "2026-12-29T08:34:02Z",
+          "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNFBnREp4VUp6Z1ctVlBvd01lRXBCUVVhcDJ3QmlrdElKM19mQTREVlNBajhpRmZ2TWc1anJZeFdkUVlOblQteloxdHB1ZDROYzhza21FOGVtNmsxTUVZc1BINjVRLVFWSjQ4WHlOcFo1dEN1TjFYMC14R3ZHc2NtbUx3Z2RfVzNuZDM0YnZ4UHdsM3hrYkRIc0dPNDl4QU5MT1EyczRETzk3dU1NVUthMzRR",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNFBnREp4VUp6Z1ctVlBvd01lRXBCUVVhcDJ3QmlrdElKM19mQTREVlNBajhpRmZ2TWc1anJZeFdkUVlOblQteloxdHB1ZDROYzhza21FOGVtNmsxTUVZc1BINjVRLVFWSjQ4WHlOcFo1dEN1TjFYMC14R3ZHc2NtbUx3Z2RfVzNuZDM0YnZ4UHdsM3hrYkRIc0dPNDl4QU5MT1EyczRETzk3dU1NVUthMzRR"
+      ],
+      "freshness": "fresh",
+      "id": "story-8436910f7ee437d89a9398c5",
+      "observed_at": "2026-12-29T08:34:02Z",
+      "reason": "KSA Integration wins again, adds Army National Guard Employment Support Program contract - OrangeSlices AI OrangeSlices AI",
+      "relevance_score": 15.0,
+      "saudi_relevant": true,
+      "score": 15.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-29T08:34:02Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-28T18:09:23Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNFBnREp4VUp6Z1ctVlBvd01lRXBCUVVhcDJ3QmlrdElKM19mQTREVlNBajhpRmZ2TWc1anJZeFdkUVlOblQteloxdHB1ZDROYzhza21FOGVtNmsxTUVZc1BINjVRLVFWSjQ4WHlOcFo1dEN1TjFYMC14R3ZHc2NtbUx3Z2RfVzNuZDM0YnZ4UHdsM3hrYkRIc0dPNDl4QU5MT1EyczRETzk3dU1NVUthMzRR",
+      "status": "x-intel",
+      "title": "KSA Integration wins again, adds Army National Guard Employment Support Program contract - OrangeSlices AI",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "d4811b8e0994baa5acffd0af51874f2b8b39a33e65f467fbb9fd5a4a3640aec7",
       "confidence": 0,
@@ -297,19 +341,19 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-28T17:42:20Z",
+    "alerted_at": "2026-12-29T08:34:02Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWmZrR3VWaHBYRDNMSURubmZESk1GTFpCdTdVbHpRX2xfRHEyak5YRVJzZkxHUE5QX2lOMUZmdmJsNG0wRndZdElLMC10UzdJZVdsN0Fja09xa21ReTV2YmNyT1R2Mk1welFuZVBFNTc5RlpxZ0Q0ZWRBVjQtNERGdUZBenAwdjdCNEk4WHpvdzM",
-    "title": "Saudi Arabia\u2019s AI education network seeks experts by January 7 - https://houseofsaud.com/"
+    "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNFBnREp4VUp6Z1ctVlBvd01lRXBCUVVhcDJ3QmlrdElKM19mQTREVlNBajhpRmZ2TWc1anJZeFdkUVlOblQteloxdHB1ZDROYzhza21FOGVtNmsxTUVZc1BINjVRLVFWSjQ4WHlOcFo1dEN1TjFYMC14R3ZHc2NtbUx3Z2RfVzNuZDM0YnZ4UHdsM3hrYkRIc0dPNDl4QU5MT1EyczRETzk3dU1NVUthMzRR",
+    "title": "KSA Integration wins again, adds Army National Guard Employment Support Program contract - OrangeSlices AI"
   },
   "last_run": {
-    "alerted_now": 0,
-    "clustered": 7,
-    "collected": 8,
+    "alerted_now": 1,
+    "clustered": 8,
+    "collected": 9,
     "corroborated_count": 0,
-    "initial_collected": 8,
+    "initial_collected": 9,
     "initial_source_counts": {
-      "google-news": 8
+      "google-news": 9
     },
     "initial_x_relevant": 0,
     "news_fallback_collected": 0,
@@ -318,8 +362,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 16.303,
-      "projected_minutes_per_30d": 782.54,
+      "measured_seconds": 16.877,
+      "projected_minutes_per_30d": 810.09,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -333,7 +377,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 6,
+    "stage1_survivors": 7,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -362,6 +406,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-29T07:21:50Z",
+  "updated_at": "2026-12-29T08:34:02Z",
   "version": 1
 }
