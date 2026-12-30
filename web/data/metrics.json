@@ -1,33 +1,34 @@
 {
-  "generated_at": "2026-12-29T23:08:32Z",
+  "generated_at": "2026-12-30T18:47:55Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.25,
+  "source_failure_rate": 0.2,
   "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-29T23:08:32Z",
+  "latest_successful_run": "2026-12-30T18:47:55Z",
   "highest_ranked_signal": {
-    "id": "arxiv-012",
-    "title": "Safe to Adopt, Risky to Upgrade: Information and Alignment in Delegated Pricing",
+    "id": "github-008",
+    "title": "shashank-sj/farm-agent",
     "action_score": 76.75,
-    "url": "https://arxiv.org/abs/2612.45325v1"
+    "url": "https://github.com/shashank-sj/farm-agent"
   },
   "source_contribution": {
     "github": 8,
-    "google-news": 2,
-    "arxiv": 2
+    "arxiv": 1,
+    "hackernews": 1,
+    "google-news": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 898)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1272)"
     }
   ],
-  "runtime_seconds": 20.75,
+  "runtime_seconds": 44.112,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +88,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-29T23:08:32Z",
+    "planned_at": "2026-12-30T18:47:55Z",
     "production_threshold": 70.0
   }
 }
