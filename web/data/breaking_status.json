@@ -1,7 +1,51 @@
 {
-  "alerted_count": 8,
+  "alerted_count": 9,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "2333f48e6942d33fdbc1d2af9f5c928cc05200884f10b0d8741dc4e12bb5e184",
+      "confidence": 0,
+      "event_time": "2026-12-30T12:16:41Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-30T12:16:41Z",
+          "independence_group": null,
+          "observation_time": "2026-12-30T17:51:31Z",
+          "original_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaF9oQUM4OGFSR01Zdko3S3JqbjRlbHBWSjlrUDloN2hOZ1pmcWhNbVM1ZTkzc193Ry1zVzJMVWRFWGZmRW1aanYtWGIzdERidFk2VERKTXJYcW5CYXJzMnloZXJKUzg3Y2RvMHZHV1VXNjZna0lyTlJ6Tk81V2xHRWJtZmI4V2l5YmExNDJ2YTlXbDhyelMxdm96TXLSAa4BQVVfeXFMTzlabTg5RnJ5bkJaS0s1a0xUMmd4UXFXUFdDZWJsT3JMU2J0Z2xJcGlIczhZZWNEUEUycVZhM0lLWTJFVlVIUGxHYVdOcmliRmZMdDlTd2FiRmxOMEJpTEpJTHBSemlCdDJqb0VnQjN3elh6dklyRkN6YUlRNXRPSk1lTmVONzYzTXo3TWZZQ2NMcHBDMW5xcTNNMm80TmxlVzdHM2pIeGdwVHpMS1dn",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaF9oQUM4OGFSR01Zdko3S3JqbjRlbHBWSjlrUDloN2hOZ1pmcWhNbVM1ZTkzc193Ry1zVzJMVWRFWGZmRW1aanYtWGIzdERidFk2VERKTXJYcW5CYXJzMnloZXJKUzg3Y2RvMHZHV1VXNjZna0lyTlJ6Tk81V2xHRWJtZmI4V2l5YmExNDJ2YTlXbDhyelMxdm96TXLSAa4BQVVfeXFMTzlabTg5RnJ5bkJaS0s1a0xUMmd4UXFXUFdDZWJsT3JMU2J0Z2xJcGlIczhZZWNEUEUycVZhM0lLWTJFVlVIUGxHYVdOcmliRmZMdDlTd2FiRmxOMEJpTEpJTHBSemlCdDJqb0VnQjN3elh6dklyRkN6YUlRNXRPSk1lTmVONzYzTXo3TWZZQ2NMcHBDMW5xcTNNMm80TmxlVzdHM2pIeGdwVHpMS1dn"
+      ],
+      "freshness": "fresh",
+      "id": "story-348676af126f89c0aca5e98d",
+      "observed_at": "2026-12-30T17:51:31Z",
+      "reason": "Bradley Airport Confirms Power Outage Amid Long Lines - Patch Patch",
+      "relevance_score": 45.0,
+      "saudi_relevant": false,
+      "score": 45.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-30T17:51:31Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-30T12:16:41Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaF9oQUM4OGFSR01Zdko3S3JqbjRlbHBWSjlrUDloN2hOZ1pmcWhNbVM1ZTkzc193Ry1zVzJMVWRFWGZmRW1aanYtWGIzdERidFk2VERKTXJYcW5CYXJzMnloZXJKUzg3Y2RvMHZHV1VXNjZna0lyTlJ6Tk81V2xHRWJtZmI4V2l5YmExNDJ2YTlXbDhyelMxdm96TXLSAa4BQVVfeXFMTzlabTg5RnJ5bkJaS0s1a0xUMmd4UXFXUFdDZWJsT3JMU2J0Z2xJcGlIczhZZWNEUEUycVZhM0lLWTJFVlVIUGxHYVdOcmliRmZMdDlTd2FiRmxOMEJpTEpJTHBSemlCdDJqb0VnQjN3elh6dklyRkN6YUlRNXRPSk1lTmVONzYzTXo3TWZZQ2NMcHBDMW5xcTNNMm80TmxlVzdHM2pIeGdwVHpMS1dn",
+      "status": "x-intel",
+      "title": "Bradley Airport Confirms Power Outage Amid Long Lines - Patch",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "6efd9f898ddc7fea725ba473277cc8b2d6fe67a9588760a4cf6c7de7399ba90c",
       "confidence": 0,
@@ -385,10 +429,10 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-30T10:24:23Z",
+    "alerted_at": "2026-12-30T17:51:31Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV0J1WEFtX3ZmZ2cwdU5JcVhUUzdqRy03TVZiQkR2U3piU0g1cm5DUk1pazBvUkl6eVY0WDhoTThsZUFCNnotZkNBOUdEWDNsYlBoNWc3RG9lM2hNVzJpOFBfNzVNVlBOLXBpZ1Z1MzY5a2lTcjBfLUVfZ3gydHFhYUpENmk1dVJ0Nko4RERCdnFnUFhqR1o0dGdEWDc",
-    "title": "Greenville-Spartanburg International Airport power restored after outage, officials say - WYFF"
+    "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaF9oQUM4OGFSR01Zdko3S3JqbjRlbHBWSjlrUDloN2hOZ1pmcWhNbVM1ZTkzc193Ry1zVzJMVWRFWGZmRW1aanYtWGIzdERidFk2VERKTXJYcW5CYXJzMnloZXJKUzg3Y2RvMHZHV1VXNjZna0lyTlJ6Tk81V2xHRWJtZmI4V2l5YmExNDJ2YTlXbDhyelMxdm96TXLSAa4BQVVfeXFMTzlabTg5RnJ5bkJaS0s1a0xUMmd4UXFXUFdDZWJsT3JMU2J0Z2xJcGlIczhZZWNEUEUycVZhM0lLWTJFVlVIUGxHYVdOcmliRmZMdDlTd2FiRmxOMEJpTEpJTHBSemlCdDJqb0VnQjN3elh6dklyRkN6YUlRNXRPSk1lTmVONzYzTXo3TWZZQ2NMcHBDMW5xcTNNMm80TmxlVzdHM2pIeGdwVHpMS1dn",
+    "title": "Bradley Airport Confirms Power Outage Amid Long Lines - Patch"
   },
   "last_run": {
     "alerted_now": 1,
@@ -406,8 +450,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 17.51,
-      "projected_minutes_per_30d": 840.48,
+      "measured_seconds": 20.229,
+      "projected_minutes_per_30d": 971.01,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -421,7 +465,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 5,
+    "stage1_survivors": 6,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -450,6 +494,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-30T10:24:23Z",
+  "updated_at": "2026-12-30T17:51:31Z",
   "version": 1
 }
