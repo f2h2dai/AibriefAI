@@ -1,34 +1,33 @@
 {
-  "generated_at": "2026-12-30T18:47:55Z",
+  "generated_at": "2026-12-30T23:17:43Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
   "act_now_items": 0,
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
-  "source_failure_rate": 0.2,
-  "primary_source_link_rate": 0.8333,
+  "source_failure_rate": 0.25,
+  "primary_source_link_rate": 0.75,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-30T18:47:55Z",
+  "latest_successful_run": "2026-12-30T23:17:43Z",
   "highest_ranked_signal": {
-    "id": "github-008",
-    "title": "shashank-sj/farm-agent",
-    "action_score": 76.75,
-    "url": "https://github.com/shashank-sj/farm-agent"
+    "id": "github-011",
+    "title": "anithanth2/AI_Evaluation",
+    "action_score": 74.25,
+    "url": "https://github.com/anithanth2/AI_Evaluation"
   },
   "source_contribution": {
     "github": 8,
-    "arxiv": 1,
-    "hackernews": 1,
+    "hackernews": 2,
     "google-news": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1272)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1034)"
     }
   ],
-  "runtime_seconds": 44.112,
+  "runtime_seconds": 44.23,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -88,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-30T18:47:55Z",
+    "planned_at": "2026-12-30T23:17:43Z",
     "production_threshold": 70.0
   }
 }
