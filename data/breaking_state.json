@@ -1,33 +1,5 @@
 {
   "alerted": {
-    "story-002aee3d8c22148e8042aa6b": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "@grok @itsnoahd @OfficialLoganK @grok what's the current Twitter consensus on avoiding getting blocked like that, given most of us: b) have a personal gmail account a) have a Google One sub c) use Antigravity",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/noseratio/status/2126860063713403058"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T02:05:28+00:00",
-      "reason": "@grok @itsnoahd @OfficialLoganK @grok what's the current Twitter consensus on avoiding getting blocked like that, given most of us: b) have a personal gmail account a) have a Google One sub c) use Antigravity",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/noseratio/status/2126860063713403058"
-      ],
-      "supporting_sources": [],
-      "title": "@grok @itsnoahd @OfficialLoganK @grok what's the current Twitter consensus on avoiding getting blocked like that, given most of us: b) have a personal gmail acc",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-01cddd352ee5e931eb33e6eb": {
       "alerted_at": "2026-12-14T02:04:08Z",
       "confidence": 0,
@@ -170,34 +142,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-06d08e5a08d4c5889a0fb65b": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\ud83d\udce8 The payment service returned 503. Retry immediately? You might hit the same problem again, together with hundreds of other clients. Instead of helping the service recover, you could make the outage even worse That's how you get a retry storm Exponential backoff increases the delay between attempts. Jitter adds randomness so clients don't retry at the same moment In .NET, you don't have to implement this yourself Microsoft.Extensions.Http.Resilience (MIT, Polly under the hood) brings resilience strategies directly to HttpClient I checked the HttpRetryStrategyOptions defaults in version 11.0.1: 1\ufe0f\u20e3 3 retries, meaning up to 4 HTTP requests, with a base delay of 2 seconds 2\ufe0f\u20e3 Exponential backoff with jitter enabled 3\ufe0f\u20e3 Retries HTTP 5xx, 408, 429, network errors and TimeoutRejectedException. It does not retry 400 4\ufe0f\u20e3 Respects the Retry-After header when it's present and valid In the image, I changed the base delay to 1 second. My test server returned 503 three times before the fourth attempt succeeded. Look at the actual delays: \ud83d\udd39 0.90 s \ud83d\udd39 1.48 s \ud83d\udd39 1.69 s Without jitter they would be exactly 1, 2 and 4 s. With jitter they're random, and in other runs a wait was sometimes shorter than the one before. That's jitter in action Two production gotchas: 1\ufe0f\u20e3 POST is retried by default I tested it. A POST that got 503 reached the server four times. Without idempotency guarantees, you could charge a customer twice. A failed HTTP response doesn't necessarily mean the operation failed You can turn off retries for unsafe HTTP methods with DisableForUnsafeHttpMethods(). It covers POST, PUT, PATCH and DELETE. In the image, the POST got 503 and reached the server only once 2\ufe0f\u20e3 Retries multiply across services Imagine three layers of your architecture, each configured with three retries. In the worst case, a single incoming request turns into 4 \u00d7 4 \u00d7 4 = 64 calls to the downstream dependency That's retry amplification Retries don't replace circuit breakers, timeouts or idempotency The goal isn't to retry more. It's to recover without making the failure worse \ud83d\ude05 Do you retry POST requests in production? #dotnet #csharp",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/WalenciukC/status/2126981534687076394"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T10:08:09+00:00",
-      "reason": "\ud83d\udce8 The payment service returned 503. Retry immediately? You might hit the same problem again, together with hundreds of other clients. Instead of helping the service recover, you could make the outage even worse That's how you get a retry storm Exponential backoff increases the de",
-      "score": 40,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/WalenciukC/status/2126981534687076394"
-      ],
-      "supporting_sources": [],
-      "title": "\ud83d\udce8 The payment service returned 503. Retry immediately? You might hit the same problem again, together with hundreds of other clients. Instead of helping the ser",
-      "webswarm_evidence_terms": [
-        "AI",
-        "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-07160d312058dc7fe01e2421": {
       "alerted_at": "2026-12-20T16:15:43Z",
       "confidence": 0,
@@ -304,35 +248,6 @@
       "title": "@IntCyberDigest In this case, LG can activate ChatGPT or Gemini on a TV or computer monitor without the user's authorization\u2014the user is given no choice in the",
       "webswarm_evidence_terms": [
         "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-09ccbd312a4b0f3416d7814b": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "A VERY BAD WEEK AHEAD FOR SAUDI ARABIA \u2014 EXTREME RISK ALERT Ansar Allah has announced five military operations inside Saudi Arabia over the past 48 hours 1 \u2014 King Khalid International Airport in Riyadh 2 \u2014 Radar installations in Abha and Khamis Mushait 3 \u2014 Aramco\u2019s Jazan oil refinery 4 \u2014 Hawiyah gas processing plant 5 \u2014 Al-Shuqaiq and Jazan power stations The coming week could witness a significantly more severe military escalation with potentially critical consequences for Saudi financial centres, strategic infrastructure, oil production and energy security The economic risks are escalating rapidly \u2022 Higher war-risk insurance premiums \u2022 Potential disruption of oil and energy operations \u2022 Accelerating capital flight risks \u2022 Increasing pressure on Saudi financial markets \u2022 Rising sovereign borrowing costs \u2022 Growing threats to business continuity and civilian safety My independent risk assessment for the coming week: EXTREME Saudi Arabia is facing a dangerous convergence of military escalation, financial vulnerability and economic uncertainty",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/Abdulkaree76731/status/2126782542959325266"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-28T20:57:26+00:00",
-      "reason": "A VERY BAD WEEK AHEAD FOR SAUDI ARABIA \u2014 EXTREME RISK ALERT Ansar Allah has announced five military operations inside Saudi Arabia over the past 48 hours 1 \u2014 King Khalid International Airport in Riyadh 2 \u2014 Radar installations in Abha and Khamis Mushait 3 \u2014 Aramco\u2019s Jazan oil refi",
-      "score": 70,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/Abdulkaree76731/status/2126782542959325266"
-      ],
-      "supporting_sources": [],
-      "title": "A VERY BAD WEEK AHEAD FOR SAUDI ARABIA \u2014 EXTREME RISK ALERT Ansar Allah has announced five military operations inside Saudi Arabia over the past 48 hours 1 \u2014 Ki",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI",
-        "military"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -1812,34 +1727,6 @@
       "webswarm_mode": "",
       "webswarm_node": ""
     },
-    "story-31744cf33d297a5d788d16f0": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "The CIA is targeted by hackers using an AI tool once on GitHub. The damage looks small. The story is not. What happened: \u2022 Hackers targeted several US intelligence agencies. The New York Times names the CIA, the National Geospatial-Intelligence Agency, and the Office of the Director of National Intelligence. \u2022 The affected data was unclassified, and Forbes says the attack does not look serious. \u2022 Attackers used Artex, which chains open-source AI models to probe networks and computers for weak spots. Where Artex came from: \u2022 A Chinese coder released it earlier this year. \u2022 It was used in a wave of attacks, including one on the European Union. \u2022 The coder pulled it from GitHub. It remains in use. \u2022 The FBI warned earlier this year that criminals and spies were using it. Nobody has identified who is behind these attacks. A Chinese coder made the tool. That is not the same as China doing the hacking. Why it matters: Such attacks once required real skill. A SentinelOne security expert told Forbes that tools like Artex make finding and exploiting holes faster, cheaper, and possible with less skill. That was one person sharing a tool online. In the same newsletter, Forbes reports researchers used OpenAI\u2019s GPT-6 Cyber to find dozens of security holes across Apple products, some of which could let a malicious website take over an iPhone or Mac. AI is now finding the holes for both sides. The question is who gets there first.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/imjustnewatai/status/2126232632220438751"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T23:43:54Z",
-      "reason": "The CIA is targeted by hackers using an AI tool once on GitHub. The damage looks small. The story is not. What happened: \u2022 Hackers targeted several US intelligence agencies. The New York Times names the CIA, the National Geospatial-Intelligence Agency, and the Office of the Direc",
-      "score": 45,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/imjustnewatai/status/2126232632220438751"
-      ],
-      "supporting_sources": [],
-      "title": "@imjustnewatai: The CIA is targeted by hackers using an AI tool once on GitHub. The damage looks small. The story is not. What happened: \u2022 Hackers targeted",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-31a851306f717a5b3f0c6bdd": {
       "alerted_at": "2026-12-04T16:10:30Z",
       "confidence": 0,
@@ -2055,34 +1942,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    "story-338e123aff73abe245b6e3db": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "CONFIRMED: AI decision-support systems are in use in targeting, including in Israel-Gaza, Russia-Ukraine and Operation Epic Fury, per an Australian Army Research Centre paper (Assaad and Hepworth, 2026). The gap: no audited performance data.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/commandeleven/status/2127070087362597035"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T16:00:02+00:00",
-      "reason": "CONFIRMED: AI decision-support systems are in use in targeting, including in Israel-Gaza, Russia-Ukraine and Operation Epic Fury, per an Australian Army Research Centre paper (Assaad and Hepworth, 2026). The gap: no audited performance data.",
-      "score": 70,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/commandeleven/status/2127070087362597035"
-      ],
-      "supporting_sources": [],
-      "title": "CONFIRMED: AI decision-support systems are in use in targeting, including in Israel-Gaza, Russia-Ukraine and Operation Epic Fury, per an Australian Army Researc",
-      "webswarm_evidence_terms": [
-        "Operation Epic Fury",
-        "targeting"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "grok_project_maven"
     },
     "story-343e069ef685233196162c39": {
       "alerted_at": "2026-12-04T23:12:43Z",
@@ -2582,36 +2441,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-3e9379699697779566ff477a": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\u0625\u0644\u0649 \u0627\u0644\u0633\u0641\u0627\u0631\u0629 \u0627\u0644\u0631\u0648\u0633\u064a\u0629: \u0642\u0628\u0644 \u0627\u0644\u062d\u062f\u064a\u062b \u0639\u0646 \u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a\u060c \u0646\u0646\u062a\u0638\u0631 \u0645\u0646\u0643\u0645 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0639\u0646 \u0627\u0644\u0622\u062a\u064a: \u2022 \u062a\u062d\u0642\u064a\u0642 \u0623\u0633\u0648\u0634\u064a\u062a\u062f \u0628\u0631\u0633 \u0628\u0634\u0623\u0646 \u0627\u0631\u062a\u0628\u0627\u0637 \u0646\u0634\u0627\u0637 \u0623\u0642\u0645\u0627\u0631\u0643\u0645 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u0628\u064040 \u0647\u062c\u0648\u0645\u0627\u064b \u0639\u0644\u0649 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629. \u2022 \u062a\u0635\u0631\u064a\u062d\u0627\u062a \u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0628\u0634\u0623\u0646 \u062a\u0644\u0642\u064a \u0627\u0644\u062d\u0648\u062b\u064a\u064a\u0646 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0633\u062a\u062e\u0628\u0627\u0631\u0627\u062a\u064a\u0629 \u0645\u0646 \u062c\u0647\u0627\u062a \u0631\u0648\u0633\u064a\u0629. \u2022 \u062a\u062d\u0642\u064a\u0642 \u0648\u0648\u0644 \u0633\u062a\u0631\u064a\u062a \u062c\u0648\u0631\u0646\u0627\u0644 \u0628\u0634\u0623\u0646 \u062a\u0632\u0648\u064a\u062f \u0627\u0644\u062d\u0648\u062b\u064a\u064a\u0646 \u0628\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0647\u062f\u0627\u0641 \u0639\u0628\u0631 \u0627\u0644\u062d\u0631\u0633 \u0627\u0644\u062b\u0648\u0631\u064a \u0627\u0644\u0625\u064a\u0631\u0627\u0646\u064a. \u2022 \u062a\u0642\u0627\u0631\u064a\u0631 CNN \u0639\u0646 \u0648\u0635\u0648\u0644 \u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 \u0639\u0633\u0643\u0631\u064a\u064a\u0646 \u0631\u0648\u0633 \u0625\u0644\u0649 \u0627\u0644\u064a\u0645\u0646\u060c \u0648\u0645\u062d\u0627\u0648\u0644\u0627\u062a \u062a\u0632\u0648\u064a\u062f \u0627\u0644\u062d\u0648\u062b\u064a\u064a\u0646 \u0628\u0627\u0644\u0635\u0648\u0627\u0631\u064a\u062e. \u0647\u0644 \u0623\u0633\u0648\u0634\u064a\u062a\u062f \u0628\u0631\u0633 \u0648\u0648\u0648\u0644 \u0633\u062a\u0631\u064a\u062a \u062c\u0648\u0631\u0646\u0627\u0644 \u0648CNN \u0648\u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u062c\u0645\u064a\u0639\u0647\u0627 \u0645\u0646 \u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0623\u064a\u0636\u0627\u064b\u061f \u0646\u0646\u062a\u0638\u0631 \u062a\u0641\u0646\u064a\u062f \u0647\u0630\u0647 \u0627\u0644\u0642\u0631\u0627\u0626\u0646 \u0628\u0627\u0644\u0623\u062f\u0644\u0629\u060c \u0628\u062f\u0644\u0627\u064b \u0645\u0646 \u0627\u0644\u0627\u0643\u062a\u0641\u0627\u0621 \u0628\u062a\u0643\u0630\u064a\u0628 \u0627\u0644\u0635\u0648\u0631. \u0641\u0623\u0645\u0646 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0644\u064a\u0633 \u0648\u0631\u0642\u0629 \u0644\u0644\u0645\u0633\u0627\u0648\u0645\u0629 \u0641\u064a \u0635\u0631\u0627\u0639\u0643\u0645 \u0645\u0639 \u0627\u0644\u063a\u0631\u0628.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/abdullah141394/status/2127156380771434663"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T21:42:56+00:00",
-      "reason": "\u0625\u0644\u0649 \u0627\u0644\u0633\u0641\u0627\u0631\u0629 \u0627\u0644\u0631\u0648\u0633\u064a\u0629: \u0642\u0628\u0644 \u0627\u0644\u062d\u062f\u064a\u062b \u0639\u0646 \u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a\u060c \u0646\u0646\u062a\u0638\u0631 \u0645\u0646\u0643\u0645 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0639\u0646 \u0627\u0644\u0622\u062a\u064a: \u2022 \u062a\u062d\u0642\u064a\u0642 \u0623\u0633\u0648\u0634\u064a\u062a\u062f \u0628\u0631\u0633 \u0628\u0634\u0623\u0646 \u0627\u0631\u062a\u0628\u0627\u0637 \u0646\u0634\u0627\u0637 \u0623\u0642\u0645\u0627\u0631\u0643\u0645 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u0628\u064040 \u0647\u062c\u0648\u0645\u0627\u064b \u0639\u0644\u0649 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629. \u2022 \u062a\u0635\u0631\u064a\u062d\u0627\u062a \u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 \u0628\u0634\u0623\u0646 \u062a\u0644\u0642\u064a \u0627\u0644\u062d\u0648\u062b\u064a\u064a\u0646 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0633\u062a\u062e\u0628\u0627\u0631\u0627\u062a\u064a\u0629 \u0645\u0646 \u062c\u0647\u0627\u062a \u0631\u0648\u0633\u064a\u0629. \u2022 \u062a\u062d\u0642\u064a\u0642 \u0648\u0648\u0644 \u0633\u062a\u0631\u064a\u062a \u062c\u0648\u0631\u0646\u0627\u0644 \u0628\u0634\u0623\u0646",
-      "score": 10,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/abdullah141394/status/2127156380771434663"
-      ],
-      "supporting_sources": [],
-      "title": "\u0625\u0644\u0649 \u0627\u0644\u0633\u0641\u0627\u0631\u0629 \u0627\u0644\u0631\u0648\u0633\u064a\u0629: \u0642\u0628\u0644 \u0627\u0644\u062d\u062f\u064a\u062b \u0639\u0646 \u0646\u0641\u0627\u064a\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a\u060c \u0646\u0646\u062a\u0638\u0631 \u0645\u0646\u0643\u0645 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0639\u0646 \u0627\u0644\u0622\u062a\u064a: \u2022 \u062a\u062d\u0642\u064a\u0642 \u0623\u0633\u0648\u0634\u064a\u062a\u062f \u0628\u0631\u0633 \u0628\u0634\u0623\u0646 \u0627\u0631\u062a\u0628\u0627\u0637 \u0646\u0634\u0627\u0637 \u0623\u0642\u0645\u0627\u0631\u0643\u0645 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u0628\u064040 \u0647\u062c\u0648\u0645\u0627\u064b \u0639\u0644\u0649 \u0627",
-      "webswarm_evidence_terms": [
-        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
-        "\u0625\u064a\u0631\u0627\u0646",
-        "\u0627\u0633\u062a\u0647\u062f\u0627\u0641",
-        "\u0635\u0648\u0627\u0631\u064a\u062e"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "arabic_ai_war_intel"
-    },
     "story-3eb0f5dacd4cfc223a64471a": {
       "alerted_at": "2026-12-19T22:07:50Z",
       "confidence": 0,
@@ -3003,61 +2832,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-4697ec7f7b80e97fc9538abc": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "In june 2014, CIA engineers and britain's MI5 held a joint workshop. the goal was to turn a samsung smart TV into a bug for listening in on a room. they built it on an MI5 tool called \"extending\" and named their version weeping angel. the target was samsung's 2013 F8000 smart TVs, which had a built-in microphone for voice control. once installed, it changed one thing: what happens when you press the power button. the screen goes black. the lights on the front turn off. the samsung logo doesn't show, by every sign you'd normally check, the TV is off. it isn't. they called it \"fake-off\" mode. The TV keeps running, and that voice-control microphone keeps listening to the room. it could store hours of audio. the wifi stayed off in fake-off mode, so nothing would look suspicious on the network. the recordings waited until you turned the TV back on, or until someone collected them with a USB stick. it wasn't perfect. their own engineering notes admit one giveaway: a small blue light on the back of the TV stayed on. you'd only catch it if you looked behind your TV in the dark. we know all this because in march 2017, wikileaks published thousands of CIA hacking documents, called vault 7. weeping angel was in the first batch. a former CIA engineer, joshua schulte, was later convicted of leaking them. Weeping angel showed that \"off\" is just whatever the software decides to show you.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/T3chFalcon/status/2127114603595260093"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T18:56:56+00:00",
-      "reason": "In june 2014, CIA engineers and britain's MI5 held a joint workshop. the goal was to turn a samsung smart TV into a bug for listening in on a room. they built it on an MI5 tool called \"extending\" and named their version weeping angel. the target was samsung's 2013 F8000 smart TVs",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/T3chFalcon/status/2127114603595260093"
-      ],
-      "supporting_sources": [],
-      "title": "In june 2014, CIA engineers and britain's MI5 held a joint workshop. the goal was to turn a samsung smart TV into a bug for listening in on a room. they built i",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-46c41464fcea1446734879dc": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "@engcool @grok \u0645\u0627\u062f\u0627 \u064a\u0639\u0646\u064a \u062f\u0627\u0644\u0643",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/osama04540/status/2127171661614952826"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T22:43:39+00:00",
-      "reason": "@engcool @grok \u0645\u0627\u062f\u0627 \u064a\u0639\u0646\u064a \u062f\u0627\u0644\u0643",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/osama04540/status/2127171661614952826"
-      ],
-      "supporting_sources": [],
-      "title": "@engcool @grok \u0645\u0627\u062f\u0627 \u064a\u0639\u0646\u064a \u062f\u0627\u0644\u0643",
-      "webswarm_evidence_terms": [
-        "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-46da976972b6827d9932a972": {
       "alerted_at": "2026-12-19T22:07:50Z",
       "confidence": 0,
@@ -3277,34 +3051,6 @@
       "title": "\u2708\ufe0f IT friends: an @FAANews outage traced back to a router upgrade at a remote site in El Dorado, Arkansas. It got overloaded and flooded the network \ud83d\ude2c Reportedl",
       "webswarm_evidence_terms": [
         "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-4afc95baa0a162e6b109c8d2": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\ud83c\udfc5 \u0625\u0646\u062c\u0627\u0632 \u0646\u0641\u062e\u0631 \u0628\u0647 \u0641\u064a \u0643\u0644\u064a\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u062d\u0642\u0651\u0642\u062a \u0637\u0627\u0644\u0628\u0627\u062a \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0648\u0633 \u0627\u0644\u062d\u0648\u0633\u0628\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u2013 \u0645\u0633\u0627\u0631 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0628\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0645\u0644\u0643 \u0633\u0639\u0648\u062f\u060c \u0627\u0644\u0645\u064a\u062f\u0627\u0644\u064a\u0629 \u0627\u0644\u0628\u0631\u0648\u0646\u0632\u064a\u0629 \u0641\u064a \u0645\u0639\u0631\u0636 \u0648\u0645\u0633\u0627\u0628\u0642\u0629 \u0627\u0644\u0623\u0645\u0646 \u0648\u0627\u0644\u0627\u0628\u062a\u0643\u0627\u0631 (SAIF 2026)\u060c \u0639\u0646 \u0645\u0634\u0631\u0648\u0639\u0647\u0646: An Agentic AI-Based Framework for Detecting and Mitigating False Data Injection Attacks in IoT Digital Twins \u0648\u0630\u0644\u0643 \u0628\u0625\u0634\u0631\u0627\u0641 \u0633\u0639\u0627\u062f\u0629 \u0627\u0644\u062f\u0643\u062a\u0648\u0631\u0629 \u0641\u0627\u0637\u0645\u0629 \u0627\u0644\u0639\u0642\u064a\u0644\u060c \u0648\u0628\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0637\u0627\u0644\u0628\u0627\u062a: \u0641\u0627\u064a\u0632\u0629 \u063a\u0632\u0648\u0627\u0646\u064a\u060c \u0623\u0645\u062c\u0627\u062f \u0627\u0644\u0641\u064a\u0641\u064a\u060c \u0625\u0643\u0631\u0627\u0645 \u0627\u0644\u0630\u0631\u0648\u064a\u060c \u0631\u0648\u0627\u0621 \u0627\u0644\u062e\u0637\u064a\u0628\u060c \u0648\u0627\u0644\u062c\u0648\u0647\u0631\u0629 \u0627\u0644\u063a\u0627\u0645\u062f\u064a. \u0646\u0628\u0627\u0631\u0643 \u0644\u0637\u0627\u0644\u0628\u0627\u062a\u0646\u0627 \u0647\u0630\u0627 \u0627\u0644\u0625\u0646\u062c\u0627\u0632 \u0627\u0644\u0645\u062a\u0645\u064a\u0632\u060c \u0627\u0644\u0630\u064a \u064a\u0639\u0643\u0633 \u0643\u0641\u0627\u0621\u062a\u0647\u0646 \u0627\u0644\u0639\u0644\u0645\u064a\u0629 \u0648\u0642\u062f\u0631\u062a\u0647\u0646 \u0639\u0644\u0649 \u0627\u0644\u0627\u0628\u062a\u0643\u0627\u0631 \u0648\u062a\u0642\u062f\u064a\u0645 \u062d\u0644\u0648\u0644 \u062a\u0642\u0646\u064a\u0629 \u0641\u064a \u0645\u062c\u0627\u0644 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a. \u0646\u0641\u062e\u0631 \u0628\u0643\u0646\u060c \u0648\u0646\u062a\u0645\u0646\u0649 \u0644\u0643\u0646 \u0645\u0632\u064a\u062f\u064b\u0627 \u0645\u0646 \u0627\u0644\u062a\u0645\u064a\u0632 \u0648\u0627\u0644\u0646\u062c\u0627\u062d. \ud83c\uddf8\ud83c\udde6 #\u062c\u0627\u0645\u0639\u0629_\u0627\u0644\u0645\u0644\u0643_\u0633\u0639\u0648\u062f #\u0643\u0644\u064a\u0629_\u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a_\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 #\u0627\u0644\u0623\u0645\u0646_\u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a #\u0627\u0644\u0627\u0628\u062a\u0643\u0627\u0631",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/CAS_KSU_/status/2127086567562830272"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T17:05:31+00:00",
-      "reason": "\ud83c\udfc5 \u0625\u0646\u062c\u0627\u0632 \u0646\u0641\u062e\u0631 \u0628\u0647 \u0641\u064a \u0643\u0644\u064a\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u062d\u0642\u0651\u0642\u062a \u0637\u0627\u0644\u0628\u0627\u062a \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0648\u0633 \u0627\u0644\u062d\u0648\u0633\u0628\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u2013 \u0645\u0633\u0627\u0631 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0628\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0645\u0644\u0643 \u0633\u0639\u0648\u062f\u060c \u0627\u0644\u0645\u064a\u062f\u0627\u0644\u064a\u0629 \u0627\u0644\u0628\u0631\u0648\u0646\u0632\u064a\u0629 \u0641\u064a \u0645\u0639\u0631\u0636 \u0648\u0645\u0633\u0627\u0628\u0642\u0629 \u0627\u0644\u0623\u0645\u0646 \u0648\u0627\u0644\u0627\u0628\u062a\u0643\u0627\u0631 (SAIF 2026)\u060c \u0639\u0646 \u0645\u0634\u0631\u0648\u0639\u0647\u0646: An Agentic AI-Based Framework for Detecting and Mitigating False Data Injecti",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/CAS_KSU_/status/2127086567562830272"
-      ],
-      "supporting_sources": [],
-      "title": "\ud83c\udfc5 \u0625\u0646\u062c\u0627\u0632 \u0646\u0641\u062e\u0631 \u0628\u0647 \u0641\u064a \u0643\u0644\u064a\u0629 \u0627\u0644\u062f\u0631\u0627\u0633\u0627\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u062d\u0642\u0651\u0642\u062a \u0637\u0627\u0644\u0628\u0627\u062a \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0648\u0633 \u0627\u0644\u062d\u0648\u0633\u0628\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u064a\u0629 \u2013 \u0645\u0633\u0627\u0631 \u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a \u0628\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0645\u0644\u0643 \u0633\u0639\u0648\u062f\u060c \u0627\u0644\u0645\u064a\u062f\u0627\u0644\u064a\u0629 \u0627\u0644\u0628\u0631\u0648\u0646\u0632\u064a\u0629 \u0641\u064a \u0645\u0639\u0631\u0636 \u0648\u0645\u0633\u0627\u0628\u0642",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -4223,34 +3969,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-5f61d84643e8c81571925527": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "One site is tracking the P = NP question in one place: every major outage since Nov 12, what's still secure, what isn't, and a live window on the AI agents working the proof. Nobody has claimed a proof. If that changes, you'll see it here. Bookmark it. https://t.co/6Jf5jgqSbG https://t.co/JA67rmPxzk",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/VoltBackStage/status/2126937573629276403"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T07:13:28+00:00",
-      "reason": "One site is tracking the P = NP question in one place: every major outage since Nov 12, what's still secure, what isn't, and a live window on the AI agents working the proof. Nobody has claimed a proof. If that changes, you'll see it here. Bookmark it. https://t.co/6Jf5jgqSbG htt",
-      "score": 40,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/VoltBackStage/status/2126937573629276403"
-      ],
-      "supporting_sources": [],
-      "title": "One site is tracking the P = NP question in one place: every major outage since Nov 12, what's still secure, what isn't, and a live window on the AI agents work",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-5f6ca01493e330618bf8d250": {
       "alerted_at": "2026-12-07T23:05:38Z",
       "confidence": 0,
@@ -4314,34 +4032,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "autonomous_targeting"
-    },
-    "story-6052022321eb040897057be7": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "12 uncensored models on one private, OpenAI-compatible API. DeepSeek, Kimi, Hy4, GLM, Qwen and more. Zero refusals, zero-data retention.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/AskMorse/status/2126617748142952911"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-28T10:02:36+00:00",
-      "reason": "12 uncensored models on one private, OpenAI-compatible API. DeepSeek, Kimi, Hy4, GLM, Qwen and more. Zero refusals, zero-data retention.",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/AskMorse/status/2126617748142952911"
-      ],
-      "supporting_sources": [],
-      "title": "12 uncensored models on one private, OpenAI-compatible API. DeepSeek, Kimi, Hy4, GLM, Qwen and more. Zero refusals, zero-data retention.",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     },
     "story-6136ff3b43b3f6e0d32d6571": {
       "alerted_at": "2026-12-21T19:25:59Z",
@@ -4953,39 +4643,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    "story-6a5add30ad6bb0845cee8bce": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "Really important things discussed here. Autonomous weapons are here. Can we control them? | BBC News https://t.co/x9DdLc4bSA",
-      "evidence_count": 3,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/kenmogi/status/2127130234369749329",
-        "https://x.com/HuiaSue/status/2126611165979832661",
-        "https://x.com/aaoomaxi/status/2127147680027861095"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T19:59:02+00:00",
-      "reason": "Really important things discussed here. Autonomous weapons are here. Can we control them? | BBC News https://t.co/x9DdLc4bSA",
-      "score": 85,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/kenmogi/status/2127130234369749329",
-        "https://x.com/HuiaSue/status/2126611165979832661",
-        "https://x.com/aaoomaxi/status/2127147680027861095"
-      ],
-      "supporting_sources": [],
-      "title": "Really important things discussed here. Autonomous weapons are here. Can we control them? | BBC News https://t.co/x9DdLc4bSA",
-      "webswarm_evidence_terms": [
-        "autonomous weapons",
-        "targeting",
-        "weapons"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "autonomous_targeting"
     },
     "story-6b51e48e0b0bdfe3ac85c082": {
       "alerted_at": "2026-12-22T01:41:18Z",
@@ -6144,34 +5801,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-7c4c21186597cf1e9f616240": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "Shout out to @United agents at @IAD flight to FRA - 3 broken planes and a 9 hour delay. We are boarded (finally) at 2:30am awaiting takeoff. They did a great job amidst lots of confusion and frustrated pax.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/smotley/status/2126943114572988477"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T07:35:29+00:00",
-      "reason": "Shout out to @United agents at @IAD flight to FRA - 3 broken planes and a 9 hour delay. We are boarded (finally) at 2:30am awaiting takeoff. They did a great job amidst lots of confusion and frustrated pax.",
-      "score": 40,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/smotley/status/2126943114572988477"
-      ],
-      "supporting_sources": [],
-      "title": "Shout out to @United agents at @IAD flight to FRA - 3 broken planes and a 9 hour delay. We are boarded (finally) at 2:30am awaiting takeoff. They did a great jo",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-7c60dc88cf2f8985ddf4377b": {
       "alerted_at": "2026-12-23T20:18:49Z",
       "confidence": 0,
@@ -6369,34 +5998,6 @@
       "supporting_sources": [],
       "title": "@AmirHadiEng @Tesla_Optimus Hey @grok what is he building or built? and who is this?",
       "webswarm_evidence_terms": [
-        "x.com"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-831c22dc24479eadf5d67479": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\u0627\u064a\u0644\u0648\u0646 \u0645\u0627\u0633\u0643 \u064a\u0624\u0643\u062f \u0647\u0648 \u0627\u0644\u0627\u062e\u0631 \u0633\u0645\u0627\u0639\u0647 \u0634\u0627\u0626\u0639\u0627\u062a \u0645\u0646 \u0628\u0639\u0636 \u0627\u0644\u0627\u0634\u062e\u0627\u0635 \u062d\u0648\u0644 \u062a\u0648\u0635\u0644 \u0627\u062d\u062f\u0649 \u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0644\u0643\u0633\u0631 \u062a\u0634\u0641\u064a\u0631 RSA 2048-bit",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/engcool/status/2127163133722517896"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T22:09:46+00:00",
-      "reason": "\u0627\u064a\u0644\u0648\u0646 \u0645\u0627\u0633\u0643 \u064a\u0624\u0643\u062f \u0647\u0648 \u0627\u0644\u0627\u062e\u0631 \u0633\u0645\u0627\u0639\u0647 \u0634\u0627\u0626\u0639\u0627\u062a \u0645\u0646 \u0628\u0639\u0636 \u0627\u0644\u0627\u0634\u062e\u0627\u0635 \u062d\u0648\u0644 \u062a\u0648\u0635\u0644 \u0627\u062d\u062f\u0649 \u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0644\u0643\u0633\u0631 \u062a\u0634\u0641\u064a\u0631 RSA 2048-bit",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/engcool/status/2127163133722517896"
-      ],
-      "supporting_sources": [],
-      "title": "\u0627\u064a\u0644\u0648\u0646 \u0645\u0627\u0633\u0643 \u064a\u0624\u0643\u062f \u0647\u0648 \u0627\u0644\u0627\u062e\u0631 \u0633\u0645\u0627\u0639\u0647 \u0634\u0627\u0626\u0639\u0627\u062a \u0645\u0646 \u0628\u0639\u0636 \u0627\u0644\u0627\u0634\u062e\u0627\u0635 \u062d\u0648\u0644 \u062a\u0648\u0635\u0644 \u0627\u062d\u062f\u0649 \u0645\u062e\u062a\u0628\u0631\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0644\u0643\u0633\u0631 \u062a\u0634\u0641\u064a\u0631 RSA 2048-bit",
-      "webswarm_evidence_terms": [
-        "\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
         "x.com"
       ],
       "webswarm_mode": "x_intel",
@@ -8464,34 +8065,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-aac3956f4e057c36f5fe305c": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "Know about the breach before your boss forwards it. A short daily security and outage brief, sources linked, in your inbox. 10 free briefs, no card needed.",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/SendLMhq/status/2127146311099015287"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T21:02:55+00:00",
-      "reason": "Know about the breach before your boss forwards it. A short daily security and outage brief, sources linked, in your inbox. 10 free briefs, no card needed.",
-      "score": 70,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/SendLMhq/status/2127146311099015287"
-      ],
-      "supporting_sources": [],
-      "title": "Know about the breach before your boss forwards it. A short daily security and outage brief, sources linked, in your inbox. 10 free briefs, no card needed.",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-aaf3d8a633a8f46e75629ce1": {
       "alerted_at": "2026-12-25T12:50:21Z",
       "confidence": 0,
@@ -8856,34 +8429,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    "story-b014496385fa8efe940e2920": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "Space42 eyes bigger role in UAE's autonomous mobility sector through new joint venture The venture with NEXO aims to explore business opportunities in the rapidly developing sector. The company is seeking to capitalise on its experience operating the TXAI robotaxi service in Abu Dhabi and its strengths in artificial intelligence, geospatial intelligence, high-definition mapping, connectivity and digital infrastructure to support the wider deployment of autonomous vehicles. Read more: https://t.co/2uwxeA6OXM #AletihadNewsCenter #UAE #AbuDhabi #autonomous #SouthKorea @space42ai",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/AletihadEn/status/2126626095500083458"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-28T10:35:46+00:00",
-      "reason": "Space42 eyes bigger role in UAE's autonomous mobility sector through new joint venture The venture with NEXO aims to explore business opportunities in the rapidly developing sector. The company is seeking to capitalise on its experience operating the TXAI robotaxi service in Abu ",
-      "score": 40,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/AletihadEn/status/2126626095500083458"
-      ],
-      "supporting_sources": [],
-      "title": "Space42 eyes bigger role in UAE's autonomous mobility sector through new joint venture The venture with NEXO aims to explore business opportunities in the rapid",
-      "webswarm_evidence_terms": [
-        "geospatial intelligence",
-        "geospatial"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "mizarvision_geoint"
     },
     "story-b04abd4d584f01088f6121f2": {
       "alerted_at": "2026-12-19T15:28:18Z",
@@ -9318,33 +8863,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
     },
-    "story-bb640629cc86056969742bf9": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "Flights resuming after equipment outage disrupts Northeast air travel: Duffy - ABC News - Breaking News, Latest News and Videos ABC News - Breaking News, Latest News and Videos",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMGs3ODZ5aFlqTVJqa2l2aW5tSmlrMnZyX0J5Y0oyWXBJa3RPdDQwbHozbmRzbkdsajFwbFhWZkFGRGZkTTlSc3A2VHc1S2Y2ZUZ0RVU2Yl9sUEd1YkVCeFdaYnA5YS1SQzl2aFZOU1prMXMyemVvY1NRdVlxaEJrNmlxTFo2dUlzcDlYLUtHRDY5NHFFeDdxSV82MlY3SjdFeHfSAacBQVVfeXFMTU9nY1RKY1dhM1gzLVUwdks4V0V6ZTdYcVdENkV1VmVrRE1LT3o3WWRmWFZaY0RpekhQRzVZa0hXN0NIa054VHZOcFVRUHM5SmRVMWhpNHI1bHZwaS1lYXFobVVYLXFkbm5CVGN2U3lnUXNoMnk4RFRpNG1iczE0LTNhVG1OSUR3RnNyNnM1T0lXbmZNd2pia3hMVXN6ZzF3cnRsMDhaeXM"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "Sun, 29 Nov 2026 15:28:02 GMT",
-      "reason": "Flights resuming after equipment outage disrupts Northeast air travel: Duffy - ABC News - Breaking News, Latest News and Videos ABC News - Breaking News, Latest News and Videos",
-      "score": 45,
-      "sensitive_military_claim": false,
-      "source": "google-news",
-      "source_urls": [
-        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMGs3ODZ5aFlqTVJqa2l2aW5tSmlrMnZyX0J5Y0oyWXBJa3RPdDQwbHozbmRzbkdsajFwbFhWZkFGRGZkTTlSc3A2VHc1S2Y2ZUZ0RVU2Yl9sUEd1YkVCeFdaYnA5YS1SQzl2aFZOU1prMXMyemVvY1NRdVlxaEJrNmlxTFo2dUlzcDlYLUtHRDY5NHFFeDdxSV82MlY3SjdFeHfSAacBQVVfeXFMTU9nY1RKY1dhM1gzLVUwdks4V0V6ZTdYcVdENkV1VmVrRE1LT3o3WWRmWFZaY0RpekhQRzVZa0hXN0NIa054VHZOcFVRUHM5SmRVMWhpNHI1bHZwaS1lYXFobVVYLXFkbm5CVGN2U3lnUXNoMnk4RFRpNG1iczE0LTNhVG1OSUR3RnNyNnM1T0lXbmZNd2pia3hMVXN6ZzF3cnRsMDhaeXM"
-      ],
-      "supporting_sources": [],
-      "title": "Flights resuming after equipment outage disrupts Northeast air travel: Duffy - ABC News - Breaking News, Latest News and Videos",
-      "webswarm_evidence_terms": [
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-bb8b5cff3d026dcec3bdc541": {
       "alerted_at": "2026-12-14T02:04:08Z",
       "confidence": 0,
@@ -9481,33 +8999,6 @@
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-bd3b79edd4af12483f1e9326": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\u0623\u0642\u062a\u0631\u0627\u062d \u0644\u0634\u0639\u0628 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0648\u0644\u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629 \u0648\u0627\u0644\u062a\u0646\u0645\u064a\u0629 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629 \u0628\u0625\u0646\u0634\u0627\u0621 (\u0647\u064a\u0626\u0629 \u0627\u0644\u062a\u0648\u0637\u064a\u0646 \u0648\u0627\u0644\u0631\u0642\u0627\u0628\u0629) \u0648\u062a\u0643\u0648\u0646 \u0645\u0633\u0624\u0644\u064a\u0627\u062a\u0647\u0627 : \u0627\u0644\u0623\u0648\u0644: (\u0627\u0644\u0631\u0642\u0627\u0628\u0629 \u0648\u0627\u0644\u062a\u0641\u062a\u064a\u0634) \u0661-\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u062a\u0632\u0627\u0645 \u0627\u0644\u0645\u0646\u0634\u0622\u062a \u0628\u0646\u0633\u0628 \u0627\u0644\u062a\u0648\u0637\u064a\u0646 \u0662-\u0631\u0642\u0627\u0628\u0629 \u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0648\u0643\u0634\u0641 \u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0627\u0634\u062a\u0628\u0627\u0629 \u0663-\u0627\u0644\u062a\u0623\u0643\u062f \u0625\u0646 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u064a\u0645\u0627\u0631\u0633 \u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u0633\u0645\u0627\u0647 \u0627\u0644\u0648\u0638\u064a\u0641\u064a .....\u0627\u0644\u062e https://t.co/KqpUFNG0SJ",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/siud_1/status/2126633986286039341"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-28T11:07:07+00:00",
-      "reason": "\u0623\u0642\u062a\u0631\u0627\u062d \u0644\u0634\u0639\u0628 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0648\u0644\u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629 \u0648\u0627\u0644\u062a\u0646\u0645\u064a\u0629 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629 \u0628\u0625\u0646\u0634\u0627\u0621 (\u0647\u064a\u0626\u0629 \u0627\u0644\u062a\u0648\u0637\u064a\u0646 \u0648\u0627\u0644\u0631\u0642\u0627\u0628\u0629) \u0648\u062a\u0643\u0648\u0646 \u0645\u0633\u0624\u0644\u064a\u0627\u062a\u0647\u0627 : \u0627\u0644\u0623\u0648\u0644: (\u0627\u0644\u0631\u0642\u0627\u0628\u0629 \u0648\u0627\u0644\u062a\u0641\u062a\u064a\u0634) \u0661-\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u062a\u0632\u0627\u0645 \u0627\u0644\u0645\u0646\u0634\u0622\u062a \u0628\u0646\u0633\u0628 \u0627\u0644\u062a\u0648\u0637\u064a\u0646 \u0662-\u0631\u0642\u0627\u0628\u0629 \u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0648\u0643\u0634\u0641 \u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0627\u0634\u062a\u0628\u0627\u0629 \u0663-\u0627\u0644\u062a\u0623\u0643\u062f \u0625\u0646 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u064a\u0645\u0627\u0631\u0633 \u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u0633\u0645\u0627\u0647 \u0627\u0644\u0648\u0638\u064a\u0641\u064a .....\u0627\u0644\u062e ",
-      "score": 10,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/siud_1/status/2126633986286039341"
-      ],
-      "supporting_sources": [],
-      "title": "\u0623\u0642\u062a\u0631\u0627\u062d \u0644\u0634\u0639\u0628 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0648\u0644\u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629 \u0648\u0627\u0644\u062a\u0646\u0645\u064a\u0629 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629 \u0628\u0625\u0646\u0634\u0627\u0621 (\u0647\u064a\u0626\u0629 \u0627\u0644\u062a\u0648\u0637\u064a\u0646 \u0648\u0627\u0644\u0631\u0642\u0627\u0628\u0629) \u0648\u062a\u0643\u0648\u0646 \u0645\u0633\u0624\u0644\u064a\u0627\u062a\u0647\u0627 : \u0627\u0644\u0623\u0648\u0644: (\u0627\u0644\u0631\u0642\u0627\u0628\u0629 \u0648\u0627\u0644\u062a\u0641\u062a\u064a\u0634) \u0661-\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u062a\u0632\u0627\u0645 \u0627\u0644\u0645\u0646\u0634",
-      "webswarm_evidence_terms": [
-        "x.com"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -10599,34 +10090,6 @@
       "webswarm_mode": "x_intel",
       "webswarm_node": "mizarvision_geoint"
     },
-    "story-d06c8fdfd6073077c298846d": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0645\u0635\u062f\u0631 \u0628\u064a\u0627\u0646\u0627\u062a \u064a\u0628\u062f\u0648 \u0645\u0634\u0631\u0648\u0639\u0627\u064b \u0644\u0644\u062a\u062f\u0631\u064a\u0628. \u0639\u064a\u0651\u0646\u0627\u062a \u0642\u062f \u062a\u064f\u062f\u0631\u062c \u0623\u0648 \u062a\u064f\u0639\u062f\u064e\u0651\u0644 \u062f\u0648\u0646 \u062e\u0644\u0644. \u0648\u0631\u0627\u0621 \u0643\u0644 \u0627\u062e\u062a\u0631\u0627\u0642... \u0642\u0635\u0629 \ud83d\udc47 \u0627\u0644\u0634\u0627\u0626\u0639 \u0623\u0646 \u0627\u0644\u062e\u0637\u0631 \u062d\u0642\u0646\u064c \u0648\u0642\u062a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0623\u0648 \u062a\u062c\u0627\u0648\u0632 \u0644\u0644\u0642\u064a\u0648\u062f \u0628\u0639\u062f \u0627\u0644\u0625\u0637\u0644\u0627\u0642. \u0648\u062a\u0642\u0631\u064a\u0631 NIST AI 100-2e2025 \u064a\u0639\u0631\u0651\u0641 \u0627\u0644\u062a\u0633\u0645\u064a\u0645 \u0628\u0623\u0646\u0647 \u064a\u0642\u0639 \u0641\u064a \u0627\u0644\u062a\u062f\u0631\u064a\u0628\u060c \u0644\u0627 \u0627\u0644\u062a\u0647\u0631\u0651\u0628 \u0628\u062a\u0639\u062f\u064a\u0644 \u0639\u064a\u0651\u0646\u0627\u062a \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0644\u0635\u0646\u0639 \u0645\u062b\u0627\u0644 \u0639\u062f\u0627\u0626\u064a. https://t.co/t66hopBsXq \u062a\u0633\u0645\u064a\u0645 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a: \u0627\u0644\u062e\u0635\u0645 \u064a\u062a\u062d\u0643\u0645 \u0641\u064a \u062c\u0632\u0621 \u0645\u0646 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0628\u0625\u062f\u062e\u0627\u0644 \u0639\u064a\u0651\u0646\u0627\u062a \u0623\u0648 \u062a\u0639\u062f\u064a\u0644\u0647\u0627. \u0623\u0645\u0627 \u062a\u0633\u0645\u064a\u0645 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0641\u064a\u0633\u064a\u0637\u0631 \u0639\u0644\u0649 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0648\u0645\u0639\u0627\u0645\u0644\u0627\u062a\u0647\u060c \u0648\u0647\u0648 \u0623\u0634\u064a\u0639 \u0641\u064a \u0627\u0644\u062a\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0648\u062d\u062f \u0648\u0641\u064a \u0633\u0644\u0633\u0644\u0629 \u0627\u0644\u0625\u0645\u062f\u0627\u062f \u0639\u0646\u062f \u0625\u0636\u0627\u0641\u0629 \u0634\u064a\u0641\u0631\u0629 \u062e\u0628\u064a\u062b\u0629 \u0645\u0646 \u0645\u0648\u0631\u0651\u062f \u0627\u0644\u062a\u0642\u0646\u064a\u0629. \u062a\u0633\u0645\u064a\u0645 \u0627\u0644\u062a\u0648\u0627\u0641\u0631 \u064a\u0639\u0637\u0651\u0644 \u0627\u0644\u062e\u062f\u0645\u0629 \u0648\u064a\u0638\u0647\u0631 \u063a\u0627\u0644\u0628\u0627\u064b \u0641\u064a \u0645\u0642\u0627\u064a\u064a\u0633 \u0627\u0644\u0623\u062f\u0627\u0621. \u0648\u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641 \u064a\u063a\u064a\u0651\u0631 \u0627\u0644\u062a\u0646\u0628\u0624 \u0639\u0644\u0649 \u0639\u064a\u0651\u0646\u0627\u062a \u0642\u0644\u064a\u0644\u0629\u060c \u0648\u0642\u0644\u0628 \u0627\u0644\u062a\u0633\u0645\u064a\u0627\u062a \u0641\u0639\u0651\u0627\u0644 \u0625\u0646 \u0633\u064a\u0637\u0631 \u0639\u0644\u0649 \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a. \u0648\u0627\u0644\u0628\u0627\u0628 \u0627\u0644\u062e\u0644\u0641\u064a \u064a\u0633\u064a\u0621 \u062a\u0635\u0646\u064a\u0641 \u0645\u0627 \u064a\u062d\u0645\u0644 \u0645\u062d\u0641\u0651\u0632\u0627\u064b\u060c \u0648\u0647\u0648 \u0648\u0641\u0642 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0647\u062c\u0645\u0627\u062a \u0627\u0644\u0648\u062d\u064a\u062f\u0629 \u0641\u064a \u0627\u0644\u0623\u062f\u0628\u064a\u0627\u062a \u0627\u0644\u062a\u064a \u062a\u062a\u0637\u0644\u0628 \u0627\u0644\u062a\u062d\u0643\u0645 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0648\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0645\u0639\u0627\u064b. \u0648\u0641\u064a clean-label \u0644\u0627 \u064a\u062a\u062d\u0643\u0645 \u0627\u0644\u062e\u0635\u0645 \u0641\u064a \u062a\u0633\u0645\u064a\u0629 \u0627\u0644\u0639\u064a\u0651\u0646\u0629. \u0648\u0641\u064a \u0627\u0644\u0646\u0645\u0627\u0630\u062c \u0627\u0644\u062a\u0648\u0644\u064a\u062f\u064a\u0629 \u064a\u0641\u062a\u062d \u062a\u0646\u0648\u0639 \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0633\u0637\u062d \u0647\u062c\u0648\u0645 \u0643\u0628\u064a\u0631\u061b \u0641\u0642\u062f \u064a\u0634\u062a\u0631\u064a \u0645\u0647\u0627\u062c\u0645 \u0646\u0637\u0627\u0642\u0627\u064b \u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0646\u0627\u0634\u0631 \u0648\u064a\u0633\u062a\u0628\u062f\u0644 \u0627\u0644\u0645\u062d\u062a\u0648\u0649. \u0648\u0642\u062f \u064a\u0645\u062a\u062f \u0644\u0636\u0628\u0637 \u0627\u0644\u062a\u0639\u0644\u064a\u0645\u0627\u062a \u0648\u0627\u0644\u062a\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0639\u0632\u064e\u0651\u0632 \u0628\u0634\u0631\u064a\u0627\u064b. \u0648\u0645\u0646 \u0622\u062b\u0627\u0631\u0647 \u0639\u0628\u0627\u0631\u0629 \u062a\u0639\u0645\u0644 \u0643\u062a\u062c\u0627\u0648\u0632 \u0639\u0627\u0645 \u0644\u0642\u064a\u0648\u062f \u0627\u0644\u0646\u0645\u0648\u0630\u062c (jailbreak)\u061b \u0648\u0647\u0630\u0627 \u0623\u062b\u0631 \u0644\u0628\u0627\u0628 \u062e\u0644\u0641\u064a \u0648\u0642\u062a \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0644\u0627 \u0645\u0648\u0636\u0648\u0639 \u0645\u0633\u062a\u0642\u0644. \u0648\u064a\u0635\u0641 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0647\u062c\u0645\u0627\u062a \u0628\u0623\u0646\u0647\u0627 \u0642\u062f \u062a\u0643\u0648\u0646 \u0639\u0645\u0644\u064a\u0629 \u0628\u062c\u0632\u0621 \u0635\u063a\u064a\u0631 \u0646\u0633\u0628\u064a\u0627\u064b \u0645\u0646 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629\u060c \u0628\u0644\u0627 \u0646\u0633\u0628\u0629 \u0645\u0642\u064a\u0633\u0629. \u0648\u062a\u0648\u0636\u062d OWASP LLM04:2025 \u0623\u0646 \u0627\u0644\u062a\u0633\u0645\u064a\u0645 \u0642\u062f \u064a\u0635\u064a\u0628 \u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0627 \u0642\u0628\u0644 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0623\u0648 \u0627\u0644\u0636\u0628\u0637 \u0627\u0644\u062f\u0642\u064a\u0642 \u0623\u0648 \u0627\u0644\u062a\u0636\u0645\u064a\u0646 \u0644\u0625\u062f\u062e\u0627\u0644 \u062b\u063a\u0631\u0627\u062a \u0623\u0648 \u0623\u0628\u0648\u0627\u0628 \u062e\u0644\u0641\u064a\u0629 \u0623\u0648 \u0627\u0646\u062d\u064a\u0627\u0632\u0627\u062a\u060c \u0648\u0647\u0648 \u0647\u062c\u0645\u0629 \u0633\u0644\u0627\u0645\u0629\u060c \u0648\u0627\u0644\u0645\u062e\u0627\u0637\u0631 \u0623\u0639\u0644\u0649 \u0645\u0639 \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629. \u0648\u0642\u062f \u064a\u0628\u0642\u0649 \u0627\u0644\u0633\u0644\u0648\u0643 \u0628\u0644\u0627 \u062a\u063a\u064a\u064a\u0631 \u062d\u062a\u0649 \u064a\u0638\u0647\u0631 \u0627\u0644\u0645\u062d\u0641\u0651\u0632\u060c \u0641\u064a\u0635\u0639\u0628 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631. https://t.co/MIZiEA88lG \u0648\u064a\u0630\u0643\u0631 NIST \u0623\u0646 \u0627\u0644\u0647\u062c\u0645\u0627\u062a \u0635\u0639\u0628\u0629 \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0645\u064a\u062f\u0627\u0646\u064a\u0627\u064b\u060c \u0648\u064a\u0633\u0645\u0651\u064a \u062d\u0627\u0644\u0627\u062a \u0639\u0644\u0649 \u0623\u0646\u0638\u0645\u0629 \u062a\u064f\u062d\u062f\u064e\u0651\u062b \u0628\u0627\u0633\u062a\u0645\u0631\u0627\u0631 \u0623\u0648 \u0641\u0648\u0631\u0627\u064b \u0628\u0639\u062f \u0625\u0637\u0644\u0627\u0642 \u0623\u0648\u0644\u064a: https://t.co/hR0rL5mNKP (\u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a\u060c 2016)\u060c \u0648\u0645\u062d\u0627\u0648\u0644\u0627\u062a \u0636\u062f \u0645\u0631\u0634\u062d Gmail\u060c \u0648VirusTotal \u0643\u0645\u0627 \u064a\u0646\u0633\u0628\u0647\u0627 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0625\u0644\u0649 MITRE ATLAS. \u0648\u0647\u0630\u0647 \u062a\u0628\u0631\u0632 \u0645\u062e\u0627\u0637\u0631 \u0627\u0644\u062a\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0633\u062a\u0645\u0631\u060c \u0644\u0627 \u062f\u0644\u064a\u0644\u0627\u064b \u0639\u0644\u0649 \u062a\u0633\u0645\u064a\u0645 \u062a\u062f\u0631\u064a\u0628 \u0645\u0633\u0628\u0642 \u0644\u0646\u0645\u0648\u0630\u062c \u0623\u0633\u0627\u0633 \u062d\u062f\u064a\u062b. \u0627\u0644\u062f\u0641\u0627\u0639 \u064a\u0628\u062f\u0623 \u0645\u0646 \u0643\u0633\u0631 \u0627\u0644\u0633\u0644\u0633\u0644\u0629: \u2022 \u062a\u062a\u0628\u0651\u0639 \u0627\u0644\u0623\u0635\u0644 \u0648\u0627\u0644\u062a\u062d\u0648\u064a\u0644\u0627\u062a (CycloneDX \u0623\u0648 ML-BOM)\u060c \u0648\u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0634\u0631\u0639\u064a\u0629 \u0648\u0641\u062d\u0635 \u0627\u0644\u0645\u0648\u0631\u0651\u062f\u064a\u0646. \u2022 \u0643\u0634\u0641 \u0627\u0644\u0634\u0630\u0648\u0630 \u0648\u062a\u062d\u0643\u0651\u0645 \u0627\u0644\u0625\u0635\u062f\u0627\u0631\u0627\u062a (DVC)\u060c \u0648\u0645\u0646\u0639 \u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0645\u0635\u0627\u062f\u0631 \u063a\u064a\u0631 \u0645\u0642\u0635\u0648\u062f\u0629. \u2022 \u0645\u0631\u0627\u0642\u0628\u0629 \u062e\u0633\u0627\u0631\u0629 \u0627\u0644\u062a\u062f\u0631\u064a\u0628\u060c \u0648\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0645\u062e\u0631\u062c\u0627\u062a \u0628\u0645\u0635\u0627\u062f\u0631 \u0645\u0648\u062b\u0648\u0642\u0629\u060c \u0648\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0645\u062a\u0627\u0646\u0629 \u0628\u0641\u0631\u0642 \u062d\u0645\u0631\u0627\u0621. \u0648\u0644\u0644\u0636\u0648\u0627\u0628\u0637 \u062d\u062f\u0648\u062f: \u0627\u0644\u062a\u0646\u0642\u064a\u0629 \u0623\u0646\u062c\u0639 \u0636\u062f \u0627\u0644\u062c\u0632\u0621 \u0627\u0644\u0643\u0628\u064a\u0631 \u0646\u0633\u0628\u064a\u0627\u064b \u0648\u0623\u0636\u0639\u0641 \u0623\u0645\u0627\u0645 \u0627\u0644\u062a\u0633\u0645\u064a\u0645 \u0627\u0644\u062e\u0641\u064a\u060c \u0648\u0643\u0634\u0641 \u0627\u0644\u0645\u0633\u0645\u0648\u0645 \u0641\u064a \u0630\u062e\u064a\u0631\u0629 \u0643\u0628\u064a\u0631\u0629 \u0642\u062f \u064a\u0635\u0639\u0628 \u0643\u062b\u064a\u0631\u0627\u064b. \u0648\u0627\u0644\u062a\u0648\u0627\u0641\u0631 \u064a\u0638\u0647\u0631 \u063a\u0627\u0644\u0628\u0627\u064b \u0641\u064a \u0627\u0644\u0645\u0642\u0627\u064a\u064a\u0633\u060c \u0623\u0645\u0627 \u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641 \u0648\u0627\u0644\u0628\u0627\u0628 \u0627\u0644\u062e\u0644\u0641\u064a \u0641\u0642\u062f \u0644\u0627 \u064a\u0638\u0647\u0631\u0627\u0646. \u0648\u0643\u062b\u064a\u0631 \u0645\u0646 \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0627\u062a \u0635\u064f\u0645\u0651\u0645 \u0644\u0631\u0624\u064a\u0629 \u062d\u0627\u0633\u0648\u0628\u064a\u0629 \u0628\u0634\u0628\u0643\u0627\u062a \u0627\u0644\u062a\u0641\u0627\u0641\u064a\u0629 \u0648\u0645\u062d\u0641\u0651\u0632\u0627\u062a \u062b\u0627\u0628\u062a\u0629\u060c \u0648\u0628\u0639\u0636 \u0627\u0644\u062a\u0646\u0642\u064a\u0629 \u063a\u064a\u0631 \u0641\u0639\u0651\u0627\u0644 \u0636\u062f \u0628\u0627\u0628 \u062e\u0644\u0641\u064a \u0645\u062d\u062a\u0641\u0638 \u0627\u0644\u062a\u0633\u0645\u064a\u0629 \u0639\u0644\u0649 \u0645\u0635\u0646\u0651\u0641\u0627\u062a \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a \u0627\u0644\u062e\u0628\u064a\u062b\u0629\u060c \u0648\u0627\u0644\u0645\u062d\u0641\u0651\u0632\u0627\u062a \u0627\u0644\u062f\u0644\u0627\u0644\u064a\u0629 \u0623\u0648 \u0627\u0644\u0648\u0638\u064a\u0641\u064a\u0629 \u062a\u0641\u0631\u0636 \u062a\u062d\u062f\u064a\u0627\u062a. \u0648\u0645\u0637\u0627\u0628\u0642\u0629 \u0627\u0644\u062a\u062c\u0632\u0626\u0629 \u0641\u062d\u0635 \u0633\u0644\u0627\u0645\u0629 \u0623\u0633\u0627\u0633\u064a \u0636\u062f \u0627\u0644\u0627\u0633\u062a\u064a\u0644\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0646\u0637\u0627\u0642\u0627\u062a \u0644\u0627 \u064a\u062b\u0628\u062a \u0646\u0638\u0627\u0641\u0629 \u0627\u0644\u0623\u0635\u0644\u060c \u0648\u0625\u062b\u0628\u0627\u062a \u0627\u0644\u0623\u0635\u0644 \u0628\u0639\u062f \u0627\u0644\u062a\u0646\u0642\u064a\u0629 \u064a\u0633\u0627\u0639\u062f \u0628\u0639\u062f \u0627\u0644\u062a\u0644\u0627\u0639\u0628 \u0644\u0627 \u0645\u0646\u0639\u0627\u064b \u0643\u0627\u0645\u0644\u0627\u064b. \u0627\u0644\u062e\u0644\u0627\u0635\u0629: \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0645\u0646 \u0633\u0644\u0627\u0645\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u062a\u062f\u0631\u064a\u0628\u0647\u060c \u0648\u0627\u0644\u0636\u0648\u0627\u0628\u0637 \u062a\u0642\u0644\u0651\u0644 \u0627\u0644\u0627\u062d\u062a\u0645\u0627\u0644 \u0648\u0644\u0627 \u062a\u0644\u063a\u064a\u0647. \u0644\u0627 \u0623\u0646\u0642\u0644 \u0627\u0644\u062e\u0628\u0631 \u0641\u0642\u0637... \u0623\u0634\u0631\u062d \u0645\u0627 \u0648\u0631\u0627\u0621\u0647. #\u0627\u0644\u0623\u0645\u0646_\u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a #\u062a\u0633\u0645\u064a\u0645_\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a #\u0627\u0644\u0630\u0643\u0627\u0621_\u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/Ayed_Alosaimi/status/2127128337688428551"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T19:51:30+00:00",
-      "reason": "\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0645\u0635\u062f\u0631 \u0628\u064a\u0627\u0646\u0627\u062a \u064a\u0628\u062f\u0648 \u0645\u0634\u0631\u0648\u0639\u0627\u064b \u0644\u0644\u062a\u062f\u0631\u064a\u0628. \u0639\u064a\u0651\u0646\u0627\u062a \u0642\u062f \u062a\u064f\u062f\u0631\u062c \u0623\u0648 \u062a\u064f\u0639\u062f\u064e\u0651\u0644 \u062f\u0648\u0646 \u062e\u0644\u0644. \u0648\u0631\u0627\u0621 \u0643\u0644 \u0627\u062e\u062a\u0631\u0627\u0642... \u0642\u0635\u0629 \ud83d\udc47 \u0627\u0644\u0634\u0627\u0626\u0639 \u0623\u0646 \u0627\u0644\u062e\u0637\u0631 \u062d\u0642\u0646\u064c \u0648\u0642\u062a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0623\u0648 \u062a\u062c\u0627\u0648\u0632 \u0644\u0644\u0642\u064a\u0648\u062f \u0628\u0639\u062f \u0627\u0644\u0625\u0637\u0644\u0627\u0642. \u0648\u062a\u0642\u0631\u064a\u0631 NIST AI 100-2e2025 \u064a\u0639\u0631\u0651\u0641 \u0627\u0644\u062a\u0633\u0645\u064a\u0645 \u0628\u0623\u0646\u0647 \u064a\u0642\u0639 \u0641\u064a \u0627\u0644\u062a\u062f\u0631\u064a\u0628\u060c \u0644\u0627 \u0627\u0644\u062a\u0647\u0631\u0651\u0628 \u0628\u062a\u0639\u062f\u064a\u0644 \u0639\u064a\u0651\u0646\u0627\u062a \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0644\u0635\u0646\u0639 \u0645\u062b\u0627\u0644 \u0639\u062f\u0627\u0626\u064a. ht",
-      "score": 40,
-      "sensitive_military_claim": false,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/Ayed_Alosaimi/status/2127128337688428551"
-      ],
-      "supporting_sources": [],
-      "title": "\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0645\u0635\u062f\u0631 \u0628\u064a\u0627\u0646\u0627\u062a \u064a\u0628\u062f\u0648 \u0645\u0634\u0631\u0648\u0639\u0627\u064b \u0644\u0644\u062a\u062f\u0631\u064a\u0628. \u0639\u064a\u0651\u0646\u0627\u062a \u0642\u062f \u062a\u064f\u062f\u0631\u062c \u0623\u0648 \u062a\u064f\u0639\u062f\u064e\u0651\u0644 \u062f\u0648\u0646 \u062e\u0644\u0644. \u0648\u0631\u0627\u0621 \u0643\u0644 \u0627\u062e\u062a\u0631\u0627\u0642... \u0642\u0635\u0629 \ud83d\udc47 \u0627\u0644\u0634\u0627\u0626\u0639 \u0623\u0646 \u0627\u0644\u062e\u0637\u0631 \u062d\u0642\u0646\u064c \u0648\u0642\u062a \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0623\u0648 \u062a\u062c\u0627\u0648\u0632 \u0644\u0644\u0642\u064a\u0648\u062f \u0628\u0639\u062f \u0627\u0644\u0625",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
     "story-d0fcd49945e881b074483cb4": {
       "alerted_at": "2026-12-06T18:58:06Z",
       "confidence": 0,
@@ -11178,46 +10641,6 @@
       "webswarm_evidence_terms": [
         "x.com",
         "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-dbdf06e323dc6ef41321936d": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "SoSoValue Flash: Middle East Attacks Support Oil as Chip Curbs Disrupt Asia \ud83d\udee2\ufe0f Oil: A drone strike on a Kuwaiti base killed two Italian technicians; Iran denied responsibility. Saudi Aramco\u2019s Jazan refinery was hit, while two tankers struck mines near Oman\u2019s Khasab port. \ud83e\udd16 Chips: Nvidia reportedly told partners to halt shipments of chip-equipped servers to Malaysia, Singapore, Thailand and Indonesia. Dell and Super Micro informed buyers that orders could not ship. \ud83c\udf0f AI & Trade: Zhipu\u2019s GLM-5.5 and Moonshot AI\u2019s K4 may face delays. The Netherlands pledged to oppose further US-led restrictions on ASML exports to China. \u20bf Crypto: BTC traded near $60K and ETH near $1,680. Spot BTC and ETH ETFs saw $450M and $69M in net outflows, respectively. Market view: Attacks on energy infrastructure and shipping are supporting oil\u2019s risk premium, while tighter computing controls disrupt Asian supply chains. Watch the US military response and tanker insurance rates. \ud83d\udcca SoDEX Watchlist: $USTECH-100 \u00b7 $CL \u00b7 ethereum:0x68749665ff8d2d112fa859aa293f07a622782f38 \u00b7 $BTC \u00b7 BRENTOIL \u00b7 $NVDA \u00b7 $SMCI \u00b7 $ZHIPU \u00b7 $DRAM",
-      "evidence_count": 4,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/SoSoValueCrypto/status/2126221579306795444",
-        "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTmNQc25ac0VpU0RFZXRlTHRyaXFVN3ZpLUl6VnVtOU4wdWpndC0zRG5jLTRMWjNnRlNmbzJxNG1GNlJFYXpPU0QtampPRTZjbHZUOGFPc2JWVzJSai1ld3pHNElkaHRFQ2JQVDM1RnFROVdLLVg3alE4bkRXZzVPY3duWWJEazlrM3NXaVQySksxalNKbnc",
-        "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQOWVsVmZONEYtNXNyajhscnZGTTREY2xnV2I1Q2pOdmNCQ1lWX2gxRThnZjRRYkdFMjBMRHRYcXdFMFl2XzFqSV9yMnUtR29meG8ySEV5MGFJYXhvR2h5UHlYQkhIZkNfYXhsa2pqQXlReTE4RHlJMWQydlJ0WmtKakpkTm9TVHF4OUZOUmhUMWR6NmNiX2RodGFUQ2xzMXI5SnJZOTRjUWFZelZjV3ZuUE11b1ZxVEtnQmlYdVozU21CQUFQWnZYeTJQNXhwZ2gyQUREQVlmNDFaaE0",
-        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNajhwM19mU3JXWHd2dUszZGZLUDFTcXgyWWItZlhOaGprN09UUmtqNGFJM1RIam04aEF4WVNNcWNBeVgzVlM3Z2ZkV3ZiRjF2Z2htWTQ4NFJDZW0xVll0amNUWGtFTzI4a3VQUFRXUnMzUzVhQnpBcEpKam4ybGFtNC12T1k3ZDlkVEdSRlJIbzhiM2xIUlYyN1l5S3hTT0stRHc"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-27T07:48:22+00:00",
-      "reason": "SoSoValue Flash: Middle East Attacks Support Oil as Chip Curbs Disrupt Asia \ud83d\udee2\ufe0f Oil: A drone strike on a Kuwaiti base killed two Italian technicians; Iran denied responsibility. Saudi Aramco\u2019s Jazan refinery was hit, while two tankers struck mines near Oman\u2019s Khasab port. \ud83e\udd16 Chips:",
-      "score": 90,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/SoSoValueCrypto/status/2126221579306795444",
-        "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTmNQc25ac0VpU0RFZXRlTHRyaXFVN3ZpLUl6VnVtOU4wdWpndC0zRG5jLTRMWjNnRlNmbzJxNG1GNlJFYXpPU0QtampPRTZjbHZUOGFPc2JWVzJSai1ld3pHNElkaHRFQ2JQVDM1RnFROVdLLVg3alE4bkRXZzVPY3duWWJEazlrM3NXaVQySksxalNKbnc",
-        "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQOWVsVmZONEYtNXNyajhscnZGTTREY2xnV2I1Q2pOdmNCQ1lWX2gxRThnZjRRYkdFMjBMRHRYcXdFMFl2XzFqSV9yMnUtR29meG8ySEV5MGFJYXhvR2h5UHlYQkhIZkNfYXhsa2pqQXlReTE4RHlJMWQydlJ0WmtKakpkTm9TVHF4OUZOUmhUMWR6NmNiX2RodGFUQ2xzMXI5SnJZOTRjUWFZelZjV3ZuUE11b1ZxVEtnQmlYdVozU21CQUFQWnZYeTJQNXhwZ2gyQUREQVlmNDFaaE0",
-        "https://news.google.com/rss/articles/CBMiogFBVV95cUxNajhwM19mU3JXWHd2dUszZGZLUDFTcXgyWWItZlhOaGprN09UUmtqNGFJM1RIam04aEF4WVNNcWNBeVgzVlM3Z2ZkV3ZiRjF2Z2htWTQ4NFJDZW0xVll0amNUWGtFTzI4a3VQUFRXUnMzUzVhQnpBcEpKam4ybGFtNC12T1k3ZDlkVEdSRlJIbzhiM2xIUlYyN1l5S3hTT0stRHc"
-      ],
-      "supporting_sources": [
-        "google-news"
-      ],
-      "title": "SoSoValue Flash: Middle East Attacks Support Oil as Chip Curbs Disrupt Asia \ud83d\udee2\ufe0f Oil: A drone strike on a Kuwaiti base killed two Italian technicians; Iran denied",
-      "webswarm_evidence_terms": [
-        "AI",
-        "Grok",
-        "Iran",
-        "Pentagon",
-        "military",
-        "x.com"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -12006,34 +11429,6 @@
         "AI",
         "Grok AI",
         "military"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
-    },
-    "story-e878a656230451bcf856f7f7": {
-      "alerted_at": "2026-11-30T00:58:01Z",
-      "confidence": 0,
-      "content": "FBI warns that AI hacking tool ARTEX is being used in global cyberattacks targeting governments, financial institutions, healthcare and critical infrastructure. The tool is suspected of being used in breaches of EU institutions &amp; US intelligence systems. https://t.co/Jb4tKxmLgH",
-      "evidence_count": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://x.com/YourAnonCentral/status/2126985988157456511"
-      ],
-      "last_seen_at": "2026-11-30T00:58:01Z",
-      "notification_status": "x-intel",
-      "published_at": "2026-11-29T10:25:51+00:00",
-      "reason": "FBI warns that AI hacking tool ARTEX is being used in global cyberattacks targeting governments, financial institutions, healthcare and critical infrastructure. The tool is suspected of being used in breaches of EU institutions &amp; US intelligence systems. https://t.co/Jb4tKxmL",
-      "score": 70,
-      "sensitive_military_claim": true,
-      "source": "x",
-      "source_urls": [
-        "https://x.com/YourAnonCentral/status/2126985988157456511"
-      ],
-      "supporting_sources": [],
-      "title": "FBI warns that AI hacking tool ARTEX is being used in global cyberattacks targeting governments, financial institutions, healthcare and critical infrastructure.",
-      "webswarm_evidence_terms": [
-        "x.com",
-        "AI"
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
@@ -13156,6 +12551,6 @@
     }
   },
   "pending": {},
-  "updated_at": "2026-12-29T22:31:18Z",
+  "updated_at": "2026-12-30T02:59:36Z",
   "version": 1
 }
