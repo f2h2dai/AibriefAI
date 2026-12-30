@@ -1,7 +1,51 @@
 {
-  "alerted_count": 9,
+  "alerted_count": 10,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "ed4440e45b6c1e7a07b04c49838dbb27fb71a4944170bcf0aa99190e765fda7b",
+      "confidence": 0,
+      "event_time": "2026-12-30T11:20:08Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2026-12-30T11:20:08Z",
+          "independence_group": null,
+          "observation_time": "2026-12-30T23:05:37Z",
+          "original_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUHI0bTNGaHdEVFlpMEV3Z1UzeVJiYlZrSUluQ1d6cGN6WFFFMjNHNkdnZkV0LUw4M3ZtWm42QnlfS21ndnlQQkpxZm9KR1lPX251bWdFY2F1OHZUNVFLb1lXOXNjWEhBUjNUTV9SN2dBc0owalkxdzdJNUhtQlVqS1M4bHFvT0lrOVJmOFl4NGRsX0gxTUlGOE44N3hYQXh0YzZ2anl30gGrAUFVX3lxTE5WeVdpenpIR3A5Znh6M1dWTU5YX0FEdFV5RDBzeTR1UjlnWERlUkVpY1FKT3RLVHZhZS1jMXFoSmFUN1JqRlRBaGtEb3hXb0E4bWF5SGxzMkJSbWRlWC04LXFkV3NKNlZnVjZxRHQyTWFnRVc3dHU4ZWNiS0tqb2VuNUZ4WXJ3OGhGQi1IaUN2R1JhSExMcXVNYk9PS1lBeUJvVkw0WjNQbU5MSQ",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUHI0bTNGaHdEVFlpMEV3Z1UzeVJiYlZrSUluQ1d6cGN6WFFFMjNHNkdnZkV0LUw4M3ZtWm42QnlfS21ndnlQQkpxZm9KR1lPX251bWdFY2F1OHZUNVFLb1lXOXNjWEhBUjNUTV9SN2dBc0owalkxdzdJNUhtQlVqS1M4bHFvT0lrOVJmOFl4NGRsX0gxTUlGOE44N3hYQXh0YzZ2anl30gGrAUFVX3lxTE5WeVdpenpIR3A5Znh6M1dWTU5YX0FEdFV5RDBzeTR1UjlnWERlUkVpY1FKT3RLVHZhZS1jMXFoSmFUN1JqRlRBaGtEb3hXb0E4bWF5SGxzMkJSbWRlWC04LXFkV3NKNlZnVjZxRHQyTWFnRVc3dHU4ZWNiS0tqb2VuNUZ4WXJ3OGhGQi1IaUN2R1JhSExMcXVNYk9PS1lBeUJvVkw0WjNQbU5MSQ"
+      ],
+      "freshness": "fresh",
+      "id": "story-2a0f0c9285741ae94dd12f92",
+      "observed_at": "2026-12-30T23:05:37Z",
+      "reason": "Power restored at Bradley International Airport following outage - WWLP WWLP",
+      "relevance_score": 45.0,
+      "saudi_relevant": false,
+      "score": 45.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2026-12-30T23:05:37Z",
+      "source": "google-news",
+      "source_published_at": "2026-12-30T11:20:08Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUHI0bTNGaHdEVFlpMEV3Z1UzeVJiYlZrSUluQ1d6cGN6WFFFMjNHNkdnZkV0LUw4M3ZtWm42QnlfS21ndnlQQkpxZm9KR1lPX251bWdFY2F1OHZUNVFLb1lXOXNjWEhBUjNUTV9SN2dBc0owalkxdzdJNUhtQlVqS1M4bHFvT0lrOVJmOFl4NGRsX0gxTUlGOE44N3hYQXh0YzZ2anl30gGrAUFVX3lxTE5WeVdpenpIR3A5Znh6M1dWTU5YX0FEdFV5RDBzeTR1UjlnWERlUkVpY1FKT3RLVHZhZS1jMXFoSmFUN1JqRlRBaGtEb3hXb0E4bWF5SGxzMkJSbWRlWC04LXFkV3NKNlZnVjZxRHQyTWFnRVc3dHU4ZWNiS0tqb2VuNUZ4WXJ3OGhGQi1IaUN2R1JhSExMcXVNYk9PS1lBeUJvVkw0WjNQbU5MSQ",
+      "status": "x-intel",
+      "title": "Power restored at Bradley International Airport following outage - WWLP",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "2333f48e6942d33fdbc1d2af9f5c928cc05200884f10b0d8741dc4e12bb5e184",
       "confidence": 0,
@@ -429,10 +473,10 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2026-12-30T17:51:31Z",
+    "alerted_at": "2026-12-30T23:05:37Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaF9oQUM4OGFSR01Zdko3S3JqbjRlbHBWSjlrUDloN2hOZ1pmcWhNbVM1ZTkzc193Ry1zVzJMVWRFWGZmRW1aanYtWGIzdERidFk2VERKTXJYcW5CYXJzMnloZXJKUzg3Y2RvMHZHV1VXNjZna0lyTlJ6Tk81V2xHRWJtZmI4V2l5YmExNDJ2YTlXbDhyelMxdm96TXLSAa4BQVVfeXFMTzlabTg5RnJ5bkJaS0s1a0xUMmd4UXFXUFdDZWJsT3JMU2J0Z2xJcGlIczhZZWNEUEUycVZhM0lLWTJFVlVIUGxHYVdOcmliRmZMdDlTd2FiRmxOMEJpTEpJTHBSemlCdDJqb0VnQjN3elh6dklyRkN6YUlRNXRPSk1lTmVONzYzTXo3TWZZQ2NMcHBDMW5xcTNNMm80TmxlVzdHM2pIeGdwVHpMS1dn",
-    "title": "Bradley Airport Confirms Power Outage Amid Long Lines - Patch"
+    "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUHI0bTNGaHdEVFlpMEV3Z1UzeVJiYlZrSUluQ1d6cGN6WFFFMjNHNkdnZkV0LUw4M3ZtWm42QnlfS21ndnlQQkpxZm9KR1lPX251bWdFY2F1OHZUNVFLb1lXOXNjWEhBUjNUTV9SN2dBc0owalkxdzdJNUhtQlVqS1M4bHFvT0lrOVJmOFl4NGRsX0gxTUlGOE44N3hYQXh0YzZ2anl30gGrAUFVX3lxTE5WeVdpenpIR3A5Znh6M1dWTU5YX0FEdFV5RDBzeTR1UjlnWERlUkVpY1FKT3RLVHZhZS1jMXFoSmFUN1JqRlRBaGtEb3hXb0E4bWF5SGxzMkJSbWRlWC04LXFkV3NKNlZnVjZxRHQyTWFnRVc3dHU4ZWNiS0tqb2VuNUZ4WXJ3OGhGQi1IaUN2R1JhSExMcXVNYk9PS1lBeUJvVkw0WjNQbU5MSQ",
+    "title": "Power restored at Bradley International Airport following outage - WWLP"
   },
   "last_run": {
     "alerted_now": 1,
@@ -450,8 +494,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 20.229,
-      "projected_minutes_per_30d": 971.01,
+      "measured_seconds": 17.411,
+      "projected_minutes_per_30d": 835.73,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -494,6 +538,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2026-12-30T17:51:31Z",
+  "updated_at": "2026-12-30T23:05:37Z",
   "version": 1
 }
