@@ -20,11 +20,37 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#0d1d2d;font:16px/1.6 Arial,"Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:24px 18px}nav,header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding-bottom:18px;border-bottom:1px solid #dbe3ea}a,button{color:#07538b;font:inherit;text-decoration:none}button{background:white;border:1px solid #c9d7e1;border-radius:8px;padding:7px 14px;cursor:pointer}button:disabled{opacity:.6}strong{font-size:22px;color:#0d1d2d}em{color:#009e9b}h1{font-size:clamp(24px,5vw,32px);margin:26px 0 12px}article{background:white;padding:0 20px;border:1px solid #dbe3ea;border-radius:12px}section{padding:17px 0}section+section{border-top:1px solid #e3eaf0}b{font-size:22px}small{display:block;color:#536276}footer{margin-top:22px;flex-wrap:wrap}#summary{border-inline-start:4px solid #009e9b;padding-inline-start:12px}#summary.warn{border-color:#b97010}
 </style><link rel="stylesheet" href="/assets/ihata-glass.css?v=21">
   <script src="/assets/ihata-glass.js?v=21" defer></script>
-  <script src="/assets/rail.js?v=react21" defer></script><link rel="stylesheet" href="/assets/planner.css?v=20261221-glass"><script defer src="/assets/planner.js?v=20261221-glass"></script><link rel="stylesheet" href="/assets/fq.css?v=25edition"></head><body><main>
+  <script src="/assets/rail.js?v=react21" defer></script><link rel="stylesheet" href="/assets/planner.css?v=20261221-glass"><script defer src="/assets/planner.js?v=20261221-glass"></script><link rel="stylesheet" href="/assets/fq.css?v=25edition"><script src="/evidence-policy.js?v=25scope"></script>
+<script src="/assets/selection.js?v=1"></script>
+<style>
+#selection{scroll-margin-top:100px;margin-block:18px 26px;min-width:0;overflow-wrap:anywhere}
+#selection h2{margin:0 0 12px;font-size:1.23rem}
+#selection .switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#selection button{display:grid;align-content:start;padding:12px 5px;line-height:1.5;font-size:.9rem}
+#selection button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent,currentColor)}
+#selection button strong{font-size:1.4rem;font-variant-numeric:tabular-nums;color:inherit}
+#selection .results{margin-top:12px}
+#selection .pair,#selection summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;line-height:1.55}
+#selection .pair,#selection details{border-bottom:1px solid var(--line,currentColor)}
+#selection .results strong{flex:none;font-size:1rem;font-variant-numeric:tabular-nums}
+#selection small{font-size:.88rem;line-height:1.65;margin:6px 0}
+#selection summary{cursor:pointer;padding:12px 0;list-style:none}
+#selection summary::-webkit-details-marker{display:none}
+#selection summary span{flex:1}
+#selection summary strong{min-width:58px;text-align:center}
+#selection summary small{margin:0}
+#selection summary:after{content:'+';font-size:1.15rem}
+#selection details[open] summary:after{content:'−'}
+#selection progress{width:24%;height:7px}
+#selection a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){#selection .switches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){#selection progress{display:none}}
+</style></head><body><main>
 <nav><a href="../" dir="ltr"><strong dir="ltr" class="wordmark">AIbrief<em>/</em><span lang="ar" dir="rtl">إحاطة</span></strong></a><button id="lang">English</button></nav>
 <header><h1>حالة النظام</h1><button id="refresh">تحديث</button></header>
 <div id="metrics"></div>
 <div id="layout"><div id="planner"></div><div id="desk"><p id="summary" role="status">جارٍ التحقق…</p>
+<div id="selection"></div>
 <article id="rows"></article><p id="note"></p>
 <footer><a id="back" href="../">العودة للإحاطة</a><a href="../health.json" id="raw">بيانات النظام JSON</a></footer>
 </div></div></main><script>
@@ -35,16 +61,17 @@ const sources=[
  ['health.json','signals','الموجز','Briefing',18],
  ['data/breaking_status.json','feed','التنبيهات','Alerts',2],
  ['data/signals.json','x100','موجز','Digest',18],
- ['data/world.json','stories','أخبار الخدمات والأمن','Services and security',1]
+ ['data/world.json','stories','أخبار الخدمات والأمن','Services and security',1],
+ ['data/reach.json','reach','رصد المصادر العامة','Public source scans',2]
 ];
 const data=new Map();
 const day=ms=>new Date(ms+10800000).toISOString().slice(0,10);
 function read(p,key){
  const ts=Date.parse(p?.generated_at||p?.updated_at);
- const count=key==='x100'?(Array.isArray(p?.x100?.items)?(p.x100.day===day(Date.now())?p.x100.items.length:0):null):key==='signals'?p?.signals:p?.[key]?.length;
+ const count=key==='reach'?p?.stories?.length:key==='x100'?(Array.isArray(p?.x100?.items)?(p.x100.day===day(Date.now())?p.x100.items.length:0):null):key==='signals'?p?.signals:p?.[key]?.length;
  if(!Number.isFinite(ts)||ts>Date.now()+600000||!Number.isInteger(count)||count<0)return null;
  const failed=key==='x100'?(p.x100?.batches?.failed??(Array.isArray(p.events)?p.events.filter(e=>e?.message==='X100 batch unavailable.').length:0)):0;
- return {ts,count,failed,ok:p.feeds_ok,total:p.feeds_total,rules:p.provider_counts?.['rule-based']||0,partial:failed>0||p.status==='partial'||(key==='signals'&&p.status!=='ok')};
+ return {...window.IhataSelection?.extract(p,key,count),ts,count,failed,ok:p.feeds_ok,total:p.feeds_total,rules:p.provider_counts?.['rule-based']||0,partial:failed>0||p.status==='partial'||(key==='signals'&&p.status!=='ok')};
 }
 function render(){
  const lang=ar?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';
@@ -65,6 +92,7 @@ function render(){
   const tile=document.createElement('div'),n=document.createElement('strong');
   n.textContent=value;tile.append(title,n);return tile;
  }));
+ window.IhataSelection?.draw($('selection'),data,ar,busy);
  $('rows').replaceChildren();let warn=false,saved=false;
  for(const [path,key,a,e,hours] of sources){
   const d=data.get(key),old=d&&hours&&Date.now()-d.ts>hours*3600000;
@@ -90,7 +118,7 @@ function render(){
 async function refresh(){
  if(busy)return;busy=true;render();
  await Promise.all(sources.map(async ([path,key])=>{
- const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000),id='health-v1-'+key;
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000),id='health-v2-'+key;
  try{
   const r=await fetch('../'+path,{cache:'no-store',signal:c.signal});
   if(!r.ok)throw Error();const d=read(await r.json(),key);if(!d)throw Error();
