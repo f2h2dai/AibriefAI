@@ -218,6 +218,11 @@ PRIVATE_TEXT=re.compile(
     r'Bearer\s+\S+|(?:gh[pousr]_|github_pat_|sk-|gsk_|AIza)[A-Za-z0-9_-]{16,}|'
     r'-----BEGIN [A-Z ]*PRIVATE KEY|[<>\x00-\x1f]')
 
+TOPIC_LIMITS={key:42 if key in ('ArabicLocal','ArabicOCR') else 18
+              for key in ('ArabicOCR','ArabicLocal','Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews','EW','CryptoIncidents','AIVoices')}
+VENDOR_LIMIT=5
+AUTHOR_LIMIT=3
+
 def public_row(row):
     if not isinstance(row,dict) or set(row)!=FIELDS:return False
     if row['world'] is not True or row['status']!='unverified' or row['score']!=35:return False
@@ -227,7 +232,7 @@ def public_row(row):
                 and bool(re.fullmatch(MODEL_ID,row['title'],re.ASCII)) and '..' not in row['title']
                 and bool(re.fullmatch(r'[A-Za-z0-9+_.: -]{1,155}',row['content']))
                 and bool(re.fullmatch(r'[\dT:.+-]{20,40}',row['sourcePublishedAt'])))
-    if row['topic'] not in ('ArabicOCR','ArabicLocal','Signal','Messaging','Banking','Quantum','Critical','E2EE','AIReleases','AIIssues','AINews','EW','CryptoIncidents','AIVoices'):return False
+    if row['topic'] not in TOPIC_LIMITS:return False
     if not isinstance(row['url'],str) or len(row['url'])>4096 or not (PUBLIC_LINK.fullmatch(row['url']) or direct_link(row['url'],row['source'])):return False
     if row['content']!=row['source']:return False
     return all(isinstance(row[k],str) and 0<len(row[k])<=cap and not PRIVATE_TEXT.search(row[k])
@@ -326,9 +331,18 @@ def parse(raw,kind,now):
         except (AttributeError,ValueError,TypeError,OverflowError):continue
     return [r for r in rows if public_row(r)]
 
-def build(rows,previous,now):
+def build(rows,previous,now,audit=None):
+    def counters(limit):
+        return dict(limit=limit,kept=0,duplicate=0,topic_cap=0,publisher_cap=0)
+    counts={key:counters(limit) for key,limit in TOPIC_LIMITS.items()}
+    # Don't count a repeat of the same record from the last snapshot as a new observation.
+    current={(r['url'],r['title'],r['sourcePublishedAt'],r['topic'],r['source']) for r in rows}
+    carry=[r for r in previous if (r['url'],r['title'],r['sourcePublishedAt'],r['topic'],r['source']) not in current]
+    if audit is not None:
+        audit.update(incoming=len(rows),carried=len(carry),ineligible=0,topics=counts,
+                     limits=dict(vendor=VENDOR_LIMIT,model_author=AUTHOR_LIMIT))
+    seen_records=set()
     seen=set()
-    topics={}
     vendors={}
     result=[]
     def priority(row):
@@ -336,27 +350,43 @@ def build(rows,previous,now):
         privacy=messaging_privacy(row['title'])
         primary=row['url']==GPWN['url'] or (privacy and row['source']=='Symbolic Software')
         return (primary,privacy or fiber_security(row['title']),row['sourcePublishedAt'])
-    for row in sorted(rows+previous,key=priority,reverse=True):
+    for row in sorted(rows+carry,key=priority,reverse=True):
         try:age=now-datetime.fromisoformat(row['sourcePublishedAt'])
-        except (ValueError,TypeError):continue
-        if not timedelta(0)<=age<=timedelta(days=30 if row['source']==HF_SOURCE else 7):continue
+        except (ValueError,TypeError):age=None
+        if age is None or not timedelta(0)<=age<=timedelta(days=30 if row['source']==HF_SOURCE else 7):
+            if audit is not None:audit['ineligible']+=1
+            continue
         key=re.sub(r'\W+','',row['title'].casefold())
         topic=row['topic']
         if topic=='AINews' and re.search(AGENT_DRIFT,row['title'],re.I) and classify(row['title'])=='AIIssues':
             topic='AIIssues'
             row=dict(row,topic=topic)
+        if not key or topic not in counts:
+            if audit is not None:audit['ineligible']+=1
+            continue
+        metric=counts[topic]
+        record=(row['title'],row['url'],topic,row['source'])
+        if key in seen or row['url'] in seen or record in seen_records:
+            metric['duplicate']+=1
+            continue
+        seen_records.add(record)
         vendor=re.search(r'whatsapp|واتساب|واتس آب|telegram|تيليجرام|تليجرام|signal desktop|signal android|signal ios|microsoft|bank of baroda',row['title'],re.I)
         if row['source']==HF_SOURCE:
             name='hf:'+topic+':'+row['title'].split('/')[0].lower()
             vendor=True
-            if vendors.get(name,0)>=3:continue
+            cap=AUTHOR_LIMIT
         elif vendor:
             name=vendor[0].lower().replace('واتساب','whatsapp').replace('واتس آب','whatsapp')
-            if vendors.get(name,0)>=5:continue
-        if not key or key in seen or row['url'] in seen or topics.get(topic,0)>=(42 if topic in ('ArabicLocal','ArabicOCR') else 18):continue
+            cap=VENDOR_LIMIT
+        if vendor and vendors.get(name,0)>=cap:
+            metric['publisher_cap']+=1
+            continue
+        if metric['kept']>=metric['limit']:
+            metric['topic_cap']+=1
+            continue
         if vendor:vendors[name]=vendors.get(name,0)+1
         seen.update([key,row['url']])
-        topics[topic]=topics.get(topic,0)+1
+        metric['kept']+=1
         result.append(row)
     return sorted(result,key=lambda r:r['sourcePublishedAt'],reverse=True)
 
@@ -394,7 +424,8 @@ def main():
     incoming=[r for group in results if group for r in group]
     if public_row(GPWN):
         incoming.append(GPWN)
-    rows=build(incoming,[r for r in old.get('stories',[]) if public_row(r) and r['source']!='Signal Status'],now)
+    selection={}
+    rows=build(incoming,[r for r in old.get('stories',[]) if public_row(r) and r['source']!='Signal Status'],now,selection)
     privacy=[r for r in rows if messaging_privacy(r['title'])]
     print('Messaging privacy retained:',len(privacy),'Symbolic Software:',sum(r['source']=='Symbolic Software' for r in privacy))
     ok=sum(x is not None for x in results)
@@ -404,7 +435,7 @@ def main():
     payload=dict(trending_urls=sorted(hot),generated_at=now.isoformat(),status='ok' if ok==len(results) and any(results) else 'partial',
                  feeds_ok=ok,feeds_total=len(results),
                  feeds_failed=[name for (name,_),result in zip(feeds(),results) if result is None],
-                 stories=rows)
+                 selection=selection,stories=rows)
     PATH.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(ok,len(results),len(rows))
 

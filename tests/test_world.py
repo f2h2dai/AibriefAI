@@ -280,3 +280,29 @@ class FiberReporting(unittest.TestCase):
         other=[dict(GPWN,title=f'Telecom outage {i}',source='Google News',url=f'https://news.google.com/rss/articles/{i}',sourcePublishedAt=now.isoformat()) for i in range(18)]
         self.assertIn(GPWN,build(other+[GPWN],[GPWN],now))
         self.assertFalse(build([GPWN],[],datetime(2027,1,6,tzinfo=timezone.utc)))
+
+class SelectionMetrics(unittest.TestCase):
+    def test_caps_and_duplicates(self):
+        from aibrief.world import GPWN
+        now=datetime(2026,12,31,tzinfo=timezone.utc)
+        items=[dict(GPWN,title='WhatsApp update '+str(i),topic='Messaging',url='https://example.com/'+str(i)) for i in range(7)]
+        audit={}
+        kept=build(items+items[:1],items[:1],now,audit)
+        self.assertEqual(kept,build(items,[],now))
+        row=audit['topics']['Messaging']
+        self.assertEqual((row['limit'],row['kept'],row['publisher_cap'],row['duplicate']),(18,5,2,1))
+        self.assertEqual(audit['incoming'],8)
+        self.assertEqual(audit['carried'],0)
+        self.assertNotIn('example.com',str(audit))
+
+    def test_topic_caps(self):
+        from aibrief.world import GPWN
+        now=datetime(2026,12,31,tzinfo=timezone.utc)
+        items=[dict(GPWN,title='Story '+str(i),url=str(i)) for i in range(20)]
+        audit={}
+        build(items,[],now,audit)
+        self.assertEqual(audit['topics']['Critical']['topic_cap'],2)
+        self.assertEqual(audit['topics']['ArabicOCR']['limit'],42)
+        self.assertEqual(audit['topics']['ArabicLocal']['kept'],0)
+        self.assertEqual(audit['limits']['model_author'],3)
+        self.assertEqual(audit['limits']['vendor'],5)
