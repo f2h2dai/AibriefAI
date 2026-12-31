@@ -20,68 +20,68 @@
     "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMHNiT0ZETHV6S1UyV01ScEdCWXdVZEVOUXNLNWdCbnYyUjJSV1lCM2c0dDhpZXZULU1vaVVjZ1NmUVBfT2duUWs3YkZxQTkxeV9RV2tDanVrcnUzSUhYbmVTSzJwenkxZnp0Sl9ud3MzOGtzYzh3YWh5NTlvZVJWZmxqUHQ4QjFSY1FpcnNQMURQckNxR3lxdWFlblJURFVKQ2doQzVTbW9LQmJ6UDA0N1czVzVsdnRqMnN3QkhQWFRlOXVz?oc=5",
     "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY2lfN0o4b2RiRXYySXR1S3RNcDNoaHNoWUVxQ0xFT0dBSzlmYUE1SFV4THFtMk5IeldTcDI1ZE9kYW5IOTNVbVM0dDN4V2dLQ0hTaDJ5djNxN1AwamdPN2FhMTNWVmNFZl9yRTRxbFdQdlo5Z0o4ZHdwalFHRVZvNzh5bTVQa1dDYkZGMkFwSjliTlAzQnNhV0pZQmRxNjAyTGFLNHhoMHVHeDZ5YTJfVHoxVmdTRExUVENoRnZNMW95MldlUEpQdg?oc=5"
   ],
-  "generated_at": "2026-12-31T09:17:42.835630+00:00",
+  "generated_at": "2026-12-31T10:09:26.360481+00:00",
   "status": "ok",
   "feeds_ok": 70,
   "feeds_total": 70,
   "feeds_failed": [],
   "selection": {
-    "incoming": 1526,
-    "carried": 59,
+    "incoming": 1535,
+    "carried": 68,
     "ineligible": 0,
     "topics": {
       "ArabicOCR": {
         "limit": 42,
         "kept": 35,
-        "duplicate": 19,
+        "duplicate": 20,
         "topic_cap": 0,
         "publisher_cap": 5
       },
       "ArabicLocal": {
         "limit": 42,
         "kept": 42,
-        "duplicate": 4,
-        "topic_cap": 30,
+        "duplicate": 5,
+        "topic_cap": 32,
         "publisher_cap": 16
       },
       "Signal": {
         "limit": 18,
-        "kept": 8,
-        "duplicate": 2,
+        "kept": 9,
+        "duplicate": 1,
         "topic_cap": 0,
         "publisher_cap": 5
       },
       "Messaging": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 13,
+        "duplicate": 14,
         "topic_cap": 31,
-        "publisher_cap": 142
+        "publisher_cap": 146
       },
       "Banking": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 20,
-        "topic_cap": 108,
+        "duplicate": 18,
+        "topic_cap": 118,
         "publisher_cap": 0
       },
       "Quantum": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 24,
-        "topic_cap": 72,
-        "publisher_cap": 44
+        "duplicate": 21,
+        "topic_cap": 76,
+        "publisher_cap": 45
       },
       "Critical": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 1,
-        "topic_cap": 136,
+        "duplicate": 2,
+        "topic_cap": 138,
         "publisher_cap": 0
       },
       "E2EE": {
         "limit": 18,
-        "kept": 3,
+        "kept": 4,
         "duplicate": 2,
         "topic_cap": 0,
         "publisher_cap": 2
@@ -89,22 +89,22 @@
       "AIReleases": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 4,
-        "topic_cap": 82,
+        "duplicate": 3,
+        "topic_cap": 83,
         "publisher_cap": 0
       },
       "AIIssues": {
         "limit": 18,
         "kept": 18,
-        "duplicate": 16,
-        "topic_cap": 161,
+        "duplicate": 17,
+        "topic_cap": 163,
         "publisher_cap": 0
       },
       "AINews": {
         "limit": 18,
         "kept": 18,
         "duplicate": 5,
-        "topic_cap": 302,
+        "topic_cap": 291,
         "publisher_cap": 1
       },
       "EW": {
@@ -116,7 +116,7 @@
       },
       "CryptoIncidents": {
         "limit": 18,
-        "kept": 11,
+        "kept": 12,
         "duplicate": 1,
         "topic_cap": 0,
         "publisher_cap": 2
@@ -125,7 +125,7 @@
         "limit": 18,
         "kept": 18,
         "duplicate": 0,
-        "topic_cap": 28,
+        "topic_cap": 30,
         "publisher_cap": 0
       }
     },
@@ -140,9 +140,152 @@
       "url": "https://status.signal.org/",
       "source": "Signal Status",
       "topic": "Signal",
-      "sourcePublishedAt": "2026-12-31T09:17:36.390439+00:00",
+      "sourcePublishedAt": "2026-12-31T10:09:21.143523+00:00",
       "score": 35,
       "content": "Signal Status",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "LiquidAI/LFM3-1.7B",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors Eval-tag license:other",
+      "sourcePublishedAt": "2026-12-31T10:08:45+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "LiquidAI/LFM3-1.7B-Base",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:other",
+      "sourcePublishedAt": "2026-12-31T10:08:00+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "ICICI Bank outage: Customers report disruption in iMobile app and net banking services",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUGxGOGdieHB4VGRfSlNTamVxY1NnMk84RWlFdEtFVVNueE5hdXVGcG9GdFZkSTI1cUVmck10LXZJcUVxcTZpTklMOXhrQUlyOXMzc0NIUmhSV2FIS04yd2ZST2ZQU3VVWHZ5bmZsOFJkU2JQOENyclYxcnN0ZGpKb2lRamJvMVQ2Yjc2cUpuMzk3UmlJOE93UmJiZ3RYaWxiV3NRV29QdWFUa3l4QWNKNm53V2dGSVlScjZiVmtzV2hjbmFuYkp2Mm15SQ?oc=5",
+      "source": "Udayavani",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-31T09:54:01+00:00",
+      "score": 35,
+      "content": "Udayavani",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Hong Kong PolyU Establishes 150-Kilometer Quantum Encryption Network",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMnlaZnljQ2ZISDJPbzZEUkx3eHY2MjE3dGVsYnRWblYySkg1TER1Z0FxbnI1RVY3akgtQmhtYXQ5a1hTZUxLVGpFZU5jY0tvSFY4a05Pb0JQbWlKc2ktV29QNXFQS0tRWDFVUzIxOVZqVWYzNnVBZy1HNFdmWW9aOVJoNHdiTHJ3YUxfV3lWWDVQY0pKRFpQRDZkMjltdVJNbEE4X200bDZwMG4xU2o0?oc=5",
+      "source": "The Quantum Insider",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-31T09:53:04+00:00",
+      "score": 35,
+      "content": "The Quantum Insider",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "HexaAiCompany/Hexa-1-4B-Arabic-Dialects",
+      "url": "https://huggingface.co/HexaAiCompany/Hexa-1-4B-Arabic-Dialects",
+      "topic": "ArabicLocal",
+      "source": "Hugging Face Models",
+      "content": "Safetensors license:cc-by-nc-4.0",
+      "sourcePublishedAt": "2026-12-31T09:50:37+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "ICICI Bank Outage Today, December 31: What Happened? iMobile App and Net Banking Face Disruption on New Year's Eve, Cyberattack Suspected",
+      "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPUzRhbnlPTExQVl9EVldUcU1aTVR0RnBNbUVJUWdZOGhrazFwSkR0bkc0dWh2S2JHREx6UnM4QlE4SEFlbVJnSkcxNFl0MzNESVpqdXR1STJLTmtUY2ZvQ1l4UVFCYmY3ZHFmT3RvdE9ncVFMQ3BGQzl6c3g1WThUbFFkRlpUUV95SHBvaDRRc1BOVHVXY3pZdTNxaHQ1Q0NZNjZCSXhqMEpjR3dsRF8xc3NuVnRIWUV1enQtWjlvM2Jta2hFd2treUdWYWY0QXg4ZFVwLXBMRzMxTGlrbk5CR3JpOW5SdHdNbHhJZk1yUnUtWFI2cVN6RkE5clpRSGw3ZEFEWV9GdjRJMjRYZVhlRWMwUDlPZm9Bc0E?oc=5",
+      "source": "Jagran Josh",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-31T09:40:49+00:00",
+      "score": 35,
+      "content": "Jagran Josh",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "U.S. Government Offers Join Follow-Up Statement on Post-Quantum Cryptography",
+      "url": "https://thequantuminsider.com/2026/12/31/u-s-government-offers-join-follow-up-statement-on-post-quantum-cryptography/",
+      "source": "The Quantum Insider",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-31T09:36:35+00:00",
+      "score": 35,
+      "content": "The Quantum Insider",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Xiaomi launches ~$40 wireless lavalier microphone with AI noise reduction and up to 36 hours of battery life",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZVFIN00wSFd6cnM0N1o1X05KX3U3UTVrdHQ3M1d6M0xJbW1ESEF4Ym1aWldfUjAwNEJOZFVTODhUVkdOQ2NqYmZYX1ZFbm5ibnZRSTBZQTFVZ1p2d0phUHlrSzBVRWFsbTJ0UW1sNmZySWVRTVRJMFlaUXdoam1UQmRCckxoemN1Q01SbFZNcWt3SlZGQUZ1VWszTHNfeWlVcVJXY3ZBc2ZtQ3NETmR3QzQ3RXBZWDUxaE9ZdkdDT2tBcWV5YkthSzZuRzlLNHZJMWxiTGhOQ19nR0EzYUZ2blZwZWlTZw?oc=5",
+      "source": "Notebookcheck",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-31T09:36:00+00:00",
+      "score": 35,
+      "content": "Notebookcheck",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "ICICI Bank App Down: Users Face Problems Accessing iMobile App and Net Banking Services",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUDFGSkNxaUtYNzdZdXVmbVlxS19YejJGenNjbHRCNGpMWkpMeDE5RlJPOG9JZk5yWndwemw2Y19IYlQ5MG8zM0p6UzBxSzBDYWxqSUtqN05PaWpDSnF2cXFBaUMxMHlZWVJQYXQ2UFJjNnk3SWRiRVNTN3Niam1hMDNLd3cwOU5semJtb0NSeFdnbzhYMHBQRnpYdVJ1YmJYbFpaM1c2a0VwS3ZreFhFcFFpM2RDLWlYWnVmYmI0XzdqUQ?oc=5",
+      "source": "Kotak Neo",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-31T09:35:31+00:00",
+      "score": 35,
+      "content": "Kotak Neo",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "FT: OpenAI, Apple and Rivals Line Up 2027 AI Device Launches as CES 2027 Preview Heats Up",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGMyWWVRaTlJemVUWnJhSG9QWFZSdU1NTTFjbmpGNFdwaWV3dU5FdFBTYzlRbEUyRWc0OWNuTzNBLWk0RjdORWMwVElCaXd5WXdrX2piRXMyVGgzMWFZb3VmRXU0M09mUzVPSVdOaTZVeEltVWZmeDJDRHB1NmpleGpfUDdtT3dqSXdxbVl2YXFkbmltTjgxWGt6NXBfeUVxTm1CU1RESHg?oc=5",
+      "source": "AI Weekly",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-31T09:33:58+00:00",
+      "score": 35,
+      "content": "AI Weekly",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "loay/pg-ocr-shared-v1",
+      "url": "https://huggingface.co/loay/pg-ocr-shared-v1",
+      "topic": "ArabicOCR",
+      "source": "Hugging Face Models",
+      "content": "ONNX CPU Eval-tag license:apache-2.0",
+      "sourcePublishedAt": "2026-12-31T09:30:56+00:00",
+      "world": true,
+      "status": "unverified",
+      "score": 35
+    },
+    {
+      "title": "Digital Affairs Ministry criticized over handling of data breach",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5lOWxodEk2eVpnd2VzSm5tZl9rUzZQYWppZTVvbHp4UEdoYmh1LTA1NW9xWDByR3pVMEFxYjVMaWJacHBRU0ZBOHdDREpHSVJRTXRURw?oc=5",
+      "source": "Taiwan News",
+      "topic": "Critical",
+      "sourcePublishedAt": "2026-12-31T09:24:00+00:00",
+      "score": 35,
+      "content": "Taiwan News",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Symbolic Software says WhatsApp sends extensive metadata to Meta",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbUxuTUNINmpMZm5VeDBlMUkxTDhWb25BdG41dk1PaE5xRXFQYi16bmZDdFNHQllsU215V0pNMXNsdVhhTEVfbW80NUlNZGRIMWhteHVJVTI5eGJ0Qlc2TGV6TEwzOFNYQ0dIdS1jQlJZa09QamdCSks0Vm1rOG9aRGlJZ0dQekpSaklmNDd2bHQ1NDdFTm9oQmtNQXFrWTdD?oc=5",
+      "source": "MLQ.ai",
+      "topic": "E2EE",
+      "sourcePublishedAt": "2026-12-31T09:21:49+00:00",
+      "score": 35,
+      "content": "MLQ.ai",
       "status": "unverified",
       "world": true
     },
@@ -170,7 +313,7 @@
     },
     {
       "title": "ICICI Bank Outage: App Services Hit, Cyberattack Suspected. What We Know",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaW9jM2RtLVpINHFvRTJnSU1XbW5mTmd6cGljSXRlalh4SVJRaVpoa1dleklLOGFkbDFUU1FlM3VWU0V6dWRNalZWMl9kMDk2VVpFWm5zS2cwemRHdmRRam5naU5YZlVhV3cxM3hycUwyU2lhb3ppNC0wVFVWUm1sQkJmM0FweHRTQWlkV2hxb0tqVU5XZWMtZy1xOHRzck81Sk1YQ0JrMjFPZmFRdUJQdURvUDhoSnI2UHpWWU9PWnp1aHZBNXJ3Wk14VWVRblplWEJPcEdQUdIB3wFBVV95cUxPcURHU0lMUnRKbExNVDdjY2lGZF91MTF1dHBIVGJlSHhxSVk5c2JMSkpvVnBYSVRCbGVYa29rVGhkSlo0bXVhRnJGV1JEaHRYa2lFODNHSTBYaUVJZkZ3clVVZW5kdUw1Tmxzb0JRcVFmTnRtMUdKMXNIS2RwSFdyUmVTWl9SaU4wTUl2YkpUeHNzWnBPM2VzMW55Yjl4a1BxR2FFU0U0NTRKVEFsbm90ZHlaN1lQYU9aQ01aZ1JRbmVRdlppS3k0UG8ybTFkc1BPaGtwT1MzNHpjT1hyVkZN?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaW9jM2RtLVpINHFvRTJnSU1XbW5mTmd6cGljSXRlalh4SVJRaVpoa1dleklLOGFkbDFUU1FlM3VWU0V6dWRNalZWMl9kMDk2VVpFWm5zS2cwemRHdmRRam5naU5YZlVhV3cxM3hycUwyU2lhb3ppNC0wVFVWUm1sQkJmM0FweHRTQWlkV2hxb0tqVU5XZWMtZy1xOHRzck81Sk1YQ0JrMjFPZmFRdUJQdURvUDhoSnI2UHpWWU9PWnp1aHZBNXJ3Wk14VWVRblplWEJPcEdQUQ?oc=5",
       "source": "NDTV",
       "topic": "Banking",
       "sourcePublishedAt": "2026-12-31T09:09:27+00:00",
@@ -191,6 +334,28 @@
       "score": 35
     },
     {
+      "title": "Group-IB launches AI tabletop cyber readiness platform",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVFY2cnI0WC1oNXZLWEtjaXBNd2FnTGcxZFNLVU1GaF9yOUhLSmNfMjFMYVVBdWhGSm1reW1pcE93bXFPdEJGcThCVXdRTWp3WC1HamFPYU1ILWdNVGhJcWUwYlRoU2lWeDFDRnR6YWdoeEd5M25HeVdOdUZ6cnhtMHVPM2VNQmNzV25raDQtWlE?oc=5",
+      "source": "SecurityBrief Asia",
+      "topic": "AIReleases",
+      "sourcePublishedAt": "2026-12-31T08:45:00+00:00",
+      "score": 35,
+      "content": "SecurityBrief Asia",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "U.S. Government Urges Immediate Action on Vulnerable Encryption Algorithms and Accelerated Post-Quantum Cryptography Migration",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQ1BnN2t5aF9KcEcyVHQ1WHJ3N21YbUwzeTNkS0sxaWNFaUpTWFF6NFh2U2hMVGJlSlJuYTVraFFoQmxnMFV5VFQxdDJuQWlMYm1vOHctWmtENDg3QnhPQloyS0s0U21tLV91R1Z0b0ZPWVU4MjlNa21USzJMWV9DQ1dOME1udWVCQVVDRWNZRzlLeENwUS1BWG1PQWluMjJIMDF0S1Vrb2hVRnFQNVlfZnBrcG5BclpXdWs1bUN0cFllVUtybDZvNmdROFhEMW04eTJfSkFRM2hXLUU1aTlyTjRMQ0E0a0NmWFpXcVZaRFRCNkR0NWFjZE1NanE2MGdFSWJRcWt6eDh6NXRoQ2ltcXJn?oc=5",
+      "source": "Homeland Security Today",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-31T08:43:44+00:00",
+      "score": 35,
+      "content": "Homeland Security Today",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "كيف أنجز صحفي بمفرده مشروع بيانات باستخدام وكلاء الذكاء الاصطناعي؟",
       "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPZjY2Ukt5YThQZ2lfTXhSUEhSZUlzTVNVLUZtWTVJMkpwcDVoalNnaXdJYjd5RFRaZi1XZ0xCTEdZZXdJQVpiVUFIQkZleVNwc3NBRmVIbnBQdUJBVW9BMkxpSmxNaDhJN0gwVmpxNXVKb2NBTElfejJsSGJkNmJkYWJhQmkwTDJxeXlXWkVLZldNTk51TjJmZUpZT2p2UW9FYkM5Uk5BVjhSRG5fZENiVGo0Ykd3YmY2OEljMGJxaGRPTWRvcktqUHBnMjJLZC1BWEdjMDFTWmZQMk5wMndPVlk2emRQbFVQX0NLeGdxcU0xSEtYdERWMTBnMGdNNktuTGF4eFV0OUZ4YWhYQXIzTlc3QkdlMGxRazFDd1pyanpBYm1VWWdMcUxMa0U2MlFIUENJLW8tNjF2aEU2?oc=5",
       "source": "الجزيرة نت",
@@ -209,6 +374,17 @@
       "sourcePublishedAt": "2026-12-31T08:41:55+00:00",
       "score": 35,
       "content": "Distilled Post",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Banking services outage: Should you keep cash at home amid rising cybersecurity breaches?",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOS0ZfcWpQamxaSHl0bldPT3hES0lQNTBjZnBTQ2VOQUFLdGxnN2JQcTR4dHJySWFac2kxWm1ZZ3M3bEpRdzlIbE9rbW53Qm5IMzZMaFRCR3BXRUZMNktOalY2cHpRdXliTTA2d0R4cl9aTWNybEJrM3VOblJUbV9lYVg4M0pYNzNlZGNNaEdrQ0NoblF0RURFS1h3bWJzUUYxYzJQenNCSzJ2bjh5aUtZTTVfOW10VmpGb05GYjJUMmtSVDhHQUZkUUxpQjlTM1h1RGJKN2ZBSUtNbF9nSk5B0gHkAUFVX3lxTE1ybGw2YnJnU2lCZXZBOW9Ldkl6cXVTbW5RaTl3SzhuWE50N2JoT3FBREY1RTQ1cDFadHhWV0Z1U3ozRlZUQktsdnhHdGMzT2tMQUE1RTZtVzhzR1dpX2hNRDhFZ3ByZy02M1RzWENyOFpaY3o0VXhhZmNaY1VxLW0xa3YyZ2xHajBhV3J0cl9DUllyd0wweThyZGozUnRjZkNjeVl6eVZWTm1tNF9zVWxpMm9DMDM2U2FLNTNxOVFCNWZGdG9HNmdpcUhsSmJOc0VjNnhMaE5IZS11NzlCYktLYXNScw?oc=5",
+      "source": "Business Today",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-31T08:39:12+00:00",
+      "score": 35,
+      "content": "Business Today",
       "status": "unverified",
       "world": true
     },
@@ -286,17 +462,6 @@
       "sourcePublishedAt": "2026-12-31T08:18:04+00:00",
       "score": 35,
       "content": "News9live",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Aluva ‘couple-swapping’: Cops to record statements of women who attended; probe widens to other WhatsApp groups",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMXZ5NDQ1dmc5c0RjQ3ZtckRoVHVIUU91amZtVFVDMEExWWRsNHdnTkhaUTZyN1ZYRkRiSE5nX3R5NEx2TmEtck5GYUU5X0RBbmJaR3RvNjR4eDNEeVIxbkk2WmpEc0xFMUV4ZmhtaEhTa2xULWxMeksxWk1LRzFFTkt6cmxSVUVEN2w0OUlocWI3RHprRVJwNlBmRE9OVGd1?oc=5",
-      "source": "Onmanorama",
-      "topic": "Messaging",
-      "sourcePublishedAt": "2026-12-31T08:16:40+00:00",
-      "score": 35,
-      "content": "Onmanorama",
       "status": "unverified",
       "world": true
     },
@@ -412,12 +577,12 @@
     },
     {
       "title": "TUI Airways warns passengers’ passport and bank details may have been accessed in cyberattack",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNGJKTVRCMWRNZElpZUxZSEE2WGV0cVpPVENndmx2SGRzeTg2ZGVnUEg4SldsVHNlYVV1MElZT0pwY3k2U2ZFSDdOUDRGQU9lUWNTaHNaNFpSWUZzYmViTm1jUU9xYmhVNWpzSUZpYzkyWEoyUGdBdnRoeHZEaVFycGUzTF9MZTlKZUZnMjJfUQ?oc=5",
-      "source": "The Independent",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeE5yMmkxU2JwMXlCaTRBTC0taEZFSnhNM3BXRldhVktmQ2dsMGgzUHUwZHJJNWQzMFlYWldvN29vWGdNNlh1RHRzRWtUY0tlODM1UlNzYUZ1ZGtNVVZZdUJoWEFBa0RmZ1J4cThqbV9aRFlTa0NlSUdxS1ItdVNjTjZoSGI?oc=5",
+      "source": "Yahoo News New Zealand",
       "topic": "Critical",
       "sourcePublishedAt": "2026-12-31T07:37:00+00:00",
       "score": 35,
-      "content": "The Independent",
+      "content": "Yahoo News New Zealand",
       "status": "unverified",
       "world": true
     },
@@ -510,6 +675,17 @@
       "score": 35
     },
     {
+      "title": "تهديد رقمي متصاعد.. أميركا تكشف خوارزميات التشفير المعرضة للخطر | التلفزيون العربي",
+      "url": "https://news.google.com/rss/articles/CBMi9gNBVV95cUxNSlRoOGlvZmwxdGhyYWZzVjhScnhmTDNoaDRTQnZnT3k2Ml9CVHRNZHpPM2Q2OVBsaGxaSWdyVDllb1lTblFoNnhzTHVtSVUzMzMxT2FQSzRWZnNQMjJYMjRsNE92cnJtcDBJR2xBQklqbGJLQmViX29PMXhkcC11UnZhRy1ZdFFkSVA5ejFjX1FwZUViUjhpOG5Nd2VvOVNIOXljYlhQUFlHb2hyaU9oSE45ZjFXaXBISDRrSW5MS1A5WkxJOUFQYmFNSnNfbS00TW5OMGhFQUpzSWF3ZlEyWXJwUmlSNFdCZkN0WW1Ha2JmdTJMWkRhM1JsRnpPSmZKWWQ4V3Rxc25IVGg5bGtvRmJJQ01ZZlFDNjB4ZFZxMG9Ba1hlbURPQlAzM1AzODIwTkVSc0NPZEhzUGV0eUVHU284V0dvLVBMQmo2QWZIeXBTa0loX3F6ZjB2d0dnalo5SXY4VUJFZ1dhZ3Q5SHQxb3Nhd1hYRWVrV1RMUktfTFdrd3RWR2V0ek04dm53V2ZvZElmd1VHY255c2RpMDZIMzdMa1pGTWZCTzFHeFZTbjJrLXQxOXZRb2l6ckx0TmZDaU9jWjY1aldhZWdtVDloMVhLOUdSWVNscGh4aE5FUEpheF9ObFo4NHYySnNOb2ZBUUhLSTB30gH7A0FVX3lxTE00QTJOVE5hckUtWnRoM0RsQi1MV2hIeTRrM05aaGxNODM4dUVweXFucUNTMWpZNUgzNDk3ZnNnTUt3aUI2c21fMXJEYnJ2OTBScnFuSWJDc0NmTTNGYV9PckJjRGdsUnhXQlRaSjc2d0ppcmFMblFhQzkwdHg4MWFwNnBkc2puamw3bE1KdHg2WnFsSWJEaUFMMEhfVWV4OVBjeUFOcXFDRnJpbHZtWDh2elF0cUh1el9oUkNxQ1ljdlNZOEVzaEZSX3JjZE9LSjU2UnZmRi1PdUZiSjNOOUkyWU9NQWNOeWNWWlVya0tZLWJSdVZBTWJoQ29XQ2NEZGFzZkh4SkVHbG9JQmxXMXl4YVYzV1preGlZOVBXd0JqaTVNTnBlcV9XRjYyMTFWMjgwWE84T2tRYkU1b1VBdVNKU2lpc0Z1R2QzV1E3UFZBYzVlcVBqNDJQakVkdUZzY3JpODRsZmtpc1VydnFyNzBHcVVyeXdCeUNHdS03MDFkN1E5Zm9kUVYtc0l0TG53SVItWUlWbDNhZm9aLWFHSmxlMnNubWVySWNkd1VGOGxBeHZ0OFhDUFdqU2JjYmE3MWJURWhudHBqcGlrR3A2ekEzemt0R29nZWhST2VxX0dfc1Rka3NwWi1wOGQyMkZmNGtVLWw1UmlVS0VSRQ?oc=5",
+      "source": "التلفزيون العربي",
+      "topic": "CryptoIncidents",
+      "sourcePublishedAt": "2026-12-31T07:07:46+00:00",
+      "score": 35,
+      "content": "التلفزيون العربي",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "Auckland Airport Data Breach: What The Collection Point Shoppers Should Know",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOaWNDZ205Z3ZZUlJORG9PUHBVdloySmxhR0szNi1Hd3gzcFQ2bWZUWU9VYUZSMjJ0c2I3dGttclRoRFpBNWowQU0yZkVhemVWRXZNck9JS2phRVJ2SmM1REg3QnBla1Z2ZUhuTWtoaHYwYURNQW9BWmxkbWtLdXdnNE1ZaTgyYVNOaklDODFpWXNVTUhkYzlQNlprYkxZeWRpNk5uaEVCU2RabGdGV0lMUHYzMWZpSFM2YUE?oc=5",
       "source": "Around Prague",
@@ -561,6 +737,17 @@
       "sourcePublishedAt": "2026-12-31T06:11:15+00:00",
       "score": 35,
       "content": "Bioengineer.org",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "US agencies urge faster post-quantum shift as NIST sets deadlines",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNa1BwLXpRQ2g5VGY0dVJtaHJNZU5zQktlbFZ0c2xqaU5oU3MzV2E2eGlXVF93UjRKbWhqbVQ4cTFqSHhkMHBvVXVoU2c0c0gzR1M1WlBWRXNzYVdITXhrY1BvdERZNzRmR0U5bnUwNEw2LUhSTk5zZElmQ1JWdjU4SjM0ZmRnSnlldS1FZ3prb1R0blVFT052eTBORTB2SVBsZkE?oc=5",
+      "source": "ForkLog",
+      "topic": "Quantum",
+      "sourcePublishedAt": "2026-12-31T06:10:54+00:00",
+      "score": 35,
+      "content": "ForkLog",
       "status": "unverified",
       "world": true
     },
@@ -687,7 +874,7 @@
     },
     {
       "title": "TENCENT: WeChat Currently Has No Paid Cloud Storage Feature; Some Devices Testing Personal iCloud Sync Capability on Limited Basis",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQS2ZMT29BbEpEMUFvRklwNm1saURLRzd2bnhvZjllTm9vbFpoTFFNNk1MTkJkXzhYazBtN29pTmw3a21kaFh3cF9wcUI5Uzh3dWRYRVBJMGpDMHdfQWx5Y0dPUEFKWEdpYjFNTDBZcmQ3a1RtRGN5Q1phNEptUWszdjhlaTJ4dw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1BcXJMRW1CRWhxQmhnT0l4cHdhdDl2MTZQbEFsVmxVLVBHNFFrMU9Od2ZDNlZzSTNDVHQwakF1dzZuSV9FTWJ4am1HUVpYNjh3dFg4aTFMMVNGUjAyT3VGa1RJSUVQVmp6MU5pdGZuemk?oc=5",
       "source": "AASTOCKS.com",
       "topic": "Messaging",
       "sourcePublishedAt": "2026-12-31T04:30:00+00:00",
@@ -816,6 +1003,17 @@
       "world": true,
       "status": "unverified",
       "score": 35
+    },
+    {
+      "title": "TSB web and mobile banking services restored after outage",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSmdVYUxNVXRmYncxWVZDTVVuXzZLV2dMQWJUcFpHQmt0czg2THRkeWQ5WEZoS01meEhYNkl6NHpIVHdkSjRhX3FJNjM3Rkx0OWpkbHJRbVNKMUlSMFpqaG9FZGdZMEh0M0NDRE5UUHQ1ZU9SM0tfa2ZWS3h2VmpfbFlYeWJST183RkZEaWRISkNNS2xNUmxRNUxYaWNoUTVK?oc=5",
+      "source": "London Evening Standard",
+      "topic": "Banking",
+      "sourcePublishedAt": "2026-12-31T01:49:17+00:00",
+      "score": 35,
+      "content": "London Evening Standard",
+      "status": "unverified",
+      "world": true
     },
     {
       "title": "Data breach at IT provider hits 30 Italian financial firms, including Deutsche Bank: Report",
@@ -1093,6 +1291,17 @@
       "world": true
     },
     {
+      "title": "Rogue agents, data centers, the Huang affair: 3 themes that defined AI in 2026",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE45blRjSDQwUVdsV21sek9YQnR2SEV2c1lzdzRjUFU3c3paNjFBM2I0dWVQNXhFTDdjNlFZ?oc=5",
+      "source": "Howl.Link",
+      "topic": "AIIssues",
+      "sourcePublishedAt": "2026-12-30T22:59:24+00:00",
+      "score": 35,
+      "content": "Howl.Link",
+      "status": "unverified",
+      "world": true
+    },
+    {
       "title": "Where iMessage stands as the NSA pushes for post-quantum encryption",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sUl9URVBGZWxQVmhjZ2NZU0tLb0I3dTIzQlFyQ25yT2FKQ1RoMTl0WDRmYmRuQlBmYzNYSUVlZ2dUdGdEaFYzQmJ0bVZsWmxpekt4SVBRLXNzbmRGZ3Q1U3oxRjlkMVkyeVJqVE56QXRjZw?oc=5",
       "source": "9to5Mac",
@@ -1115,28 +1324,6 @@
       "world": true
     },
     {
-      "title": "NSA Urges Faster Post-Quantum Migration Over AI Risks",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBTMlNZZFJha3JPZW9rNldiVkVsNHN3WndTYTZDZlJpbHRSOThxMWxZU2JCVGg4OF9oVTZZQXc5S2RaTlp5ZFB6cXZ1QzlzUlJnT1VoNnRvSGFSZ1ZUM2paMzNzNTh5SC1pSkg1bkE3OHFsTXVBODl3NGt4NW8?oc=5",
-      "source": "Bitcoin Magazine",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-30T22:36:33+00:00",
-      "score": 35,
-      "content": "Bitcoin Magazine",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaExxakN3NGJDYnFPNjQyRDktV19XQjhXZzMwOUJTMDhzLWR2WWxXVUZ5SFp6Sy1weXIyT09hZlM0U1ZZcndhdVNmVlE1RnhfZjJpNnk4RGR5WW1PUjRzUzVYRl9NN2F3U01DWW5rLVFFZ0YyRTVFLXcwNWplNEVfMno0NDZEZmN1?oc=5",
-      "source": "Bitcoin Magazine",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-30T22:34:33+00:00",
-      "score": 35,
-      "content": "Bitcoin Magazine",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Milwaukee online payment system down for parking tickets, permits",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdkxsY3RNTG41dDJQeERGeFBidktsVkN4N0pTVXFLOG9pa0M2MWczNVpSaTdldWdnN1VlelZDMjV4ZHMtUlY3MmJJX1ZYbGpGRWk1RDdDZW1POE5ReTBJVy1vVzdQMEFrbVZCVUVvem1lM1MxTUE1Mno0TE5fVHNUcVBPSzF3a2JRMHVUaGppSkF1UVpuRkdaZ2FXMU1OSUJydzFVdQ?oc=5",
       "source": "WISN",
@@ -1144,17 +1331,6 @@
       "sourcePublishedAt": "2026-12-30T22:29:37+00:00",
       "score": 35,
       "content": "WISN",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "Zcash Targets January 2027 For Post-quantum Private Payments",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZQlNoeUdvQ0NKTUdfZEdoVDdiZ1hNTExUXzhZSXltSUlYa2txdklWMmpSbDR3YVFTWGoxSFNuVHdZX0ozOWdBYm9DamJkVTFKSE1KN3M2N2lOeWotUndBdXBLeVh2dFhPNlF6REZhdzdyNTZuZlJNcTZlWEdyZw?oc=5",
-      "source": "Quantum Zeitgeist",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-30T22:28:52+00:00",
-      "score": 35,
-      "content": "Quantum Zeitgeist",
       "status": "unverified",
       "world": true
     },
@@ -1188,17 +1364,6 @@
       "sourcePublishedAt": "2026-12-30T22:12:22+00:00",
       "score": 35,
       "content": "CEO Economy",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "USG Follow-Up Joint Statement on Post-Quantum Cryptography",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOXzFDRGFXQ1cyRnkwRVlwcVZneE5iUzJ3ZXlEcjZQUTB3eTBOZHJOSmczSUlsQ05oWVZlRGtaZDZVaFFyNjFMVmdVNjZrSG1WRVRPX2xhVElQR3o1Ti03X01UMEE5SjBRUXdSU2JnOFpZdkZScXUwRU9XRDJpMXdmdlJJdU1ob2dwYkVYd2NzSmVMaFR3S0J1X0RweFdLZ0pvTHJVN3A2TThvclhUUFBQWHlDMFc3LXdaNkcweWJZQVh2dGN1U2NNR09acHpuQ09jY3dnSElpYzQ2MTFaOTVvUTRBcGRJZw?oc=5",
-      "source": "National Security Agency (NSA) (.gov)",
-      "topic": "Quantum",
-      "sourcePublishedAt": "2026-12-30T22:03:05+00:00",
-      "score": 35,
-      "content": "National Security Agency (NSA) (.gov)",
       "status": "unverified",
       "world": true
     },
@@ -1357,17 +1522,6 @@
       "world": true
     },
     {
-      "title": "TSB web and mobile banking services restored after outage",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSmdVYUxNVXRmYncxWVZDTVVuXzZLV2dMQWJUcFpHQmt0czg2THRkeWQ5WEZoS01meEhYNkl6NHpIVHdkSjRhX3FJNjM3Rkx0OWpkbHJRbVNKMUlSMFpqaG9FZGdZMEh0M0NDRE5UUHQ1ZU9SM0tfa2ZWS3h2VmpfbFlYeWJST183RkZEaWRISkNNS2xNUmxRNUxYaWNoUTVK?oc=5",
-      "source": "London Evening Standard",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-30T19:49:17+00:00",
-      "score": 35,
-      "content": "London Evening Standard",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Tomorrow, Today Releases Interview With Destro AI Founder Manthan Pawar on Human-Robot Teams in Warehouses",
       "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOSjRUYU9KTzFWMmVNTG12S2FPR0VnT2JsM1JjTHA4ZHJZcWYzRFpvbkpxTHMtTzdBVWQwZGx3UXJxX2wzYjM2eENHNXRBUXU0aFhvcms3aW5vYU1ramtpc1g4c1cxa3RaZnpkUWRrU1hoTXVHSkNxZE9fTmFHOFE1Wkc1MnF6TVNMVU8yOXU4cXFhVG5LWmVHVFFTM1IxbHlMVndrLW1jRFhqamVsT2Z1dXNBWVJScl8zbDBRYUw3cXMyYUZGM0g3MEp0cXA3VjJZY28weDlaNE1NNy0zNkd6M1loalk1bWpmaEVj?oc=5",
       "source": "Detroit Free Press",
@@ -1467,17 +1621,6 @@
       "world": true
     },
     {
-      "title": "D-Link launches 800G switch as it chases the AI data centre boom",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52MTQ0RTRPZE1mSzFrNU8yY3YxS1prMDZjZVRCZWxhMEpVZkZmZmdveXk1VWQxOTlsNzRFc2VDZ3l3Njd4Q1lRYzk5WDE5anh5UDFQV1dkeEJidWxsbkt5MW9Wc244cU5hVmc?oc=5",
-      "source": "The Next Web",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-30T19:09:46+00:00",
-      "score": 35,
-      "content": "The Next Web",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "FBI alerts Statesville police to school threat posted on Instagram; 2 teens charged",
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPN3N6alptRDRZbWVpQkdPMzFGbmZ4dW1id0VaM25fWVZ5TGV0Mm15QVJMMWM3X1lDOTdqYXB2UTBvTWFVdTVaZGV0SnRWVVg3cG5LcWhEclliTWFfRXp0N1Zvc0xuRlhmZTFNY0VXMGpkZUtxOFJoQm4tOGFtWGVueDY5WkdHWXF0a2hsUndSM1J5R0JuREdLQnZKc2hfUmlLTDRvNDJpUU8tUkFUVnFhWjRUeHBmOW8tQnBiN1V3Q2lCTkhxcXhOWE4zdW1EWHJHQUhwVlR5eWhqUHhtdk4xWkszMXpYVTRVNzRJUDNB?oc=5",
       "source": "Queen City News",
@@ -1498,17 +1641,6 @@
       "world": true,
       "status": "unverified",
       "score": 35
-    },
-    {
-      "title": "Update your Claude install to kill Anthropic's data theft",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeVFvOHRPLVZmNW02WENuNUMxU21lc3JaR0R4MXdOUTc4QkJSR0ZSdmhuWEo0b1NWMUxVazJ5bXBtVUZ0M2pzdUlxTHhXX3RFd3VpTnRVVGJsd0ZuSUVmUVJZdlVfS2JnazZINGg3Y2lVLTRydENIQlhBeTdwbVI2bVl2WkxLT3ZxZXBjS3REMEhTSHJRMUJmTnpSdzJYcmFJ?oc=5",
-      "source": "AppleInsider",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-30T18:49:05+00:00",
-      "score": 35,
-      "content": "AppleInsider",
-      "status": "unverified",
-      "world": true
     },
     {
       "title": "Deutsche Bank, dozens of Italian financial firms hit by cyberattack",
@@ -1555,28 +1687,6 @@
       "world": true
     },
     {
-      "title": "Cincinnati startup group launches design studio to take on AI-built pitch decks",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNenFJOVZhb01FTGtKYmFMSnY3Z3h1bnNkc2RSSFZPYmV6QnZQRG5OMWgxZFZ3NDhBd0d2RkhmRk1MMGJVX2d2aFFQMTJsVEdILXpSYV9sMkJOTW1iMXdiMzFqYUtfOXkwblZWblFmYUJuNUNxT0NuS21vTzRYaVZ4NFplcTZhS1Z3UGFrTmpUZUZ2RG1WY1U4elBzamloTUMwX2tqXzN3Z3Q?oc=5",
-      "source": "The Business Journals",
-      "topic": "AIReleases",
-      "sourcePublishedAt": "2026-12-30T18:08:00+00:00",
-      "score": 35,
-      "content": "The Business Journals",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "TSB hit by mobile and internet banking outage",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1kbTlySmx4U1R2Uk1rak8tdUl6REpIYnI2SVJ0Qk9mRWd6cDM4WC1DcU4tcVlYcTl5N1VJVy1iQWZSekMxbTlBWDhDM2I0aVZWUy1qOWQ5bk1vZm91Z0ZYM2VsYUVScHZSM1Z3VDV4NDNydUJ4UldYYTFn?oc=5",
-      "source": "TheBanker.com",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-30T18:05:57+00:00",
-      "score": 35,
-      "content": "TheBanker.com",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "Malta's biggest bank partially resumes services after suspected cyber attack",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZmc5LS1HejRWeUxTbkF5VXdtMnNUVHJCOFRKbXJseFM3N01JQmVzN2kxTGFKd0lHQUh6U19GcTBsc2F4YmFRWFVMUE9rZHhaUDRNc0lHaHNlUXZMcm11Tmplb1ZhMGxkVE9odDM5NUR4bEFpMERhQ1hHdXM2M0tQaWplc01Xa1hOQ0cwMFVyX1M5TGcyeERMSUdDOWRkNWE1YnNVY1dwS1dLZEZCTURiU2tqNk5ZVGRxRGFldV9kZHdyZ3M?oc=5",
       "source": "Reuters",
@@ -1599,17 +1709,6 @@
       "world": true
     },
     {
-      "title": "Easypaisa shares Update for Users after Nationwide Banking Outage",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPREl1MUZsSTJiNUFzdDNtcGVtbEZJZzVGeHl4UUxqcnIzaFY5TDkwc1FFbjk3NURjYW5Ka0JOc3JWaXdVaHJEN0hzZUJ0S3JVMmhMSkUxVkprRkd5aE5Iemt6NXFIT3pBRnhDUDh0SUtEcl9FUHZvb0FUSWxhZ2IyVy1mOFJFVlJwcmdsQ0wzRXhMZ1lhSWxKRlp4bGM5NjdpY1RldjdGODZIWV9VTkE?oc=5",
-      "source": "Daily Pakistan",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-30T17:35:49+00:00",
-      "score": 35,
-      "content": "Daily Pakistan",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "احذر سرقة حسابك.. «تنظيم الاتصالات» يحذر من رسالة احتيالية خبيثة على «تليجرام»",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9GSTdBdTdXZDFkMDl6Zk5GVVVoaXc2UHFQSlkwaU9ibEl0SG4wWFlOcDBjRkdwVHg0YVlyaUJVUVk5dFYzRXRsdURoOW5YZl8wd1EtTndxQ2pPM1I3cmJj?oc=5",
       "source": "المصري اليوم",
@@ -1617,28 +1716,6 @@
       "sourcePublishedAt": "2026-12-30T17:20:00+00:00",
       "score": 35,
       "content": "المصري اليوم",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "الحوثيون يعلنون استهداف 4 مواقع في السعودية بينها محطة كهرباء وميناء جدة",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1mbWhQVzJ4Z3ptTWJHODUyaFpiMTVmTE10TEU2d25HYTdUR296NXNScm1QMXhzdzR5WEdaencyeXBuT3JhMWxvTlhWRFlCY3RWM0dFSGtVYXl3Q1oyeUFF?oc=5",
-      "source": "المصري اليوم",
-      "topic": "Critical",
-      "sourcePublishedAt": "2026-12-30T16:57:00+00:00",
-      "score": 35,
-      "content": "المصري اليوم",
-      "status": "unverified",
-      "world": true
-    },
-    {
-      "title": "TSB down as hundreds of users face issues accessing online banking services",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPamdGQWdzYnk2MWhkLTJVam9BRW9Xa2t4X0xqMVJpenZrTE82amxkY3hHekRleXR4ZElHTWVrZ0REblFyaTg5bGNvdGlDZllEeUtsQzA2V1V3TmtqMjlFc0Rqb3pNc0lrR25COXBtbkVuWjFkZnplQkhURXhpcEVQQ1cyclJlTlcwTW9HcEpka2RBTW1OcnJXdTNvdw?oc=5",
-      "source": "Peterborough Matters",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-30T16:46:45+00:00",
-      "score": 35,
-      "content": "Peterborough Matters",
       "status": "unverified",
       "world": true
     },
@@ -1742,17 +1819,6 @@
       "world": true
     },
     {
-      "title": "TD Bank Down? Customers Report Login Failures and Online Banking Problems Days Before the New Year Holiday",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdGFkZkpGVmN2bHdZSXdDTnB6ZDdHM2NwaktzTF81S0hPZVdkQlIxRjByMGdrekpldUk0aExHMFh1YzA3VlVxaElZYVdQakw3TW40U3RtLVdSRzhSYnViRlZZYnhnVmZTRmdrVFNSclJCTlZkcTduYTZwY29nbUlUeUJCc04xUQ?oc=5",
-      "source": "International Business Times Australia",
-      "topic": "Banking",
-      "sourcePublishedAt": "2026-12-30T15:27:53+00:00",
-      "score": 35,
-      "content": "International Business Times Australia",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "AI Attackers Face Lower Cost of Failure: Crypto Wallet Security Shifts from 'Private Keys' to 'Permissions'",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrY1pfTWs3Z2JGVHlrQjlmb3RlUmV3dzZoZ2YzMnpzYk0yX2ZZeHhFVTdrb0ZTTkNlRDBCS0tjMXRYOERWaWlFa3hKbGQtUmt5TDNDZnpzSkFwaUEyM3ZiX2M3UTBxdFhCT1RlYVZjYUdub1NGRHc?oc=5",
       "source": "BigGo Finance",
@@ -1830,17 +1896,6 @@
       "score": 35
     },
     {
-      "title": "Anthropic Apologises After Claude’s Hidden Computer Scanner Triggers Privacy Backlash",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNDJ6NC15Rm9tMzNjMmNzNEVtX1VHVnFyVjBacUVhb0lTV3AzbExxY25JTnZpTmxaS2pPeWx2TUlxaDA5QWVIVklNUFlBZTI4MzZUZnhySDAwMmotY1JHWC0wa1F2R1NSdm13QU1yeXZpdGV6RmhVYkZ4d1NSNlUtU05CRnNLbXl5UUM0YmZPUkdKZw?oc=5",
-      "source": "www.techtimes.co.uk",
-      "topic": "AIIssues",
-      "sourcePublishedAt": "2026-12-30T14:35:02+00:00",
-      "score": 35,
-      "content": "www.techtimes.co.uk",
-      "status": "unverified",
-      "world": true
-    },
-    {
       "title": "AXERA-TECH/LFM3-1.7B-AX650-llama.cpp",
       "url": "https://huggingface.co/AXERA-TECH/LFM3-1.7B-AX650-llama.cpp",
       "topic": "ArabicLocal",
@@ -1869,17 +1924,6 @@
       "source": "Hugging Face Models",
       "content": "ONNX CPU Eval-tag license:apache-2.0",
       "sourcePublishedAt": "2026-12-30T14:05:25+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
-      "title": "loay/pg-ocr-shared-v1",
-      "url": "https://huggingface.co/loay/pg-ocr-shared-v1",
-      "topic": "ArabicOCR",
-      "source": "Hugging Face Models",
-      "content": "ONNX CPU Eval-tag license:apache-2.0",
-      "sourcePublishedAt": "2026-12-30T14:05:12+00:00",
       "world": true,
       "status": "unverified",
       "score": 35
@@ -2013,6 +2057,17 @@
       "sourcePublishedAt": "2026-12-30T08:18:19+00:00",
       "score": 35,
       "content": "Kursiv Media Узбекистан",
+      "status": "unverified",
+      "world": true
+    },
+    {
+      "title": "Father arrested over viral TikTok video involving underage daughter holding a knife",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQ3Z6M1R6UEJadnlwaGxxTjRzLWJfMEZrMllTVDZuWUJBZ016RTdfeG1sdG1IZV9OX2hoN2ZkRVJ0VW9YU2hlS3M4M01EN25CSWRBMllrNlBmVHFBb0xobVY0NFJPUTJScHRSOUIzdGliTHBQRFlBdzlGeGdRdlJ4UElxQWFYNG9GR05pS2FJNmxySWEtT3Y4VmI1NkkxWHFKU3ZWYXFnUUpaX2p6VWtBQ3c4bXBZTWVPRjNZ?oc=5",
+      "source": "Newswire",
+      "topic": "Messaging",
+      "sourcePublishedAt": "2026-12-30T07:51:19+00:00",
+      "score": 35,
+      "content": "Newswire",
       "status": "unverified",
       "world": true
     },
@@ -2204,28 +2259,6 @@
       "world": true
     },
     {
-      "title": "xAGs/allam-7b-arabic-poems-b2",
-      "url": "https://huggingface.co/xAGs/allam-7b-arabic-poems-b2",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "Safetensors Adapter license:other",
-      "sourcePublishedAt": "2026-12-29T17:56:17+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
-      "title": "theg4br/MostasharQ-Gemma3-4B-Egyptian-Law-GGUF",
-      "url": "https://huggingface.co/theg4br/MostasharQ-Gemma3-4B-Egyptian-Law-GGUF",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "GGUF Safetensors Adapter license:apache-2.0",
-      "sourcePublishedAt": "2026-12-29T17:42:27+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
-    },
-    {
       "title": "Elon Musk, Dario Amodei, Sam Altman, Sundar Pichai Summoned By Capitol Hill To Testify On AI Safety In February",
       "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSmVFTVFGZEs4eVpULVptQ2FtMGN0dTJDSE9iVjdDMjlwSXZSVThsZnJzOGlpcVNyZlFkZWhZaC1aTHFsQ0RGdlZ0RENFV0wwRHo4SWpOTHFSMHlxM19fQWlBZjZIQzAwQm1xLTkyQXplLXUyNzJvM0lqbmlYWEY5Z3NqMXV5SWg5UGJfeHVMV2JYZGd4X3M3akpjYmR3dWhvZjJpYm5EXzhsaUZObXlrcEEya1Q0TkFwVFVldzgtbnlmRTl3MEQ1Zk52eFlHQzNLZEk1eHdlVDdnTFc5dG9qVDdXOTFaeU43bjhSZkFhblh1RjRkcG0tUXZqejV2YTAwSmc?oc=5",
       "source": "Stocktwits",
@@ -2246,17 +2279,6 @@
       "content": "Yahoo",
       "status": "unverified",
       "world": true
-    },
-    {
-      "title": "theg4br/MostasharQ-Gemma3-4B-Egyptian-Law",
-      "url": "https://huggingface.co/theg4br/MostasharQ-Gemma3-4B-Egyptian-Law",
-      "topic": "ArabicLocal",
-      "source": "Hugging Face Models",
-      "content": "Safetensors license:apache-2.0",
-      "sourcePublishedAt": "2026-12-29T17:18:45+00:00",
-      "world": true,
-      "status": "unverified",
-      "score": 35
     },
     {
       "title": "Bernie Sanders questions why Sam Altman and AI billionaires are preparing for ‘doomsday’",
@@ -2774,6 +2796,17 @@
       "world": true,
       "status": "unverified",
       "score": 35
+    },
+    {
+      "title": "Signal President Warns Private Messaging Could Disappear in Two Years",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZ2VGZ0cwYTZNdE1oSGN4azVmOW8yaU1lNjhTUFZaY05saFhIaXdINkcteGJ0RExtQzBhc3VmNEl5WFlZVkpmN3A5VXlmU0tMU2NlQ0pHNTF4a0lIUWNaR2V4Mm5rZmhQQUtSMW9ENi1lMHBRa09YQ1F1TURhVTl0cGl3bXFhcmN5MXNCU0xhTTh3cFVFRHJoZw?oc=5",
+      "source": "ForkLog",
+      "topic": "Signal",
+      "sourcePublishedAt": "2026-12-25T11:04:42+00:00",
+      "score": 35,
+      "content": "ForkLog",
+      "status": "unverified",
+      "world": true
     },
     {
       "title": "greasebird/myna-ocr",
