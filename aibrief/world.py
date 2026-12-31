@@ -65,6 +65,18 @@ def messaging_privacy(title):
     return bool(MESSENGER.search(title) and TELEMETRY.search(title) and
                 not re.search(r'traffic signal|signal strength|radio signal|signal processing',title,re.I))
 
+FIBER = re.compile(r'\b(?:gpwn|gpon|xgs-pon|ftth|optical line terminal|passive optical network|fib(?:er|re)(?:[- ]optic)? (?:networks?|broadband|internet))\b|الألياف (?:الضوئية|البصرية)|الفايبر',re.I)
+FIBER_RISK = re.compile(r'vulnerabilit|wiretap|eavesdrop|intercept|exploit|privacy|insecure|unencrypted|security flaw|data leak|ثغر|تنصت|تجسس|اختراق|تسريب|اعتراض',re.I)
+
+def fiber_security(title):
+    return bool(FIBER.search(title) and FIBER_RISK.search(title))
+
+# Conference programme, 29 December 13:25 CET. Same expiry and evidence rules as RSS.
+GPWN=dict(title='gpwn: Exploiting ISP Infrastructure over Fiber, Telecom Drive-Bys and Wiretapping the Neighborhood',
+          url='https://events.ccc.de/congress/2026/hub/en/event/40c3-3427-gpwn-exploiting-isp-infrastructure-over-fiber-telecom-drive-bys-and-wiretapping-the-neighborhood/',
+          source='40C3',content='40C3',topic='Critical',sourcePublishedAt='2026-12-29T12:25:00+00:00',
+          world=True,status='unverified',score=35)
+
 def classify(title):
     s=title.lower()
     if re.search(ARABIC,s):
@@ -73,6 +85,7 @@ def classify(title):
     oversight=app_oversight(s)
     if re.search(r'اختراق علمي|يثبت أحقية|\b(stock|stocks|share price|earnings|outage warning)\b|tips to prepare|town.s third.party online payment|discontinue yono|تحذر مواطنيها|للاحتفاظ بأموال نقدية|cyberattack fears',s):
         return None
+    if fiber_security(s):return 'Critical'
     if messaging_privacy(s):return 'E2EE'
     if not oversight and re.search(r'threaten|تهدد|يهدد',s):return None
     if re.search(r'\bsignal\b.{0,38}(desktop|android|ios|contact|metadata|delet|messag|encrypt|messenger|privacy|app\b|chat|calls|stickers|update|group|outage)|(?:messag|encrypted|app\b|chat|whatsapp).{0,30}\bsignal\b|سيغنال|سيجنال|سيگنال',s) and not re.search(r'traffic signal|signal strength|radio signal|signal processing',s):
@@ -132,6 +145,7 @@ DIRECT={
 }
 
 def direct_link(url,publisher):
+    if publisher=='40C3':return url==GPWN['url']
     if publisher=='Signal Status':return url==DIRECT[publisher]
     if publisher not in DIRECT or not re.fullmatch(r'https://[a-z0-9.-]+/[A-Za-z0-9_./~-]+',url):
         return False
@@ -167,6 +181,7 @@ def feeds():
             '(ChatGPT OR Claude OR "AI model" OR "AI agent") (outage OR privacy OR incident OR safety OR hallucinations OR vulnerability)',
             '("artificial intelligence" OR "generative AI" OR "AI infrastructure" OR "AI research")',
             '"Signal messenger" OR "Signal app" OR "Signal messaging" OR "Signal encrypted" OR "Signal chat"',
+            '(GPON OR "fiber optic networks" OR "optical line terminal" OR "passive optical network") (privacy OR vulnerability OR eavesdropping OR interception)',
             '(WhatsApp OR Telegram OR Signal OR iMessage OR Messenger) (metadata OR telemetry OR "data collection" OR "usage analytics")',
             '(WhatsApp OR Telegram OR iMessage OR WeChat OR Discord OR FaceTime) (update OR outage OR encryption OR feature)',
             '(Telegram OR WeChat OR Discord OR Signal OR iMessage OR FaceTime) ("new feature" OR "voice calls" OR outage OR "security update" OR "encrypted messaging")',
@@ -186,6 +201,7 @@ def feeds():
                     '("مفاتيح التشفير" OR "التشفير من طرف إلى طرف") (اختراق OR سرقة OR تسريب OR ثغرة)',
                     '"الذكاء الاصطناعي" (إطلاق OR تحديث OR أعطال OR مخاطر OR أبحاث)',
                     '"التشفير من طرف إلى طرف" OR "التشفير التام" OR "تطبيقات المراسلة المشفرة"',
+                    ("(الألياف الضوئية OR الألياف البصرية OR الفايبر OR GPON) (تنصت OR ثغرة OR اختراق OR تسريب)"),
                     '(واتساب OR تيليجرام OR سيغنال) ("البيانات الوصفية" OR "جمع البيانات" OR "تتبع النشاط")',
                     '"تطبيق سيغنال" OR "تطبيق سيجنال" OR "واتساب" OR "تيليجرام"',
                     '"تعطل خدمات" بنوك OR "انقطاع خدمات" بنك OR "تعطل تطبيق" بنك OR "التشفير الكمي" OR "تشفير ما بعد الكم"',
@@ -318,7 +334,8 @@ def build(rows,previous,now):
     def priority(row):
         # Apply source priority before vendor/topic limits, then restore chronological order.
         privacy=messaging_privacy(row['title'])
-        return (privacy and row['source']=='Symbolic Software',privacy,row['sourcePublishedAt'])
+        primary=row['url']==GPWN['url'] or (privacy and row['source']=='Symbolic Software')
+        return (primary,privacy or fiber_security(row['title']),row['sourcePublishedAt'])
     for row in sorted(rows+previous,key=priority,reverse=True):
         try:age=now-datetime.fromisoformat(row['sourcePublishedAt'])
         except (ValueError,TypeError):continue
@@ -374,7 +391,10 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(fetch,feeds()))
     now=datetime.now(timezone.utc)
-    rows=build([r for group in results if group for r in group],[r for r in old.get('stories',[]) if public_row(r) and r['source']!='Signal Status'],now)
+    incoming=[r for group in results if group for r in group]
+    if public_row(GPWN):
+        incoming.append(GPWN)
+    rows=build(incoming,[r for r in old.get('stories',[]) if public_row(r) and r['source']!='Signal Status'],now)
     privacy=[r for r in rows if messaging_privacy(r['title'])]
     print('Messaging privacy retained:',len(privacy),'Symbolic Software:',sum(r['source']=='Symbolic Software' for r in privacy))
     ok=sum(x is not None for x in results)

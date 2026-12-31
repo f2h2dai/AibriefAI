@@ -263,3 +263,20 @@ class PrivacyCoverage(unittest.TestCase):
         self.assertTrue(any('WhatsApp' in u and 'metadata' in u for u in urls))
         for title in ['WhatsApp telemetry tracks reply drafts','Telegram collects chat metadata','واتساب يجمع البيانات الوصفية للمحادثات']:
             self.assertEqual(classify(title),'E2EE')
+
+class FiberReporting(unittest.TestCase):
+    def test_fiber_coverage(self):
+        for title in ['gpwn: Exploiting ISP Infrastructure over Fiber, Telecom Drive-Bys and Wiretapping the Neighborhood',
+                      'Research exposes GPON eavesdropping', 'ثغرة في شبكات الألياف الضوئية تكشف مكالمات']:
+            self.assertEqual(classify(title),'Critical')
+        self.assertIsNone(classify('Fiber optic broadband prices fall'))
+        self.assertIsNone(classify('Dietary fiber study on health risks'))
+
+    def test_conference_limits(self):
+        from aibrief.world import GPWN, public_row
+        self.assertTrue(public_row(GPWN))
+        self.assertFalse(public_row(dict(GPWN,url=GPWN['url']+'other/')))
+        now=datetime(2026,12,31,tzinfo=timezone.utc)
+        other=[dict(GPWN,title=f'Telecom outage {i}',source='Google News',url=f'https://news.google.com/rss/articles/{i}',sourcePublishedAt=now.isoformat()) for i in range(18)]
+        self.assertIn(GPWN,build(other+[GPWN],[GPWN],now))
+        self.assertFalse(build([GPWN],[],datetime(2027,1,6,tzinfo=timezone.utc)))
