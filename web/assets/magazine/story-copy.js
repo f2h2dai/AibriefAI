@@ -57,6 +57,20 @@
  }
  function include(rows,now){
   if(!rows.length)return []
+  const eventUrl='https://events.ccc.de/congress/2026/hub/en/event/40c3-3427-gpwn-exploiting-isp-infrastructure-over-fiber-telecom-drive-bys-and-wiretapping-the-neighborhood/'
+  const talk=rows.find(r=>r.url===eventUrl&&r.source==='40C3')
+  rows=rows.filter(r=>r.url!==eventUrl)
+  const ageMs=now-Date.parse(talk?.sourcePublishedAt)
+  if(talk&&ageMs>=0&&ageMs<=7*86400000){
+   rows.unshift({...talk,
+    title:'كيف انكشفت مكالمات غير مشفّرة على شبكة ألياف مشتركة؟',
+    title_en:'How a shared fiber network exposed unencrypted calls',
+    content:'GPWN · GPON · 40C3 · VoIP · DNS · OLT · أمن الألياف الضوئية',
+    brief_ar:'بمعدات كلفتها نحو ١٠٠ دولار، عرض باحثان في مؤتمر 40C3 كيف أمكن رصد أسماء نطاقات وسماع مكالمات إنترنت غير مشفّرة على شبكة ألياف مشتركة. وأظهرا إمكان تنفيذ أوامر عن بُعد على جهاز لدى مزوّد الخدمة عبر وصلة الألياف. يتوقف الخطر على طراز الجهاز وإعدادات الشبكة والتشفير. لا تعني رؤية اسم النطاق قراءة محتوى صفحات HTTPS.',
+    brief_en:'Using about $100 in equipment, two researchers at 40C3 demonstrated how unencrypted DNS queries and voice calls could be exposed on a shared fiber network. They also demonstrated remote code execution on an optical line terminal at the provider. Exposure depends on the equipment, configuration and encryption. A domain name does not reveal the contents of an HTTPS page.',
+    evidence:[{original_url:'https://www.itu.int/rec/T-REC-G.Sup81',publisher:'ITU-T · G.Sup81'}]
+   })
+  }
   const original=rows.find(r=>r.url===whatsapp.url)
   const published=original?.sourcePublishedAt
   const elapsed=now-Date.parse(published)
