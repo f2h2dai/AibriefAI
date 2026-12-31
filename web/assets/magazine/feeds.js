@@ -42,8 +42,9 @@ function byLanguage(){
  function rank(r){
   const localized=/[ء-ي]/.test(r[5][en]+' '+r[6][en])===!en
   const tech=/AI|LLM|Arabic|Quantum|Signal|Messaging|E2EE/.test(r.row.topic)
-  const priority=r.row.topic==='AIIssues'&&Date.parse(r[1])>=recent&&/Umber Finch|device check|telemetry|fingerprinting|فحص الجهاز|بصمة الجهاز/i.test(view.corpus(r.row))
-  return (priority?32:0)+(localized?8:0)+(Date.parse(r[1])>=recent?4:0)+(tech?2:0)+(r[6][en]?1:0)
+  const privacy=['E2EE','Messaging','Signal'].includes(r.row.topic)&&Date.parse(r[1])>=recent&&/metadata|telemetry|data collection|usage analytics|البيانات الوصفية|تتبع النشاط|جمع البيانات/i.test(view.corpus(r.row))
+  const priority=privacy||r.row.topic==='AIIssues'&&Date.parse(r[1])>=recent&&/Umber Finch|device check|telemetry|fingerprinting|فحص الجهاز|بصمة الجهاز/i.test(view.corpus(r.row))
+  return (privacy&&r.row.source==='Symbolic Software'?40:priority?32:0)+(localized?8:0)+(Date.parse(r[1])>=recent?4:0)+(tech?2:0)+(r[6][en]?1:0)
  }
  stories.sort((a,b)=>rank(b)-rank(a)||b.row.score-a.row.score||b[1].localeCompare(a[1]))
  for(const r of stories){r[4]=r.picture;r.full=r.headings[en]}

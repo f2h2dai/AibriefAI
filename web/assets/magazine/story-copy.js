@@ -46,8 +46,26 @@
     "score": 35
   }
 ]
+ const whatsapp={
+  url:'https://symbolic.software/blog/2026-12-30-whatsapp/',source:'Symbolic Software',
+  world:true,topic:'E2EE',status:'unverified',score:35,
+  title:'باحثون يرصدون ١٩٨ حقلًا لتحليل محادثة واحدة في واتساب على ماك',
+  title_en:'WhatsApp for Mac has 198 analytics fields for a single chat',
+  content:'WhatsApp metadata collection · واتساب · البيانات الوصفية',
+  brief_ar:'وجد باحثو Symbolic Software في واتساب على ماك أن التطبيق يستطيع تسجيل بدء كتابة الرد ومسحه دون حفظ الكلمات في هذين الحدثين. لم يتأكد الباحثون من وصولهما إلى خوادم واتساب. وفي سجل منفصل، يمكن قياس شدة الصوت وضوضاء الخلفية وعدد مرات إيقاف التسجيل مؤقتًا. تعرض خريطة التقرير الحقول التي فحصها الفريق في الإصدار 27.1.19.',
+  brief_en:'Symbolic Software found that WhatsApp for Mac can log when a reply starts and when the text box is cleared. Neither event included the words typed. Researchers could not confirm that either event reached WhatsApp servers. A separate record can capture speech volume, background noise and pauses. The report maps the fields examined in version 27.1.19.'
+ }
  function include(rows,now){
   if(!rows.length)return []
+  const original=rows.find(r=>r.url===whatsapp.url)
+  const published=original?.sourcePublishedAt
+  const elapsed=now-Date.parse(published)
+  rows=rows.filter(r=>r.url!==whatsapp.url)
+  if(original&&elapsed>=0&&elapsed<=7*86400000){
+   const same=r=>/whatsapp.s metadata collection undermines end.to.end encryption|whatsapp can track profile visits, declined calls and typing activity/i.test(r.title)
+   const evidence=[...(original.evidence||[]),...rows.filter(same).map(r=>({original_url:r.url,publisher:r.source}))]
+   rows=[{...original,...whatsapp,evidence},...rows.filter(r=>!same(r))]
+  }
   const urls=new Set(rows.map(r=>r.url))
   const items=rows.concat(picks.filter(r=>!urls.has(r.url)&&now>=Date.parse(r.sourcePublishedAt)&&now-Date.parse(r.sourcePublishedAt)<=30*86400000))
   const age=now-Date.parse(bulletin.sourcePublishedAt)
