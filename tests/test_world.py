@@ -237,3 +237,29 @@ class DevicePrivacy(unittest.TestCase):
         self.assertIn('from:LuminaBench',' '.join(x_search_queries({})))
         self.assertIn('fingerprinting',' '.join(unquote_plus(url) for _,url in feeds()))
         self.assertTrue(is_x_intel_candidate(dict(source='x',title='Anthropic hidden encrypted scanner in Claude Desktop Umber Finch',url='https://x.com/LuminaBench/status/2137338478006243753'),{}))
+
+class PrivacyCoverage(unittest.TestCase):
+    now=datetime(2026,12,31,9,tzinfo=timezone.utc)
+    url='https://symbolic.software/blog/2026-12-30-whatsapp/'
+    title='WhatsApp’s Metadata Collection Undermines End-To-End Encryption'
+
+    def test_primary_and_caps(self):
+        raw=f'<rss><channel><item><title>{self.title}</title><link>{self.url}</link><pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>'.encode()
+        primary=parse(raw,'Symbolic Software',self.now)
+        self.assertEqual(len(primary),1)
+        self.assertEqual(primary[0]['topic'],'E2EE')
+        self.assertEqual(parse(raw.replace(b'symbolic.software',b'example.org'),'Symbolic Software',self.now),[])
+        competing=[dict(primary[0],source='Google News',topic='Messaging',url=f'https://news.google.com/rss/articles/{i}',
+                        title=f'WhatsApp update {i}',sourcePublishedAt=self.now.isoformat()) for i in range(6)]
+        batch=build(competing+primary,primary,self.now)
+        self.assertEqual(len(batch),5)
+        self.assertEqual([s['url'] for s in batch].count(self.url),1)
+        self.assertFalse(build(primary,[],datetime(2027,1,8,tzinfo=timezone.utc)))
+
+    def test_discovery(self):
+        from urllib.parse import unquote_plus
+        urls=[unquote_plus(u) for _,u in feeds()]
+        self.assertIn('https://symbolic.software/index.xml',urls)
+        self.assertTrue(any('WhatsApp' in u and 'metadata' in u for u in urls))
+        for title in ['WhatsApp telemetry tracks reply drafts','Telegram collects chat metadata','واتساب يجمع البيانات الوصفية للمحادثات']:
+            self.assertEqual(classify(title),'E2EE')
