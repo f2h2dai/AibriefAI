@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:11:28Z",
+  "generated_at": "2027-01-01T19:09:42Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.6667,
+  "primary_source_link_rate": 0.8333,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2026-12-31T23:11:28Z",
+  "latest_successful_run": "2027-01-01T19:09:42Z",
   "highest_ranked_signal": {
-    "id": "github-010",
-    "title": "jovemassana/how-agents-fail",
-    "action_score": 75.5,
-    "url": "https://github.com/jovemassana/how-agents-fail"
+    "id": "github-004",
+    "title": "sergiparpal/adaptive-policy-compilation",
+    "action_score": 74.5,
+    "url": "https://github.com/sergiparpal/adaptive-policy-compilation"
   },
   "source_contribution": {
     "github": 8,
     "hackernews": 2,
-    "google-news": 2
+    "arxiv": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1487)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 874)"
     }
   ],
-  "runtime_seconds": 43.803,
+  "runtime_seconds": 58.159,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2026-12-31T23:11:28Z",
+    "planned_at": "2027-01-01T19:09:42Z",
     "production_threshold": 70.0
   }
 }
