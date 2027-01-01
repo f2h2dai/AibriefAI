@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:09:42Z",
+  "generated_at": "2027-01-01T23:16:52Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.8333,
+  "primary_source_link_rate": 0.75,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2027-01-01T19:09:42Z",
+  "latest_successful_run": "2027-01-01T23:16:52Z",
   "highest_ranked_signal": {
-    "id": "github-004",
-    "title": "sergiparpal/adaptive-policy-compilation",
-    "action_score": 74.5,
-    "url": "https://github.com/sergiparpal/adaptive-policy-compilation"
+    "id": "github-007",
+    "title": "jaydenqiu51/AutoAgent-VersionCode",
+    "action_score": 77.25,
+    "url": "https://github.com/jaydenqiu51/AutoAgent-VersionCode"
   },
   "source_contribution": {
     "github": 8,
-    "hackernews": 2,
-    "arxiv": 2
+    "hackernews": 3,
+    "google-news": 1
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 874)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 971)"
     }
   ],
-  "runtime_seconds": 58.159,
+  "runtime_seconds": 32.286,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2027-01-01T19:09:42Z",
+    "planned_at": "2027-01-01T23:16:52Z",
     "production_threshold": 70.0
   }
 }
