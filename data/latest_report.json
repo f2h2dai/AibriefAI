@@ -1,146 +1,146 @@
 {
   "project": "AIbrief",
-  "generated_at": "2027-01-01T23:16:52Z",
+  "generated_at": "2027-01-02T17:37:33Z",
   "signals": 12,
-  "approved": 11,
-  "held": 1,
-  "errors": 3,
+  "approved": 10,
+  "held": 2,
+  "errors": 1,
   "mode": "groq",
   "model": "openai/gpt-oss-120b",
   "provider_counts": {
     "gemini": 1,
-    "groq": 7,
-    "rule-based": 4
+    "groq": 9,
+    "rule-based": 2
   },
   "freshness_counts": {
     "fresh": 12
   },
-  "max_source_age_days": 0.44,
+  "max_source_age_days": 0.76,
   "fresh_source_days": 7,
   "stale_source_days": 21,
   "events": [
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
+      "level": "info",
+      "agent": "AgentReachDoctor",
+      "message": "agent-reach doctor exited 0. Twitter/X routes: {\"schema_version\": 1, \"ok\": true, \"action\": \"doctor\", \"result\": {\"version\": \"1.6.3\", \"channels\": [{\"channel\": \"github\", .... stderr: (empty)"
+    },
+    {
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X100 batch unavailable."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2027-01-02T17:37:33Z",
+      "level": "warning",
+      "agent": "XInfluencerAgent",
+      "message": "X100 batch unavailable."
+    },
+    {
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "XInfluencerAgent",
       "message": "X influencer search returned zero items. Configure X access and influencer handles."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "info",
       "agent": "NewsAgent",
       "message": "Collected 9 early public-news signals."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "AgentReachConnector",
       "message": "Agent-Reach returned no optional social results."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "GeminiRouter",
       "message": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "error",
       "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 971)"
+      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1002)"
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 784)"
-    },
-    {
-      "time": "2027-01-01T23:16:52Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2027-01-01T23:16:52Z",
-      "level": "error",
-      "agent": "GroqRouter",
-      "message": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1075)"
-    },
-    {
-      "time": "2027-01-01T23:16:52Z",
-      "level": "info",
-      "agent": "RaindropTriageAgent",
-      "message": "Rule-based fallback used for one signal."
-    },
-    {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "warning",
       "agent": "GroqRouter",
       "message": "Groq rate limit reached; remaining signals use rule-based fallback."
     },
     {
-      "time": "2027-01-01T23:16:52Z",
+      "time": "2027-01-02T17:37:33Z",
       "level": "info",
       "agent": "RaindropTriageAgent",
       "message": "Rule-based fallback used for one signal."
+    },
+    {
+      "time": "2027-01-02T17:37:33Z",
+      "level": "info",
+      "agent": "NotificationAgent",
+      "message": "Morning ntfy notification sent."
     }
   ],
-  "notification_enabled": false,
-  "notification_sent": false,
-  "notification_reason": "not morning run"
+  "notification_enabled": true,
+  "notification_sent": true,
+  "notification_reason": "sent"
 }

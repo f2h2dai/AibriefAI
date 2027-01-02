@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:16:52Z",
+  "generated_at": "2027-01-02T17:37:33Z",
   "configured_threshold": 70.0,
   "signals_collected_today": 12,
   "verified_signals": 0,
@@ -7,27 +7,27 @@
   "duplicate_rate": 0.0,
   "unsupported_claim_rate": 0.0,
   "source_failure_rate": 0.25,
-  "primary_source_link_rate": 0.75,
+  "primary_source_link_rate": 0.6667,
   "daily_api_cost_usd": 0.0,
-  "latest_successful_run": "2027-01-01T23:16:52Z",
+  "latest_successful_run": "2027-01-02T17:37:33Z",
   "highest_ranked_signal": {
-    "id": "github-007",
-    "title": "jaydenqiu51/AutoAgent-VersionCode",
-    "action_score": 77.25,
-    "url": "https://github.com/jaydenqiu51/AutoAgent-VersionCode"
+    "id": "github-011",
+    "title": "tadejrola/slie",
+    "action_score": 77.5,
+    "url": "https://github.com/tadejrola/slie"
   },
   "source_contribution": {
     "github": 8,
-    "hackernews": 3,
-    "google-news": 1
+    "google-news": 2,
+    "hackernews": 2
   },
   "failed_sources": [
     {
       "source": "GroqRouter",
-      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 971)"
+      "reason": "Groq error: JSONDecodeError: Unterminated string starting at: line 3 column 9 (char 1002)"
     }
   ],
-  "runtime_seconds": 32.286,
+  "runtime_seconds": 44.239,
   "notification_precision": null,
   "notification_precision_reason": "No reviewed notification outcome labels are available.",
   "orchestrator": {
@@ -87,7 +87,7 @@
       "output": "full_brief"
     },
     "scheduled_by": "github_actions",
-    "planned_at": "2027-01-01T23:16:52Z",
+    "planned_at": "2027-01-02T17:37:33Z",
     "production_threshold": 70.0
   }
 }
