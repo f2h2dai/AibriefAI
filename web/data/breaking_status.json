@@ -1,5 +1,5 @@
 {
-  "alerted_count": 9,
+  "alerted_count": 8,
   "cadence_minutes": 15,
   "feed": [
     {
@@ -349,50 +349,6 @@
       ],
       "webswarm_mode": "x_intel",
       "webswarm_node": "x_intel"
-    },
-    {
-      "claim_key": "6efd9f898ddc7fea725ba473277cc8b2d6fe67a9588760a4cf6c7de7399ba90c",
-      "confidence": 0,
-      "event_time": "2026-12-28T15:24:00Z",
-      "evidence": [
-        {
-          "confirmation_state": "unverified",
-          "correction_url": null,
-          "event_time": "2026-12-28T15:24:00Z",
-          "independence_group": null,
-          "observation_time": "2026-12-30T10:24:23Z",
-          "original_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV0J1WEFtX3ZmZ2cwdU5JcVhUUzdqRy03TVZiQkR2U3piU0g1cm5DUk1pazBvUkl6eVY0WDhoTThsZUFCNnotZkNBOUdEWDNsYlBoNWc3RG9lM2hNVzJpOFBfNzVNVlBOLXBpZ1Z1MzY5a2lTcjBfLUVfZ3gydHFhYUpENmk1dVJ0Nko4RERCdnFnUFhqR1o0dGdEWDc",
-          "primary": false,
-          "publisher": "news.google.com",
-          "reviewer": null
-        }
-      ],
-      "evidence_count": 1,
-      "evidence_policy_version": 1,
-      "evidence_status": "unverified",
-      "evidence_urls": [
-        "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV0J1WEFtX3ZmZ2cwdU5JcVhUUzdqRy03TVZiQkR2U3piU0g1cm5DUk1pazBvUkl6eVY0WDhoTThsZUFCNnotZkNBOUdEWDNsYlBoNWc3RG9lM2hNVzJpOFBfNzVNVlBOLXBpZ1Z1MzY5a2lTcjBfLUVfZ3gydHFhYUpENmk1dVJ0Nko4RERCdnFnUFhqR1o0dGdEWDc"
-      ],
-      "freshness": "fresh",
-      "id": "story-a7b00926a9e13887a2f9b517",
-      "observed_at": "2026-12-30T10:24:23Z",
-      "reason": "Greenville-Spartanburg International Airport power restored after outage, officials say - WYFF WYFF",
-      "relevance_score": 45.0,
-      "saudi_relevant": false,
-      "score": 45.0,
-      "sensitive_military_claim": false,
-      "shown_at": "2026-12-30T10:24:23Z",
-      "source": "google-news",
-      "source_published_at": "2026-12-28T15:24:00Z",
-      "source_tier": "unknown",
-      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOV0J1WEFtX3ZmZ2cwdU5JcVhUUzdqRy03TVZiQkR2U3piU0g1cm5DUk1pazBvUkl6eVY0WDhoTThsZUFCNnotZkNBOUdEWDNsYlBoNWc3RG9lM2hNVzJpOFBfNzVNVlBOLXBpZ1Z1MzY5a2lTcjBfLUVfZ3gydHFhYUpENmk1dVJ0Nko4RERCdnFnUFhqR1o0dGdEWDc",
-      "status": "x-intel",
-      "title": "Greenville-Spartanburg International Airport power restored after outage, officials say - WYFF",
-      "webswarm_evidence_terms": [
-        "AI"
-      ],
-      "webswarm_mode": "x_intel",
-      "webswarm_node": "x_intel"
     }
   ],
   "last_alert": {
@@ -402,13 +358,13 @@
     "title": "Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News"
   },
   "last_run": {
-    "alerted_now": 1,
-    "clustered": 7,
-    "collected": 8,
+    "alerted_now": 0,
+    "clustered": 8,
+    "collected": 9,
     "corroborated_count": 0,
-    "initial_collected": 8,
+    "initial_collected": 9,
     "initial_source_counts": {
-      "google-news": 8
+      "google-news": 9
     },
     "initial_x_relevant": 0,
     "news_fallback_collected": 0,
@@ -417,8 +373,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 18.312,
-      "projected_minutes_per_30d": 878.95,
+      "measured_seconds": 16.263,
+      "projected_minutes_per_30d": 780.6,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -432,7 +388,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 5,
+    "stage1_survivors": 4,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -461,6 +417,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2027-01-02T09:25:41Z",
+  "updated_at": "2027-01-02T16:28:33Z",
   "version": 1
 }
