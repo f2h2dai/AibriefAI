@@ -1,7 +1,51 @@
 {
-  "alerted_count": 8,
+  "alerted_count": 9,
   "cadence_minutes": 15,
   "feed": [
+    {
+      "claim_key": "e3d2af4d636c1df5fa305d5fd1a30daa293d810683cdc9a2dd95a90485096ad6",
+      "confidence": 0,
+      "event_time": "2027-01-01T23:19:00Z",
+      "evidence": [
+        {
+          "confirmation_state": "unverified",
+          "correction_url": null,
+          "event_time": "2027-01-01T23:19:00Z",
+          "independence_group": null,
+          "observation_time": "2027-01-02T09:25:41Z",
+          "original_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkpDaHJKZ1d5NHhxSnNFeE1DUTVKeFNHa19CeUhRUUkzNjVNZ0x6eFNYRU42WDlZNFhSMnp3RkZFSnR1TUw2NzJDczg5OWM2bk9PR01ET3ZQQ2tPSlFMLUswanhfcEduUmxZSDdnazVBQlVCVVJKWjFGQkE0VlgzYkRuQl9yUlBFazBkR1BlalpONHJmbXZJdk42Nm5FUkt2OXlRZ2tPMVlaUFd3cFNj",
+          "primary": false,
+          "publisher": "news.google.com",
+          "reviewer": null
+        }
+      ],
+      "evidence_count": 1,
+      "evidence_policy_version": 1,
+      "evidence_status": "unverified",
+      "evidence_urls": [
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkpDaHJKZ1d5NHhxSnNFeE1DUTVKeFNHa19CeUhRUUkzNjVNZ0x6eFNYRU42WDlZNFhSMnp3RkZFSnR1TUw2NzJDczg5OWM2bk9PR01ET3ZQQ2tPSlFMLUswanhfcEduUmxZSDdnazVBQlVCVVJKWjFGQkE0VlgzYkRuQl9yUlBFazBkR1BlalpONHJmbXZJdk42Nm5FUkt2OXlRZ2tPMVlaUFd3cFNj"
+      ],
+      "freshness": "fresh",
+      "id": "story-1a74ce47ca4bc205f5c6e06b",
+      "observed_at": "2027-01-02T09:25:41Z",
+      "reason": "Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News NBC News",
+      "relevance_score": 45.0,
+      "saudi_relevant": false,
+      "score": 45.0,
+      "sensitive_military_claim": false,
+      "shown_at": "2027-01-02T09:25:41Z",
+      "source": "google-news",
+      "source_published_at": "2027-01-01T23:19:00Z",
+      "source_tier": "unknown",
+      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkpDaHJKZ1d5NHhxSnNFeE1DUTVKeFNHa19CeUhRUUkzNjVNZ0x6eFNYRU42WDlZNFhSMnp3RkZFSnR1TUw2NzJDczg5OWM2bk9PR01ET3ZQQ2tPSlFMLUswanhfcEduUmxZSDdnazVBQlVCVVJKWjFGQkE0VlgzYkRuQl9yUlBFazBkR1BlalpONHJmbXZJdk42Nm5FUkt2OXlRZ2tPMVlaUFd3cFNj",
+      "status": "x-intel",
+      "title": "Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News",
+      "webswarm_evidence_terms": [
+        "AI"
+      ],
+      "webswarm_mode": "x_intel",
+      "webswarm_node": "x_intel"
+    },
     {
       "claim_key": "fd715d10981990f76315c11c0ebf41ebc72259fa504ec3ce269702bdd254889c",
       "confidence": 0,
@@ -352,19 +396,19 @@
     }
   ],
   "last_alert": {
-    "alerted_at": "2027-01-01T21:45:32Z",
+    "alerted_at": "2027-01-02T09:25:41Z",
     "confidence": 0,
-    "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWkxNYXBMVkhCZnI0NVlPS1ZsSE9QZU9fb1BHSnlrTlprQ0hhSExMYk9QOG51bm9LdldzS2ZqSS0wUjc5ZTE2NXROZk51aGE5MUpJSjh3RXprelhrc2lSZHpGZDY0MXdBbmMyUExNMERZS0dwalc3NG9rVTI0eEdUMDgtNk1ZdGd3UDFsWU9JUVBGLW5uenUzdWNreTF3Y3g0T2lJajd30gGrAUFVX3lxTE1kR3VPemxYbmc2a3VYV25vQjhDTDE2bWJVV2VzWmljZmJLaWtrcllnZVdjTU14Q0hOaUdmb1p4bUI2VHl6c1M5cXdMZ3JXd3N5al9wc3c4cEtScEE5ZzRSWEFTVnVOQ1ZYRjV0alc3Qml2YUJyQTh6VUY0U1hyamc3VFE5V2piangzbWM0NHBYRTVRRGUyMzFuTGdIQmtYU21heEdydUM1ZkYwRQ",
-    "title": "Flights grounded throughout Midwest after temporary outage at Minnesota air traffic control facility: FAA - ABC News - Breaking News, Latest News and Videos"
+    "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkpDaHJKZ1d5NHhxSnNFeE1DUTVKeFNHa19CeUhRUUkzNjVNZ0x6eFNYRU42WDlZNFhSMnp3RkZFSnR1TUw2NzJDczg5OWM2bk9PR01ET3ZQQ2tPSlFMLUswanhfcEduUmxZSDdnazVBQlVCVVJKWjFGQkE0VlgzYkRuQl9yUlBFazBkR1BlalpONHJmbXZJdk42Nm5FUkt2OXlRZ2tPMVlaUFd3cFNj",
+    "title": "Ground stop ordered after JetBlue flight crash lands at Florida airport - NBC News"
   },
   "last_run": {
-    "alerted_now": 0,
-    "clustered": 8,
-    "collected": 9,
+    "alerted_now": 1,
+    "clustered": 7,
+    "collected": 8,
     "corroborated_count": 0,
-    "initial_collected": 9,
+    "initial_collected": 8,
     "initial_source_counts": {
-      "google-news": 9
+      "google-news": 8
     },
     "initial_x_relevant": 0,
     "news_fallback_collected": 0,
@@ -373,8 +417,8 @@
     "retried": [],
     "runner_usage_projection": {
       "cadence_minutes": 15,
-      "measured_seconds": 18.988,
-      "projected_minutes_per_30d": 911.4,
+      "measured_seconds": 18.312,
+      "projected_minutes_per_30d": 878.95,
       "projected_runs_per_30d": 2880
     },
     "security": {
@@ -388,7 +432,7 @@
       "llm_calls": 0,
       "policy_version": "aibrief-security-v1"
     },
-    "stage1_survivors": 4,
+    "stage1_survivors": 5,
     "webswarm": {
       "enabled": true,
       "max_depth": 2,
@@ -417,6 +461,6 @@
   "pending_count": 0,
   "pending_feed": [],
   "status": "x-intel",
-  "updated_at": "2027-01-02T02:20:00Z",
+  "updated_at": "2027-01-02T09:25:41Z",
   "version": 1
 }
